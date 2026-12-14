@@ -1,0 +1,27 @@
+{
+ "latitude": 19.7,
+ "longitude": -155.1,
+ "generationtime_ms": 0.0858306884765625,
+ "utc_offset_seconds": 0,
+ "timezone": "GMT",
+ "timezone_abbreviation": "GMT",
+ "elevation": 15.0,
+ "current_units": {
+  "time": "iso8601",
+  "interval": "seconds",
+  "pm2_5": "μg/m³",
+  "sulphur_dioxide": "μg/m³",
+  "us_aqi": "USAQI",
+  "us_aqi_pm2_5": "USAQI",
+  "us_aqi_sulphur_dioxide": "USAQI"
+ },
+ "current": {
+  "time": "2026-12-14T19:00",
+  "interval": 3600,
+  "pm2_5": 4.6,
+  "sulphur_dioxide": 2.3,
+  "us_aqi": 19,
+  "us_aqi_pm2_5": 19,
+  "us_aqi_sulphur_dioxide": 1
+ }
+}

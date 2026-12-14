@@ -1,0 +1,69 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "id": "2f6a1c53-8b0e-4a59-9d0c-6f3e2b1a7c41",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -155.1517,
+     19.7118
+    ]
+   },
+   "properties": {
+    "id": "2f6a1c53-8b0e-4a59-9d0c-6f3e2b1a7c41",
+    "time_series_id": "a4e1b9f0c27d4c8e9b3e5d6f70812345",
+    "monitoring_location_id": "USGS-16704000",
+    "parameter_code": "00060",
+    "statistic_id": "00011",
+    "time": "2026-12-14T18:45:00+00:00",
+    "value": "482",
+    "unit_of_measure": "ft^3/s",
+    "approval_status": "Provisional",
+    "qualifier": null,
+    "last_modified": "2026-12-14T19:02:11.517000+00:00"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "7d3b0e94-1c2a-4f6e-8a57-0b9c4d2e6f18",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -155.1517,
+     19.7118
+    ]
+   },
+   "properties": {
+    "id": "7d3b0e94-1c2a-4f6e-8a57-0b9c4d2e6f18",
+    "time_series_id": "c91f2a7b3e6d4b0a8f5c1d2e3f405678",
+    "monitoring_location_id": "USGS-16704000",
+    "parameter_code": "00065",
+    "statistic_id": "00011",
+    "time": "2026-12-14T18:45:00+00:00",
+    "value": "5.41",
+    "unit_of_measure": "ft",
+    "approval_status": "Provisional",
+    "qualifier": null,
+    "last_modified": "2026-12-14T19:02:11.517000+00:00"
+   }
+  }
+ ],
+ "numberReturned": 2,
+ "links": [
+  {
+   "type": "application/geo+json",
+   "rel": "self",
+   "title": "This document as GeoJSON",
+   "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/latest-continuous/items?f=json&monitoring_location_id=USGS-16704000"
+  },
+  {
+   "rel": "collection",
+   "type": "application/json",
+   "title": "Latest continuous values",
+   "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/latest-continuous"
+  }
+ ],
+ "timeStamp": "2026-12-14T19:03:40.112834Z"
+}

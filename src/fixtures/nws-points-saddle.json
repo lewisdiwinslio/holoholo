@@ -1,0 +1,63 @@
+{
+ "@context": [
+  "https://geojson.org/geojson-ld/geojson-context.jsonld",
+  {
+   "@version": "1.1",
+   "wx": "https://api.weather.gov/ontology#",
+   "s": "https://schema.org/",
+   "geo": "http://www.opengis.net/ont/geosparql#",
+   "unit": "http://codes.wmo.int/common/unit/",
+   "@vocab": "https://api.weather.gov/ontology#"
+  }
+ ],
+ "id": "https://api.weather.gov/points/19.68,-155.35",
+ "type": "Feature",
+ "geometry": {
+  "type": "Point",
+  "coordinates": [
+   -155.35,
+   19.68
+  ]
+ },
+ "properties": {
+  "@id": "https://api.weather.gov/points/19.68,-155.35",
+  "@type": "wx:Point",
+  "cwa": "HFO",
+  "type": "land",
+  "forecastOffice": "https://api.weather.gov/offices/HFO",
+  "gridId": "HFO",
+  "gridX": 37,
+  "gridY": 39,
+  "forecast": "https://api.weather.gov/gridpoints/HFO/37,39/forecast",
+  "forecastHourly": "https://api.weather.gov/gridpoints/HFO/37,39/forecast/hourly",
+  "forecastGridData": "https://api.weather.gov/gridpoints/HFO/37,39",
+  "observationStations": "https://api.weather.gov/gridpoints/HFO/37,39/stations",
+  "relativeLocation": {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -155.34,
+     19.69
+    ]
+   },
+   "properties": {
+    "city": "",
+    "state": "HI",
+    "distance": {
+     "unitCode": "wmoUnit:m",
+     "value": 1520.3
+    },
+    "bearing": {
+     "unitCode": "wmoUnit:degree_(angle)",
+     "value": 210
+    }
+   }
+  },
+  "forecastZone": "https://api.weather.gov/zones/forecast/HIZ056",
+  "county": "https://api.weather.gov/zones/county/HIC001",
+  "fireWeatherZone": "https://api.weather.gov/zones/fire/HIZ056",
+  "timeZone": "Pacific/Honolulu",
+  "radarStation": "PHWA"
+ }
+}

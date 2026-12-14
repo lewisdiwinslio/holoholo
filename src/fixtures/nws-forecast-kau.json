@@ -1,0 +1,320 @@
+{
+ "@context": [
+  "https://geojson.org/geojson-ld/geojson-context.jsonld",
+  {
+   "@version": "1.1",
+   "wx": "https://api.weather.gov/ontology#",
+   "s": "https://schema.org/",
+   "geo": "http://www.opengis.net/ont/geosparql#",
+   "unit": "http://codes.wmo.int/common/unit/",
+   "@vocab": "https://api.weather.gov/ontology#"
+  }
+ ],
+ "type": "Feature",
+ "geometry": {
+  "type": "Polygon",
+  "coordinates": [
+   [
+    [
+     -155.511,
+     19.128
+    ],
+    [
+     -155.512,
+     19.151
+    ],
+    [
+     -155.488,
+     19.152
+    ],
+    [
+     -155.489,
+     19.129
+    ],
+    [
+     -155.511,
+     19.128
+    ]
+   ]
+  ]
+ },
+ "properties": {
+  "units": "us",
+  "forecastGenerator": "BaselineForecastGenerator",
+  "generatedAt": "2026-12-14T18:58:41+00:00",
+  "updateTime": "2026-12-14T17:19:06+00:00",
+  "validTimes": "2026-12-14T11:00:00+00:00/P7DT13H",
+  "elevation": {
+   "unitCode": "wmoUnit:m",
+   "value": 10
+  },
+  "periods": [
+   {
+    "number": 1,
+    "name": "Today",
+    "startTime": "2026-12-14T09:00:00-10:00",
+    "endTime": "2026-12-14T18:00:00-10:00",
+    "isDaytime": true,
+    "temperature": 81,
+    "temperatureUnit": "F",
+    "temperatureTrend": "",
+    "probabilityOfPrecipitation": {
+     "unitCode": "wmoUnit:percent",
+     "value": 30
+    },
+    "windSpeed": "14 to 17 mph",
+    "windDirection": "NE",
+    "icon": "https://api.weather.gov/icons/land/day/rain_showers,30?size=medium",
+    "shortForecast": "Scattered Rain Showers then Mostly Sunny",
+    "detailedForecast": "Scattered showers, mainly before noon. Mostly sunny, with a high near 81. Northeast wind 14 to 17 mph. Chance of precipitation is 30%."
+   },
+   {
+    "number": 2,
+    "name": "Tonight",
+    "startTime": "2026-12-14T18:00:00-10:00",
+    "endTime": "2026-12-15T06:00:00-10:00",
+    "isDaytime": false,
+    "temperature": 66,
+    "temperatureUnit": "F",
+    "temperatureTrend": "",
+    "probabilityOfPrecipitation": {
+     "unitCode": "wmoUnit:percent",
+     "value": 30
+    },
+    "windSpeed": "12 to 15 mph",
+    "windDirection": "ENE",
+    "icon": "https://api.weather.gov/icons/land/night/rain_showers,30?size=medium",
+    "shortForecast": "Scattered Rain Showers then Mostly Clear",
+    "detailedForecast": "Scattered showers, mainly before midnight. Mostly clear, with a low around 66. East northeast wind 12 to 15 mph. Chance of precipitation is 30%."
+   },
+   {
+    "number": 3,
+    "name": "Tuesday",
+    "startTime": "2026-12-15T06:00:00-10:00",
+    "endTime": "2026-12-15T18:00:00-10:00",
+    "isDaytime": true,
+    "temperature": 80,
+    "temperatureUnit": "F",
+    "temperatureTrend": "",
+    "probabilityOfPrecipitation": {
+     "unitCode": "wmoUnit:percent",
+     "value": 20
+    },
+    "windSpeed": "13 to 18 mph",
+    "windDirection": "ENE",
+    "icon": "https://api.weather.gov/icons/land/day/rain_showers,20?size=medium",
+    "shortForecast": "Isolated Rain Showers then Mostly Sunny",
+    "detailedForecast": "Isolated showers, mainly before noon. Mostly sunny, with a high near 80. Breezy, with a east northeast wind 13 to 18 mph, with gusts as high as 26 mph. Chance of precipitation is 20%."
+   },
+   {
+    "number": 4,
+    "name": "Tuesday Night",
+    "startTime": "2026-12-15T18:00:00-10:00",
+    "endTime": "2026-12-16T06:00:00-10:00",
+    "isDaytime": false,
+    "temperature": 65,
+    "temperatureUnit": "F",
+    "temperatureTrend": "",
+    "probabilityOfPrecipitation": {
+     "unitCode": "wmoUnit:percent",
+     "value": 30
+    },
+    "windSpeed": "9 to 14 mph",
+    "windDirection": "ENE",
+    "icon": "https://api.weather.gov/icons/land/night/rain_showers,30?size=medium",
+    "shortForecast": "Scattered Rain Showers then Mostly Clear",
+    "detailedForecast": "Scattered showers, mainly before midnight. Mostly clear, with a low around 65. East northeast wind 9 to 14 mph. Chance of precipitation is 30%."
+   },
+   {
+    "number": 5,
+    "name": "Wednesday",
+    "startTime": "2026-12-16T06:00:00-10:00",
+    "endTime": "2026-12-16T18:00:00-10:00",
+    "isDaytime": true,
+    "temperature": 80,
+    "temperatureUnit": "F",
+    "temperatureTrend": "",
+    "probabilityOfPrecipitation": {
+     "unitCode": "wmoUnit:percent",
+     "value": 20
+    },
+    "windSpeed": "10 to 14 mph",
+    "windDirection": "ENE",
+    "icon": "https://api.weather.gov/icons/land/day/rain_showers,20?size=medium",
+    "shortForecast": "Mostly Sunny then Isolated Rain Showers",
+    "detailedForecast": "Isolated showers, mainly after noon. Mostly sunny, with a high near 80. East northeast wind 10 to 14 mph. Chance of precipitation is 20%."
+   },
+   {
+    "number": 6,
+    "name": "Wednesday Night",
+    "startTime": "2026-12-16T18:00:00-10:00",
+    "endTime": "2026-12-17T06:00:00-10:00",
+    "isDaytime": false,
+    "temperature": 67,
+    "temperatureUnit": "F",
+    "temperatureTrend": "",
+    "probabilityOfPrecipitation": {
+     "unitCode": "wmoUnit:percent",
+     "value": 20
+    },
+    "windSpeed": "6 to 12 mph",
+    "windDirection": "E",
+    "icon": "https://api.weather.gov/icons/land/night/rain_showers,20?size=medium",
+    "shortForecast": "Isolated Rain Showers then Mostly Clear",
+    "detailedForecast": "Isolated showers, mainly before midnight. Mostly clear, with a low around 67. East wind 6 to 12 mph. Chance of precipitation is 20%."
+   },
+   {
+    "number": 7,
+    "name": "Thursday",
+    "startTime": "2026-12-17T06:00:00-10:00",
+    "endTime": "2026-12-17T18:00:00-10:00",
+    "isDaytime": true,
+    "temperature": 81,
+    "temperatureUnit": "F",
+    "temperatureTrend": "",
+    "probabilityOfPrecipitation": {
+     "unitCode": "wmoUnit:percent",
+     "value": 20
+    },
+    "windSpeed": "9 mph",
+    "windDirection": "E",
+    "icon": "https://api.weather.gov/icons/land/day/rain_showers,20?size=medium",
+    "shortForecast": "Isolated Rain Showers then Mostly Sunny",
+    "detailedForecast": "Isolated showers, mainly before noon. Mostly sunny, with a high near 81. East wind around 9 mph. Chance of precipitation is 20%."
+   },
+   {
+    "number": 8,
+    "name": "Thursday Night",
+    "startTime": "2026-12-17T18:00:00-10:00",
+    "endTime": "2026-12-18T06:00:00-10:00",
+    "isDaytime": false,
+    "temperature": 67,
+    "temperatureUnit": "F",
+    "temperatureTrend": "",
+    "probabilityOfPrecipitation": {
+     "unitCode": "wmoUnit:percent",
+     "value": 20
+    },
+    "windSpeed": "8 to 9 mph",
+    "windDirection": "ESE",
+    "icon": "https://api.weather.gov/icons/land/night/rain_showers,20?size=medium",
+    "shortForecast": "Mostly Clear then Isolated Rain Showers",
+    "detailedForecast": "Isolated showers. Mostly clear, with a low around 67. East southeast wind 8 to 9 mph. Chance of precipitation is 20%."
+   },
+   {
+    "number": 9,
+    "name": "Friday",
+    "startTime": "2026-12-18T06:00:00-10:00",
+    "endTime": "2026-12-18T18:00:00-10:00",
+    "isDaytime": true,
+    "temperature": 81,
+    "temperatureUnit": "F",
+    "temperatureTrend": "",
+    "probabilityOfPrecipitation": {
+     "unitCode": "wmoUnit:percent",
+     "value": 20
+    },
+    "windSpeed": "7 to 12 mph",
+    "windDirection": "SSE",
+    "icon": "https://api.weather.gov/icons/land/day/rain_showers,20?size=medium",
+    "shortForecast": "Mostly Sunny then Isolated Rain Showers",
+    "detailedForecast": "Isolated showers, mainly after noon. Mostly sunny, with a high near 81. South southeast wind 7 to 12 mph. Chance of precipitation is 20%."
+   },
+   {
+    "number": 10,
+    "name": "Friday Night",
+    "startTime": "2026-12-18T18:00:00-10:00",
+    "endTime": "2026-12-19T06:00:00-10:00",
+    "isDaytime": false,
+    "temperature": 65,
+    "temperatureUnit": "F",
+    "temperatureTrend": "",
+    "probabilityOfPrecipitation": {
+     "unitCode": "wmoUnit:percent",
+     "value": 20
+    },
+    "windSpeed": "7 to 12 mph",
+    "windDirection": "E",
+    "icon": "https://api.weather.gov/icons/land/night/rain_showers,20?size=medium",
+    "shortForecast": "Mostly Clear then Isolated Rain Showers",
+    "detailedForecast": "Isolated showers. Mostly clear, with a low around 65. East wind 7 to 12 mph. Chance of precipitation is 20%."
+   },
+   {
+    "number": 11,
+    "name": "Saturday",
+    "startTime": "2026-12-19T06:00:00-10:00",
+    "endTime": "2026-12-19T18:00:00-10:00",
+    "isDaytime": true,
+    "temperature": 79,
+    "temperatureUnit": "F",
+    "temperatureTrend": "",
+    "probabilityOfPrecipitation": {
+     "unitCode": "wmoUnit:percent",
+     "value": 20
+    },
+    "windSpeed": "10 to 16 mph",
+    "windDirection": "ENE",
+    "icon": "https://api.weather.gov/icons/land/day/rain_showers,20?size=medium",
+    "shortForecast": "Isolated Rain Showers then Mostly Sunny",
+    "detailedForecast": "Isolated showers, mainly before noon. Mostly sunny, with a high near 79. East northeast wind 10 to 16 mph. Chance of precipitation is 20%."
+   },
+   {
+    "number": 12,
+    "name": "Saturday Night",
+    "startTime": "2026-12-19T18:00:00-10:00",
+    "endTime": "2026-12-20T06:00:00-10:00",
+    "isDaytime": false,
+    "temperature": 66,
+    "temperatureUnit": "F",
+    "temperatureTrend": "",
+    "probabilityOfPrecipitation": {
+     "unitCode": "wmoUnit:percent",
+     "value": 20
+    },
+    "windSpeed": "12 to 14 mph",
+    "windDirection": "ENE",
+    "icon": "https://api.weather.gov/icons/land/night/rain_showers,20?size=medium",
+    "shortForecast": "Isolated Rain Showers then Mostly Clear",
+    "detailedForecast": "Isolated showers, mainly before midnight. Mostly clear, with a low around 66. East northeast wind 12 to 14 mph. Chance of precipitation is 20%."
+   },
+   {
+    "number": 13,
+    "name": "Sunday",
+    "startTime": "2026-12-20T06:00:00-10:00",
+    "endTime": "2026-12-20T18:00:00-10:00",
+    "isDaytime": true,
+    "temperature": 81,
+    "temperatureUnit": "F",
+    "temperatureTrend": "",
+    "probabilityOfPrecipitation": {
+     "unitCode": "wmoUnit:percent",
+     "value": 20
+    },
+    "windSpeed": "12 to 16 mph",
+    "windDirection": "ENE",
+    "icon": "https://api.weather.gov/icons/land/day/rain_showers,20?size=medium",
+    "shortForecast": "Sunny then Isolated Rain Showers",
+    "detailedForecast": "Isolated showers, mainly after noon. Sunny, with a high near 81. East northeast wind 12 to 16 mph. Chance of precipitation is 20%."
+   },
+   {
+    "number": 14,
+    "name": "Sunday Night",
+    "startTime": "2026-12-20T18:00:00-10:00",
+    "endTime": "2026-12-21T06:00:00-10:00",
+    "isDaytime": false,
+    "temperature": 67,
+    "temperatureUnit": "F",
+    "temperatureTrend": "",
+    "probabilityOfPrecipitation": {
+     "unitCode": "wmoUnit:percent",
+     "value": 20
+    },
+    "windSpeed": "10 to 14 mph",
+    "windDirection": "ENE",
+    "icon": "https://api.weather.gov/icons/land/night/rain_showers,20?size=medium",
+    "shortForecast": "Mostly Clear then Isolated Rain Showers",
+    "detailedForecast": "Isolated showers. Mostly clear, with a low around 67. East northeast wind 10 to 14 mph. Chance of precipitation is 20%."
+   }
+  ]
+ }
+}
