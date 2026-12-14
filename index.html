@@ -642,6 +642,7 @@ button:not(.rbtn):not(:disabled):active,[role=button]:active{transform:translate
 .plan .pwhen{color:#55ff55}.plan .pwarn{color:#ffaa33}
 .tlink{background:none;border:0;color:var(--cyan);text-decoration:underline;font:inherit;padding:6px 4px;min-height:36px;cursor:pointer}
 .tswap{display:inline;padding:4px 6px;min-height:0;white-space:nowrap}
+.plt{display:inline-block;min-width:20px;margin-right:6px;padding:2px 3px 1px;border:2px solid #ffff55;background:#000;color:#ffff55;font:9px/1.2 var(--px);text-align:center;vertical-align:2px}
 .tstop{background:none;border:0;padding:0;font:inherit;color:inherit;text-align:left;text-decoration:underline dotted;text-underline-offset:3px;cursor:pointer}
 .tacts{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0;align-items:center}
 a.rbtn{display:inline-flex;align-items:center;text-decoration:none}
@@ -1009,6 +1010,7 @@ html,body,.intro,button,[role=button]{touch-action:manipulation}
    <div class="mapwhere" id="mapwhere" role="group" aria-label="Part of the island and where drive times start"></div>
    <div class="mapwrap" id="mapwrap"><svg class="map" id="map" viewBox="0 0 520 744" shape-rendering="crispEdges" role="group" tabindex="0" aria-label="Map of Hawaiʻi Island with the top-ranked spots. Tap a number to see that spot."></svg></div>
    <p class="maphint" id="maphint">Tap a number to see that spot.</p>
+   <div class="moreRow" id="mztrip" hidden><button type="button" class="rbtn ghost" id="mztripback">◂ Back to the plan</button><button type="button" class="rbtn ghost" id="mztripoff">Show the spots</button></div>
    <div class="mapcard" id="mapcard" aria-live="polite" hidden></div>
   </div>
 </section>
@@ -7678,7 +7680,7 @@ function planHtml(){
  const when=x=>{const s=x.r.s,bf=P.BF[s.id];if(x.fit&&x.fit.bad)return ` <span class="pwarn">Heads up: ${esc(x.fit.bad)} then.</span>`;
   const w=planWhy(s,d,x,P.ctx);if(bf&&!bf.none&&x.fit&&x.fit.pen>bf.pen+4&&bf.spread>=8)return ` <span class="pwhen">A good time here; its best is around ${esc(pTxt(bf.a))}.</span>`;
   return w?` <span class="pwhen">${esc(w)}</span>`:""};
- return head+(lead?`<p class="fnote">${esc(lead)}</p>`:"")+(P.sunOnly?`<p class="fnote">It's late in the day, so this is a short trip for the sunset.</p>`:"")+(P.short?`<p class="fnote">This full day ends early: nothing else that scores well fits in the afternoon.</p>`:"")+far+(one&&!P.sunOnly?`<p class="fnote">${P.anchorWhy?"Here's a stop near it that does fit.":P.seqN>1?"The other picks near it don't fit in these hours, so this trip is one stop.":`Nothing else ${fon?`that passes your filters (${esc(fl.join(", "))}) `:""}scores well enough ${esc(onW)} to add, so this trip is one stop.`}</p>`:"")+lo+`<ol class="plan">${P.steps.map(x=>x.lunch?`<li><span class="pt">${pTxt(x.arrive)}</span><div><b>Lunch break</b><small>About ${durTxt(x.dur)}</small></div></li>`:x.spare?`<li><span class="pt">${pTxt(x.arrive)}</span><div><b>Time to spare</b><small>About ${durTxt(x.dur)}, so the next stop lands at a better time</small></div></li>`:`<li><span class="pt">${pTxt(x.arrive)}</span><div><b><button type="button" class="tstop" data-open="${esc(x.r.s.id)}">${esc(x.r.s.name)}</button></b><small>${x.first?`About ${durTxt(x.drive)} from ${esc(baseName())}`:`About ${durTxt(x.drive)} from the last stop`}, stay about ${durTxt(x.dur)}${x.wx?`. Forecast then: ${esc(x.wx)}`:""}.${x.bring?" Bring lunch: this stop runs through midday.":""}${when(x)}${x.r.s.id===P.anchorId?"":` <button type="button" class="tlink tswap" data-planswap="${esc(x.r.s.id)}" aria-label="Swap ${esc(x.r.s.name)} for another stop">Swap ↻</button>`}</small></div></li>`).join("")}<li><span class="pt">${pTxt(P.home)}</span><div><b>${BASE==="home"?"Back home":BASE==="here"?"Back to where you started":"Back in "+esc(baseName())}</b></div></li></ol>`+(P.al&&P.al.length?`<p class="fnote"><span class="pwarn">Heads up during these hours: ${esc(P.al.join(" · "))}.</span></p>`:"")+
+ return head+(lead?`<p class="fnote">${esc(lead)}</p>`:"")+(P.sunOnly?`<p class="fnote">It's late in the day, so this is a short trip for the sunset.</p>`:"")+(P.short?`<p class="fnote">This full day ends early: nothing else that scores well fits in the afternoon.</p>`:"")+far+(one&&!P.sunOnly?`<p class="fnote">${P.anchorWhy?"Here's a stop near it that does fit.":P.seqN>1?"The other picks near it don't fit in these hours, so this trip is one stop.":`Nothing else ${fon?`that passes your filters (${esc(fl.join(", "))}) `:""}scores well enough ${esc(onW)} to add, so this trip is one stop.`}</p>`:"")+lo+`<ol class="plan">${P.steps.map(x=>x.lunch?`<li><span class="pt">${pTxt(x.arrive)}</span><div><b>Lunch break</b><small>About ${durTxt(x.dur)}</small></div></li>`:x.spare?`<li><span class="pt">${pTxt(x.arrive)}</span><div><b>Time to spare</b><small>About ${durTxt(x.dur)}, so the next stop lands at a better time</small></div></li>`:`<li><span class="pt">${pTxt(x.arrive)}</span><div><b>${(i=>i<0?"":`<span class="plt" aria-hidden="true">${"ABCDEFGH"[i]}</span>`)(st.indexOf(x))}<button type="button" class="tstop" data-open="${esc(x.r.s.id)}">${esc(x.r.s.name)}</button></b><small>${x.first?`About ${durTxt(x.drive)} from ${esc(baseName())}`:`About ${durTxt(x.drive)} from the last stop`}, stay about ${durTxt(x.dur)}${x.wx?`. Forecast then: ${esc(x.wx)}`:""}.${x.bring?" Bring lunch: this stop runs through midday.":""}${when(x)}${x.r.s.id===P.anchorId?"":` <button type="button" class="tlink tswap" data-planswap="${esc(x.r.s.id)}" aria-label="Swap ${esc(x.r.s.name)} for another stop">Swap ↻</button>`}</small></div></li>`).join("")}<li><span class="pt">${pTxt(P.home)}</span><div><b>${BASE==="home"?"Back home":BASE==="here"?"Back to where you started":"Back in "+esc(baseName())}</b></div></li></ol>`+(P.al&&P.al.length?`<p class="fnote"><span class="pwarn">Heads up during these hours: ${esc(P.al.join(" · "))}.</span></p>`:"")+
   `<p class="tacts"><a class="rbtn ghost" href="${tripUrl(P)}" target="_blank" rel="noopener">Directions, all stops</a><button type="button" class="rbtn ghost" data-planmap>See it on the map</button>${PLAN_SKIP.size?`<button type="button" class="tlink" data-planreset>Bring back swapped stops</button>`:""}</p><p class="fnote">Each stop aims for its best hours by ${byF}, tides, light, heat and opening times. Drive times between stops are my estimate from distance and the main roads, not a real route. Directions open Google Maps with every stop in order.</p>`;
 }
 /* Compare two spots side by side. */
@@ -8590,7 +8592,7 @@ function ranked(){
 /* ---- One map you can move and zoom (Dec 15) ----
    The island is drawn once, in 520×744 island units, inside a group scaled to the view. Pins, names, arrows and the trip are drawn on top in frame units (the 520×744 viewBox), so they keep the same size on screen at any zoom.
    MZ is the view: x,y = the island point at the frame's top-left corner, z = zoom (1 = the whole island, up to ZMAX). proj() gives frame units for the view. */
-const ZMAX=6,MZ={x:0,y:0,z:1,key:null};let MZ_FIT=false,MZ_TRIP=false,MZ_LAST=null,MZ_RAF=0,MZ_DRAG=0,MZ_DK="",MZ_N=[0,0],MZ_WT=0,MAP_B0="";
+const ZMAX=6,MZ={x:0,y:0,z:1,key:null};let MZ_FIT=false,MZ_TRIP=false,TRIP_MAP=false,MZ_LAST=null,MZ_RAF=0,MZ_DRAG=0,MZ_DK="",MZ_N=[0,0],MZ_WT=0,MAP_B0="";
 const islXY=(lat,lon)=>[(lon+156.09)*.942*420,(20.3-lat)*420+78];
 const iunproj=(x,y)=>[20.3-(y-78)/420,x/(.942*420)-156.09];
 /* The view never leaves the island's frame, so the island can't be lost. */
@@ -8612,7 +8614,7 @@ function mzFitPts(Q){const X=Q.map(p=>p[0]),Y=Q.map(p=>p[1]),x0=Math.min(...X),x
  const pl=44,pr=44,pt=60,pb=44;let z=Math.min(MZ_FITMAX,(520-pl-pr)/Math.max(1e-6,x1-x0),(744-pt-pb)/Math.max(1e-6,y1-y0));if(z<1.15)z=1;
  return {x:(x0+x1)/2-(pl+520-pr)/2/z,y:(y0+y1)/2-(pt+744-pb)/2/z,z}}
 function mzFitTrip(){const S=mzTripPts();if(!S.length)return null;const Q=S.map(s=>islXY(s.lat,s.lon)),a=mzFitPts(Q),b=mzFitPts([...Q,islXY(HOME.lat,HOME.lon)]);return b.z>=a.z/1.5?b:a}
-function mzFitPicks(){if(MZ_TRIP){MZ_TRIP=false;const f=mzFitTrip();if(f)return f}const S=MZ_LAST&&MZ_LAST.pins?MZ_LAST.pins.map(q=>q.r.s):mzTop();if(!S.length)return {x:0,y:0,z:1};
+function mzFitPicks(){const S=MZ_LAST&&MZ_LAST.pins?MZ_LAST.pins.map(q=>q.r.s):mzTop();if(!S.length)return {x:0,y:0,z:1};
  const Q=S.map(s=>islXY(s.lat,s.lon)),X=Q.map(p=>p[0]),Y=Q.map(p=>p[1]),x0=Math.min(...X),x1=Math.max(...X),y0=Math.min(...Y),y1=Math.max(...Y);
  /* padding in frame units: a pin and its number each side, a little more at the top */
  const pl=44,pr=44,pt=60,pb=44;let z=Math.min(MZ_FITMAX,(520-pl-pr)/Math.max(1e-6,x1-x0),(744-pt-pb)/Math.max(1e-6,y1-y0));if(z<1.15)z=1;
@@ -8781,9 +8783,17 @@ function spotRows(shown){const GR=[];shown.forEach((r,i)=>{r.rk=0;r.grk=0;r.pos=
 function spotTopRows(shown){const GR=spotRows(shown);return GR.length>SPOT_LIMIT+2?GR.slice(0,SPOT_LIMIT):GR}
 /* After Show all (Dec 13), the rows past the top 10 go on the map too, as small squares in their score's colour with no
    number or line: numbered pins for all 160-odd spots made the whole island a tangle. Zooming in ranks that part afresh. */
-function mzDots(list){if(!showAll)return [];const GR=spotRows(list);return GR.length>SPOT_LIMIT+2?GR.slice(SPOT_LIMIT).map(g=>g.lead).filter(r=>!r.closed):[]}
+/* The plan on the map (Dec 14): from a plan's "See it on the map", the map shows just that plan's stops, lettered A, B, C in order,
+   with the dashed route from home and back. Moving the map doesn't re-rank while it's on, so the plan stays the same; "Show the spots",
+   Reset, picking another part of the island or leaving the map goes back to the usual top-10 map. */
+/* Leaving it puts the map back where it was before, so Map view and the Spots list still agree. */
+let TRIP_PRE=null;
+function tripOn(){if(!TRIP_MAP)TRIP_PRE=MZ.key?{x:MZ.x,y:MZ.y,z:MZ.z,key:MZ.key}:null;TRIP_MAP=MZ_TRIP=true}
+function tripOff(){if(!TRIP_MAP)return;TRIP_MAP=false;if(TRIP_PRE)Object.assign(MZ,TRIP_PRE);else MZ.key=null;TRIP_PRE=null}
+function tripRows(){if(!TRIP_MAP||!planMode)return null;let P=null;try{P=planDay(planMode)}catch(e){}const st=P&&P.steps?P.steps.filter(x=>x.r).map(x=>x.r):[];return st.length?st:null}
+function mzDots(list){if(!showAll||tripRows())return [];const GR=spotRows(list);return GR.length>SPOT_LIMIT+2?GR.slice(SPOT_LIMIT).map(g=>g.lead).filter(r=>!r.closed):[]}
 /* The pins (Dec 14): exactly the rows Spots shows before Show all, with their rank numbers; folded look-alikes get no pin of their own. */
-function mzPins(list){return spotTopRows(list).map(g=>g.lead).filter(r=>!r.closed).map(r=>({r,i:r.rk-1}))}
+function mzPins(list){const T=tripRows();if(T)return T.map((r,i)=>({r,i,L:"ABCDEFGH"[i]}));return spotTopRows(list).map(g=>g.lead).filter(r=>!r.closed).map(r=>({r,i:r.rk-1}))}
 function mzPinIds(list){return new Set(mzPins(list).map(q=>q.r.s.id).concat(mzDots(list).map(r=>r.s.id)))}
 function drawMap(list,bestId){
  MZ_LAST={list,bestId,pins:mzPins(list)};
@@ -8791,7 +8801,9 @@ function drawMap(list,bestId){
  /* Dec 17: a switch to the Map screen (MZ_FIT) or a new part of the island frames that part's top picks; Whole island picked from the list is the whole island.
     Map view is left as the user set it. This only moves the view: it doesn't re-rank or turn on Map view. */
  const key=REG_MULTI?RG:"all",fit=MZ_FIT&&key!=="view";MZ_FIT=false;
- if(MZ.key!==key||fit){MZ.key=key;if(key!=="view")Object.assign(MZ,key==="all"&&!fit?{x:0,y:0,z:1}:mzFitPicks())}MZ_TRIP=false;mzClamp();
+ /* From a plan: frame the trip, whatever part of the island or Map view is on. */
+ const tf=MZ_TRIP&&TRIP_MAP?mzFitTrip():null;MZ_TRIP=false;
+ if(tf){MZ.key=key;Object.assign(MZ,tf)}else if(MZ.key!==key||fit){MZ.key=key;if(key!=="view")Object.assign(MZ,key==="all"&&!fit?{x:0,y:0,z:1}:mzFitPicks())}mzClamp();
  /* Map view (Dec 16): a re-rank keeps the land as drawn and redraws what's on top, so the finer land isn't rebuilt after each pan. */
  if(key==="view"&&MAP_B0){const m=document.getElementById("map"),q=s=>m&&m.querySelector?m.querySelector(s):null,w=q("#mzw"),o=q("#mzo");if(w&&o&&w.setAttribute){mzDraw(true);mapFit();return}}
  if(!GRIDS[1])GRIDS[1]=buildGrid();
@@ -8811,7 +8823,7 @@ function mapOver(list,bestId){
  const hp=proj(HOME.lat,HOME.lon),hin=inView(hp[0],hp[1],8);
  /* The top 10, as on Spots; zoomed in, only those whose real spot is in view get a pin, keeping their rank numbers. */
  const PT=MZ_LAST&&MZ_LAST.list===list&&MZ_LAST.pins?MZ_LAST.pins:mzPins(list),top=PT.map(q=>q.r),vis=[];
- PT.forEach(({r,i})=>{let ax,ay;if(Z){const p=proj(r.s.lat,r.s.lon);ax=Math.round(p[0]);ay=Math.round(p[1])}else{const[c,rw]=cellAt(r.s.lat,r.s.lon);ax=c*CELL+CELL/2;ay=rw*CELL+CELL/2}if(inView(ax,ay))vis.push({r,n:i+1,ax,ay})});
+ PT.forEach(({r,i,L})=>{let ax,ay;if(Z){const p=proj(r.s.lat,r.s.lon);ax=Math.round(p[0]);ay=Math.round(p[1])}else{const[c,rw]=cellAt(r.s.lat,r.s.lon);ax=c*CELL+CELL/2;ay=rw*CELL+CELL/2}if(inView(ax,ay))vis.push({r,n:i+1,L:L||"",ax,ay})});
  MAP_A=vis.map(q=>[q.ax,q.ay]);
  /* HOME or STAY goes beside its square first (clear of pins); names keep off it. */
  const[hc,hr]=cellAt(HOME.lat,HOME.lon),HS=homeSpot(hc,hr),hb=hin?HS.box:[-99,-99,-98,-98],hm=Z?6:0,hit=b=>!(b[2]+hm<hb[0]||b[0]-hm>hb[2]||b[3]<hb[1]||b[1]>hb[3]);
@@ -8831,11 +8843,11 @@ function mapOver(list,bestId){
  PIN_H=13;const PH=PIN_H,BIG=false;
  const placed=[], PG=PH*2+8, PM=Z?4:0; // PM: zoomed in, a little extra room from place names, as the close-ups had // pin grid: 26-wide tags with clear gaps, so a tap hits one pin
  // place pins in rank order; if a tag would cover another, nudge it outward and draw a leader line back to the real spot
- for(const {r,n,ax,ay} of vis){
+ for(const {r,n,L,ax,ay} of vis){
   let px=ax,py=ay;
   const free=(x,y)=>x>PH+3&&x<517-PH&&y>PH+3&&y<741-PH&&placed.every(q=>Math.abs(q.x-x)>=PG||Math.abs(q.y-y)>=PG)&&LB.every(({box:[a,b,c,e]})=>x+PH+PM<a||x-PH-PM>c||y+PH+PM<b||y-PH-PM>e);
   if(!free(px,py))for(const[dx,dy]of PIN_OFF())if(free(ax+dx,ay+dy)){px=ax+dx;py=ay+dy;break}
-  placed.push({x:px,y:py,ax,ay,r,n});
+  placed.push({x:px,y:py,ax,ay,r,n,L});
  }
  /* Untangle (Dec 12): where two leader lines cross, swap the two tags if that leaves fewer crossings or shorter lines. */
  {const X=(p,q)=>{if((Math.abs(p.x-p.ax)<PH-1&&Math.abs(p.y-p.ay)<PH-1)||(Math.abs(q.x-q.ax)<PH-1&&Math.abs(q.y-q.ay)<PH-1))return 0;const o=(ax,ay,bx,by,cx,cy)=>Math.sign((bx-ax)*(cy-ay)-(by-ay)*(cx-ax));
@@ -8857,18 +8869,18 @@ function mapOver(list,bestId){
  /* Pins are written in rank order (Dec 13), so Tab and a screen reader go 1 to 12; the best-bet ring and the tap ripple sit in a group under them. */
  const HH=PH+4,rings=placed.map(({x,y,r})=>(r.s.id===selId?`<rect class="ripple" x="${x-PH}" y="${y-PH}" width="${2*PH}" height="${2*PH}" fill="none" stroke="#fff" stroke-width="2"/>`:"")+
    (r.s.id===bestId?`<rect class="bestpin" x="${x-HH}" y="${y-HH}" width="${2*HH}" height="${2*HH}" fill="none" stroke="#ffff55" stroke-width="3" stroke-dasharray="4 3"/>`:"")).join("");
- const pins=(rings?`<g aria-hidden="true">${rings}</g>`:"")+placed.slice().sort((a,b)=>a.n-b.n).map(({x,y,r,n})=>{
+ const pins=(rings?`<g aria-hidden="true">${rings}</g>`:"")+placed.slice().sort((a,b)=>a.n-b.n).map(({x,y,r,n,L})=>{
   const rt=rate(r.sc),col=`var(${r.nofc?"--closed":rt[2]})`,sel=r.s.id===selId;
   const best=r.s.id===bestId;
-  return `<g class="pin${sel?" sel":""}${BIG?" big":""}" data-id="${esc(r.s.id)}" role="button" tabindex="0" aria-label="${n}. ${esc(r.s.name)}, ${r.nofc?"no forecast":esc(String(rt[1]).toLowerCase())}${best?", best bet":""}">`+
+  return `<g class="pin${sel?" sel":""}${BIG?" big":""}" data-id="${esc(r.s.id)}" role="button" tabindex="0" aria-label="${L?"Stop "+L:n}. ${esc(r.s.name)}, ${r.nofc?"no forecast":esc(String(rt[1]).toLowerCase())}${best?", best bet":""}">`+
    `<rect class="hit" x="${x-HH}" y="${y-HH}" width="${2*HH}" height="${2*HH}" fill="transparent"/>`+
    `<rect x="${x-PH}" y="${y-PH}" width="${2*PH}" height="${2*PH}" fill="#000"/><rect x="${x-PH+2}" y="${y-PH+2}" width="${2*PH-4}" height="${2*PH-4}" fill="${sel?"#fff":col}"/>`+
-   `<text class="pn" x="${x}" y="${y+(BIG?7:5)}" text-anchor="middle" fill="#000">${n}</text></g>`}).join("");
+   `<text class="pn" x="${x}" y="${y+(BIG?7:5)}" text-anchor="middle" fill="#000">${L||n}</text></g>`}).join("");
  const DT=mzDots(list),dots=DT.map(r=>{let x,y;if(Z){const p=proj(r.s.lat,r.s.lon);x=Math.round(p[0]);y=Math.round(p[1])}else{const[c,rw]=cellAt(r.s.lat,r.s.lon);x=c*CELL+CELL/2;y=rw*CELL+CELL/2}
   if(!inView(x,y))return "";const rt=rate(r.sc),col=`var(${r.nofc?"--closed":rt[2]})`,sel=r.s.id===selId;
   return `<g class="pin dot${sel?" sel":""}" data-id="${esc(r.s.id)}" role="button" tabindex="0" aria-label="${r.rk}. ${esc(r.s.name)}, ${r.nofc?"no forecast":esc(String(rt[1]).toLowerCase())}"><rect class="hit" x="${x-9}" y="${y-9}" width="18" height="18" fill="transparent"/><rect x="${x-5}" y="${y-5}" width="10" height="10" fill="#000"/><rect x="${x-3}" y="${y-3}" width="6" height="6" fill="${sel?"#fff":col}"/></g>`}).join("");
  MZ_N=[placed.length,top.length,DT.length];MZ_X=[];
- return msk+sw+dots+leaders+lbl+tripRoute()+(hin?home:homeEdge(placed,LB))+pins+TRIP_TAGS;
+ return msk+sw+dots+leaders+lbl+tripRoute()+(hin?home:homeEdge(placed,LB))+pins;
 }
 /* Redraw for a new view without rebuilding the island: move the land group, redraw what's on top; on settle (a gesture ended, a button or key) also the finer land, the hint and the label. */
 function mzDraw(settle){MZ_RAF=0;if(!MZ_LAST)return;const m=document.getElementById("map"),q=s=>m&&m.querySelector?m.querySelector(s):null,w=q("#mzw"),o=q("#mzo");
@@ -8886,7 +8898,7 @@ function mzDraw(settle){MZ_RAF=0;if(!MZ_LAST)return;const m=document.getElementB
 const MV_EDGE=14,MV_OPT='<option value="view" selected>Map view</option>';
 function mvBox(){const i=MV_EDGE/MZ.z;return [MZ.x+i,MZ.y+i,MZ.x+520/MZ.z-i,MZ.y+744/MZ.z-i]}
 function mvIn(s,b){const[x,y]=islXY(s.lat,s.lon);return x>=b[0]&&x<=b[2]&&y>=b[1]&&y<=b[3]}
-function mzFollow(){clearTimeout(MV_T);if(!REG_MULTI||!MZ_LAST)return false;
+function mzFollow(){clearTimeout(MV_T);if(!REG_MULTI||!MZ_LAST||TRIP_MAP)return false;
  /* a finger is down: wait for it */
  if(MZ_HELD>0){MV_T=setTimeout(mzFollow,400);return false}
  /* dig13: a gesture that started at whole-island zoom (a one-finger swipe) leaves the part as it was */
@@ -8914,6 +8926,10 @@ function mapText(n,tot){if(tot==null)tot=n;
  const tl=document.getElementById("maptl");if(tl)tl.textContent="Map · Hawaiʻi Island";
  {const mw=document.getElementById("mapwhere");if(mw){const rs=REG_MULTI?`<span class="sel"><select id="mwrg" aria-label="Part of the island">${RG==="view"?MV_OPT:""}${REGIONS.filter(r=>r[0]==="all"||regionsUsed().some(u=>u[0]===r[0])).map(([k,t])=>`<option value="${k}"${RG===k?" selected":""}>${esc(t)}</option>`).join("")}</select></span> <span class="mwfrom">from</span> `:`<span class="mwfrom">From</span> `;
   const fh=farHtml();setHtml(mw,`<div class="mwrow">${rs}<span class="sel"><select id="mwbase" aria-label="Where drive times start">${baseOpts("")}</select></span></div>`+(HERE_MSG?`<p class="mwnote">${esc(HERE_MSG)}</p>`:"")+(fh?`<p class="mwnote">${fh}</p>`:""))}}
+ const TR=tripRows(),tb=document.getElementById("mztrip");if(tb)tb.hidden=!TR;
+ if(TR){const L="ABCDEFGH",w=({am:"morning",pm:"afternoon",full:"day"})[planMode]||"day",from=BASE===HOMEB?"home":baseName();
+  document.getElementById("mapcat").textContent=`plan · ${TR.length} stop${TR.length>1?"s":""}`;
+  document.getElementById("maphint").textContent=`Your ${w} plan for ${whenWord()}: ${TR.map((r,i)=>L[i]+" "+r.s.name).join(", ")}.${n<TR.length?" Zoom out to see every stop.":""} The dashed line is the drive from ${from} through the stops and back. Tap a letter to see that stop.`;return}
  document.getElementById("mapcat").textContent=tot?`top ${tot}${cat==="all"?"":" "+cn.toLowerCase()}${MZ_N[2]?" + "+MZ_N[2]:""}`:"none";
  
  if(!tot){const pool=rgSpots().filter(s=>inCat(s,cat)),dr=F.drive,lab=rg==="view"?what+" in this part of the map":(rg==="all"?"":rn+" ")+what;let nd=0;if(dr){F.drive=0;try{nd=pool.filter(passF).length}finally{F.drive=dr}}
@@ -9415,7 +9431,7 @@ function setView(v,keepScroll){
  if(!["today","spots","map","cond","about"].includes(v))v="today";
  VIEW=v;document.body.dataset.v=v;
  /* Skip the switch-on effect when jumping to a spot: it squashes the screen while it plays, which threw the jump off. */
- const dir=VIEW_ORDER.indexOf(v)>=VIEW_ORDER.indexOf(PREV_VIEW)?1:-1,first=!TV_DONE;TV_DONE=true;if(v==="map"&&PREV_VIEW!=="map"){MAP_OPEN_RG=RG==="view"&&MV?MV.prev:RG;if(RG!=="view")MZ_FIT=true}PREV_VIEW=v;
+ const dir=VIEW_ORDER.indexOf(v)>=VIEW_ORDER.indexOf(PREV_VIEW)?1:-1,first=!TV_DONE;TV_DONE=true;if(v!=="map")tripOff();if(v==="map"&&PREV_VIEW!=="map"){MAP_OPEN_RG=RG==="view"&&MV?MV.prev:RG;if(RG!=="view")MZ_FIT=true}PREV_VIEW=v;
  document.querySelectorAll(".view").forEach(x=>{x.hidden=x.id!=="v-"+v;if(!x.hidden&&x.classList){x.classList.remove("tvon","tsl","tsr");if(!keepScroll){void x.offsetWidth;x.classList.add(first?"tvon":dir>0?"tsl":"tsr")}}});
  drawTabs();
  if(v==="today"&&SKY_STALE)skyLabel();
@@ -9700,7 +9716,7 @@ document.addEventListener("keydown",e=>{
  const n=+e.key,f=firstIdx();if(n>=1&&f+n-1<C.days.length){day=f+n-1;autoNext=false;render()}
 });
 function goSpot(id){selId=selId===id?null:id;render()}
-function setRG(r){if(!REGIONS.some(x=>x[0]===r))return;RG=r;LSset("eo-region",RG);showAll=false;selId=null;render()}
+function setRG(r){if(!REGIONS.some(x=>x[0]===r))return;tripOff();RG=r;LSset("eo-region",RG);showAll=false;selId=null;render()}
 document.getElementById("mapwhere").addEventListener("change",e=>{if(e.target.id==="mwrg")setRG(e.target.value);else if(e.target.id==="mwbase"){if(e.target.value==="here"){hereAsk();return}HERE_MSG="";setBase(e.target.value);showAll=false;selId=null;render()}});
 for(const id of ["mapwhere","rgnote"])document.getElementById(id).addEventListener("click",e=>{const b=e.target.closest&&e.target.closest(".mwgo");if(!b)return;const keep=RG;setBase(b.dataset.base);if(REG_MULTI&&RG!==keep){RG=keep;LSset("eo-region",RG==="view"&&MV?MV.prev:RG)}showAll=false;selId=null;render()});
 /* A tap near a pin counts (Dec 13): the nearest pin centre within about 30 px. After a tap opens a card, it scrolls into view if it's below the screen. A drag or pinch that just moved the map is not a tap (Dec 15). */
@@ -10138,12 +10154,11 @@ try{window.addEventListener("popstate",e=>{if(SHEET)return;if(Date.now()<NAV_LOC
 function tripUrl(P){const st=(P.steps||[]).filter(x=>x.r),h=`${HOME.lat},${HOME.lon}`;
  return `https://www.google.com/maps/dir/?api=1&origin=${h}&destination=${h}&travelmode=driving`+(st.length?`&waypoints=${st.map(x=>`${x.r.s.lat},${x.r.s.lon}`).join("%7C")}`:"")}
 let TRIP_ON="",TRIP_TAGS="";
-function tripRoute(){TRIP_ON="";TRIP_TAGS="";if(!planMode)return "";let P=null;try{P=planDay(planMode)}catch(e){}const st=P&&P.steps?P.steps.filter(x=>x.r):[];if(!st.length)return "";
- const pt=s=>{const[x,y]=proj(s.lat,s.lon);return inView(x,y)?[Math.floor(x/CELL)*CELL+CELL/2,Math.floor(y/CELL)*CELL+CELL/2]:[x,y]};
- const pts=[HOME,...st.map(x=>x.r.s),HOME].map(pt),d=pts.map(([x,y],i)=>(i?"L":"M")+x.toFixed(0)+" "+y.toFixed(0)).join("");
+function tripRoute(){TRIP_ON="";TRIP_TAGS="";const st=tripRows();if(!st)return "";
+ /* the route meets each stop where its pin's real spot is drawn, and home at its square */
+ const Z=MZ.z>1.001,cc=s=>{const[c,rw]=cellAt(s.lat,s.lon);return[c*CELL+CELL/2,rw*CELL+CELL/2]},pt=s=>{if(!Z)return cc(s);const p=proj(s.lat,s.lon);return[Math.round(p[0]),Math.round(p[1])]};
+ const pts=[cc(HOME),...st.map(r=>pt(r.s)),cc(HOME)],d=pts.map(([x,y],i)=>(i?"L":"M")+x.toFixed(0)+" "+y.toFixed(0)).join("");
  const L="ABCDEFGH";TRIP_ON=st.length>1?`${L[0]} to ${L[st.length-1]}`:"A";
- const tags=st.map((x,i)=>{const[x0,y0]=pt(x.r.s);if(!inView(x0,y0))return "";const x1=Math.min(500,x0+14),y1=Math.max(18,y0-14);return `<g><rect x="${x1-9}" y="${y1-9}" width="18" height="18" fill="#000" stroke="#ffff55" stroke-width="2"/><text class="pn" x="${x1}" y="${y1+5}" text-anchor="middle" fill="#ffff55">${L[i]}</text></g>`}).join("");
- TRIP_TAGS=`<g class="trip" pointer-events="none" aria-hidden="true">${tags}</g>`;
  return `<g class="trip" aria-hidden="true"><path d="${d}" fill="none" stroke="#000" stroke-width="6" stroke-linejoin="round"/><path class="tripline" d="${d}" fill="none" stroke="#ffff55" stroke-width="3" stroke-dasharray="7 6" stroke-linejoin="round"/></g>`}
 function planFrom(id){
  PLAN_ANCHOR=id;PLAN_SKIP.clear();planMode="full";
@@ -10165,7 +10180,7 @@ document.getElementById("plan").addEventListener("click",e=>{const t=e.target;if
  if(t.closest("[data-planreset]")){PLAN_SKIP.clear();render();return}
  if(t.closest("[data-planclear]")){PLAN_ANCHOR=null;PLAN_SKIP.clear();render();return}
  const pb=t.closest("[data-planbase]");if(pb){const keep=RG;setBase(pb.dataset.planbase);if(REG_MULTI&&RG!==keep){RG=keep;LSset("eo-region",RG==="view"&&MV?MV.prev:RG)}render();return}
- if(t.closest("[data-planmap]")){MZ_TRIP=!!planMode;navView("map");return}
+ if(t.closest("[data-planmap]")){if(planMode)tripOn();navView("map");return}
 });
 /* ---- What the icons mean (dig13) ----
    Tap or keyboard-focus an icon or badge (any element with data-tip): a one-line label shows by it, and closes on a tap elsewhere, Esc or a scroll.
@@ -10210,7 +10225,7 @@ function keyHtml(){const S=[],sec=(id,t,rows)=>S.push(`<section class="ikg" id="
   keyRow("leader",ikSvg(48,36,`<path d="M8 30L32 14" stroke="#000" stroke-width="4"/><path d="M8 30L32 14" stroke="#fff" stroke-width="2"/><rect x="5" y="27" width="6" height="6" fill="#fff" stroke="#000"/>`+ikPin(33,14,4,"var(--iffy)")),"Line to a small square","A crowded pin moved aside. The line goes back to where the spot really is."),
   keyRow("home",ikSvg(64,24,`<rect x="2" y="4" width="16" height="16" fill="#000"/><rect x="6" y="8" width="8" height="8" fill="#ffff55"/><text class="ml" x="22" y="19" fill="#ffff55">HOME</text>`),"HOME, YOU or STAY","Where drive times start: HOME is your home base, YOU is where you are now (My location in the From menu), STAY is another base you picked."),
   keyRow("homeedge",ikSvg(40,36,arrow),"Yellow arrow at the edge","Home is off the map, that way."),
-  keyRow("trip",ikSvg(56,28,`<path d="M4 24L22 8L40 20" fill="none" stroke="#000" stroke-width="6"/><path class="tripline" d="M4 24L22 8L40 20" fill="none" stroke="#ffff55" stroke-width="3" stroke-dasharray="7 6"/><rect x="31" y="1" width="18" height="18" fill="#000" stroke="#ffff55" stroke-width="2"/><text class="pn" x="40" y="15" text-anchor="middle" fill="#ffff55">A</text>`),"Dashed yellow line, A, B…","Your planned trip from Plan my day: from home to stop A, then B, and back."),
+  keyRow("trip",ikSvg(56,28,`<path d="M4 24L22 8L40 20" fill="none" stroke="#000" stroke-width="6"/><path class="tripline" d="M4 24L22 8L40 20" fill="none" stroke="#ffff55" stroke-width="3" stroke-dasharray="7 6"/><rect x="31" y="1" width="18" height="18" fill="#000" stroke="#ffff55" stroke-width="2"/><text class="pn" x="40" y="15" text-anchor="middle" fill="#ffff55">A</text>`),"Dashed yellow line, A, B…","After See it on the map in a plan: the plan's stops, lettered A, B, C as in the plan, and the drive from home to A, then B, and back. Show the spots goes back to the usual map."),
   keyRow("shore",ikSvg(64,30,`<rect x="0" y="0" width="64" height="30" fill="#000"/><text class="ml" x="32" y="13" text-anchor="middle" fill="#aaffff">EAST</text><text class="ml" x="32" y="27" text-anchor="middle" fill="#ffaa33">SURF</text>`),"Shore tag","The surf forecast for that shore: light blue is small, orange 6 feet or more, red 8 feet or more or a High Surf Advisory. SEAS means it's estimated from the offshore seas."),
   keyRow("swell",ikSvg(48,24,`<path d="M4 12L34 12" stroke="#000" stroke-width="6"/><path d="M4 12L34 12" stroke="#aaffff" stroke-width="3" stroke-dasharray="6 4"/><path d="M44 12L34 6L34 18Z" fill="#aaffff" stroke="#000" stroke-width="2"/>`),"Dashed arrows at sea","Which way the trade-wind swell is heading on the east shore, in the surf's colour."),
   keyRow("msky",ikSvg(48,24,`<rect x="0" y="0" width="48" height="24" fill="#000024"/><text class="ml" x="24" y="17" text-anchor="middle" fill="#d8d8ff">NIGHT</text>`),"NIGHT, DAWN or DUSK","On today's map: a tint for the time of day, with the moon or sun along the top.")]);
@@ -10235,7 +10250,10 @@ function tipPos(){const el=TIP_EL,t=TIP_T;if(!el||!t)return;
 try{
  /* Reset on the map (Dec 13): back to the part of the island the map opened on, framed on its picks, even after panning or zooming out. */
  document.addEventListener("click",e=>{const b=e.target&&e.target.closest&&e.target.closest("#mzreset");if(b)mzReset()});
- function mzReset(){if(!MZ_LAST)return;clearTimeout(MV_T);MZ_Z0=null;const r=MAP_OPEN_RG||(RG==="view"&&MV?MV.prev:RG);if(REG_MULTI&&r&&r!=="view"&&REGIONS.some(x=>x[0]===r)){MV=null;RG=r;LSset("eo-region",RG)}MZ.key=null;MZ_FIT=true;showAll=false;render();if(MZ_FIT&&MZ_LAST)drawMap(MZ_LAST.list,MZ_LAST.bestId)}
+ document.addEventListener("click",e=>{const t=e.target&&e.target.closest?e.target:null;if(!t)return;
+  if(t.closest("#mztripoff")){tripOff();render();return}
+  if(t.closest("#mztripback")){navView("today");setTimeout(()=>scrollToPlan(),80)}});
+ function mzReset(){if(!MZ_LAST)return;clearTimeout(MV_T);TRIP_MAP=false;MZ_Z0=null;const r=MAP_OPEN_RG||(RG==="view"&&MV?MV.prev:RG);if(REG_MULTI&&r&&r!=="view"&&REGIONS.some(x=>x[0]===r)){MV=null;RG=r;LSset("eo-region",RG)}MZ.key=null;MZ_FIT=true;showAll=false;render();if(MZ_FIT&&MZ_LAST)drawMap(MZ_LAST.list,MZ_LAST.bestId)}
  globalThis.mzReset=mzReset;
  let PTR_AT=0;const ptr=()=>{PTR_AT=Date.now()};["pointerdown","touchstart","mousedown"].forEach(k=>document.addEventListener(k,ptr,{capture:true,passive:true}));
  document.addEventListener("click",e=>{const t=e.target&&e.target.closest&&e.target.closest("[data-tip]");
