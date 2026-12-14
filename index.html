@@ -7470,6 +7470,10 @@ const mTxt=m=>{m=Math.round(m);const h=Math.floor(m/60)%24,mm=m%60;return `${(h%
 const OPEN_HRS={keaukaha:[360,1260],laupahoehoetrain:[600,840],hamakuaharvest:[540,840],kaucoffeemill:[540,960],konamarket:[420,960],keauhoumarket:[480,720],makolea:[480,1110],sadieseymour:[540,960],hamakuamacnut:[540,990],dryforest:[990,1110],hawimarket:[480,750],macnut:[540,960],uncleroberts:[1020,1260],imiloa:[540,990],tsunamimuseum:[600,960],lyman:[600,990,870],volcanomarket:[360,600],starofthesea:[540,960],hilofriday:[1020,1260],akatsuka:[540,780],mokupapapa:[540,960],zoo:[600,960],akaka:[510,1020],hilofarmers:[420,900],makuu:[450,840],wailuku:[420,1050],boilingpots:[420,1050],pohoiki:[420,1200],htbg:[600,1080,1020],umauma:[480,1020],kalopa:[420,1200],botanicalworld:[480,1020],mkvis:[540,1260],hulihee:[600,900,870],kaho:[510,960],kalokopond:[480,1020],kohanaiki:[330,1260],mahaiula:[480,1110],kuabay:[480,1110],kiholo:[420,1140],manopoint:[420,1140],beach69:[420,1170],hapuna:[420,1170],puukohola:[510,990],pelekane:[510,990],lapakahi:[480,930],koaie:[480,930],mahukona:[420,1200],wildlifectr:[540,900],paniolo:[600,840],isaacs:[540,960],mkrec:[360,1380],kealakekua:[420,1200],puuhonua:[495,990],paintedchurch:[450,1110],greenwellgarden:[540,960],coffeefarm:[600,840,795],greenwellstore:[600,840],konajoe:[480,900],halatree:[480,960,900],kahukuvisitor:[480,960],lokuana:[480,960],palmtrail:[480,960],paliokaeo:[480,960],glover:[480,960],pitcrater:[480,960],waimeamarkets:[450,720],seahorse:[600,900,840],annaranch:[600,885,795],paleaku:[540,960],keanalele:[420,1140],wainanalii:[420,1140],keawaiki:[420,1140],puuhonuatide:[495,990],trail1871:[495,990]};
 /* Puʻuhonua o Hōnaunau's gates are open 8:15 AM until sunset; only the visitor center closes at 4:30 (Dec 13). */
 const SUNSET_CLOSE=new Set(["puuhonua","puuhonuatide","trail1871"]);
+/* Entry only at set times (Dec 13): [start, end] in minutes. Lyman Museum's own page: 10:00-12:00, 12:15-2:15, 2:30-4:30. */
+const SESS_AT={lyman:[[600,720],[735,855],[870,990]]};
+/* The first session that starts at or after a (5 minutes' grace), or null. */
+function sessAt(s,a){const L=SESS_AT[s.id];return L?L.find(([x])=>x>=a-5)||null:null}
 function openHrs(s,d){if(SUNSET_CLOSE.has(s.id)){const sn=d&&sunSideT(d.date,sunSide(s)),e=sn&&sn[1]?tmin(sn[1]):-1;return [495,e>600?e:990]}if(s.id==="isaacs"&&/^Sat/.test(String(d&&d.date)))return [540,720];return OPEN_HRS[s.id]||null}
 const BEST_H={keauhoumarket:[[[480,600]],"early, before the popular things sell out"],volcanomarket:[[[360,540]],"before 9 AM, when the most vendors are there"],makuu:[[[450,600]],"early, for the best pick and parking"],nahuku:[[[420,600]],"before the small lot fills"],wailuku:[[[420,660]],"morning sun for the rainbows"],
  kahaluu:[[[420,660]],"calm morning water"],kaawaloacove:[[[420,660]],"calm morning water"],makaiwa:[[[420,660]],"calm morning water, before the afternoon wind"],pauoa:[[[420,660]],"calm morning water"],kealakekua:[[[420,660]],"calm morning water"],
@@ -7503,6 +7507,7 @@ function planFit(s,d,a,dur,ctx){
  if(duskSp(s,d)&&!(a<=ctx.duskOf(s)-15&&a+dur>=ctx.duskOf(s)))pen+=15;
  if(!bad&&ctx.flood.length&&FLOODY(s)){const f=ctx.flood.find(q=>a<q[1]&&a+dur>q[0]);if(f)bad=f[2]}
  const oh=openHrs(s,d);if(oh&&!bad&&(a<oh[0]||a>(oh[2]||oh[1]-30)))bad="it's closed then";
+ if(SESS_AT[s.id]&&!bad&&!SESS_AT[s.id].some(([x])=>a>=x-10&&a<=x+5))bad="entry is only at set times";
  const r={pen:Math.round(pen*10)/10,bad};ctx.memo.set(key,r);return r;
 }
 /* What a stop's time was picked for, in a few words, or "" when nothing about the day makes the hour matter much. */
@@ -7557,7 +7562,8 @@ function planDay0(mode){
  const baseDur=s=>mode==="full"?visitMin(s)+Math.min(30,Math.round(visitMin(s)*.2)):visitMin(s);
  /* Each spot's best slot in the plan's hours, and whether it has any slot that isn't bad. */
  const BF={};const bestOf=s=>{if(BF[s.id])return BF[s.id];let b=null,w=0,why="";const late=duskSp(s,d)&&mode!=="am"?duskOf(s)+20:end,back=legMin(s,HOME),oh=openHrs(s,d);
-  for(let a=start+dv(s);a+30<=late&&a+30+back<=homeBy;a+=30){const dur=Math.min(baseDur(s),late-a,homeBy-back-a,oh?oh[1]-a:1e9);if(dur<Math.min(20,visitMin(s))||dur<visitMin(s)*.6)break;const f=planFit(s,d,a,dur,ctx);if(f.bad){why=why||f.bad;continue}if(!b||f.pen<b.pen)b={pen:f.pen,a};w=Math.max(w,f.pen)}
+  const AS=SESS_AT[s.id]?SESS_AT[s.id].map(q=>q[0]).filter(x=>x>=start+dv(s)-5):null;
+  for(let k=0,a=AS?AS[0]:start+dv(s);a!=null&&a+30<=late&&a+30+back<=homeBy;k++,a=AS?AS[k]:a+30){const ss=sessAt(s,a),dur=Math.min(baseDur(s),late-a,homeBy-back-a,oh?oh[1]-a:1e9,ss?ss[1]-a:1e9);if(dur<Math.min(20,visitMin(s))||dur<visitMin(s)*.6)break;const f=planFit(s,d,a,dur,ctx);if(f.bad){why=why||f.bad;continue}if(!b||f.pen<b.pen)b={pen:f.pen,a};w=Math.max(w,f.pen)}
   return BF[s.id]=b?{...b,spread:w-b.pen}:{none:true,why}};
  const all=pool.filter(r=>!bestOf(r.s).none), leftOut=pool.slice(0,3).filter(r=>bestOf(r.s).none&&bestOf(r.s).why&&r!==anchorR).slice(0,2).map(r=>({name:r.s.name,id:r.s.id,why:bestOf(r.s).why}));
  if(sunOnly&&!all.length)return {late:true,mode,anchorClosed,anchorNight};
@@ -7576,12 +7582,13 @@ function planDay0(mode){
   for(const r of seq){
    const drive=prev?legMin(prev,r.s):dv(r.s),ln=!lunch&&prev&&t<=13.5*60&&(t+drive>=12*60||t+drive>=675&&t+drive+baseDur(r.s)>=810),t0=t+(ln?45:0),ds=duskOf(r.s);
    const back=legMin(r.s,HOME),late=duskSp(r.s,d)&&mode!=="am"?ds+20:end,oh=openHrs(r.s,d),base=baseDur(r.s);let pick=null;
-   for(const w of [0,15,30,45,60,90,120]){const arr=t0+drive+w;
-    if(w>60&&!(oh&&t0+drive<oh[0]&&arr<=oh[0]+15))continue;
+   const SS=!!SESS_AT[r.s.id],seen=new Set();
+   for(const w of [0,15,30,45,60,90,120]){const ss=SS?sessAt(r.s,t0+drive+w):null;if(SS&&!ss)break;const arr=ss?Math.max(ss[0],t0+drive):t0+drive+w;if(SS){if(seen.has(arr))continue;seen.add(arr)}
+    if(SS?arr-(t0+drive)>60&&!(oh&&t0+drive<oh[0]&&arr<=oh[0]+15):w>60&&!(oh&&t0+drive<oh[0]&&arr<=oh[0]+15))continue;
     if(arr+30>late||arr+30+back>homeBy)break;
-    let dur=Math.min(base,late-arr,homeBy-back-arr);if(oh)dur=Math.min(dur,oh[1]-arr);
+    let dur=Math.min(base,late-arr,homeBy-back-arr);if(oh)dur=Math.min(dur,oh[1]-arr);if(ss)dur=Math.min(dur,ss[1]-arr);
     if(duskSp(r.s,d)&&mode!=="am"&&arr+dur<ds+10&&arr<=ds-15&&ds+10-arr<=base+60)dur=Math.min(ds+10-arr,homeBy-back-arr);
-    if(dur<Math.min(20,visitMin(r.s))||dur<visitMin(r.s)*.6)continue;const f=planFit(r.s,d,arr,dur,ctx);if(f.bad&&r!==anchorR)continue;const c=f.pen*1.5+(f.bad?500:0)+(oh&&(arr<oh[0]||arr>(oh[2]||oh[1]-30))?900:0)+w*.25;if(!pick||c<pick.c)pick={c,w,arr,dur,f}}
+    if(dur<Math.min(20,visitMin(r.s))||dur<visitMin(r.s)*.6)continue;const f=planFit(r.s,d,arr,dur,ctx);if(f.bad&&r!==anchorR)continue;const c=f.pen*1.5+(f.bad?500:0)+(oh&&(arr<oh[0]||arr>(oh[2]||oh[1]-30))?900:0)+(arr-t0-drive)*.25;if(!pick||c<pick.c)pick={c,w:arr-t0-drive,arr,dur,f}}
    if(!pick){cost+=r===anchorR?5000:r===a?1500:1000;continue}
    if(ln){steps.push({lunch:true,arrive:t<11*60?t+drive:t,dur:45});lunch=true;t=t0}
    if(pick.w&&prev){const L=steps[steps.length-1];if(L&&L.lunch){const ext=pick.w<=45?pick.w:30;L.dur+=ext;if(pick.w>ext)steps.push({spare:true,arrive:L.arrive+L.dur,dur:pick.w-ext})}else if(L&&L.r&&L.r.s===prev){const ohp=openHrs(prev,d),ext=Math.min(pick.w,30,ohp?Math.max(0,ohp[1]-(L.arrive+L.dur)):30);L.dur+=ext;if(pick.w-ext>=15)steps.push({spare:true,arrive:L.arrive+L.dur,dur:pick.w-ext})}else if(pick.w>=15)steps.push({spare:true,arrive:t+drive,dur:pick.w})}
@@ -9468,7 +9475,10 @@ const QWORDS={imiloa:"museum planetarium science",mokupapapa:"museum aquarium re
 function qMatch(s){if(!Q)return true;const hay=qNorm([s.name,s.area,SHORT_NAME[s.id]||"",s.id,tagWords(s),QWORDS[s.id]||""].join(" "));return qNorm(Q).split(/\s+/).filter(Boolean).every(w=>hay.includes(w))}
 document.getElementById("q").addEventListener("input",e=>{const v=String(e.target.value||"").trim();clearTimeout(Q_T);Q_T=setTimeout(()=>{if(v===Q)return;Q=v;document.getElementById("qx").hidden=!Q;render()},120)});
 document.getElementById("q").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();e.target.blur()}if(e.key==="Escape"&&Q){e.target.value="";Q="";document.getElementById("qx").hidden=true;render()}});
-document.getElementById("qx").addEventListener("click",()=>{const q=document.getElementById("q");q.value="";Q="";document.getElementById("qx").hidden=true;render();try{q.focus()}catch(e){}});
+/* The search hint names a different spot each time (Dec 13): on opening, after clearing, and when the empty box loses focus. */
+function qHint(){const q=document.getElementById("q");if(!q||q.value)return;const L=SPOTS.filter(z=>!/market|mill|museum|store|farm/i.test(z.name)).map(shortName).filter(n=>n&&n.length<=16);if(!L.length)return;let n;for(let i=0;i<5;i++){n=L[Math.floor(Math.random()*L.length)];if(!String(q.placeholder||"").endsWith(n))break}q.placeholder="Find a spot, like "+n}
+setTimeout(()=>{try{qHint()}catch(e){}},0);try{document.getElementById("q").addEventListener("blur",()=>{try{qHint()}catch(e){}})}catch(e){}
+document.getElementById("qx").addEventListener("click",()=>{const q=document.getElementById("q");q.value="";Q="";document.getElementById("qx").hidden=true;render();qHint();try{q.focus()}catch(e){}});
 /* When a refresh leaves an area's hourly rows out (stale feed), keep the copy we already have, with its own start time. */
 /* Areas the new doc leaves out, or holds older rows for, keep the rows they had, with their own source and time (Dec 13). */
 function mergeHourly(o,c){const n=o.hourly,p=c.hourly;if(!n||!p||n===p||!n.areas||!p.areas)return;
