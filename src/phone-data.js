@@ -418,7 +418,10 @@ function parseWaqi(json) {
   const c = d.city && typeof d.city === "object" ? d.city : {}, idx = Number(d.idx);
   /* "Hilo, Hawaii, USA" → "Hilo"; plain text only */
   const nm = String(c.name || "").split(",")[0].replace(/[<>&"]/g, "").replace(/_/g, " ").trim().slice(0, 40);
-  a.where = nm ? `${nm} monitor` : idx === 5270 ? "Hilo monitor" : "an island monitor";
+  /* The monitors' own names, in the island's spelling (Dec 14: "Ks Hawaii" is the one at Kamehameha Schools in Keaʻau). */
+  const NM = { "ks hawaii": "Keaʻau", "pahala": "Pāhala", "kailua-kona": "Kailua-Kona", "leilani": "Leilani Estates", "kealakekua": "Kealakekua", "honaunau": "Hōnaunau", "keaau": "Keaʻau", "naalehu": "Nāʻālehu", "pahoa": "Pāhoa" };
+  const nm2 = NM[nm.toLowerCase()] || nm;
+  a.where = nm2 ? `${nm2} monitor` : idx === 5270 ? "Hilo monitor" : "an island monitor";
   if (isFinite(idx)) a.idx = idx;
   if (Array.isArray(c.geo) && isFinite(+c.geo[0]) && isFinite(+c.geo[1])) { a.lat = +c.geo[0]; a.lon = +c.geo[1]; }
   a.src = isFinite(idx) ? `https://aqicn.org/city/@${idx}/` : "https://aqicn.org/map/hawaii/";

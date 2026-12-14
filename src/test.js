@@ -189,7 +189,7 @@ async function main() {
     let F = wf("geo"), R = await H.fetchAll({ fetch: F.fetch, now: NOW, cache: memCache(), airKey: "abc123" });
     ok(F.calls.some(u => u === "https://api.waqi.info/feed/geo:19.7241;-155.0868/?token=abc123") && F.calls.filter(u => /waqi/.test(u)).length === 10, "ten nearest-monitor asks: " + F.calls.filter(u => /waqi/.test(u)).length);
     eq([R.latest.air.where, R.latest.air.aqi, R.latest.air.word, R.latest.air.main], ["Hilo monitor", 12, "Good", "PM2.5"], "Hilo reading is the main one");
-    eq((R.latest.airs || []).map(a => a.where + " " + a.aqi + " " + a.lat), ["Hilo monitor 12 19.72", "Pahala monitor 40 19.2", "Kona monitor 61 19.5"], "each monitor once, with where it is");
+    eq((R.latest.airs || []).map(a => a.where + " " + a.aqi + " " + a.lat), ["Hilo monitor 12 19.72", "Pāhala monitor 40 19.2", "Kona monitor 61 19.5"], "each monitor once, with where it is");
     ok(/Hawaii State Department of Health/.test(R.latest.air.note) && !/World Air Quality Index Project,/.test(R.latest.air.note.replace(/\(aqicn.org\)/, "")), "credit names the source: " + R.latest.air.note);
     ok(AT_RE.test(R.latest.air.at), "monitor time ages: " + R.latest.air.at);
     ok(!JSON.stringify(R).includes("abc123"), "key not in the docs or errors");
