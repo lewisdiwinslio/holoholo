@@ -9134,8 +9134,13 @@ function showMapCard(id){
  setHtml(el,`<div class="mc-top"><span class="rank">${lab}</span>${spriteSvg(spriteFor(r.s),40,"",sprTip(spriteFor(r.s)))}<div><h3>${FAV.has(r.s.id)?'<span class="star" role="img" aria-label="Starred" data-tip="Starred by you" tabindex="0">★</span>':""}${esc(r.s.name)}</h3><div class="meta">${esc(r.s.area)} · about ${dv(r.s)} min · ${effW(r.s)}</div></div><button type="button" class="x" id="mcx" aria-label="Close">×</button></div>`+
   `<div class="mc-tags">${catLetters(r.s)}${r.closed?'<span class="badge">CLOSED</span>':meter(r.sc,word,col)}</div>`+
   `<ul class="why">${(W=>whyLi([W.main,...W.rest.filter(w=>w[2]!=="fc")].filter(Boolean).slice(0,3))+W.notes.map(([k,t])=>`<li class="m">${esc(t)}</li>`).join(""))(splitWhy(r))}</ul>`+
-  `<p class="mc-links"><a href="${dirUrl(r.s)}" target="_blank" rel="noopener">Directions</a><button type="button" class="go" data-padd="${esc(r.s.id)}" aria-pressed="${PLAN_ADD.includes(r.s.id)}">${PLAN_ADD.includes(r.s.id)?"✓ In your plan":"+ Add to plan"}</button><button type="button" class="go" data-goto="${esc(r.s.id)}">Spot details ▸</button></p>`);
+  `<p class="mc-links"><a href="${dirUrl(r.s)}" target="_blank" rel="noopener">Directions</a>${pq&&pq.L&&!PLAN_ADD.includes(r.s.id)?`<button type="button" class="go" data-planswap="${esc(r.s.id)}" aria-label="Swap ${esc(r.s.name)} for another stop">Swap ↻</button><button type="button" class="go" data-planrm="${esc(r.s.id)}" aria-label="Remove ${esc(r.s.name)} from this plan">Remove ✕</button>`:`<button type="button" class="go" data-padd="${esc(r.s.id)}" aria-pressed="${PLAN_ADD.includes(r.s.id)}">${PLAN_ADD.includes(r.s.id)?"✓ In your plan":"+ Add to plan"}</button>`}<button type="button" class="go" data-goto="${esc(r.s.id)}">Spot details ▸</button></p>`);
 }
+/* Dec 14: a stop of the plan gets Swap and Remove on its map card, like on the plan list. */
+document.getElementById("mapcard").addEventListener("click",e=>{const t=e.target;if(!t||!t.closest)return;
+ const sw=t.closest("[data-planswap]");if(sw){e.stopPropagation();selId=null;MZ_HI=null;planSwap(sw.dataset.planswap);return}
+ const rm=t.closest("[data-planrm]");if(rm){e.stopPropagation();selId=null;MZ_HI=null;planRemove(rm.dataset.planrm);return}
+});
 function daytimeLow(d){const L=(d.tides||[]).filter(t=>t[1]==="L"&&/AM|PM/.test(t[0])&&tmin(t[0])>=360&&tmin(t[0])<=1110);return L.length?L.sort((a,b)=>a[2]-b[2])[0]:null}
 function nowMin(){const p=new Date().toLocaleTimeString("en-US",{timeZone:"Pacific/Honolulu",hour12:false,hour:"2-digit",minute:"2-digit"}).split(":");return (+p[0]%24)*60+ +p[1]}
 function isTodayDay(d){const t=todayIdx();return t>=0&&C.days[t]===d}
