@@ -6,6 +6,12 @@
 <title>Holoholo</title>
 <meta name="description" content="Holoholo: what's good outside on Hawaiʻi Island today. Hikes, beaches, parks, waterfalls and volcano spots ranked by the NWS forecast, surf, alerts, Kīlauea and closures.">
 <meta name="theme-color" content="#000000">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Holoholo">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
 <style>
@@ -4669,7 +4675,7 @@ const SPOTS = [
  {id:"kapalaoa",region:"kohala",shore:"w",name:"A-Bay to Kapalaoa shoreline walk",area:"Waikoloa Beach",cat:["hike","beach"],drive:95,lat:19.9005,lon:-155.8915,rain:0.3,ocean:"shore",
   about:"About a mile south from ʻAnaehoʻomalu Bay on the old shoreline trail to Kapalaoa, past small inlets and tide pools where turtles often rest; give them room. It's usually quiet even when A-Bay is busy. Rough lava in places and little shade, so wear sturdy shoes and carry water; at high tide you may wade past trees that grow out over the sand. Kapalaoa's land went back to a Native Hawaiian nonprofit in 2025: stay on the trail and leave the ponds and heiau alone. Park in the A-Bay public lot (restrooms, showers).",link:"https://www.lovebigisland.com/big-island-beaches/anaehoomalu-beach"},
  {id:"dryforest",region:"kohala",shore:"w",name:"Waikōloa Dry Forest Preserve (guided walks)",area:"Waikōloa Village",cat:["hike","park"],drive:105,lat:19.927,lon:-155.8,rain:0.25,
-  about:"A fenced preserve of native lowland dry forest at the edge of Waikōloa Village, seen on guided walks: a free sunset walk on the first Friday of each month from the front gate on Quarry Road, at 4:30 PM November to January and 5 PM the rest of the year, ending with refreshments at the pavilion (donations welcome; sign the online waiver). Uneven ground and hot or windy weather, so wear closed shoes and bring water. Its calendar showed Dec 4 but no January 2027 walk yet when I checked on Dec 13.",link:"https://www.waikoloadryforest.org/?p=17"},
+  about:"A fenced preserve of native lowland dry forest at the edge of Waikōloa Village, seen on guided walks: a free sunset walk on the first Friday of each month from the front gate on Quarry Road, at 4:30 PM November to January and 5 PM the rest of the year, ending with refreshments at the pavilion (donations welcome; sign the online waiver). Uneven ground and hot or windy weather, so wear closed shoes and bring water. On Dec 13 the preserve's page gave only the first-Friday rule and listed no walk on New Year's Day, so I count the next one as Friday, Feb 5 at 5 PM; check its page before going.",link:"https://www.waikoloadryforest.org/?p=17"},
  {id:"hawimarket",region:"nkohala",shore:"w",name:"Hāwī Farmers Market (Saturdays)",area:"Hāwī, North Kohala",cat:["park"],drive:125,lat:20.2398,lon:-155.8352,rain:0.5,
   about:"A small Saturday morning market at the Kohala Village HUB on Hāwī Road, 8 AM to 12:30 PM. Hāwī town has its own card.",link:"https://www.gohawaii.com/islands/hawaii-big-island/things-to-do/land-activities/farmers-markets"},
 ];
@@ -4920,11 +4926,12 @@ const DG=[[0,14,32,48,43,46,36,19,32,81,86,95,102,115,127,138,121,99,109,100,90,
 /* Home for drive times (Spots ▸ Filters): set on each phone from its own location and kept only in that phone's storage
    (hh-home, [lat,lon] to 2 decimals, about half a mile), never in this file. With one set, home is a drive node of its own,
    joined to its two nearest road points, and spots within 6 km get a direct last stretch. Both kinds of leg are estimated
-   from the straight-line distance at 1.3 min per km plus 3, the fit to the listed last stretches (DATT) under 15 km. With
+   from the straight-line distance at 0.85 min per km plus 3, set on Dec 13 so a home in Puna matches drive times checked from
+   there (Hilo market 30, Shipman 25, Kumukahi 25, Makuʻu Point about 5). With
    none set, drive times start from Keaʻau town, as they did before there was a home. */
 const HOME_KEY="hh-home";
 let HOME_NODE=-1,HOME_PT=null;
-const isleKm=(a,b)=>Math.hypot((a[0]-b[0])*111,(a[1]-b[1])*105), estMin=km=>Math.round(km*1.3+3);
+const isleKm=(a,b)=>Math.hypot((a[0]-b[0])*111,(a[1]-b[1])*105), estMin=km=>Math.round(km*.85+3);
 /* A saved home counts only as two numbers on Hawaiʻi Island. */
 function homeOk(p){return Array.isArray(p)&&p.length===2&&p.every(x=>typeof x==="number"&&isFinite(x))&&p[0]>=18.85&&p[0]<=20.35&&p[1]>=-156.15&&p[1]<=-154.75}
 const homeRound=p=>[Math.round(p[0]*100)/100,Math.round(p[1]*100)/100];
