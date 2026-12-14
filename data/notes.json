@@ -1,0 +1,808 @@
+{
+ "asOf": "2026-12-13T21:48:05-10:00",
+ "days": [
+  {
+   "key": "sun",
+   "label": "Today",
+   "date": "Sun Dec 13",
+   "rain": 70,
+   "sky": "Mostly cloudy tonight, numerous showers",
+   "hi": "low 60–71°F at the coast, 49–55°F at 4,000 ft tonight",
+   "wind": "NE up to 15 mph",
+   "surf": "6–8 ft",
+   "surfMax": 8,
+   "hsa": false,
+   "surfNote": "Rough, choppy trade-wind surf on east shores, below advisory level.",
+   "volcanoWindow": true,
+   "tides": [
+    [
+     "6:04 AM",
+     "H",
+     2.5
+    ],
+    [
+     "1:04 PM",
+     "L",
+     0.7
+    ],
+    [
+     "5:19 PM",
+     "H",
+     1.1
+    ],
+    [
+     "11:05 PM",
+     "L",
+     0.3
+    ]
+   ],
+   "west": {
+    "surf": "1–3 ft",
+    "surfMax": 3,
+    "hsa": false,
+    "surfNote": "Small surf on west shores tonight. An extra-large northwest swell arrives Tuesday night and peaks Wednesday, with warning-level surf expected on exposed north and west shores; another large one peaks Friday.",
+    "tides": [
+     [
+      "6:41 AM",
+      "H",
+      2.2
+     ],
+     [
+      "2:09 PM",
+      "L",
+      0.2
+     ],
+     [
+      "7:00 PM",
+      "H",
+      0.7
+     ],
+     [
+      "11:51 PM",
+      "L",
+      0.3
+     ]
+    ]
+   },
+   "north": {
+    "surf": "2–4 ft",
+    "surfMax": 4,
+    "hsa": false,
+    "surfNote": "Small to moderate north-shore surf. An extra-large northwest swell arrives Tuesday night and peaks Wednesday, with warning-level surf expected on exposed north and west shores; another large one peaks Friday."
+   },
+   "south": {
+    "surf": "3–5 ft",
+    "surfMax": 5,
+    "hsa": false,
+    "surfNote": "Small south-shore surf, staying small through the week."
+   }
+  },
+  {
+   "key": "mon",
+   "label": "Mon",
+   "date": "Mon Dec 14",
+   "rain": 70,
+   "sky": "Partly sunny, numerous morning showers, scattered in the afternoon",
+   "hi": "70–78°F at the coast, 59–64°F at 4,000 ft",
+   "wind": "NE up to 15 mph",
+   "surf": "5–8 ft",
+   "surfMax": 8,
+   "hsa": false,
+   "surfNote": "Choppy trade-wind surf on east shores, easing a little in the afternoon; below advisory level.",
+   "volcanoWindow": true,
+   "tides": [
+    [
+     "6:39 AM",
+     "H",
+     2.4
+    ],
+    [
+     "1:47 PM",
+     "L",
+     0.7
+    ],
+    [
+     "6:21 PM",
+     "H",
+     1.1
+    ],
+    [
+     "11:45 PM",
+     "L",
+     0.5
+    ]
+   ],
+   "west": {
+    "surf": "1–3 ft",
+    "surfMax": 3,
+    "hsa": false,
+    "surfNote": "A moderate northwest swell lifts surf a little Monday into Tuesday, below advisory level. An extra-large northwest swell arrives Tuesday night and peaks Wednesday, with warning-level surf expected on exposed north and west shores; another large one peaks Friday.",
+    "tides": [
+     [
+      "7:16 AM",
+      "H",
+      2.1
+     ],
+     [
+      "2:45 PM",
+      "L",
+      0.2
+     ],
+     [
+      "8:13 PM",
+      "H",
+      0.8
+     ]
+    ]
+   },
+   "north": {
+    "surf": "2–4 ft",
+    "surfMax": 4,
+    "hsa": false,
+    "surfNote": "A moderate northwest swell builds Monday into Tuesday, below advisory level. An extra-large northwest swell arrives Tuesday night and peaks Wednesday, with warning-level surf expected on exposed north and west shores; another large one peaks Friday."
+   },
+   "south": {
+    "surf": "2–5 ft",
+    "surfMax": 5,
+    "hsa": false,
+    "surfNote": "South-shore surf easing in the afternoon, staying small."
+   }
+  },
+  {
+   "key": "tue",
+   "label": "Tue",
+   "date": "Tue Dec 15",
+   "rain": 50,
+   "sky": "Partly sunny, scattered morning showers, then mostly sunny with isolated afternoon showers",
+   "hi": "highs 60–79°F, coast to 4,000 ft",
+   "wind": "NE up to 15 mph, 10–15 mph in the afternoon",
+   "surf": "6–8 ft",
+   "surfMax": 8,
+   "hsa": false,
+   "surfNote": "Estimated from the southeast waters forecast: east seas 9–11 ft at 7 seconds.",
+   "surfEst": true,
+   "volcanoWindow": true,
+   "tides": [
+    [
+     "7:15 AM",
+     "H",
+     2.2
+    ],
+    [
+     "2:33 PM",
+     "L",
+     0.6
+    ],
+    [
+     "7:52 PM",
+     "H",
+     1.1
+    ]
+   ],
+   "west": {
+    "surf": "No surf forecast this far out",
+    "surfMax": null,
+    "hsa": false,
+    "surfNote": "The surf forecast only runs through Monday. An extra-large northwest swell arrives Tuesday night and peaks Wednesday, with warning-level surf expected on exposed north and west shores; another large one peaks Friday.",
+    "surfNone": true,
+    "tides": [
+     [
+      "12:41 AM",
+      "L",
+      0.5
+     ],
+     [
+      "7:54 AM",
+      "H",
+      1.9
+     ],
+     [
+      "3:21 PM",
+      "L",
+      0.2
+     ],
+     [
+      "9:41 PM",
+      "H",
+      1.0
+     ]
+    ]
+   },
+   "north": {
+    "surf": "No surf forecast this far out",
+    "surfMax": null,
+    "hsa": false,
+    "surfNote": "The surf forecast only runs through Monday. An extra-large northwest swell arrives Tuesday night and peaks Wednesday, with warning-level surf expected on exposed north and west shores; another large one peaks Friday.",
+    "surfNone": true
+   },
+   "south": {
+    "surf": "No surf forecast this far out",
+    "surfMax": null,
+    "hsa": false,
+    "surfNote": "The surf forecast only runs through Monday; NWS expects south-shore surf to stay tiny to small.",
+    "surfNone": true
+   }
+  },
+  {
+   "key": "wed",
+   "label": "Wed",
+   "date": "Wed Dec 16",
+   "rain": 50,
+   "sky": "Partly sunny, scattered morning showers, then mostly sunny with isolated afternoon showers",
+   "hi": "highs 62–80°F, coast to 4,000 ft",
+   "wind": "NE up to 15 mph",
+   "surf": "6–9 ft",
+   "surfMax": 9,
+   "hsa": false,
+   "surfNote": "Estimated from the southeast waters forecast: east seas build to 9–12 ft, east swell 11 ft at 7 seconds.",
+   "surfEst": true,
+   "volcanoWindow": false,
+   "tides": [
+    [
+     "12:37 AM",
+     "L",
+     0.8
+    ],
+    [
+     "7:54 AM",
+     "H",
+     2.1
+    ],
+    [
+     "3:18 PM",
+     "L",
+     0.5
+    ],
+    [
+     "9:44 PM",
+     "H",
+     1.3
+    ]
+   ],
+   "west": {
+    "surf": "No surf forecast this far out",
+    "surfMax": null,
+    "hsa": false,
+    "surfNote": "The surf forecast only runs through Monday. An extra-large northwest swell arrives Tuesday night and peaks Wednesday, with warning-level surf expected on exposed north and west shores; another large one peaks Friday.",
+    "surfNone": true,
+    "tides": [
+     [
+      "1:54 AM",
+      "L",
+      0.7
+     ],
+     [
+      "8:35 AM",
+      "H",
+      1.7
+     ],
+     [
+      "3:57 PM",
+      "L",
+      0.1
+     ],
+     [
+      "10:57 PM",
+      "H",
+      1.2
+     ]
+    ]
+   },
+   "north": {
+    "surf": "No surf forecast this far out",
+    "surfMax": null,
+    "hsa": false,
+    "surfNote": "The surf forecast only runs through Monday. An extra-large northwest swell arrives Tuesday night and peaks Wednesday, with warning-level surf expected on exposed north and west shores; another large one peaks Friday.",
+    "surfNone": true
+   },
+   "south": {
+    "surf": "No surf forecast this far out",
+    "surfMax": null,
+    "hsa": false,
+    "surfNote": "The surf forecast only runs through Monday; NWS expects south-shore surf to stay tiny to small.",
+    "surfNone": true
+   }
+  },
+  {
+   "key": "thu",
+   "label": "Thu",
+   "date": "Thu Dec 17",
+   "rain": 50,
+   "sky": "Partly sunny, scattered morning showers, then mostly sunny with isolated afternoon showers",
+   "hi": "highs 63–81°F, coast to 4,000 ft",
+   "wind": "E up to 15 mph",
+   "surf": "6–8 ft",
+   "surfMax": 8,
+   "hsa": false,
+   "surfNote": "Estimated from the southeast waters forecast: east seas 8–11 ft, east swell 10 ft at 8 seconds.",
+   "surfEst": true,
+   "volcanoWindow": false,
+   "tides": [
+    [
+     "2:13 AM",
+     "L",
+     1.1
+    ],
+    [
+     "8:41 AM",
+     "H",
+     1.9
+    ],
+    [
+     "3:58 PM",
+     "L",
+     0.3
+    ],
+    [
+     "11:01 PM",
+     "H",
+     1.7
+    ]
+   ],
+   "west": {
+    "surf": "No surf forecast this far out",
+    "surfMax": null,
+    "hsa": false,
+    "surfNote": "The surf forecast only runs through Monday. An extra-large northwest swell arrives Tuesday night and peaks Wednesday, with warning-level surf expected on exposed north and west shores; another large one peaks Friday.",
+    "surfNone": true,
+    "tides": [
+     [
+      "3:41 AM",
+      "L",
+      0.9
+     ],
+     [
+      "9:23 AM",
+      "H",
+      1.5
+     ],
+     [
+      "4:33 PM",
+      "L",
+      0.1
+     ],
+     [
+      "11:54 PM",
+      "H",
+      1.6
+     ]
+    ]
+   },
+   "north": {
+    "surf": "No surf forecast this far out",
+    "surfMax": null,
+    "hsa": false,
+    "surfNote": "The surf forecast only runs through Monday. An extra-large northwest swell arrives Tuesday night and peaks Wednesday, with warning-level surf expected on exposed north and west shores; another large one peaks Friday.",
+    "surfNone": true
+   },
+   "south": {
+    "surf": "No surf forecast this far out",
+    "surfMax": null,
+    "hsa": false,
+    "surfNote": "The surf forecast only runs through Monday; NWS expects south-shore surf to stay tiny to small.",
+    "surfNone": true
+   }
+  },
+  {
+   "key": "fri",
+   "label": "Fri",
+   "date": "Fri Dec 18",
+   "rain": 50,
+   "sky": "Mostly sunny, scattered showers",
+   "hi": "highs 62–82°F, coast to 4,000 ft",
+   "wind": "SE up to 15 mph",
+   "surf": "6–8 ft",
+   "surfMax": 8,
+   "hsa": false,
+   "surfNote": "Estimated from the southeast waters forecast: east seas 7–10 ft, east swell 9 ft at 9 seconds.",
+   "surfEst": true,
+   "volcanoWindow": false,
+   "tides": [
+    [
+     "4:18 AM",
+     "L",
+     1.2
+    ],
+    [
+     "9:33 AM",
+     "H",
+     1.7
+    ],
+    [
+     "4:37 PM",
+     "L",
+     0.1
+    ]
+   ],
+   "west": {
+    "surf": "No surf forecast this far out",
+    "surfMax": null,
+    "hsa": false,
+    "surfNote": "The surf forecast only runs through Monday. An extra-large northwest swell arrives Tuesday night and peaks Wednesday, with warning-level surf expected on exposed north and west shores; another large one peaks Friday.",
+    "surfNone": true,
+    "tides": [
+     [
+      "5:45 AM",
+      "L",
+      0.9
+     ],
+     [
+      "10:21 AM",
+      "H",
+      1.2
+     ],
+     [
+      "5:12 PM",
+      "L",
+      -0.0
+     ]
+    ]
+   },
+   "north": {
+    "surf": "No surf forecast this far out",
+    "surfMax": null,
+    "hsa": false,
+    "surfNote": "The surf forecast only runs through Monday. An extra-large northwest swell arrives Tuesday night and peaks Wednesday, with warning-level surf expected on exposed north and west shores; another large one peaks Friday.",
+    "surfNone": true
+   },
+   "south": {
+    "surf": "No surf forecast this far out",
+    "surfMax": null,
+    "hsa": false,
+    "surfNote": "The surf forecast only runs through Monday; NWS expects south-shore surf to stay tiny to small.",
+    "surfNone": true
+   }
+  },
+  {
+   "key": "sat",
+   "label": "Sat",
+   "date": "Sat Dec 19",
+   "rain": 50,
+   "sky": "Mostly sunny, scattered showers",
+   "hi": "highs 60–80°F, coast to 4,000 ft",
+   "wind": "E up to 10 mph",
+   "surf": "No surf forecast this far out",
+   "surfMax": null,
+   "hsa": false,
+   "surfNote": "Neither the surf forecast nor the offshore waters forecast reaches this far.",
+   "surfNone": true,
+   "volcanoWindow": false,
+   "tides": [
+    [
+     "12:00 AM",
+     "H",
+     2.1
+    ],
+    [
+     "5:56 AM",
+     "L",
+     1.1
+    ],
+    [
+     "10:26 AM",
+     "H",
+     1.6
+    ],
+    [
+     "5:17 PM",
+     "L",
+     -0.1
+    ]
+   ],
+   "west": {
+    "surf": "No surf forecast this far out",
+    "surfMax": null,
+    "hsa": false,
+    "surfNote": "The surf forecast only runs through Monday. An extra-large northwest swell arrives Tuesday night and peaks Wednesday, with warning-level surf expected on exposed north and west shores; another large one peaks Friday.",
+    "surfNone": true,
+    "tides": [
+     [
+      "12:42 AM",
+      "H",
+      1.9
+     ],
+     [
+      "7:23 AM",
+      "L",
+      0.7
+     ],
+     [
+      "11:28 AM",
+      "H",
+      1.0
+     ],
+     [
+      "5:53 PM",
+      "L",
+      -0.1
+     ]
+    ]
+   },
+   "north": {
+    "surf": "No surf forecast this far out",
+    "surfMax": null,
+    "hsa": false,
+    "surfNote": "The surf forecast only runs through Monday. An extra-large northwest swell arrives Tuesday night and peaks Wednesday, with warning-level surf expected on exposed north and west shores; another large one peaks Friday.",
+    "surfNone": true
+   },
+   "south": {
+    "surf": "No surf forecast this far out",
+    "surfMax": null,
+    "hsa": false,
+    "surfNote": "The surf forecast only runs through Monday; NWS expects south-shore surf to stay tiny to small.",
+    "surfNone": true
+   }
+  }
+ ],
+ "weatherIssued": "NWS zone forecast, issued 3:12 PM HST Sun Dec 13, 2026",
+ "surfIssued": "NWS surf forecast, issued 4:04 PM HST Sun Dec 13, 2026",
+ "volcano": {
+  "level": "WATCH",
+  "code": "ORANGE",
+  "asOf": "Sun Dec 13, 9:27 AM",
+  "text": "Episode 58 hasn't started: precursory overflows since Dec 8 continue, including a brief low dome fountain at 7:40 AM Sunday, and USGS expects the episode between Dec 13 and 15.",
+  "gas": "Summit SO2 averaged about 2,700 tonnes a day on Dec 12; trade winds carry the plume southwest, and Kaʻū could get ash if fountaining starts.",
+  "now": "Not fountaining as of 9:27 AM Sunday; episode 58 is still in its precursory phase.",
+  "ep": "Episode 58 likely Dec 13–15",
+  "fountaining": false
+ },
+ "status": {
+  "beach69": {
+   "level": "closed",
+   "note": "State Parks closed the Waialea (Beach 69) section of Hāpuna on Oct 5, 2026 because of fallen trees; its notices page still lists it and no reopening notice was found.",
+   "src": "State Parks notice, Oct 5, 2026",
+   "url": "https://dlnr.hawaii.gov/dsp/important-park-notices/",
+   "checked": "2026-12-13"
+  },
+  "hapuna": {
+   "level": "caution",
+   "note": "Day use is open, but Hāpuna's overnight accommodations stay closed after the fall storms, and the Waialea (Beach 69) section is closed.",
+   "src": "State Parks notice, Oct 30, 2026",
+   "url": "https://dlnr.hawaii.gov/dsp/important-park-notices/",
+   "checked": "2026-12-13"
+  },
+  "lavatree": {
+   "level": "closed",
+   "note": "State Parks lists Lava Tree State Monument as closed because of storm damage.",
+   "src": "State Parks notice, Nov 10, 2026",
+   "url": "https://dlnr.hawaii.gov/dsp/important-park-notices/",
+   "checked": "2026-12-13"
+  },
+  "akaka": {
+   "level": "partial",
+   "note": "Part of the ʻAkaka Falls trail is closed because of fallen trees.",
+   "src": "State Parks notice, Oct 30, 2026",
+   "url": "https://dlnr.hawaii.gov/dsp/important-park-notices/",
+   "checked": "2026-12-13"
+  },
+  "kalopa": {
+   "level": "caution",
+   "note": "Day use is open; overnight accommodations at Kalōpā are closed.",
+   "src": "State Parks notice, Oct 30, 2026",
+   "url": "https://dlnr.hawaii.gov/dsp/important-park-notices/",
+   "checked": "2026-12-13"
+  },
+  "puamau": {
+   "level": "caution",
+   "note": "Its opening and hours couldn't be confirmed, so call before going.",
+   "src": "No current source found"
+  },
+  "manaroad": {
+   "level": "caution",
+   "note": "4WD only; Parker Ranch owns the land at the Waimea end, and current access rules couldn't be confirmed.",
+   "src": "Standing caution"
+  },
+  "keanakolu": {
+   "level": "caution",
+   "note": "4WD needed. The cabins reopened Jan 5, 2026 and must be booked on the state's camping site.",
+   "src": "State Parks, Jan 2026"
+  },
+  "palila": {
+   "level": "caution",
+   "note": "4WD only to the trailhead; it's a hunting area, and the state closes it on set dates for sheep and goat control.",
+   "src": "DLNR hunting area rules"
+  },
+  "papakolea": {
+   "level": "caution",
+   "note": "The beach is on Hawaiian Home Lands, the visitors bureau discourages the trip, and paid truck rides there are illegal.",
+   "src": "Standing caution"
+  },
+  "roadtosea": {
+   "level": "caution",
+   "note": "4WD only, and current legal access couldn't be confirmed.",
+   "src": "Standing caution"
+  },
+  "glover": {
+   "level": "closed",
+   "note": "The park closed Kahuku Road above the shoe-cleaning station on Sep 3, 2026, and no reopening notice was found.",
+   "src": "Volcanoes NP, Sep 3, 2026",
+   "url": "https://www.nps.gov/havo/planyourvisit/kahuku.htm",
+   "checked": "2026-09-03"
+  },
+  "pitcrater": {
+   "level": "closed",
+   "note": "The park closed Kahuku Road above the shoe-cleaning station on Sep 3, 2026, and no reopening notice was found.",
+   "src": "Volcanoes NP, Sep 3, 2026",
+   "url": "https://www.nps.gov/havo/planyourvisit/kahuku.htm",
+   "checked": "2026-09-03"
+  },
+  "kealakekuakayak": {
+   "level": "caution",
+   "note": "Every kayak and paddleboard on the bay needs a State Parks permit, so rent from or go with a permitted company; no launching from the Nāpōʻopoʻo wharf.",
+   "src": "State Parks permit rule",
+   "url": "https://dlnr.hawaii.gov/dsp/important-park-notices/"
+  },
+  "waipiofloor": {
+   "level": "caution",
+   "note": "Under the county rule only Hawaiʻi County residents, permitted tours and Native Hawaiian practitioners may drive down, in low-range 4WD (AWD isn't enough); nobody may walk the road. A Dec 4, 2026 guide says the rule runs to Feb 25, 2027.",
+   "src": "County emergency rule (guide, Dec 4, 2026)"
+  },
+  "mokuola": {
+   "level": "closed",
+   "note": "Its footbridge collapsed Nov 13, 2025; the county hopes to open a temporary footbridge by summer 2027 (mayor, Oct 2026).",
+   "src": "County, mayor's update, Oct 2026"
+  },
+  "kupinaipali": {
+   "level": "caution",
+   "note": "Park at the Kīlauea Visitor Center, which reopened Dec 1, 2026 (9 AM to 5 PM); its 38-space lot fills early on eruption days.",
+   "src": "Volcanoes NP, Dec 1, 2026",
+   "url": "https://www.nps.gov/havo/planyourvisit/conditions.htm",
+   "checked": "2026-12-01"
+  },
+  "kumukahi": {
+   "level": "caution",
+   "note": "The County keeps Lighthouse Road to the cape closed (2018 lava buried part of it, and it stays shut until the burials and sacred places at Kumukahi are protected); no reopening date was found, so view the lighthouse from the end of Highway 132 and don't go around the barriers.",
+   "src": "County Kīlauea recovery pages"
+  },
+  "redroad": {
+   "level": "caution",
+   "note": "Past Isaac Hale park at Pōhoiki, Highway 137 toward Kapoho and Four Corners (buried by 2018 lava) is a closed County construction zone with no public access. The County aimed to finish rebuilding it in late 2026, but no reopening has been announced, so the drive ends at Pōhoiki for now.",
+   "src": "County Kīlauea recovery pages"
+  },
+  "punaluu": {
+   "level": "partial",
+   "note": "The park's facilities (parking, restrooms, pavilion, campground) have been closed since the county's lease ended Aug 29, 2026; the shoreline is open. The county reached a tentative deal to buy the park in mid-October and says it stays closed until the purchase is done.",
+   "src": "Hawaiʻi Tribune-Herald, Oct 14, 2026",
+   "url": "https://www.hawaiitribune-herald.com/2026/10/14/hawaii-news/county-landowner-reach-tentative-agreement-for-punalu%ca%bbu-black-sand-beach-park-2/",
+   "checked": "2026-10-14"
+  },
+  "hilina": {
+   "level": "closed",
+   "note": "Hilina Pali Road is closed past the Mauna Iki trailhead since Sept 27, 2026.",
+   "src": "Volcanoes NP alerts page, Sep 27, 2026",
+   "url": "https://www.nps.gov/havo/planyourvisit/conditions.htm",
+   "checked": "2026-09-27"
+  },
+  "maunaloalookout": {
+   "level": "closed",
+   "note": "Mauna Loa Road is closed past the second cattle guard since Sept 27, 2026.",
+   "src": "Volcanoes NP alerts page, Sep 27, 2026",
+   "url": "https://www.nps.gov/havo/planyourvisit/conditions.htm",
+   "checked": "2026-09-27"
+  },
+  "lokuana": {
+   "level": "caution",
+   "note": "Kahuku reopened Sep 3, 2026, but no park page confirms this trail is open again after Tropical Storm Nolo, so ask at the station.",
+   "src": "Volcanoes NP, Sep 3, 2026",
+   "url": "https://www.nps.gov/havo/planyourvisit/kahuku.htm",
+   "checked": "2026-09-03"
+  },
+  "palmtrail": {
+   "level": "caution",
+   "note": "Kahuku reopened Sep 3, 2026, but no park page confirms this trail is open again after Tropical Storm Nolo, so ask at the station.",
+   "src": "Volcanoes NP, Sep 3, 2026",
+   "url": "https://www.nps.gov/havo/planyourvisit/kahuku.htm",
+   "checked": "2026-09-03"
+  },
+  "paliokaeo": {
+   "level": "caution",
+   "note": "Kahuku reopened Sep 3, 2026, but no park page confirms this trail is open again after Tropical Storm Nolo, so ask at the station.",
+   "src": "Volcanoes NP, Sep 3, 2026",
+   "url": "https://www.nps.gov/havo/planyourvisit/kahuku.htm",
+   "checked": "2026-09-03"
+  }
+ },
+ "cleared": [
+  "kalae",
+  "onekahakaha",
+  "waiolena"
+ ],
+ "alerts": [
+  {
+   "t": "Small Craft Advisory, Big Island southeast waters",
+   "d": "East-northeast winds 25–30 kt and seas 9–11 ft off the southeast coast through Monday afternoon.",
+   "ends": "2026-12-14T18:00:00-10:00"
+  }
+ ],
+ "tidesIssued": "NOAA tide predictions for Hilo and Kawaihae, read Sun Dec 13, 9:46 PM HST",
+ "air": {
+  "aqi": 17,
+  "word": "Good",
+  "main": "PM2.5",
+  "so2": 0,
+  "at": "Sun Dec 13, 7 PM",
+  "where": "Hilo",
+  "plume": "USGS says trade winds are carrying the gas plume southwest, toward Kaʻū.",
+  "so2t": "2,700 tonnes a day on Dec 12",
+  "src": "https://aqicn.org/city/@5270/hk/"
+ },
+ "rivers": [
+  {
+   "id": "wailuku",
+   "name": "Wailuku River at Piʻihonua",
+   "spots": [
+    "wailuku",
+    "boilingpots"
+   ],
+   "cfs": 1420,
+   "ft": 7.91,
+   "pct": 1893,
+   "below": 10.1,
+   "at": "Sun Dec 13, 8:50 PM",
+   "src": "https://waterdata.usgs.gov/monitoring-location/USGS-16704000/"
+  }
+ ],
+ "water": {
+  "open": [],
+  "note": "No brown water advisory is open on Hawaiʻi Island; the last one (Hilo Bay and the Hāmākua coast, posted Nov 5) closed Dec 2. The list was current, with a Dec 11 Kauaʻi row as its newest.",
+  "checked": "Sun Dec 13, 9:46 PM",
+  "src": "https://eha-cloud.doh.hawaii.gov/cwb/#!/landing"
+ },
+ "gaps": [
+  "Volcanoes NP alerts page, news feed, Kahuku page and Puʻuhonua o Hōnaunau conditions page didn't answer (timed out twice), so park entries rest on their earlier dated sources and no Puʻuhonua entries were added.",
+  "Dropped kalae, onekahakaha and waiolena, and the South Point Road sentence from papakolea: no source since Nov 30 names them (seven-day rule).",
+  "USGS Kīlauea update is from 9:27 AM Sun Dec 13, already past the 6-hour limit while episode 58 is forecast for today; no newer update was posted.",
+  "Surf forecast runs only through Monday; Tue–Fri east-shore heights are estimated from the southeast waters forecast, and Saturday has no surf or seas forecast. West, north and south shores have no heights after Monday.",
+  "Small Craft Advisory end time is taken as 6 PM Monday from 'through Monday afternoon'.",
+  "County pages refuse live reads, so county closures (Punaluʻu, Kumukahi, Red Road, Mokuola) rest on their last dated reports; Punaluʻu's newest news is Oct 14, 2026 and the beatofhawaii.com report couldn't be reached from this session.",
+  "Brown water CSV is very long and only its first part was read; it holds the newest rows.",
+  "Zone forecast's Tuesday-on highs are given as one coast-to-4,000 ft range.",
+  "Air SO2 reading at the Hilo station shows no value (listed as 0)."
+ ],
+ "sources": [
+  [
+   "NWS zone forecast, Big Island East",
+   "https://tgftp.nws.noaa.gov/data/forecasts/zone/hi/hiz053.txt"
+  ],
+  [
+   "NWS surf forecast",
+   "https://tgftp.nws.noaa.gov/data/raw/fz/fzhw52.phfo.srf.hfo.txt"
+  ],
+  [
+   "NWS Big Island southeast waters",
+   "https://tgftp.nws.noaa.gov/data/forecasts/marine/coastal/ph/phz124.txt"
+  ],
+  [
+   "USGS Kīlauea updates",
+   "https://www.usgs.gov/volcanoes/kilauea/volcano-updates"
+  ],
+  [
+   "State Parks notices",
+   "https://dlnr.hawaii.gov/dsp/important-park-notices/"
+  ],
+  [
+   "NOAA tides, Hilo",
+   "https://tidesandcurrents.noaa.gov/stationhome.html?id=1617760"
+  ],
+  [
+   "NOAA tides, Kawaihae",
+   "https://tidesandcurrents.noaa.gov/stationhome.html?id=1617433"
+  ],
+  [
+   "USGS Wailuku River gauge",
+   "https://waterdata.usgs.gov/monitoring-location/USGS-16704000/"
+  ],
+  [
+   "Hilo air quality",
+   "https://aqicn.org/city/@5270/hk/"
+  ],
+  [
+   "Health Dept. brown water list",
+   "https://eha-cloud.doh.hawaii.gov/cwb/#!/landing"
+  ],
+  [
+   "Hawaiʻi Tribune-Herald, Punaluʻu, Oct 14, 2026",
+   "https://www.hawaiitribune-herald.com/2026/10/14/hawaii-news/county-landowner-reach-tentative-agreement-for-punalu%ca%bbu-black-sand-beach-park-2/"
+  ]
+ ]
+}
