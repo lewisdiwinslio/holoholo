@@ -1009,7 +1009,7 @@ html,body,.intro,button,[role=button]{touch-action:manipulation}
 </section>
 <section class="view wrap" id="v-map" aria-label="Map" hidden>
  <div class="mapbox">
-   <div class="tt"><span class="px"><span lang="haw">Palapala ʻāina</span><small class="hwsub" id="maptl">Map · Hawaiʻi Island</small></span><span class="px r" id="mapcat">top 10</span><button type="button" class="ikq" id="mzreset" aria-label="Back to the starting view">Reset</button><button type="button" class="ikq" data-ikey="map" aria-label="What the map marks mean">?</button></div>
+   <div class="tt"><span class="px"><span lang="haw">Palapala ʻāina</span><small class="hwsub"><span id="maptl">Map · Hawaiʻi Island</span><span id="mapcat"></span></small></span><button type="button" class="ikq" id="mzreset" aria-label="Back to the starting view">Reset</button><button type="button" class="ikq" data-ikey="map" aria-label="What the map marks mean">?</button></div>
    <div class="mapwhere" id="mapwhere" role="group" aria-label="Part of the island and where drive times start"></div>
    <div class="win planwin mplanbar"><div class="tt"><span class="px"><span lang="haw">Hoʻokele</span><small class="hwsub">Plan my day</small></span><span class="px r planrow" id="planrow" role="group" aria-label="Plan my day: morning, afternoon or full day"></span></div></div>
    <div class="mapwrap" id="mapwrap"><svg class="map" id="map" viewBox="0 0 520 744" shape-rendering="crispEdges" role="group" tabindex="0" aria-label="Map of Hawaiʻi Island with the top-ranked spots. Tap a number to see that spot."></svg></div>
@@ -1290,7 +1290,10 @@ const SNAP = {
   },
   "punaluu": {
    "level": "partial",
-   "note": "The county's lease ended Aug 29, 2026, so the park's parking, restrooms and pavilions are closed; the shoreline is still open. The county announced a plan to buy the land on Oct 13, 2026, and I found no reopening date."
+   "note": "The county signed a new lease in early December that runs to Apr 2, 2027, and park signs are back up. The restrooms and lifeguard station stay closed for lack of water service, so there are no lifeguards; the county plans portable toilets. It hopes to finish buying the land by the end of March 2027.",
+   "src": "West Hawaii Today, Dec 14, 2026",
+   "url": "https://www.westhawaiitoday.com/2026/12/14/hawaii-news/county-obtains-new-lease-for-punaluu-beach-park/",
+   "checked": "2026-12-14"
   },
   "hilina": {
    "level": "closed",
@@ -1306,11 +1309,17 @@ const SNAP = {
   },
   "halemaumau": {
    "level": "closed",
-   "note": "Closed by the park since Oct 7, 2026 for rockfall risk (with part of Byron Ledge Trail). No reopening announced that I could find."
+   "note": "The park closed Halemaʻumaʻu Trail on Oct 7, 2026 for rockfall risk while the summit inflates, along with part of Byron Ledge Trail. I found no reopening notice.",
+   "src": "Volcanoes NP news release, Oct 7, 2026",
+   "url": "https://www.nps.gov/havo/learn/news/20261007-nr-trail-closures.htm",
+   "checked": "2026-12-14"
   },
   "keanakakoi": {
    "level": "closed",
-   "note": "Keanakākoʻi side viewing areas closed by the park since early Oct 2026. No reopening announced that I could find."
+   "note": "The park closed the viewing areas on the Keanakākoʻi side of the caldera in early Oct 2026, because the nearest parking is about a mile away and they're hard to clear fast. I found no reopening notice.",
+   "src": "Volcanoes NP news release, Oct 7, 2026",
+   "url": "https://www.nps.gov/havo/learn/news/20261007-nr-trail-closures.htm",
+   "checked": "2026-12-14"
   },
   "lavatree": {
    "level": "closed",
@@ -1330,11 +1339,17 @@ const SNAP = {
   },
   "kipuka": {
    "level": "closed",
-   "note": "Closed by the park for hazard trees after Hurricane Nolo (Sept 27, 2026). No reopening announced that I could find."
+   "note": "Kīpukapuaulu Trail has been closed since Hurricane Nolo (Sept 27, 2026). I found no reopening notice.",
+   "src": "Volcanoes NP news release, Sept 27, 2026",
+   "url": "https://www.nps.gov/havo/learn/news/20260927_post_nolo.htm",
+   "checked": "2026-12-14"
   },
   "steamvents": {
    "level": "partial",
-   "note": "The Sulphur Banks bridge has been closed since Hurricane Nolo (park notice, Sept 27, 2026). Steam Vents wasn't named in any closure."
+   "note": "The Sulphur Banks bridge has been closed since Hurricane Nolo (Sept 27, 2026), so reach the boardwalk from the Steam Vents side.",
+   "src": "Volcanoes NP news release, Sept 27, 2026",
+   "url": "https://www.nps.gov/havo/learn/news/20260927_post_nolo.htm",
+   "checked": "2026-12-14"
   },
   "onekahakaha": {
    "level": "caution",
@@ -1364,11 +1379,11 @@ const SNAP = {
    "note": "4WD needed above the visitor station, and the summit road closes for snow or ice. Not for kids under 13, pregnant people or anyone with heart or lung trouble."
   },
   "beach69": {
-   "level": "caution",
-   "note": "State Parks listed the Waialea (Beach 69) section of Hāpuna closed for fallen trees on Oct 5, 2026, but its Oct 30 update and later notices no longer list it, and I found no reopening notice either way. Check before you go.",
-   "src": "State Parks notices page",
+   "level": "closed",
+   "note": "State Parks closed the Waialea (Beach 69) section of Hāpuna on Oct 5, 2026 because of fallen trees; its notices page still lists it and no reopening notice was found.",
+   "src": "State Parks notice, Oct 5, 2026",
    "url": "https://dlnr.hawaii.gov/dsp/important-park-notices/",
-   "checked": "2026-12-13"
+   "checked": "2026-12-14"
   },
   "puamau": {
    "level": "caution",
@@ -1383,8 +1398,11 @@ const SNAP = {
    "note": "4WD only. Parker Ranch owns the land at the Waimea end, and I couldn't confirm the current access rules."
   },
   "keanakolu": {
-   "level": "caution",
-   "note": "4WD needed. The cabins reopened Jan 5, 2026 and must be booked on the state's camping site."
+   "level": "closed",
+   "note": "The state closed the Keanakolu cabins on Sept 30, 2026 until its staff finish damage and safety checks. The road needs 4WD.",
+   "src": "DLNR news release, Sept 30, 2026",
+   "url": "https://dlnr.hawaii.gov/blog/2026/09/30/nr26-118/",
+   "checked": "2026-09-30"
   },
   "palila": {
    "level": "caution",
@@ -1407,12 +1425,16 @@ const SNAP = {
    "note": "4WD only, and I couldn't confirm the current legal access across the land on the way down."
   },
   "glover": {
-   "level": "closed",
-   "note": "The park closed Kahuku Road above the shoe-cleaning station on Sep 3, 2026, and I couldn't find a notice that it has reopened."
+   "level": "caution",
+   "note": "Kahuku is open Thursday to Sunday, 8 AM to 4 PM. Kahuku Road above the cross fence is open to 4WD, and hikers clean their shoes at the ROD quarantine gate first.",
+   "src": "Kahuku page, read Dec 14, 2026",
+   "url": "https://www.nps.gov/havo/planyourvisit/kahuku.htm"
   },
   "pitcrater": {
-   "level": "closed",
-   "note": "The park closed Kahuku Road above the shoe-cleaning station on Sep 3, 2026, and I couldn't find a notice that it has reopened."
+   "level": "caution",
+   "note": "Kahuku is open Thursday to Sunday, 8 AM to 4 PM. Kahuku Road above the cross fence is open to 4WD, and hikers clean their shoes at the ROD quarantine gate first.",
+   "src": "Kahuku page, read Dec 14, 2026",
+   "url": "https://www.nps.gov/havo/planyourvisit/kahuku.htm"
   },
   "lokuana": {
    "level": "caution",
@@ -1436,19 +1458,29 @@ const SNAP = {
   },
   "byronledge": {
    "level": "partial",
-   "note": "Part of Byron Ledge has been closed since Oct 7, 2026 for quakes and rockfall. The park didn't say which part, so check its alerts page."
+   "note": "Part of Byron Ledge Trail has been closed since Oct 7, 2026 for rockfall risk. The park didn't say which part, so check its alerts page.",
+   "src": "Volcanoes NP news release, Oct 7, 2026",
+   "url": "https://www.nps.gov/havo/learn/news/20261007-nr-trail-closures.htm",
+   "checked": "2026-12-14"
   },
   "craterrim": {
    "level": "caution",
    "note": "Cliff-edge areas have been closed since Oct 7, 2026. Stay on the marked trail."
   },
   "humuula": {
-   "level": "caution",
-   "note": "Summit area is open from 30 minutes before sunrise to 30 minutes after sunset. Not for kids under 13 or pregnant people. Altitude sickness is a real risk."
+   "level": "closed",
+   "note": "The Humuʻula Trail is closed Dec 14–15, 2026 for aerial work against invasive species on the mountain.",
+   "src": "Maunakea visitor station page, read Dec 14, 2026",
+   "url": "https://hilo.hawaii.edu/maunakea/visitor-information/station",
+   "checked": "2026-12-14",
+   "from": "2026-12-14",
+   "ends": "2026-12-15"
   },
   "maunaloa": {
    "level": "caution",
-   "note": "Overnight hikers must register with the park. The road over the 2022 lava reopened Mar 26, 2026; it's narrow and one lane."
+   "note": "Crews cut a temporary road over the 2022 lava in 2026 to restore access to the observatory, but I couldn't confirm it's open to the public or to hikers, so ask the park (808-985-6011) before you go. Overnight hikers must register with the park.",
+   "src": "Big Island Video News, May 20, 2026",
+   "url": "https://www.bigislandvideonews.com/2026/05/20/mauna-loa-observatory-road-restored-3-years-after-lava-flow/"
   },
   "treemolds": {
    "level": "caution",
@@ -1456,6 +1488,13 @@ const SNAP = {
    "src": "the park's construction closures page",
    "url": "https://www.nps.gov/havo/planyourvisit/construction-closures.htm",
    "checked": "2026-12-13"
+  },
+  "royalkona": {
+   "level": "closed",
+   "note": "The Royal Kona Coffee Center closed in June 2026 and laid off its staff. I found no reopening.",
+   "src": "Hawaii News Now, June 26, 2026",
+   "url": "https://www.hawaiinewsnow.com/2026/06/26/royal-kona-coffee-center-closed-employee-layoffs/",
+   "checked": "2026-12-14"
   }
  },
  "alerts": [
@@ -4234,7 +4273,7 @@ const SPOTS = [
  {id:"keanakakoi",name:"Keanakākoʻi viewing areas",area:"Volcanoes National Park",cat:["volcano"],drive:42,lat:19.4042,lon:-155.2689,rain:.4,summit:1,view:1,
   about:"Eruption viewing on the south side of the caldera, about a mile from parking.",link:"https://www.nps.gov/havo/learn/news/20261007-nr-trail-closures.htm"},
  {id:"akaka",name:"ʻAkaka Falls",area:"Honomū",cat:["waterfall","hike","park"],drive:35,lat:19.854,lon:-155.152,rain:.35,fall:1,
-  about:"Short paved loop through rainforest to a 442-ft waterfall. Open daily 8:30 AM to 5 PM. Free for Hawaiʻi residents with ID; visitors pay $5 a person and $10 to park.",link:"https://dlnr.hawaii.gov/dsp/parks/hawaii/akaka-falls-state-park/"},
+  about:"Short paved loop, with some steps, through rainforest to a 442-ft waterfall. Open daily 8:30 AM to 5 PM. Free for Hawaiʻi residents with ID; visitors pay $5 a person and $10 to park.",link:"https://dlnr.hawaii.gov/dsp/parks/hawaii/akaka-falls-state-park/"},
  {id:"wailuku",name:"Rainbow Falls (Waiānuenue)",area:"Hilo",cat:["waterfall","park"],drive:20,lat:19.719,lon:-155.108,rain:.25,fall:1,
   about:"Roadside lookout over an 80 ft falls on the Wailuku River; morning sun makes the rainbows. Open 7 AM to 5:30 PM. Free for Hawaiʻi residents with ID; visitors pay entry and parking.",link:"https://dlnr.hawaii.gov/dsp/parks/hawaii/wailuku-river-state-park/"},
  {id:"boilingpots",name:"Boiling Pots (Peʻepeʻe Falls)",area:"Hilo",cat:["waterfall","park"],drive:22,lat:19.7153,lon:-155.1306,rain:.25,fall:1,river:"wailuku",
@@ -4242,63 +4281,63 @@ const SPOTS = [
  {id:"onomea",name:"Onomea Bay Trail",area:"Pāpaʻikou",cat:["hike"],drive:28,lat:19.81,lon:-155.093,rain:.85,
   about:"Short, steep jungle trail down to a rocky bay off the scenic drive. Very slick when wet.",link:"https://bigislandhikes.com/onomea-bay"},
  {id:"kaumana",name:"Kaūmana Caves",area:"Hilo",cat:["cave","hike","park"],drive:25,lat:19.687,lon:-155.133,rain:.25,
-  about:"Lava tube from the 1881 Mauna Loa flow. Bring a flashlight and good shoes; the steps down get slippery.",link:"https://www.parks.hawaiicounty.gov/office-of-the-director/news-updates/-sortn-EDate/-sortd-desc"},
+  about:"Lava tube from the 1881 Mauna Loa flow. Bring a flashlight and good shoes; the steps down get slippery.",link:"https://www.parks.hawaiicounty.gov"},
  {id:"liliu",name:"Liliʻuokalani Gardens",area:"Hilo",cat:["park"],drive:15,lat:19.726,lon:-155.067,rain:.4,ocean:"shore",shelter:.6,
-  about:"Japanese gardens on Hilo Bay with ponds, stone bridges and big lawns. Easy stroll in any weather. Mokuola (Coconut Island) sits just offshore and has its own card.",link:"https://www.parks.hawaiicounty.gov/office-of-the-director/news-updates/-sortn-EDate/-sortd-desc"},
+  about:"Japanese gardens on Hilo Bay with ponds, stone bridges and big lawns. Easy stroll in any weather. Mokuola (Coconut Island) sits just offshore and has its own card.",link:"https://www.parks.hawaiicounty.gov"},
  {id:"mokuola",name:"Mokuola (Coconut Island)",area:"Hilo",cat:["park","beach"],drive:15,lat:19.7294,lon:-155.0686,rain:.45,ocean:"swim",shelter:.6,
-  about:"Small island park in Hilo Bay, reached by a footbridge from Liliʻuokalani Gardens: lawn, picnic spots, little beaches and the stone jumping tower. Its name means healing island.",link:"https://www.parks.hawaiicounty.gov/office-of-the-director/news-updates/-sortn-EDate/-sortd-desc"},
+  about:"Small island park in Hilo Bay, reached by a footbridge from Liliʻuokalani Gardens: lawn, picnic spots, little beaches and the stone jumping tower. Its name means healing island.",link:"https://www.parks.hawaiicounty.gov"},
  {id:"zoo",name:"Panaʻewa Rainforest Zoo",area:"Hilo",cat:["park"],drive:12,lat:19.655,lon:-155.073,rain:.3,
   about:"Small rainforest zoo just south of Hilo, with about 80 species. Open daily 10 AM to 4 PM; closed Christmas, New Year's Day and the first Thursday of each month. Fees since Aug 1, 2025: Hawaiʻi County residents $4 per adult, with keiki 17 and under and kūpuna 60+ free ($25 annual pass); visitors $12 per adult, $5 for ages 3 to 17.",link:"https://www.parks.hawaiicounty.gov/divisions/pana-ewa-recreational-complex/pana-ewa-rainforest-zoo-gardens"},
  {id:"onekahakaha",name:"Onekahakaha Beach Park",area:"Keaukaha, Hilo",cat:["beach"],drive:18,lat:19.7382,lon:-155.0396,rain:.5,ocean:"swim",shelter:.5,
-  about:"Shallow pond behind a rock wall, good for small kids. Closed during some high-surf events.",link:"https://www.parks.hawaiicounty.gov/office-of-the-director/news-updates/-sortn-EDate/-sortd-desc"},
+  about:"Shallow pond behind a rock wall, good for small kids. Closed during some high-surf events.",link:"https://www.parks.hawaiicounty.gov"},
  {id:"carlsmith",name:"Carlsmith Beach Park",area:"Keaukaha, Hilo",cat:["beach"],drive:18,lat:19.734,lon:-155.0299,rain:.5,ocean:"swim",shelter:.6,
-  about:"Spring-fed lagoon areas, calmer than the open coast. Cold fresh water mixes in.",link:"https://www.parks.hawaiicounty.gov/office-of-the-director/news-updates/-sortn-EDate/-sortd-desc"},
+  about:"Spring-fed lagoon areas, calmer than the open coast. Cold fresh water mixes in.",link:"https://www.parks.hawaiicounty.gov"},
  {id:"richardson",pools:1,name:"Richardson Ocean Park",area:"Keaukaha, Hilo",cat:["beach"],drive:20,lat:19.7347,lon:-155.0136,rain:.5,ocean:"swim",
-  about:"Snorkeling and turtles off a black-sand and lava-rock shore. Exposed to east swell.",link:"https://hawaiibeachsafety.com"},
+  about:"Snorkeling and turtles off a black-sand and lava-rock shore. Exposed to east swell. Lifeguards daily, 9:30 AM to 4:45 PM.",link:"https://oceansafety.hawaii.gov/list-of-lifeguarded-beaches/"},
  {id:"pohoiki",name:"Isaac Hale Beach Park (Pōhoiki) and warm pond",area:"Puna",cat:["beach","park"],drive:40,lat:19.459,lon:-154.843,rain:.5,ocean:"swim",
-  about:"Black-sand beach formed in 2018 with a warm, spring-fed pond (not disinfected, so skip it with open cuts). Open 7 AM to 8 PM. The ocean has strong currents; swim only when it's calm.",link:"https://hawaiibeachsafety.com"},
+  about:"Black-sand beach formed in 2018 with a warm, spring-fed pond (not disinfected, so skip it with open cuts). Open 7 AM to 8 PM. The ocean has strong currents; swim only when it's calm.",link:"https://oceansafety.hawaii.gov/list-of-lifeguarded-beaches/"},
  {id:"kehena",name:"Kehena Black Sand Beach",area:"Puna",cat:["beach"],drive:40,lat:19.3936,lon:-154.9301,rain:.6,ocean:"swim",
-  about:"Cove below a cliff path. Powerful shorebreak and no lifeguard.",link:"https://hawaiibeachsafety.com"},
+  about:"Cove below a cliff path. Powerful shorebreak and no lifeguard.",link:"https://oceansafety.hawaii.gov/list-of-lifeguarded-beaches/"},
  {id:"kaimu",name:"Kaimū black sand beach",area:"Kalapana",cat:["beach","hike"],drive:35,lat:19.36,lon:-154.973,rain:.5,ocean:"shore",
-  about:"Short walk across the 1990 lava flow to a young black-sand beach. Not for swimming.",link:"https://hawaiibeachsafety.com"},
+  about:"Short walk across the 1990 lava flow to a young black-sand beach. Not for swimming.",link:"https://oceansafety.hawaii.gov/list-of-lifeguarded-beaches/"},
  {id:"mackenzie",name:"MacKenzie State Recreation Area",area:"Puna",cat:["park","hike"],drive:38,lat:19.441,lon:-154.864,rain:.55,ocean:"shore",
   about:"Ironwood grove on sea cliffs with a piece of the old King's Trail. No ocean access; stay back from the edge.",link:"https://dlnr.hawaii.gov/dsp/important-park-notices/"},
  {id:"lavatree",name:"Lava Tree State Monument",area:"Pāhoa",cat:["park","hike"],drive:25,lat:19.483,lon:-154.904,rain:.5,
-  about:"Short loop past lava molds of trees from a 1790 flow.",link:"https://dlnr.hawaii.gov/dsp/important-park-notices/"},
+  about:"Easy 0.7-mile paved loop past lava molds of trees from a 1790 flow.",link:"https://dlnr.hawaii.gov/dsp/parks/hawaii/lava-tree-state-monument/"},
  {id:"shipman",name:"Shipman Beach (Haʻena) via the Puna Trail",area:"Hawaiian Paradise Park, Keaʻau",cat:["beach","hike"],drive:15,lat:19.6434,lon:-154.9827,rain:.85,ocean:"shore",
   about:"About 2.5 miles each way on the old Puna Trail from the end of Kaloli Dr, flat but often very muddy, to a quiet black-sand cove. Private land behind the beach, so stay on the trail. No facilities or lifeguard; strong currents past the reef.",link:"https://dlnr.hawaii.gov/recreation/nah/hawaii/puna-trail-planning-project/"},
  {id:"honolii",name:"Honoliʻi Beach Park",area:"Hilo",cat:["beach"],drive:25,lat:19.756,lon:-155.091,rain:.5,ocean:"shore",
-  about:"Hilo's main surf break, with a lifeguard. Fun to watch from the lookout above; rocky bottom, so not a swim beach.",link:"https://hawaiibeachsafety.com"},
+  about:"Hilo's main surf break, with lifeguards daily, 9:30 AM to 4:45 PM. Fun to watch from the lookout above; rocky bottom, so not a swim beach.",link:"https://oceansafety.hawaii.gov/list-of-lifeguarded-beaches/"},
  {id:"kealoha",pools:1,name:"James Kealoha Beach Park (4 Mile)",area:"Keaukaha, Hilo",cat:["beach"],drive:18,lat:19.7351,lon:-155.0339,rain:.5,ocean:"swim",shelter:.6,
-  about:"Protected swimming and snorkeling inside the islet, with a lifeguard and restrooms.",link:"https://hawaiibeachsafety.com"},
+  about:"Protected swimming and snorkeling inside the islet, with restrooms. No lifeguard here; the nearest are at Carlsmith and Richardson, daily 9:30 AM to 4:45 PM.",link:"https://oceansafety.hawaii.gov/list-of-lifeguarded-beaches/"},
  {id:"waiuli",pools:1,name:"Waiʻuli Beach Park (Leleiwi)",area:"Keaukaha, Hilo",cat:["beach","park"],drive:20,lat:19.7345,lon:-155.0158,rain:.5,ocean:"swim",shelter:.6,
-  about:"Spring-fed ponds and protected swimming coves behind the lava rock, often with turtles, plus five covered picnic spots. Lifeguards on weekends. Still called Leleiwi by many locals; it closes in high surf.",link:"https://www.parks.hawaiicounty.gov/office-of-the-director/news-updates/-sortn-EDate/-sortd-desc"},
+  about:"Spring-fed ponds and protected swimming coves behind the lava rock, often with turtles, plus five covered picnic spots. Lifeguards daily, 9:30 AM to 4:45 PM. Still called Leleiwi by many locals; it closes in high surf.",link:"https://www.parks.hawaiicounty.gov"},
  {id:"waiolena",name:"Waiʻolena Beach Park",area:"Keaukaha, Hilo",cat:["beach","park"],drive:20,lat:19.7334,lon:-155.0176,rain:.5,ocean:"swim",shelter:.5,
-  about:"Small palm-lined swimming area next door to Waiʻuli, with lifeguards on weekends. The lot holds about 15 cars; Waiʻuli's bigger lot is a short walk away.",link:"https://www.parks.hawaiicounty.gov/office-of-the-director/news-updates/-sortn-EDate/-sortd-desc"},
+  about:"Small palm-lined swimming area next door to Waiʻuli, with no lifeguard of its own (Waiʻuli's tower next door is staffed daily, 9:30 AM to 4:45 PM). The lot holds about 15 cars; Waiʻuli's bigger lot is a short walk away.",link:"https://www.parks.hawaiicounty.gov"},
  {id:"icepond",name:"Ice Pond at Reeds Bay",area:"Hilo",cat:["beach","park"],drive:17,lat:19.7241,lon:-155.0623,rain:.4,ocean:"swim",shelter:.3,
-  about:"Cold, spring-fed pond where locals swim, right by the bay. Bracing on a hot day. I found no current notice either way.",link:"https://www.parks.hawaiicounty.gov/office-of-the-director/news-updates/-sortn-EDate/-sortd-desc"},
+  about:"Cold, spring-fed pond where locals swim, right by the bay. Bracing on a hot day. No lifeguard.",link:"https://www.parks.hawaiicounty.gov"},
  {id:"wailoa",name:"Wailoa River State Recreation Area",area:"Hilo",cat:["park"],drive:17,lat:19.7186,lon:-155.075,rain:.4,
   about:"Big lawns and ponds with the tsunami memorial and Wailoa Center gallery (weekdays 9 to 4). Free, daylight hours. No swimming.",link:"https://dlnr.hawaii.gov/dsp/parks/hawaii/wailoa-river-state-recreation-area"},
  {id:"bayfront",name:"Hilo Bayfront Beach Park",area:"Hilo",cat:["park","beach"],drive:18,lat:19.723,lon:-155.08,rain:.4,ocean:"shore",
-  about:"Long grassy shore with canoe clubs and a walking path. Murky water, not for swimming; closes in high surf.",link:"https://www.parks.hawaiicounty.gov/office-of-the-director/news-updates/-sortn-EDate/-sortd-desc"},
+  about:"Long grassy shore with canoe clubs and a walking path. Murky water, not for swimming; closes in high surf.",link:"https://www.parks.hawaiicounty.gov"},
  {id:"htbg",name:"Hawaiʻi Tropical Bioreserve & Garden",area:"Onomea",cat:["park","hike","waterfall"],drive:30,lat:19.81,lon:-155.094,rain:.5,
   about:"Rainforest garden walk down to Onomea Bay with small waterfalls. Daily 10 AM to 6 PM, last entry 5. $33 for residents with Hawaiʻi ID (bought in person), $35 for visitors. Closed Thanksgiving, Christmas and New Year's Day. Paths are steep.",link:"https://www.htbg.com/plan-your-visit/"},
  {id:"kolekole",name:"Kolekole Beach Park",area:"Honomū",cat:["park","beach"],drive:35,lat:19.8814,lon:-155.1214,rain:.5,ocean:"shore",
-  about:"Stream-mouth park under the highway bridge. People wade in the stream; the ocean here is dangerous. Stream floods fast after rain.",link:"https://www.parks.hawaiicounty.gov/office-of-the-director/news-updates/-sortn-EDate/-sortd-desc"},
+  about:"Stream-mouth park under the highway bridge. People wade in the stream; the ocean here is dangerous. Stream floods fast after rain.",link:"https://www.parks.hawaiicounty.gov"},
  {id:"umauma",name:"ʻUmauma Falls",area:"Hakalau",cat:["waterfall"],drive:40,lat:19.908,lon:-155.135,rain:.3,fall:1,
-  about:"Self-guided garden walk with views of a three-tier waterfall, 8 AM to 5 PM, about $10 per adult. Privately run.",link:"https://umaumaexperience.com/tour-umauma-falls-gardens/"},
+  about:"Self-guided garden walk with views of a three-tier waterfall, 8 AM to 5 PM (last entry 4:30), about $10 per adult. Privately run.",link:"https://umaumaexperience.com/tour-umauma-falls-gardens/"},
  {id:"laupahoehoe",name:"Laupāhoehoe Point Beach Park",area:"Hāmākua",cat:["park"],drive:50,lat:19.993,lon:-155.24,rain:.4,ocean:"shore",
-  about:"Dramatic lava point with crashing surf and the 1946 tsunami memorial. No swimming.",link:"https://www.parks.hawaiicounty.gov/office-of-the-director/news-updates/-sortn-EDate/-sortd-desc"},
+  about:"Dramatic lava point with crashing surf and the 1946 tsunami memorial. No swimming.",link:"https://www.parks.hawaiicounty.gov"},
  {id:"kalopa",name:"Kalōpā State Recreation Area",area:"Hāmākua",cat:["hike","park"],drive:70,lat:20.037,lon:-155.44,rain:.7,
   about:"Cool native forest at 2,000 ft with a 0.7-mile loop and longer trails next door. Free, 7 AM to 8 PM.",link:"https://dlnr.hawaii.gov/dsp/parks/hawaii/kalopa-state-recreation-area"},
  {id:"waipio",name:"Waipiʻo Valley Lookout",area:"Hāmākua",cat:["park"],drive:95,lat:20.118,lon:-155.584,rain:.35,
-  about:"Free lookout over the valley and its black-sand beach. As a county resident you may drive the very steep road down in a 4WD; nobody may walk it.",link:"https://lovebigisland.com/waipio-valley"},
+  about:"Free lookout over the valley and its black-sand beach. Under the county rule only residents, permitted tours and Native Hawaiian practitioners may drive the very steep road down, in low-range 4WD (AWD doesn't count), and nobody may walk it.",link:"https://www.hawaiicounty.gov/Home/Components/News/News/4569/720"},
  {id:"huluhulu",name:"Puʻu Huluhulu (Saddle Road)",area:"Saddle Road",cat:["hike"],drive:50,lat:19.6886,lon:-155.4667,rain:.5,alt:1,
   about:"About half a mile up a forested cinder cone with views of Maunakea and Mauna Loa. Hunters use the area, so wear something bright. Nearest public restrooms: Gilbert Kahele Recreation Area (the Mauna Kea Recreation Area card), a few miles west on Saddle Road.",link:"https://dlnr.hawaii.gov/recreation/nah/"},
  {id:"kaulanamanu",name:"Kaulana Manu Nature Trail",area:"Saddle Road",cat:["hike"],drive:40,lat:19.6705,lon:-155.3665,rain:.5,alt:1,
-  about:"Short loop in native forest with a bird-watching platform and restrooms. Clean your boots at the station to protect ʻōhiʻa.",link:"https://dlnr.hawaii.gov/recreation/nah/"},
+  about:"Short loop in native forest with a bird-watching platform and restrooms. Clean your boots at the station to protect ʻōhiʻa.",link:"https://hawaiibirdingtrails.hawaii.gov/birding_hotspot/kaulana-manu-nature-trail"},
  {id:"puuoo",name:"Puʻu ʻŌʻō Trail",area:"Saddle Road",cat:["hike"],drive:42,lat:19.6682,lon:-155.393,rain:.6,alt:1,
-  about:"About 7.4 miles round trip through forest islands between lava flows. One of the best birding trails on the island. Nearest public restrooms: Gilbert Kahele Recreation Area (the Mauna Kea Recreation Area card), farther west on Saddle Road.",link:"https://dlnr.hawaii.gov/recreation/nah/"},
+  about:"About 7.4 miles round trip through forest islands between lava flows. One of the best birding trails on the island. Nearest public restrooms: Gilbert Kahele Recreation Area (the Mauna Kea Recreation Area card), farther west on Saddle Road.",link:"https://hawaiibirdingtrails.hawaii.gov/birding_hotspot/puu-oo-trail"},
  {id:"mkvis",name:"Maunakea Visitor Station (9,200 ft)",area:"Maunakea",cat:["park"],drive:65,lat:19.761,lon:-155.456,rain:.2,alt:1,
   about:"Visitor station at 9,200 ft, open 9 AM to 9 PM daily. Stargazing is free on any clear night, and staff often give an informal sky talk after twilight; there are no public telescopes. Hawaiʻi residents can join the free Kamaʻāina Observatory Experience summit tour on the first Saturday of each month (not December or January; ages 13 and up, ID needed, book a month ahead with NOIRLab). The short, steep cinder-cone trail across the road is a sunset favorite. Bring warm layers, and no 4WD needed to get here.",link:"https://hilo.hawaii.edu/maunakea/visitor-information/station"},
  {id:"maunakea",name:"Maunakea summit (13,800 ft)",area:"Maunakea",cat:["park","hike"],drive:100,lat:19.8207,lon:-155.4681,rain:.2,alt:1,
@@ -4326,17 +4365,17 @@ const SPOTS = [
  {id:"kaumanatrail",name:"Kaūmana Trail (Saddle Road)",area:"Saddle Road",cat:["hike"],drive:40,lat:19.6759,lon:-155.3282,rain:.6,alt:1,
   about:"2.75 miles round trip on an old horse trail over 1855 lava, past islands of native forest at about 5,000 ft. Good for birds. Hunting area, often cold and rainy, and car break-ins happen, so leave nothing in the car. Nearest public restrooms: Gilbert Kahele Recreation Area (the Mauna Kea Recreation Area card), farther west on Saddle Road.",link:"https://bigislandhikes.com/kaumana-trail"},
  {id:"humuula",name:"Humuʻula Trail to Lake Waiau",area:"Maunakea",cat:["hike"],drive:65,lat:19.7617,lon:-155.4561,rain:.2,alt:1,
-  about:"Very hard: about 6 miles one way and nearly 4,000 ft up from the Visitor Station (9,200 ft to the lake at 13,020 ft), roughly 8 hours round trip at extreme altitude. Lake Waiau is sacred, so look only, and don't move or stack rocks.",link:"https://hilo.hawaii.edu/maunakea/visitor-information/important-things-to-know"},
+  about:"Very hard: about 6 miles one way and nearly 4,000 ft up from the Visitor Station (9,200 ft to the lake at 13,020 ft), roughly 8 hours round trip at extreme altitude. Lake Waiau is sacred, so look only, and don't move or stack rocks.",link:"https://hilo.hawaii.edu/maunakea/visitor-information/station"},
  {id:"maunaloa",name:"Mauna Loa Observatory Trail",area:"Mauna Loa (via Saddle Road)",cat:["hike","volcano"],drive:85,lat:19.5362,lon:-155.5763,rain:.2,alt:1,
   about:"Very strenuous high-altitude hike over lava toward Mauna Loa's summit caldera, from the end of a narrow one-lane road. The observatory itself isn't open to visitors.",link:"https://www.nps.gov/places/mauna-loa-observatory-trailhead.htm"},
  {id:"waikaumalo",name:"Waikaumalo Park",area:"Hāmākua",cat:["park"],drive:45,lat:19.9353,lon:-155.1653,rain:.4,
   about:"Small streamside county park with picnic tables and restrooms, a quiet stop on a Hāmākua drive. Stay out of the stream after rain.",link:"https://www.lovebigisland.com/picnic-area-big-island/"},
  {id:"lehia",name:"Lehia Park",area:"Keaukaha, Hilo",cat:["park","beach"],drive:22,lat:19.7335,lon:-155.006,rain:.5,ocean:"shore",
-  about:"Grassy park at the very end of Kalanianaʻole Ave, past Richardson's, with a rocky shoreline. No lifeguard, and rough when the surf is up.",link:"https://www.parks.hawaiicounty.gov/office-of-the-director/news-updates/-sortn-EDate/-sortd-desc"},
+  about:"Grassy park at the very end of Kalanianaʻole Ave, past Richardson's, with a rocky shoreline. No lifeguard, and rough when the surf is up.",link:"https://www.parks.hawaiicounty.gov"},
  {id:"punaluu",region:"south",name:"Punaluʻu Black Sand Beach",area:"Kaʻū",cat:["beach"],drive:70,lat:19.136,lon:-155.505,rain:.4,ocean:"shore",
-  about:"Jet-black sand under coconut palms, where green sea turtles often rest on the beach; give them at least 10 feet. No lifeguard, and the water is cold with strong currents. The county park (parking lot, restrooms, pavilions and campground) has been closed since the county's lease ended Aug 29, 2026; the beach itself stays open. The county plans to buy the land, which Oct 13, 2026 reports said could take about six months.",link:"https://www.civilbeat.org/2026/10/punalu%ca%bbu-black-sand-beach-park-to-belong-to-the-public/"},
+  about:"Jet-black sand under coconut palms, where green sea turtles often rest on the beach; give them at least 10 feet. The water is cold with strong currents, and there are no lifeguards for now. The county signed a new lease that runs to Apr 2, 2027 and hopes to finish buying the land by the end of March 2027; the restrooms and lifeguard station stay closed for lack of water service.",link:"https://www.westhawaiitoday.com/2026/12/14/hawaii-news/county-obtains-new-lease-for-punaluu-beach-park/"},
  {id:"whittington",region:"south",pools:1,name:"Whittington Beach Park",area:"Honuʻapo, Kaʻū",cat:["park","beach"],drive:80,lat:19.0849,lon:-155.5531,rain:.35,ocean:"shore",
-  about:"Lawn and lava shore with the pilings of the old 1883 sugar pier standing in the surf, tide pools and often turtles. Restrooms and pavilions, but no drinking water. Not a swimming beach.",link:"https://www.parks.hawaiicounty.gov"},
+  about:"Lawn and lava shore with the pilings of the old sugar-era pier (late 1800s, wrecked by the 1946 tsunami) standing in the surf, tide pools and often turtles. Restrooms and pavilions, but no drinking water. Not a swimming beach.",link:"https://www.parks.hawaiicounty.gov"},
  {id:"botanicalworld",name:"Botanical World Adventures (World Botanical Gardens)",area:"Hakalau",cat:["park","waterfall","hike"],drive:40,lat:19.9038,lon:-155.1366,rain:.45,fall:1,
   about:"Big gardens with a hedge maze, a rainforest walk along streams and the three-tier Kamaeʻe Falls. Self-guided pass about $15 for adults, 8 AM to 5 PM; no resident price listed.",link:"https://botanicalworld.com/self-guided-garden-day-pass/"},
  {id:"waiale",name:"Waiʻale Falls",area:"Hilo",cat:["waterfall"],drive:25,lat:19.7152,lon:-155.1404,rain:.25,fall:1,river:"wailuku",
@@ -4365,7 +4404,7 @@ const SPOTS = [
  {id:"hulihee",region:"kona",shore:"w",name:"Huliheʻe Palace",area:"Kailua-Kona",cat:["park"],drive:105,lat:19.6394,lon:-155.9944,rain:0.15,
   about:"The 1838 royal summer palace on Kailua Bay, now a museum. Self-guided visits or a docent tour; open Wed to Sat, 10 AM to 3 PM (last entry 2:30), closed on major holidays. $12 for kamaʻāina with ID (also seniors 65+ and military), $16 for visiting adults, $14 ages 6 to 17, 5 and under free. No parking of its own, so park in town.",link:"https://daughtersofhawaii.org/hulihee-palace/"},
  {id:"mokuaikaua",region:"kona",shore:"w",name:"Mokuʻaikaua Church",area:"Kailua-Kona",cat:["park"],drive:105,lat:19.6396,lon:-155.9939,rain:0.1,
-  about:"Hawaiʻi's first Christian church, an 1837 building of lava stone and coral across from Huliheʻe Palace. It reopened in Nov 2025 after a long renovation. Visiting hours aren't on an official page I could read.",link:"https://bigislandnow.com/?p=415150"},
+  about:"Hawaiʻi's first Christian church, an 1837 building of lava stone and coral across from Huliheʻe Palace. It reopened in Nov 2025 after a long renovation. It's an active church, so visit respectfully.",link:"https://bigislandnow.com/?p=415150"},
  {id:"kamakahonu",region:"kona",shore:"w",name:"Kamakahonu Beach",area:"Kailua-Kona",cat:["beach"],drive:105,lat:19.639,lon:-155.9976,rain:0.4,ocean:"swim",shelter:0.5,
   about:"The one swimming beach in town, tucked beside Kailua Pier. Calm and good for kids, with paddleboard and snorkel rentals; choppier out past the heiau. Parking around the pier is busy.",link:"https://www.lonelyplanet.com/points-of-interest/kamakahonu-beach/1425166"},
  {id:"ahuena",region:"kona",shore:"w",name:"Ahuʻena Heiau",area:"Kailua-Kona",cat:["park"],drive:105,lat:19.6389,lon:-155.9977,rain:0.2,
@@ -4373,7 +4412,7 @@ const SPOTS = [
  {id:"kailuapier",region:"kona",shore:"w",name:"Kailua Pier and the seawall",area:"Kailua-Kona",cat:["park"],drive:105,lat:19.6393,lon:-155.9966,rain:0.35,ocean:"shore",
   about:"The historic pier and the oceanfront walk along Aliʻi Drive to Huliheʻe Palace, start and finish of the Ironman. A good sunset stroll; waves splash over the seawall in a big swell.",link:"https://historickailuavillage.com/explore/history/"},
  {id:"oldairport",region:"kona",shore:"w",pools:1,name:"Old Kona Airport park (Makaʻeo)",area:"Kailua-Kona",cat:["beach","park"],drive:110,lat:19.6478,lon:-156.0133,rain:0.4,ocean:"swim",
-  about:"Mile-long state park on the old runway, with free parking by the shore. Snorkel the protected reef close in, or let kids play in the sandy tide pool at the south end. Sharp lava and no lifeguards; no taking or feeding fish (Marine Life Conservation District).",link:"https://dlnr.hawaii.gov/dar/?p=259"},
+  about:"Mile-long state park on the old runway, with free parking by the shore. Snorkel the protected reef close in, or let kids play in the sandy tide pool at the south end. Sharp lava and no lifeguards; it's a Marine Life Conservation District with its own fishing rules, posted at the park.",link:"https://dlnr.hawaii.gov/dar/?p=259"},
  {id:"holualoa",region:"kona",shore:"w",name:"Hōlualoa village",area:"Hōlualoa, upcountry Kona",cat:["park"],drive:115,lat:19.6198,lon:-155.9483,rain:0.4,
   about:"Art and coffee village at about 1,400 ft on the Kona coffee belt: galleries, coffee tastings, cooler air and views down to the coast. Narrow, winding road; farms keep their own hours.",link:"https://www.to-hawaii.com/big-island/towns/holualoa/"},
  {id:"kaho",region:"kona",shore:"w",name:"Kaloko-Honokōhau National Historical Park",area:"Kaloko-Honokōhau, Kona",cat:["park","hike"],drive:110,lat:19.6783,lon:-156.0205,rain:0.3,
@@ -4385,7 +4424,7 @@ const SPOTS = [
  {id:"kalokopond",region:"kona",shore:"w",name:"Kaloko Fishpond",area:"Kaloko-Honokōhau, Kona",cat:["park"],drive:115,lat:19.6882,lon:-156.033,rain:0.3,
   about:"A fishpond wall of fitted stone more than 800 ft long, a favorite of Kamehameha I, with wetland birds nearby. Reached by the Kaloko Road gate, open 8 AM to 5 PM. Free.",link:"https://home.nps.gov/kaho/planyourvisit/placestogo.htm"},
  {id:"aiopio",region:"kona",shore:"w",name:"ʻAiʻōpio Fishtrap",area:"Kaloko-Honokōhau, Kona",cat:["beach","park"],drive:115,lat:19.6703,lon:-156.0266,rain:0.4,ocean:"swim",shelter:0.4,
-  about:"Restored stone fishtrap by Honokōhau Harbor with calm, shallow water, good for little kids. The easiest way into the park: park at the harbor by Kona Sailing Club. Free.",link:"https://home.nps.gov/kaho/planyourvisit/hours.htm"},
+  about:"Restored stone fishtrap by Honokōhau Harbor with calm, shallow water, good for little kids. The easiest way into the park: park at the harbor by Kona Sailing Club. Free.",link:"https://www.nps.gov/kaho/planyourvisit/southentrance.htm"},
  {id:"alula",region:"kona",shore:"w",name:"Alula Beach",area:"Honokōhau Harbor, Kona",cat:["beach"],drive:110,lat:19.6672,lon:-156.0277,rain:0.4,ocean:"swim",shelter:0.7,
   about:"Pocket white-sand cove at the harbor mouth, sheltered by lava walls. A good snorkel and dive entry when it's calm; watch for boats. Short walk from harbor parking, no facilities.",link:"https://www.to-hawaii.com/big-island/beaches/alula-beach/"},
  {id:"kohanaiki",region:"kona",shore:"w",pools:1,name:"Kohanaiki Beach Park (Pine Trees)",area:"Kalaoa, Kona",cat:["beach","park"],drive:115,lat:19.6982,lon:-156.0465,rain:0.4,ocean:"swim",
@@ -4393,13 +4432,13 @@ const SPOTS = [
  {id:"wawaloli",region:"kona",shore:"w",pools:1,name:"Wawaloli Beach Park",area:"Kalaoa, near the airport",cat:["beach","park"],drive:115,lat:19.7196,lon:-156.0531,rain:0.4,ocean:"shore",
   about:"Sand-bottom tide pools walled off from the surf, good for little kids on calm days; waves top the walls in a big swell. Restrooms, showers and grills; a sunset spot.",link:"https://www.to-hawaii.com/big-island/beaches/wawaloli-beach-park/"},
  {id:"seahorse",region:"kona",shore:"w",name:"Ocean Rider Seahorse Farm",area:"Kalaoa, near the airport",cat:["park"],drive:115,lat:19.723,lon:-156.0565,rain:0.1,
-  about:"Hour-long tour of a seahorse farm where you can hold one. Tours Monday to Friday at 10, 12 and 2; book ahead. Paid; the fee isn't listed on its site.",link:"https://seahorse.com/ocean-rider-farm-location"},
+  about:"Hour-long tour of a seahorse farm where you can hold one. Tours Monday to Friday at 10, 12 and 2; book ahead. In May and September there's one tour only, at noon. About $73–85 for adults and $63–75 for children.",link:"https://seahorse.com/ocean-rider-farm-location"},
  {id:"mantaheaven",region:"kona",shore:"w",name:"Manta night dive, Garden Eel Cove",area:"Off the Kona airport (boat tour)",cat:["beach"],drive:110,lat:19.7328,lon:-156.0572,rain:0.3,ocean:"swim",
   about:"The other main manta site, off the airport, by boat from Honokōhau Harbor at night (or as a day dive). Same rules: don't touch the mantas, and expect winter cancellations.",link:"https://thehawaiivacationguide.com/manta-ray-night-snorkel-kona/"},
  {id:"mahaiula",region:"kona",shore:"w",name:"Mahaiʻula Bay (Kekaha Kai)",area:"Kekaha Kai, North Kona",cat:["beach","park"],drive:115,lat:19.779,lon:-156.0404,rain:0.4,ocean:"swim",
-  about:"Palm-backed white-sand bay with picnic tables, at the end of about 1.5 miles of rough unpaved road (go slow). Swim when calm; rips in high surf; no water. Open 8 AM to 6:30 PM. Free for Hawaiʻi residents with ID; visitors pay $5 a person and $10 to park.",link:"https://dlnr.hawaii.gov/dsp/parks/hawaii/kekaha-kai-kona-coast-state-park/"},
+  about:"Palm-backed white-sand bay with picnic tables, at the end of about 1.5 miles of rough, partly paved road (go slow). Swim when calm; rips in high surf; no water. Open 8 AM to 6:30 PM. Free for Hawaiʻi residents with ID. The state posts visitor fees ($5 a person, $10 to park) for the Kua Bay section; its page doesn't say whether they apply here.",link:"https://dlnr.hawaii.gov/dsp/parks/hawaii/kekaha-kai-kona-coast-state-park/"},
  {id:"makalawena",region:"kona",shore:"w",name:"Makalawena Beach",area:"Kekaha Kai, North Kona",cat:["beach","hike"],drive:115,lat:19.7915,lon:-156.0283,rain:0.4,ocean:"swim",
-  about:"Dune-backed white-sand coves, often the nicest swim on the coast when it's calm. About a mile each way over rough lava from the Mahaiʻula lot. No water or shade; stay out of the ponds and off the private land behind.",link:"https://bigislandhikes.com/makalawena-beach"},
+  about:"Dune-backed white-sand coves, often the nicest swim on the coast when it's calm. About a mile each way over rough lava from the Mahaiʻula lot. No water and no shade on the walk in; stay out of the ponds and off the private land behind.",link:"https://bigislandhikes.com/makalawena-beach"},
  {id:"kuabay",region:"kona",shore:"w",name:"Kua Bay (Maniniʻōwali)",area:"Kekaha Kai, North Kona",cat:["beach","park"],drive:110,lat:19.8104,lon:-156.0064,rain:0.4,ocean:"swim",
   about:"Turquoise water and white sand at the end of a paved road. Swim and snorkel when it's calm in summer; a dangerous dumping shorebreak when there's swell. Little shade; the lot fills on weekends. Open 8 AM to 6:30 PM; free for residents, fees for visitors since Jan 2026.",link:"https://dlnr.hawaii.gov/dsp/parks/hawaii/kekaha-kai-kona-coast-state-park/"},
  {id:"puukuili",region:"kona",shore:"w",name:"Puʻu Kuʻili cinder cone",area:"Kekaha Kai, North Kona",cat:["hike"],drive:110,lat:19.8085,lon:-156.0025,rain:0.5,
@@ -4407,19 +4446,19 @@ const SPOTS = [
  {id:"kuatrail",region:"kona",shore:"w",name:"Ala Kahakai: Kua Bay to Mahaiʻula",area:"Kekaha Kai, North Kona",cat:["hike","beach"],drive:110,lat:19.8095,lon:-156.0061,rain:0.5,ocean:"shore",
   about:"About 4.5 miles of the old coastal footpath linking the Kekaha Kai beaches. Hot, rough lava and faint in places; waves can wash over the shelf. Start early and carry plenty of water.",link:"https://bigislandhikes.com/kekaha-kai-state-park"},
  {id:"kikaua",region:"kona",shore:"w",name:"Kikaua Point Park",area:"Kūkiʻo, North Kona",cat:["beach","park"],drive:110,lat:19.8188,lon:-156.0011,rain:0.4,ocean:"swim",shelter:0.4,
-  about:"Small sandy cove with a calm, shallow lagoon, ideal for small kids and first snorkels. Get a free pass at the Kūkiʻo gate; very few stalls, so arrive by about 9 AM. Restrooms and water.",link:"https://bigislandguide.com/kikaua-beach"},
+  about:"Small sandy cove with a calm, shallow lagoon, ideal for small kids and first snorkels. Get a free pass at the Kūkiʻo gate; very few stalls, so arrive by about 9 AM. Restrooms and water. It closes about half an hour after sunset.",link:"https://bigislandguide.com/kikaua-beach"},
  {id:"kukio",region:"kona",shore:"w",name:"Kūkiʻo Beach",area:"Kūkiʻo, North Kona",cat:["beach"],drive:110,lat:19.821,lon:-155.9972,rain:0.4,ocean:"shore",
   about:"Lava-and-sand shore by the Four Seasons Hualālai where honu rest. Public parking with a pass from the resort gate, or walk over from Kikaua. Give turtles space.",link:"https://bigislandguide.com/kikaua-beach"},
  {id:"kaupulehu",region:"kona",shore:"w",name:"Kaʻūpūlehu shoreline",area:"North Kona coast",cat:["beach"],drive:110,lat:19.8322,lon:-155.9854,rain:0.4,ocean:"shore",
   about:"Lava bench and a little sand by Kona Village, good for a shoreline walk and sunset; poor swimming over awkward rocks. Ask for a public parking pass at the resort gate.",link:"https://www.to-hawaii.com/big-island/beaches/kaupulehu-beach/"},
  {id:"kiholo",region:"kona",shore:"w",name:"Kīholo Bay",area:"Kīholo, North Kona",cat:["beach","park"],drive:110,lat:19.8513,lon:-155.9319,rain:0.4,ocean:"swim",shelter:0.6,
-  about:"Big turquoise bay where cold springs mix with the sea, with honu everywhere and a pebble beach. The water is often hazy. Rough gravel road, gate open 7 AM to 7 PM and locked at night; no water, porta-potty only. Day use open; camping closed.",link:"https://dlnr.hawaii.gov/dsp/parks/hawaii/kiholo-state-park-reserve/"},
+  about:"Big turquoise bay where cold springs mix with the sea, with honu everywhere and a pebble beach. The water is often hazy. Rough gravel road, gate open 7 AM to 7 PM and locked at night; no water, porta-potty only. Day use is open. The park page lists camping by permit on Friday to Sunday nights, but an Oct 2026 notice closed camping, so check before planning a night.",link:"https://dlnr.hawaii.gov/dsp/parks/hawaii/kiholo-state-park-reserve/"},
  {id:"keanalele",region:"kona",shore:"w",name:"Keanalele waterhole",area:"Kīholo, North Kona",cat:["park"],drive:110,lat:19.852,lon:-155.9298,rain:0.2,
   about:"A collapsed lava tube holding clear fresh and brackish water, sometimes called Queen's Bath, a short walk from the Kīholo lot. View only: no swimming or going into the cave.",link:"https://bigislandhikes.com/kiholo-bay"},
  {id:"wainanalii",region:"kona",shore:"w",name:"Wainanaliʻi Lagoon",area:"Kīholo, North Kona",cat:["hike","beach"],drive:110,lat:19.8552,lon:-155.9202,rain:0.4,ocean:"shore",
   about:"What's left of Kamehameha's great fishpond, cut off by the 1859 lava flow: a turtle-filled lagoon about a mile along the shore from the Kīholo lot (2.8 miles round trip). Give the honu space; the path passes homes.",link:"https://bigislandhikes.com/kiholo-bay"},
  {id:"manopoint",region:"kona",shore:"w",name:"Kīholo to Manō Point",area:"Kīholo, North Kona",cat:["hike","beach"],drive:110,lat:19.8488,lon:-155.9335,rain:0.4,ocean:"shore",
-  about:"About 4 miles round trip south on the old coastal trail past black-sand beaches to a lava bench. Hot and exposed; watch the ocean out on the bench. Kīholo gate hours apply.",link:"https://bigislandhikes.com/kiholo-to-mano-point"},
+  about:"About 4 miles round trip southwest on the old coastal trail past black-sand beaches to a lava bench. Hot and exposed; watch the ocean out on the bench. Kīholo gate hours apply.",link:"https://bigislandhikes.com/kiholo-to-mano-point"},
  {id:"keawaiki",region:"kona",shore:"w",name:"Kīholo to Keawaiki",area:"Kīholo, North Kona",cat:["hike","beach"],drive:110,lat:19.8545,lon:-155.9262,rain:0.4,ocean:"shore",
   about:"About 8 miles round trip north over the 1859 flow to Ohiki and Keawaiki bays, back on the inland trail. Hot, exposed and faint in places. The road and gate at Keawaiki are private, so don't drive or block them; the usual start is Kīholo. A shorter walk in (about 1.4 miles round trip) starts at an unmarked pull-out on Hwy 19 between mile markers 78 and 79, closer to 79.",link:"https://bigislandhikes.com/kiholo-to-keawaiki"},
  {id:"kiholoview",region:"kona",shore:"w",name:"Kīholo Bay lookout",area:"Hwy 19, North Kona",cat:["park"],drive:100,lat:19.841,lon:-155.9235,rain:0.3,
@@ -4437,7 +4476,7 @@ const SPOTS = [
  {id:"waikoloapetro",region:"kohala",shore:"w",name:"Waikoloa petroglyphs (Kings' Trail)",area:"Waikoloa Beach",cat:["park","hike"],drive:95,lat:19.9177,lon:-155.8795,rain:0.3,
   about:"Short walk on the old Kings' Trail through lava to a petroglyph field. Park by the Kings' Shops gas station. Stay on the path and don't make rubbings. Hot and shadeless at midday. Free.",link:"https://www.waikoloabeachresort.com/naupaka_news/discovering-the-landmarks-of-waikoloa-beach-resort/"},
  {id:"kalahuipuaa",region:"kohala",shore:"w",name:"Kalāhuipuaʻa trail and fishponds",area:"Mauna Lani",cat:["hike","park"],drive:105,lat:19.9419,lon:-155.8642,rain:0.3,
-  about:"Easy 1.7 mile loop on a paved path past a lava-tube shelter, petroglyphs and the Mauna Lani fishponds to a bay with tide pools. Free public shoreline lot off Pauoa Rd with restrooms; no dogs or bikes.",link:"https://www.hikespeak.com/trails/kalahuipuaa-trail-lava-tube-shelter-fishponds-loop-hawaii/"},
+  about:"Easy 1.7 mile loop on a path that's paved at the start, then gravel, past a lava-tube shelter, petroglyphs and the Mauna Lani fishponds to a bay with tide pools. Free public shoreline lot off Pauoa Rd with restrooms; no dogs or bikes.",link:"https://www.hikespeak.com/trails/kalahuipuaa-trail-lava-tube-shelter-fishponds-loop-hawaii/"},
  {id:"makaiwa",region:"kohala",shore:"w",name:"Makaiwa Bay",area:"Mauna Lani",cat:["beach"],drive:105,lat:19.9422,lon:-155.8727,rain:0.4,ocean:"swim",shelter:0.6,
   about:"Small protected bay with lots of fish, best on calm mornings before the afternoon wind. Park in the public shoreline lot off Pauoa Rd and walk 10 to 15 minutes past the fishponds.",link:"https://www.to-hawaii.com/big-island/beaches/makaiwa-bay/"},
  {id:"pauoa",region:"kohala",shore:"w",name:"Pauoa Bay",area:"Mauna Lani",cat:["beach"],drive:110,lat:19.947,lon:-155.863,rain:0.4,ocean:"swim",shelter:0.6,
@@ -4445,13 +4484,13 @@ const SPOTS = [
  {id:"honokaope",region:"kohala",shore:"w",name:"Honokaʻope Bay (49 Black Sand)",area:"Mauna Lani",cat:["beach"],drive:105,lat:19.936,lon:-155.8822,rain:0.4,ocean:"swim",
   about:"Quiet bay backed by homes, with snorkeling when it's calm and rocky lava edges (wear water shoes). About 20 public stalls with a pass from the gate; go early.",link:"https://www.to-hawaii.com/big-island/beaches/honokaope-beach/"},
  {id:"holoholokai",region:"kohala",shore:"w",pools:1,name:"Holoholokai Beach Park",area:"Puakō",cat:["park"],drive:110,lat:19.9552,lon:-155.8599,rain:0.4,ocean:"shore",
-  about:"Uncrowded shore of coral rubble and lava, good for a picnic and a tide-pool stroll but not for swimming. Restrooms, showers, water and grills. Free.",link:"https://www.lonelyplanet.com/usa/attractions/holoholokai-beach-park/a/poi-sig/1299632/1333367"},
+  about:"Uncrowded shore of coral rubble and lava, good for a picnic and a tide-pool stroll but not for swimming. Restrooms, showers, water and grills. Free; the gate is open 8 AM to 6 PM.",link:"https://www.lonelyplanet.com/usa/attractions/holoholokai-beach-park/a/poi-sig/1299632/1333367"},
  {id:"puakopetro",region:"kohala",shore:"w",name:"Puakō petroglyphs (Mālama Trail)",area:"Puakō",cat:["hike","park"],drive:110,lat:19.9551,lon:-155.8592,rain:0.3,
-  about:"1.2 miles round trip through kiawe to one of Hawaiʻi's largest petroglyph fields, with copies you may touch near the start. Go early or late for side light. Don't touch the real carvings; watch for kiawe thorns. Free.",link:"https://www.hikespeak.com/trails/malama-trail-puako-petroglyph-park-hike-hawaii/"},
+  about:"1.2 miles round trip through kiawe to one of Hawaiʻi's largest petroglyph fields, with copies you may touch near the start. Go early or late in the day for side light. Don't touch the real carvings; watch for kiawe thorns. Free; the Holoholokai gate, where you park, is open 8 AM to 6 PM.",link:"https://www.hikespeak.com/trails/malama-trail-puako-petroglyph-park-hike-hawaii/"},
  {id:"puakoreef",region:"kohala",shore:"w",pools:1,name:"Puakō reef and tide pools",area:"Puakō",cat:["beach"],drive:110,lat:19.9693,lon:-155.8436,rain:0.45,ocean:"swim",
   about:"Long reef off Puakō Beach Drive for snorkeling and diving from small public lanes when it's calm, and tide pools at low tide. Sharp wet lava; runoff clouds the water after rain. Very little parking and no facilities.",link:"https://www.to-hawaii.com/big-island/beaches/puako-bay/"},
  {id:"hokuloa",region:"kohala",shore:"w",name:"Hōkūloa Church",area:"Puakō",cat:["park"],drive:110,lat:19.9753,lon:-155.8394,rain:0.2,
-  about:"Small church built in 1859 by Rev. Lyons on Puakō Beach Drive, a quick stop on the way to the reef. An active church; view it from outside.",link:"https://www.to-hawaii.com/big-island/towns/puako/"},
+  about:"Small church dedicated in 1860 by Rev. Lorenzo Lyons, on Puakō Beach Drive, a quick stop on the way to the reef. An active church; view it from outside.",link:"https://www.to-hawaii.com/big-island/towns/puako/"},
  {id:"beach69",region:"kohala",shore:"w",name:"Waialea Bay (Beach 69)",area:"Puakō",cat:["beach","park"],drive:110,lat:19.9822,lon:-155.8285,rain:0.4,ocean:"swim",
   about:"Shady white-sand cove in a Marine Life Conservation District, with good snorkeling around the rocks when it's calm. No lifeguard; kiawe thorns; whales offshore in winter. When open: 7 AM to 7:30 PM, free for residents, fees for visitors.",link:"https://dlnr.hawaii.gov/dsp/important-park-notices/"},
  {id:"hapuna",region:"kohala",shore:"w",name:"Hāpuna Beach",area:"Hāpuna",cat:["beach","park"],drive:105,lat:19.9913,lon:-155.823,rain:0.4,ocean:"swim",
@@ -4528,9 +4567,9 @@ const SPOTS = [
  {id:"honokaa",name:"Honokaʻa town and People's Theatre",area:"Honokaʻa, Hāmākua",cat:["park"],drive:70,lat:20.0792,lon:-155.4677,rain:0.6,
   about:"A plantation-era main street with antique shops, cafés and the 1930 People's Theatre, which still shows films. A good rainy-day stop on the way to Waipiʻo.",link:"https://www.hawaiimagazine.com/?p=42074"},
  {id:"waipiofloor",name:"Waipiʻo Valley floor",area:"Waipiʻo, Hāmākua",cat:["beach","park"],drive:100,lat:20.119,lon:-155.5905,rain:0.55,ocean:"shore",
-  about:"The valley floor below the lookout, with taro fields, waterfalls on the back walls and a black-sand beach with strong currents. Under the county rule (in place since 2022 and continued July 1, 2026), only residents, permitted tour operators and Native Hawaiian practitioners may drive down, in low-range 4WD (AWD isn't enough). Walking, ATVs and horses on the road are banned.",link:"https://www.hawaiicounty.gov/Home/Components/News/News/4569/720"},
+  about:"The valley floor below the lookout, with taro fields, waterfalls on the back walls and a black-sand beach with strong currents. Under the county rule (in place since 2022 and renewed by the mayor every few months), only residents, permitted tour operators and Native Hawaiian practitioners may drive down, in low-range 4WD (AWD isn't enough). Walking, ATVs and horses on the road are banned.",link:"https://www.hawaiicounty.gov/Home/Components/News/News/4569/720"},
  {id:"keanakolu",region:"east",name:"Keanakolu cabins",area:"Maunakea, north slope",cat:["park","hike"],drive:120,lat:19.9214,lon:-155.3428,rain:0.6,alt:1,
-  about:"Rustic bunkhouse and ranger cabins in old koa and eucalyptus forest high on Maunakea, reached on a long dirt road that needs 4WD. They reopened Jan 5 after a drought closure; book on the state's camping site.",link:"https://dlnr.hawaii.gov/?p=37103"},
+  about:"Rustic bunkhouse and ranger cabins in old koa and eucalyptus forest high on Maunakea, reached on a long dirt road that needs 4WD. The state closed the cabins again on Sept 30, 2026 until its staff finish damage and safety checks; book on the state's camping site once they reopen.",link:"https://dlnr.hawaii.gov/blog/2026/09/30/nr26-118/"},
  {id:"palila",region:"east",shore:"w",name:"Palila Forest Discovery Trail",area:"Maunakea, west slope",cat:["hike"],drive:80,lat:19.8326,lon:-155.597,rain:0.4,alt:1,
   about:"A loop trail with signs through high māmane forest, home of the rare palila bird. The road to the trailhead is 4WD only, and it's a hunting area, so wear bright colors. The state closes the area on set dates for sheep and goat control.",link:"https://dlnr.hawaii.gov/restoremaunakea/palila-forest-discovery-trail/"},
  {id:"mkrec",region:"east",shore:"w",name:"Mauna Kea Recreation Area",area:"Saddle Road",cat:["park"],drive:50,lat:19.7492,lon:-155.5264,rain:0.4,alt:1,
@@ -4545,7 +4584,7 @@ const SPOTS = [
  {id:"kealakekuakayak",region:"skona",shore:"w",name:"Kealakekua Bay kayaking",area:"Nāpōʻopoʻo, South Kona",cat:["swim"],drive:140,lat:19.4741,lon:-155.9255,rain:0.35,ocean:"swim",shelter:0.8,
   about:"About a mile's paddle across the bay under cliffs that hold old burial caves, best early before the afternoon wind. Every kayak and paddleboard on the bay needs a State Parks permit, so most people rent from or go with a permitted company (Kona Boys and Adventures in Paradise are listed). No launching from the Nāpōʻopoʻo wharf, and no landing at the monument.",link:"https://dlnr.hawaii.gov/dsp/parks/hawaii/kealakekua-bay-state-historical-park/"},
  {id:"napoopoo",region:"skona",shore:"w",name:"Nāpōʻopoʻo Beach Park and wharf",area:"Nāpōʻopoʻo, South Kona",cat:["park","beach"],drive:140,lat:19.4731,lon:-155.9245,rain:0.35,ocean:"shore",
-  about:"A boulder shore since Hurricane ʻIniki's surf took the sand in 1992 (the 2011 tsunami later damaged the park), with shady picnic tables, the old 1894 wharf and a good sunset over the bay. The rocky entry gets rough when the surf is up. The small lot fills on calm mornings.",link:"https://www.to-hawaii.com/big-island/beaches/napoopoo-beach-park/"},
+  about:"A boulder shore since Hurricane ʻIniki's surf took the sand in 1992 (the 2011 tsunami later damaged the park), with shady picnic tables, the old landing wharf and a good sunset over the bay. The rocky entry gets rough when the surf is up. The small lot fills on calm mornings.",link:"https://www.to-hawaii.com/big-island/beaches/napoopoo-beach-park/"},
  {id:"hikiau",region:"skona",shore:"w",name:"Hikiau Heiau",area:"Nāpōʻopoʻo, South Kona",cat:["park"],drive:140,lat:19.4753,lon:-155.9192,rain:0.35,
   about:"A large heiau dedicated to Lono, where Captain Cook was received in 1779. View it from the edge only; State Parks asks visitors not to walk on it. It sits right by the Nāpōʻopoʻo end of the bay.",link:"https://dlnr.hawaii.gov/dsp/parks/hawaii/kealakekua-bay-state-historical-park/"},
  {id:"manini",region:"skona",shore:"w",name:"Manini Beach",area:"Kahauloa, South Kona",cat:["swim","beach"],drive:140,lat:19.469,lon:-155.9235,rain:0.35,ocean:"swim",shelter:0.6,
@@ -4553,7 +4592,7 @@ const SPOTS = [
  {id:"keei",region:"skona",shore:"w",name:"Keʻei Beach",area:"Keʻei, South Kona",cat:["beach"],drive:140,lat:19.4618,lon:-155.9248,rain:0.35,ocean:"shore",
   about:"A quiet fishing cove with shacks and a canoe launch, where locals surf the reef break. It's mostly too rocky to swim, apart from a sandy strip at the north end. Reached by a rough 4WD track off Puʻuhonua Road. It's a residential spot with no facilities, so keep it low-key.",link:"https://www.lonelyplanet.com/usa/attractions/ke-ei-beach/a/poi-sig/1299421/1333355"},
  {id:"puuhonua",region:"skona",shore:"w",name:"Puʻuhonua o Hōnaunau",area:"Hōnaunau, South Kona",cat:["park"],drive:140,lat:19.4219,lon:-155.9103,rain:0.3,
-  about:"The place of refuge: the Great Wall, Hale o Keawe with its carved kiʻi, royal grounds and honu resting on the shore. A self-guided walk; it gets hot by midday. Open daily; the gate opens at 8:15 AM and the visitor center runs 8:30 to 4:30. $20 a car, cards only (15 and under free); the $55 Tri-Park annual pass (US citizens and residents) covers this park and Volcanoes. Closes in high surf.",link:"https://www.nps.gov/puho/planyourvisit/fees.htm"},
+  about:"The place of refuge: the Great Wall, Hale o Keawe with its carved kiʻi, royal grounds and honu resting on the shore. A self-guided walk; it gets hot by midday. Open daily from 8:15 AM to sunset; the visitor center runs 8:30 to 4:30. $20 a car, cards only (15 and under free); the $55 Tri-Park annual pass (US citizens and residents) covers this park and Volcanoes. It sometimes closes in high surf, high wind or storms.",link:"https://www.nps.gov/puho/planyourvisit/fees.htm"},
  {id:"puuhonuatide",pools:1,region:"skona",shore:"w",name:"Puʻuhonua picnic area tide pools",area:"Hōnaunau, South Kona",cat:["beach","park"],drive:140,lat:19.4185,lon:-155.9105,rain:0.3,ocean:"shore",
   about:"Wading pools in the lava past the picnic area, with yellow tang, eels, urchins and turtles; good for kids at low tide. The lava is slippery and waves can surge in. Inside the fee area, with tables, grills and portable toilets but no drinking water. No umbrellas or tents, and no swimming in the brackish pools.",link:"https://www.nps.gov/puho/planyourvisit/picnic-area.htm"},
  {id:"trail1871",region:"skona",shore:"w",name:"1871 Trail to Kiʻilae Village",area:"Hōnaunau, South Kona",cat:["hike"],drive:140,lat:19.4106,lon:-155.9046,rain:0.3,
@@ -4563,9 +4602,9 @@ const SPOTS = [
  {id:"paintedchurch",region:"skona",shore:"w",name:"St. Benedict's Painted Church",area:"Hōnaunau, South Kona",cat:["park"],drive:135,lat:19.4351,lon:-155.8883,rain:0.3,
   about:"A small church whose inside was painted from 1899 to 1904 by Father Velghe, with an ocean view from the grounds. Go in daylight, since the inside lights come on only for Mass. Open for self-guided visits from about 7:30 AM to 6:30 PM; free, donations welcome. No visits during services.",link:"https://thepaintedchurchhawaii.org/home/"},
  {id:"hookenabeach",region:"skona",shore:"w",name:"Hoʻokena Beach Park",area:"Hoʻokena, South Kona",cat:["beach","swim","park"],drive:135,lat:19.3828,lon:-155.9006,rain:0.3,ocean:"swim",shelter:0.6,
-  about:"Salt-and-pepper sand under palms, with clear water, reef, turtles and often spinner dolphins early (give them 50 yards). Strong currents in high surf and some rocky entries. Down a narrow, winding 2.5-mile road from Highway 11. Restrooms, showers and a concession; camping by county permit.",link:"https://www.hawaiiactivities.com/travelguide/hookena-beach-park"},
+  about:"Salt-and-pepper sand under palms, with clear water, reef, turtles and often spinner dolphins early (give them 50 yards). Strong currents in high surf and some rocky entries. Down a narrow, winding 2.5-mile road from Highway 11. Restrooms, showers and a concession; camping by permit, booked through the Hoʻokena community site at least 72 hours ahead.",link:"https://www.hookena.org/camping.html"},
  {id:"miloliibeach",region:"skona",shore:"w",name:"Miloliʻi Beach Park",area:"Miloliʻi, South Kona",cat:["beach","park"],drive:130,lat:19.1861,lon:-155.9097,rain:0.3,ocean:"shore",
-  about:"One of Hawaiʻi's last traditional fishing villages, with plenty of tide pools and a rocky shore. About 5 miles of very winding, narrow road down from Highway 11. Toilets and tables but no drinking water. It's a close-knit community, especially on weekends, so visit quietly.",link:"https://www.lonelyplanet.com/points-of-interest/miloli-i-beach-park/1460888"},
+  about:"One of Hawaiʻi's last traditional fishing villages, with plenty of tide pools and a rocky shore. About 5 miles of very winding, narrow road down from Highway 11. Toilets and tables but no drinking water. It's a close-knit community, especially on weekends, so visit quietly.",link:"https://hawaiicounty.ehawaii.gov/camping/all,details,57789.html"},
  {id:"honomalino",region:"skona",shore:"w",name:"Honomalino Bay",area:"Miloliʻi, South Kona",cat:["beach","hike","swim"],drive:130,lat:19.1735,lon:-155.9085,rain:0.3,ocean:"swim",shelter:0.6,
   about:"A gray-sand cove with palms, about a 20-minute walk from Miloliʻi Beach Park. Swim on calm days only; the bottom drops off past the sandbar. Keep to the right fork of the path, since the land beside it is private. Hot, with no shade or facilities.",link:"https://www.to-hawaii.com/big-island/beaches/honomalino-bay/"},
  {id:"flow1926",region:"skona",shore:"w",name:"1926 Mauna Loa lava flow",area:"Near Miloliʻi",cat:["volcano"],drive:115,lat:19.193,lon:-155.848,rain:0.2,
@@ -4579,15 +4618,15 @@ const SPOTS = [
  {id:"greenwellstore",region:"skona",shore:"w",name:"H.N. Greenwell Store Museum",area:"Kealakekua",cat:["park"],drive:125,lat:19.5103,lon:-155.92,rain:0.45,
   about:"The Greenwell family's historic general store, now a small museum run by the Kona Historical Society. Open Thursdays 10 AM to 2 PM; $5 suggested donation, under 17 free.",link:"https://konahistorical.org/hn-greenwell-store-museum"},
  {id:"greenwellfarms",region:"skona",shore:"w",name:"Greenwell Farms",area:"Kealakekua",cat:["park"],drive:125,lat:19.509,lon:-155.9277,rain:0.45,
-  about:"A long-running Kona coffee farm with a short walking tour and a tasting. A listing says free tours run daily from about 8:30 AM to 4:30 PM, but it isn't dated, so call ahead.",link:"https://www.gohawaii.com/listing/greenwell-farms/798"},
+  about:"A long-running Kona coffee farm with a short walking tour and a tasting. Free tours run daily from 8:30 AM to 2 PM.",link:"https://www.greenwellfarms.com/pages/farm-tours"},
  {id:"konajoe",region:"skona",shore:"w",name:"Kona Joe Coffee",area:"Kainaliu",cat:["park"],drive:120,lat:19.5355,lon:-155.9265,rain:0.45,
-  about:"A coffee farm grown on trellises like a vineyard. Free self-guided walk daily 8 AM to 3 PM, or a $20 guided tasting at 9, 11 and 1 with no booking needed (a Nov 2026 guide).",link:"https://thehawaiivacationguide.com/?p=35465"},
+  about:"A coffee farm grown on trellises like a vineyard. Free self-guided walk daily 8 AM to 3 PM, or a paid guided tour from about $30.",link:"https://www.konajoe.com/"},
  {id:"halatree",region:"skona",shore:"w",name:"Hala Tree Coffee",area:"Captain Cook",cat:["park"],drive:130,lat:19.479,lon:-155.906,rain:0.45,
-  about:"An hour-long guided orchard walk with a roasting demo and tasting, from about $10. Stroller-friendly. Booking is required; tours run Monday to Friday, 8 AM to 4 PM, with the last at 3.",link:"https://www.to-hawaii.com/activities/big-island/hala-tree-coffee-farm-tour/"},
+  about:"An hour-long guided orchard walk with a roasting demo and tasting, free. Stroller-friendly. Tours run Monday to Friday, 9 AM to 4 PM, and walk-ins are welcome.",link:"https://www.to-hawaii.com/activities/big-island/hala-tree-coffee-farm-tour/"},
  {id:"royalkona",region:"skona",shore:"w",name:"Royal Kona Coffee Center",area:"Hōnaunau",cat:["park","cave"],drive:135,lat:19.4549,lon:-155.8799,rain:0.45,
-  about:"A photo museum, a self-guided look at the mill, a small lit lava tube on the grounds and a deck looking down toward Kealakekua Bay, with free samples. Older pages list daily 7:30 AM to 5 PM; I couldn't confirm 2026 hours.",link:"https://www.onlyinyourstate.com/stays/hawaii/royal-kona-coffee-center-hi"},
+  about:"A photo museum, a self-guided look at the mill, a small lit lava tube on the grounds and a deck looking down toward Kealakekua Bay, with free samples. It closed in June 2026, and I found no reopening.",link:"https://www.hawaiinewsnow.com/2026/06/26/royal-kona-coffee-center-closed-employee-layoffs/"},
  {id:"paleaku",region:"skona",shore:"w",name:"Paleaku Gardens Peace Sanctuary",area:"Hōnaunau",cat:["park"],drive:135,lat:19.4395,lon:-155.896,rain:0.4,
-  about:"A seven-acre garden near the Puʻuhonua, with a 100-ft 'Galaxy Garden' laid out as a map of the Milky Way. An undated article lists Tuesday to Saturday, 9 AM to 4 PM, $10 ($7 residents); I couldn't confirm it for 2026.",link:"https://www.onlyinyourstate.com/nature/hawaii/paleaku-garden-peace-sanctuary-hi"},
+  about:"A seven-acre garden near the Puʻuhonua, with a 100-ft 'Galaxy Garden' laid out as a map of the Milky Way. Open Tuesday to Saturday, 9 AM to 4 PM; entry is $12, or $10 and $4 at the reduced rates. Closed Easter, Thanksgiving, Christmas and New Year's Day.",link:"https://www.paleaku.com/location/"},
  {id:"alohatheatre",region:"skona",shore:"w",name:"Aloha Theatre",area:"Kainaliu",cat:["park"],drive:120,lat:19.5331,lon:-155.927,rain:0.1,
   about:"A 1932 theater in Kainaliu with community plays, films and music. Open for scheduled shows; check what's on before you go. A good rainy-evening pick.",link:"https://www.apachawaii.org/visit"},
  {id:"kalae",region:"south",shore:"s",name:"Ka Lae (South Point)",area:"South Point, Kaʻū",cat:["park"],drive:115,lat:18.9111,lon:-155.6811,rain:0.2,ocean:"shore",
@@ -4609,11 +4648,11 @@ const SPOTS = [
  {id:"paliokaeo",region:"south",shore:"s",name:"Pali o Kaʻeo Trail",area:"Kahuku, Volcanoes park",cat:["hike"],drive:100,lat:19.095,lon:-155.688,rain:0.35,
   about:"About 2 miles with 410 ft of climbing along the lower Kahuku pastures and the cliff above them. Kahuku hours apply (Thursday to Sunday, 8 to 4).",link:"https://www.nps.gov/havo/planyourvisit/kahuku.htm"},
  {id:"glover",region:"south",shore:"s",name:"Glover and Kona Trails",area:"Upper Kahuku, Volcanoes park",cat:["hike"],drive:110,lat:19.1102,lon:-155.6969,rain:0.45,
-  about:"Upper Kahuku ranch land with old ʻōhiʻa trees and an overlook into a forested pit crater: the Glover loop is 3.2 miles, starting well up the road, and the Kona Trail 4.6 to 7 miles round trip. The weather turns quickly up here. You have to clean your shoes at the station first.",link:"https://www.nps.gov/thingstodo/hike-the-glover-trail.htm"},
+  about:"Upper Kahuku ranch land with old ʻōhiʻa trees and an overlook into a forested pit crater: on the Glover and Kona trails. With 4WD you can drive Kahuku Road above the cross fence to get closer. Kahuku is open Thursday to Sunday, 8 AM to 4 PM. The weather turns quickly up here. You have to clean your shoes at the ROD quarantine gate first.",link:"https://www.nps.gov/havo/planyourvisit/kahuku.htm"},
  {id:"pitcrater",region:"south",shore:"s",name:"Kahuku Pit Crater Trail",area:"Upper Kahuku, Volcanoes park",cat:["hike","volcano"],drive:105,lat:19.0979,lon:-155.6875,rain:0.45,
-  about:"A hard 2.4 miles one way with about 1,165 ft of climbing to an untouched forested pit crater, plus an optional 1.7-mile loop. You have to clean your shoes at the station first.",link:"https://www.nps.gov/havo/planyourvisit/kahuku.htm"},
+  about:"A hard 2.4 miles one way with about 1,165 ft of climbing to an untouched forested pit crater, plus an optional 1.7-mile loop. You have to clean your shoes at the ROD quarantine gate first.",link:"https://www.nps.gov/havo/planyourvisit/kahuku.htm"},
  {id:"naalehu",region:"south",shore:"s",name:"Nāʻālehu town and Kaʻū market",area:"Nāʻālehu",cat:["park"],drive:85,lat:19.0659,lon:-155.5875,rain:0.3,
-  about:"The southernmost town in the US and the supply stop for South Point, with the Kaʻū farmers market on Wednesdays, 8 AM to 2 PM, on Highway 11. The Punaluʻu Bake Shop was badly flooded by Hurricane Lala in August; as of Dec 7 staff were working to reopen it, but I couldn't confirm it's open. Town parks are still being cleaned up.",link:"https://www.lovebigisland.com/farmers-markets/kau-farmers-market/"},
+  about:"The southernmost town in the US and the supply stop for South Point, with the Kaʻū farmers market on Wednesdays, 8 AM to 2 PM, on Highway 11. The Punaluʻu Bake Shop was badly flooded by Hurricane Lala in August; it's still closed, but it's hiring ahead of reopening. Town parks are still being cleaned up.",link:"https://www.lovebigisland.com/farmers-markets/kau-farmers-market/"},
  {id:"waiohinu",region:"south",shore:"s",name:"Waiʻōhinu Mark Twain monkeypod",area:"Waiʻōhinu",cat:["park"],drive:85,lat:19.0675,lon:-155.6114,rain:0.3,
   about:"A quick roadside stop at the monkeypod tree grown from the one Mark Twain is said to have planted in 1866, near the 1914 Wong Yuen Store. Free. Flood-channel and park repairs from Hurricane Lala are still going on nearby.",link:"https://en.wikipedia.org/wiki/Wai%CA%BB%C5%8Dhinu,_Hawaii"},
  /* East-side spots around Keaʻau and Hilo (added Dec 13, dig10): Cape Kumukahi view, the Hilo and Mākuʻu markets, Pāhoa town, Banyan Drive and Stainback Highway. Sources in dig10/spots/sources.md. */
@@ -4624,7 +4663,7 @@ const SPOTS = [
  {id:"makuupoint",name:"Makuʻu Point coast",area:"Hawaiian Paradise Park shoreline, Keaʻau",cat:["park","pools","hike"],drive:20,lat:19.5948,lon:-154.9299,rain:0.6,
   about:"Locals drive down through Hawaiian Paradise Park to the end of the road at the shore for the view: sea cliffs of black lava, big waves and sunrise over the ocean. From there you can walk a good way along the coast, people fish from the rocks, and there are tide pools to the south when the sea is calm. The rock is sharp and uneven, with no shade, water or restrooms. Waves can wash over the low ledges, so stay well back when the surf is up.",link:"https://www.planning.hawaiicounty.gov/resources/shoreline-public-access/puna"},
  {id:"makuu",name:"Mākuʻu Farmers Market (Sundays)",area:"Hawaiian Paradise Park, Keaʻau–Pāhoa Road",cat:["park"],drive:12,lat:19.5382,lon:-154.9722,rain:0.45,
-  about:"Puna's big Sunday market, in a lot off Highway 130 between Keaʻau and Pāhoa: produce and tropical fruit, hot food, coffee and juices, crafts and secondhand goods. Sundays only, from about 7:30 AM to 2 PM; go in the morning for the best pick and easier parking. A small entry fee (about $2) supports the hālau that runs it, and many stalls take cash only.",link:"https://www.lovebigisland.com/farmers-markets/"},
+  about:"Puna's big Sunday market, in a lot off Highway 130 between Keaʻau and Pāhoa: produce and tropical fruit, hot food, coffee and juices, crafts and secondhand goods. Sundays only, from about 7:30 AM to 2 PM; go in the morning for the best pick and easier parking. Parking costs about $2 a car, which also covers entry and supports the hālau that runs it, and many stalls take cash only.",link:"https://www.lovebigisland.com/farmers-markets/"},
  {id:"pahoatown",name:"Pāhoa town",area:"Pāhoa, Puna",cat:["park"],drive:20,lat:19.4955,lon:-154.946,rain:0.3,
   about:"Puna's one town, an old sugar-mill town where false-front stores line a raised wooden sidewalk along Pāhoa Village Road, with cafes, shops and places to eat. It's the place to stock up before the coast. The Lava Zone Museum is on the main street (listed daily, 11 AM to 4:30 PM). Lava Tree State Monument is a few minutes away and has its own card.",link:"https://www.gohawaii.com/islands/hawaii-big-island/regions/puna"},
  {id:"banyandrive",name:"Banyan Drive",area:"Waiākea Peninsula, Hilo",cat:["park"],drive:18,lat:19.7283,lon:-155.0643,rain:0.4,
@@ -4639,7 +4678,7 @@ const SPOTS = [
  {id:"uncleroberts",name:"Uncle Robert's Wednesday night market",area:"Kalapana, end of Highway 130",cat:["park"],drive:35,lat:19.3611,lon:-154.9706,rain:0.35,
   about:"A weekly Wednesday evening gathering at Uncle Robert's ʻAwa Club in Kalapana, where Highway 130 ends: food stalls, ʻawa, crafts and live Hawaiian music. Listings give different times, from late afternoon (4 or 5 PM) until 9 or 10 PM, so about 5 to 9 PM is the safe window. Bring cash, since many stalls take nothing else, and expect an entry charge (about $10 a person was reported in 2025). Parking is on the gravel lots and the road shoulder. The walk to Kaimū's new black sand starts nearby and has its own card.",link:"https://www.lovebigisland.com/puna/"},
  {id:"kaimumarket",name:"Kaimū farmers market (Saturdays)",area:"Kalapana, end of Highway 130",cat:["park"],drive:35,lat:19.3609,lon:-154.9709,rain:0.35,
-  about:"A small Saturday-morning farmers market in the upper parking lot at Uncle Robert's in Kalapana, where Highway 130 ends. Two market lists give Saturdays 8 AM to noon, one of them updated in October 2026, but the market has no page of its own, so its hours could change. Bring cash. Uncle Robert's Wednesday night market and the walk to Kaimū's black sand have their own cards.",link:"https://bigislanditineraries.com/?p=2619"},
+  about:"A small Saturday-morning farmers market at Kaimū Beach Park in Kalapana, where Highway 130 ends. Its own site lists Saturdays, 8 AM to noon. Bring cash. Uncle Robert's Wednesday night market and the walk to Kaimū's black sand have their own cards.",link:"https://kaimufm.com"},
  {id:"redroad",name:"Red Road scenic drive (Highway 137)",area:"Kalapana to Pōhoiki, Puna",cat:["park"],drive:50,lat:19.4135,lon:-154.8963,rain:0.4,
   about:"Highway 137 runs about 11 miles northeast along the Puna coast from Kalapana to Isaac Hale Beach Park at Pōhoiki. It's narrow, one lane in places, and winds through tunnels of trees with pull-offs where you can stop and look at the coast. The name comes from the red cinder it was paved with before most of it got black asphalt. Kehena, MacKenzie and Pōhoiki are along the way and have their own cards. Drive slowly and turn around at Pōhoiki; see the note on the road beyond.",link:"https://www.lovebigisland.com/scenic-drives/"},
  {id:"imiloa",name:"ʻImiloa Astronomy Center",area:"Hilo (UH Hilo)",cat:["park"],drive:20,lat:19.7011,lon:-155.0887,rain:0.1,
@@ -4659,14 +4698,14 @@ const SPOTS = [
  {id:"hilofriday",name:"Hilo Town Market Friday night market",area:"Waianuenue Avenue, downtown Hilo",cat:["park"],drive:16,lat:19.7262,lon:-155.0876,rain:0.35,
   about:"Downtown Hilo's Friday evening market at the Hilo Town Market, 69 Waianuenue Avenue: local food, crafts and handmade goods from island makers, with live music. Fridays 5 to 9 PM. Parking nearby fills up, so come early. Leashed pets are welcome. The daytime Hilo Farmers Market a few blocks away has its own card.",link:"https://www.hilotownmarket.co/faqs"},
  {id:"akatsuka",name:"Akatsuka Orchid Gardens",area:"Highway 11 below Volcano",cat:["park"],drive:25,lat:19.454,lon:-155.1756,rain:0.2,
-  about:"An orchid nursery on Highway 11 between mile markers 22 and 23, on the makai side as you drive up from Hilo, with orchids on show and for sale. It opens to visitors only a few mornings a week: its own site lists Monday and Wednesday, 9 AM to 1 PM. It closes on major holidays and sometimes for a summer break, so check its site before a special trip.",link:"https://akatsukaorchid.com/pages.php?pageid=32"},
+  about:"An orchid nursery on Highway 11 between mile markers 22 and 23, on the makai side as you drive up from Hilo, with orchids on show and for sale. It opens to visitors only a few mornings a week: its own site lists Monday to Wednesday, 9 AM to 1 PM. It closes on major holidays and sometimes for a summer break, so check its site before a special trip.",link:"https://akatsukaorchid.com/"},
  {id:"mokupapapa",name:"Mokupāpapa Discovery Center",area:"Downtown Hilo",cat:["park"],drive:16,lat:19.7267,lon:-155.0869,rain:0.1,
   about:"A free NOAA center on Kamehameha Avenue about Papahānaumokuākea, the remote Northwestern Hawaiian Islands, with a 3,500-gallon saltwater aquarium, life-size wildlife models (including turtles you can touch) and panels in Hawaiian and English, in the century-old Koehnen Building. Good for kids and rainy days. Open Tuesday to Saturday, 9 AM to 4 PM; closed on federal holidays.",link:"https://sanctuaries.noaa.gov/papahanaumokuakea/visit/visitor-centers.html"},
  /* Island spots beyond the east side (added Dec 13, dig13): Hāmākua, Kaʻū, Kona and Kohala markets, a train museum, a coffee mill, a mac nut center, gardens, two shore walks, a long Manukā trail and the Waikōloa dry forest walks. Sources in dig13/island/sources.md. */
  {id:"laupahoehoetrain",name:"Laupāhoehoe Train Museum",area:"Laupāhoehoe, Hāmākua",cat:["park"],drive:45,lat:19.9862,lon:-155.2392,rain:0.5,
-  about:"A small volunteer-run museum in the old station agent's house beside Highway 19, with photos and relics of the railroad that once ran along the Hāmākua coast and of the 1946 tsunami. Outside are a restored narrow-gauge diesel engine and a caboose. Its own site lists Monday to Saturday, 10 AM to 2 PM, but hours depend on volunteers, so check before a long drive. Laupāhoehoe Point has its own card.",link:"https://www.to-hawaii.com/big-island/museums/laupahoehoe-train-museum/"},
+  about:"A small volunteer-run museum in the old station agent's house beside Highway 19, with photos and relics of the railroad that once ran along the Hāmākua coast and of the 1946 tsunami. Outside are a restored narrow-gauge diesel engine and a caboose. Its own site lists Monday to Saturday, 10 AM to 2 PM, but hours depend on volunteers, so check before a long drive. Laupāhoehoe Point has its own card.",link:"https://thetrainmuseum.com"},
  {id:"hamakuaharvest",name:"Hāmākua Harvest farmers market (Sundays)",area:"Honokaʻa, Hāmākua",cat:["park"],drive:70,lat:20.0753,lon:-155.4592,rain:0.6,
-  about:"Honokaʻa's Sunday market at the corner of Highway 19 and Māmane Street, on the edge of town, 9 AM to 2 PM: local produce, baked goods, hot food and coffee, plants and flowers, and crafts. Vendors sell only what's produced locally, and it runs rain or shine. SNAP/EBT accepted. Honokaʻa town has its own card.",link:"https://hamakuaharvest.org/"},
+  about:"Honokaʻa's Sunday market at the corner of Highway 19 and Māmane Street, on the edge of town, 9 AM to 2 PM: local produce, baked goods, hot food and coffee, plants and flowers, and crafts. It runs rain or shine. Honokaʻa town has its own card.",link:"https://hamakuaharvest.org/"},
  {id:"kaucoffeemill",region:"south",shore:"s",name:"Kaʻū Coffee Mill",area:"Wood Valley, above Pāhala, Kaʻū",cat:["park"],drive:75,lat:19.2176,lon:-155.4806,rain:0.4,
   about:"A working coffee mill and visitor center on Wood Valley Road above Pāhala, with free tastings of Kaʻū coffee, macadamia nuts to buy, free parking and restrooms. The visitor center is open daily, 9 AM to 4 PM. Free one-hour mill tours run at 11 AM and 1 PM on weekdays, weather permitting (one part of its page says daily, so ask). Hurricane Lala hit the Wood Valley farms hard in August 2026.",link:"https://kaucoffeemill.com/pages/book-a-tour"},
  {id:"kaheawai",region:"south",shore:"s",name:"Kāheawai Trail (Manukā reserve, long)",area:"Manukā Natural Area Reserve, near Ocean View",cat:["hike"],drive:105,lat:19.0981,lon:-155.8075,rain:0.3,
@@ -5047,24 +5086,26 @@ function dayLineHtml(d,surfShort,hiM,hiTxt){
  return `<b>${g[1]} ${esc(whenWord())}:</b>${esc(parts.length?parts.join(" · "):"no forecast saved for this side yet")}`;
 }
 /* Spots open only on some days of the week (Dec 12). Day keys are the first word of the day's date. */
-const OPEN_DAYS={laupahoehoetrain:"Mon Tue Wed Thu Fri Sat",hamakuaharvest:"Sun",konamarket:"Wed Thu Fri Sat Sun",keauhoumarket:"Sat",sadieseymour:"Mon Tue Wed Thu Fri",hawimarket:"Sat",macnut:"Mon Tue Wed Thu Fri Sat",uncleroberts:"Wed",kaimumarket:"Sat",purekona:"Sun",imiloa:"Tue Wed Thu Fri Sat Sun",lyman:"Mon Tue Wed Thu Fri",volcanomarket:"Sun",hilofriday:"Fri",akatsuka:"Mon Wed",mokupapapa:"Tue Wed Thu Fri Sat",makuu:"Sun",hulihee:"Wed Thu Fri Sat",wildlifectr:"Tue Wed Thu Fri Sat",paniolo:"Mon Tue Wed Thu Fri Sat",isaacs:"Tue Wed Thu Fri Sat",coffeefarm:"Tue Fri",greenwellstore:"Thu",greenwellgarden:"Tue Wed Thu Fri Sat",halatree:"Mon Tue Wed Thu Fri",kahukuvisitor:"Thu Fri Sat Sun",lokuana:"Thu Fri Sat Sun",palmtrail:"Thu Fri Sat Sun",paliokaeo:"Thu Fri Sat Sun",glover:"Thu Fri Sat Sun",pitcrater:"Thu Fri Sat Sun",waimeamarkets:"Sat",seahorse:"Mon Tue Wed Thu Fri",annaranch:"Tue Thu",paleaku:"Tue Wed Thu Fri Sat"};
+const OPEN_DAYS={laupahoehoetrain:"Mon Tue Wed Thu Fri Sat",hamakuaharvest:"Sun",konamarket:"Wed Thu Fri Sat Sun",keauhoumarket:"Sat",sadieseymour:"Mon Tue Wed Thu Fri",hawimarket:"Sat",macnut:"Mon Tue Wed Thu Fri Sat",uncleroberts:"Wed",kaimumarket:"Sat",purekona:"Sun",imiloa:"Tue Wed Thu Fri Sat Sun",lyman:"Mon Tue Wed Thu Fri",volcanomarket:"Sun",hilofriday:"Fri",akatsuka:"Mon Tue Wed",mokupapapa:"Tue Wed Thu Fri Sat",makuu:"Sun",hulihee:"Wed Thu Fri Sat",wildlifectr:"Tue Wed Thu Fri Sat",paniolo:"Mon Tue Wed Thu Fri Sat",isaacs:"Tue Wed Thu Fri Sat",coffeefarm:"Tue Fri",greenwellstore:"Thu",greenwellgarden:"Tue Wed Thu Fri Sat",halatree:"Mon Tue Wed Thu Fri",kahukuvisitor:"Thu Fri Sat Sun",lokuana:"Thu Fri Sat Sun",palmtrail:"Thu Fri Sat Sun",paliokaeo:"Thu Fri Sat Sun",glover:"Thu Fri Sat Sun",pitcrater:"Thu Fri Sat Sun",waimeamarkets:"Sat",seahorse:"Mon Tue Wed Thu Fri",annaranch:"Tue Thu",paleaku:"Tue Wed Thu Fri Sat"};
 const DAY_FULL={Sun:"Sunday",Mon:"Monday",Tue:"Tuesday",Wed:"Wednesday",Thu:"Thursday",Fri:"Friday",Sat:"Saturday"};
 function openList(o){const a=o.split(" ");if(a.length===1)return DAY_FULL[a[0]]+"s";if(a.length===2)return DAY_FULL[a[0]]+"s and "+DAY_FULL[a[1]]+"s";return DAY_FULL[a[0]]+" to "+DAY_FULL[a[a.length-1]]}
 /* Holiday and set closure days (Dec 13), from each place's own page. "MM-DD" repeats every year, "YYYY-MM-DD" is one day;
    thanksgiving, memorial, labor and firstThu (first Thursday of the month) are worked out from the date. */
-const CLOSED_ON={imiloa:["thanksgiving","12-25","12-31","01-01"],lyman:["01-01","memorial","07-04","labor","thanksgiving","12-25"],mokupapapa:["01-01","06-19","07-04","11-11","thanksgiving","12-25"],hamakuamacnut:["thanksgiving","12-25","01-01"],akatsuka:["01-01","memorial","07-04","labor","thanksgiving","12-25"],tsunamimuseum:["01-01"],htbg:["thanksgiving","12-25","01-01"],greenwellgarden:["thanksgiving","12-24","12-25","01-01"],hulihee:["thanksgiving","12-25","01-01"],
+const CLOSED_ON={paleaku:["easter","thanksgiving","12-25","01-01"],imiloa:["thanksgiving","12-25","12-31","01-01"],lyman:["01-01","memorial","07-04","labor","thanksgiving","12-25"],mokupapapa:["01-01","06-19","07-04","11-11","thanksgiving","12-25"],hamakuamacnut:["easter","thanksgiving","12-25","01-01"],akatsuka:["01-01","memorial","07-04","labor","thanksgiving","12-25"],tsunamimuseum:["01-01"],htbg:["thanksgiving","12-25","01-01"],greenwellgarden:["thanksgiving","12-24","12-25","01-01"],hulihee:["thanksgiving","12-25","01-01"],
  zoo:["12-25","01-01","firstThu"],annaranch:["01-01","memorial","06-11","07-04","labor","thanksgiving","12-25"],
  spencer:["2027-01-06","2027-01-07","2027-02-03","2027-02-04","2027-03-03","2027-03-04","2027-04-07","2027-04-08","2027-05-11","2027-05-12","2027-05-13","2027-09-07","2027-09-08","2027-09-09","2027-10-13","2027-10-14","2027-11-17","2027-11-18","2027-12-08","2027-12-09"]};
 const CLOSED_WHY={spencer:"Closed all day for county park maintenance"};
-const HOLI_NAME={"01-01":"New Year's Day","12-31":"New Year's Eve","06-19":"Juneteenth","11-11":"Veterans Day","12-24":"Christmas Eve","12-25":"Christmas Day","07-04":"Independence Day","06-11":"Kamehameha Day",thanksgiving:"Thanksgiving",memorial:"Memorial Day",labor:"Labor Day"};
+const HOLI_NAME={"01-01":"New Year's Day","12-31":"New Year's Eve","06-19":"Juneteenth","11-11":"Veterans Day","12-24":"Christmas Eve","12-25":"Christmas Day","07-04":"Independence Day","06-11":"Kamehameha Day",thanksgiving:"Thanksgiving",easter:"Easter",memorial:"Memorial Day",labor:"Labor Day"};
 const HOLI_CHECK={"12-24":"Christmas Eve","12-25":"Christmas Day","12-31":"New Year's Eve","01-01":"New Year's Day"};
 const HOLI_MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
 /* A forecast day's date as YYYY-MM-DD (the year from the forecast's own time, as dayT does). */
 function dayISO(d){const p=String(d&&d.date||"").replace(/,/g,"").split(" "),mi=HOLI_MON.indexOf(p[1]),dd=+p[2];if(mi<0||!dd)return "";
  const a=new Date(new Date(C.asOf)-36e6);let y0=a.getUTCFullYear(),am=a.getUTCMonth();if(isNaN(y0)){const n=new Date(Date.now()-36e6);y0=n.getUTCFullYear();am=n.getUTCMonth()}
  const yr=mi<am-6?y0+1:y0;return yr+"-"+String(mi+1).padStart(2,"0")+"-"+String(dd).padStart(2,"0")}
+/* Easter Sunday of year y as MM-DD (the Gregorian computus), for "easter" in CLOSED_ON (Dec 14). */
+function easterMD(y){const a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),mo=Math.floor((h+l-7*m+114)/31),dy=(h+l-7*m+114)%31+1;return String(mo).padStart(2,"0")+"-"+String(dy).padStart(2,"0")}
 function holiHit(id,iso){const L=CLOSED_ON[id];if(!L||!/^\d{4}-\d\d-\d\d$/.test(iso))return "";const [y,m,dd]=iso.split("-").map(Number),wd=new Date(Date.UTC(y,m-1,dd)).getUTCDay();
- for(const k of L)if(k===iso||k===iso.slice(5)||(k==="thanksgiving"&&m===11&&wd===4&&dd>=22&&dd<=28)||(k==="memorial"&&m===5&&wd===1&&dd>=25)||(k==="labor"&&m===9&&wd===1&&dd<=7)||(k==="firstThu"&&wd===4&&dd<=7))return k;return ""}
+ for(const k of L)if(k===iso||k===iso.slice(5)||(k==="thanksgiving"&&m===11&&wd===4&&dd>=22&&dd<=28)||(k==="memorial"&&m===5&&wd===1&&dd>=25)||(k==="labor"&&m===9&&wd===1&&dd<=7)||(k==="firstThu"&&wd===4&&dd<=7)||(k==="easter"&&iso.slice(5)===easterMD(y)))return k;return ""}
 function holiShut(s,d){const k=holiHit(s.id,dayISO(d));if(!k)return "";if(k==="firstThu")return "Closed on the first Thursday of each month";if(/^\d{4}-/.test(k))return (CLOSED_WHY[s.id]||"Closed")+" that day";return "Closed on "+(HOLI_NAME[k]||"a holiday")}
 /* The next listed one-day closure from today on, for a card's text (" (next: Wed Jan 6)"), or "". */
 function nextShut(id){const t=new Date(Date.now()-36e6).toISOString().slice(0,10),n=(CLOSED_ON[id]||[]).filter(k=>/^\d{4}-/.test(k)&&k>=t).sort()[0];if(!n)return "";const [y,m,dd]=n.split("-").map(Number),w=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"][new Date(Date.UTC(y,m-1,dd)).getUTCDay()];return ` (next: ${w} ${HOLI_MON[m-1]} ${dd})`}
@@ -7514,7 +7555,7 @@ const pTxt=m=>mTxt(Math.round(m/5)*5);
 const mTxt=m=>{m=Math.round(m);const h=Math.floor(m/60)%24,mm=m%60;return `${(h%12)||12}:${String(mm).padStart(2,"0")} ${h<12?"AM":"PM"}`};
 /* Hoʻokele timing (Dec 12): each stop aims for its best hours, settles for good ones, and never lands at a bad time.
    Opening hours and best times come from each spot's own description. */
-const OPEN_HRS={keaukaha:[360,1260],laupahoehoetrain:[600,840],hamakuaharvest:[540,840],kaucoffeemill:[540,960],konamarket:[420,960],keauhoumarket:[480,720],makolea:[480,1110],sadieseymour:[540,960],hamakuamacnut:[540,990],dryforest:[990,1110],hawimarket:[480,750],macnut:[540,960],uncleroberts:[1020,1260],kaimumarket:[480,720],purekona:[540,840],imiloa:[540,990],tsunamimuseum:[600,960],lyman:[600,990,870],volcanomarket:[360,600],starofthesea:[540,960],hilofriday:[1020,1260],akatsuka:[540,780],mokupapapa:[540,960],zoo:[600,960],akaka:[510,1020],hilofarmers:[420,900],makuu:[450,840],wailuku:[420,1050],boilingpots:[420,1050],pohoiki:[420,1200],htbg:[600,1080,1020],umauma:[480,1020],kalopa:[420,1200],botanicalworld:[480,1020],mkvis:[540,1260],hulihee:[600,900,870],kaho:[510,960],kalokopond:[480,1020],kohanaiki:[330,1260],mahaiula:[480,1110],kuabay:[480,1110],kiholo:[420,1140],manopoint:[420,1140],beach69:[420,1170],hapuna:[420,1170],puukohola:[510,990],pelekane:[510,990],lapakahi:[480,930],koaie:[480,930],mahukona:[420,1200],wildlifectr:[540,900],paniolo:[600,840],isaacs:[540,960],mkrec:[360,1380],kealakekua:[420,1200],puuhonua:[495,990],paintedchurch:[450,1110],greenwellgarden:[540,960],coffeefarm:[600,840,795],greenwellstore:[600,840],konajoe:[480,900],halatree:[480,960,900],kahukuvisitor:[480,960],lokuana:[480,960],palmtrail:[480,960],paliokaeo:[480,960],glover:[480,960],pitcrater:[480,960],waimeamarkets:[450,720],seahorse:[600,900,840],annaranch:[600,885,795],paleaku:[540,960],keanalele:[420,1140],wainanalii:[420,1140],keawaiki:[420,1140],puuhonuatide:[495,990],trail1871:[495,990]};
+const OPEN_HRS={greenwellfarms:[510,840],puakopetro:[480,1080],holoholokai:[480,1080],keaukaha:[360,1260],laupahoehoetrain:[600,840],hamakuaharvest:[540,840],kaucoffeemill:[540,960],konamarket:[420,960],keauhoumarket:[480,720],makolea:[480,1110],sadieseymour:[540,960],hamakuamacnut:[540,990],dryforest:[990,1110],hawimarket:[480,750],macnut:[540,960],uncleroberts:[1020,1260],kaimumarket:[480,720],purekona:[540,840],imiloa:[540,990],tsunamimuseum:[600,960],lyman:[600,990,870],volcanomarket:[360,600],starofthesea:[540,960],hilofriday:[1020,1260],akatsuka:[540,780],mokupapapa:[540,960],zoo:[600,960],akaka:[510,1020],hilofarmers:[420,900],makuu:[450,840],wailuku:[420,1050],boilingpots:[420,1050],pohoiki:[420,1200],htbg:[600,1080,1020],umauma:[480,1020,990],kalopa:[420,1200],botanicalworld:[480,1020],mkvis:[540,1260],hulihee:[600,900,870],kaho:[510,960],kalokopond:[480,1020],kohanaiki:[330,1260],mahaiula:[480,1110],kuabay:[480,1110],kiholo:[420,1140],manopoint:[420,1140],beach69:[420,1170],hapuna:[420,1170],puukohola:[510,990],pelekane:[510,990],lapakahi:[480,930],koaie:[480,930],mahukona:[420,1200],wildlifectr:[540,900],paniolo:[600,840],isaacs:[540,960],mkrec:[360,1380],kealakekua:[420,1200],puuhonua:[495,990],paintedchurch:[450,1110],greenwellgarden:[540,960],coffeefarm:[600,840,795],greenwellstore:[600,840],konajoe:[480,900],halatree:[540,960],kahukuvisitor:[480,960],lokuana:[480,960],palmtrail:[480,960],paliokaeo:[480,960],glover:[480,960],pitcrater:[480,960],waimeamarkets:[450,720],seahorse:[600,900,840],annaranch:[600,885,795],paleaku:[540,960],keanalele:[420,1140],wainanalii:[420,1140],keawaiki:[420,1140],puuhonuatide:[495,990],trail1871:[495,990]};
 /* Waikōloa Dry Forest walk (its own page, Dec 14): 4:30 to 6:30 PM November to January, 5 to 7 PM the rest of the year. */
 /* Puʻuhonua o Hōnaunau's gates are open 8:15 AM until sunset; only the visitor center closes at 4:30 (Dec 13). */
 const SUNSET_CLOSE=new Set(["puuhonua","puuhonuatide","trail1871"]);
@@ -7526,7 +7567,7 @@ function openHrs(s,d){if(SUNSET_CLOSE.has(s.id)){const sn=d&&sunSideT(d.date,sun
 const BEST_H={keauhoumarket:[[[480,600]],"early, before the popular things sell out"],volcanomarket:[[[360,540]],"before 9 AM, when the most vendors are there"],makuu:[[[450,600]],"early, for the best pick and parking"],nahuku:[[[420,600]],"before the small lot fills"],wailuku:[[[420,660]],"morning sun for the rainbows"],
  kahaluu:[[[420,660]],"calm morning water"],kaawaloacove:[[[420,660]],"calm morning water"],makaiwa:[[[420,660]],"calm morning water, before the afternoon wind"],pauoa:[[[420,660]],"calm morning water"],kealakekua:[[[420,660]],"calm morning water"],
  kealakekuakayak:[[[420,660]],"before the afternoon wind"],kaho:[[[480,660]],"before the midday heat"],
- kahopetro:[[[420,600],[960,1140]],"low sun on the carvings"],puakopetro:[[[420,600],[960,1140]],"side light on the carvings"],
+ kahopetro:[[[420,600],[960,1140]],"low sun on the carvings"],puakopetro:[[[480,600],[960,1080]],"side light on the carvings"],
  puukuili:[[[420,600],[960,1140]],"out of the midday heat"],maumaetrail:[[[360,540],[960,1140]],"out of the midday heat"],
  kuatrail:[[[420,600]],"an early start, before the heat"],kaawaloatrail:[[[420,600]],"an early start, before the heat"],trail1871:[[[420,600]],"an early start"],papakolea:[[[420,660]],"an early start"],
  kiholoview:[[[420,660]],"clear morning light"],puuwaawaa:[[[420,720]],"before the afternoon clouds"],pololulookout:[[[420,600]],"before the small lot fills"],
@@ -7588,10 +7629,10 @@ const planAlOK=(t,stops)=>MARINE_AL.test(t)?stops.some(s=>s.ocean&&alertHit(t,s)
 const FLOODY=s=>!!(s.fall||s.river||s.cat.includes("waterfall")||!s.ocean&&/\b(stream|river)\b/i.test(s.about));
 function planFlood(d){return planAl(d).filter(x=>/flood (watch|warning)/i.test(x[2].t)&&!/coastal/i.test(x[2].t)).map(x=>[x[0],x[1],/flash flood warning/i.test(x[2].t)?"a flash flood warning is in effect":/flood warning/i.test(x[2].t)?"a flood warning is in effect":"a flood watch is in effect"])}
 function planCapK(m){return PLAN_CAP&&PLAN_CAP.k===m+"|"+day?PLAN_CAP.ids:null}
-function planDay(mode){const d=C.days[day],k=JSON.stringify([mode,day,d&&d.date,PLAN_ANCHOR,[...PLAN_SKIP],typeof F==="object"?F:0,[...HIDE],BASE,typeof RG!=="undefined"?RG+(RG==="view"&&MV?MV.k:""):0,C.asOf,C.hourly&&C.hourly.starts,C.hourly&&C.hourly.areas&&Object.keys(C.hourly.areas).join(),isTodayDay(d)?Math.floor(nowMin()/15):-1,BEEN&&Object.keys(BEEN).length,FAV&&FAV.size,PLAN_ADD.join(),(planCapK(mode)||[null]).join()]);
+function planDay(mode){const d=C.days[day],k=JSON.stringify([mode,day,d&&d.date,PLAN_ANCHOR,[...PLAN_SKIP],typeof F==="object"?F:0,[...HIDE],typeof cat==="undefined"?0:cat,BASE,typeof RG!=="undefined"?RG+(RG==="view"&&MV?MV.k:""):0,C.asOf,C.hourly&&C.hourly.starts,C.hourly&&C.hourly.areas&&Object.keys(C.hourly.areas).join(),isTodayDay(d)?Math.floor(nowMin()/15):-1,BEEN&&Object.keys(BEEN).length,FAV&&FAV.size,PLAN_ADD.join(),(planCapK(mode)||[null]).join()]);
  if(PLAN_MEMO&&PLAN_MEMO.k===k)return PLAN_MEMO.v;const v=planDay0(mode);PLAN_MEMO={k,v};return v}
 function planDay0(mode){
- const d=C.days[day], RK=ranked(), minSc=PLAN_ANCHOR?30:40, poolA=freshOrder(RK.filter(r=>!r.closed&&passF(r.s)&&!HIDE.has(r.s.id)&&!PLAN_SKIP.has(r.s.id)&&r.sc>=minSc&&!nightSp(r.s)),d);
+ const d=C.days[day], RK=ranked(), minSc=PLAN_ANCHOR?30:40, poolA=freshOrder(RK.filter(r=>!r.closed&&passF(r.s)&&(typeof cat==="undefined"||inCat(r.s,cat))&&!HIDE.has(r.s.id)&&!PLAN_SKIP.has(r.s.id)&&r.sc>=minSc&&!nightSp(r.s)),d);
  const anchorR=PLAN_ANCHOR?RK.find(r=>r.s.id===PLAN_ANCHOR&&!r.closed&&!nightSp(r.s))||null:null, anchorNight=!!PLAN_ANCHOR&&!anchorR&&RK.some(r=>r.s.id===PLAN_ANCHOR&&!r.closed), anchorClosed=!!PLAN_ANCHOR&&!anchorR&&!anchorNight;
  /* Your spots: always tried, whatever the filters, part of the island or score; closed or after-dark ones are named, not planned. Five stops at most. */
  const mineOut=[],core=anchorR?[anchorR]:[];for(const id of PLAN_ADD){if(id===PLAN_ANCHOR)continue;const r=RK.find(q=>q.s.id===id);if(!r)continue;
@@ -7703,13 +7744,13 @@ function planHtml(){
  /* yours that aren't in this plan, each with why and a Remove */
  const mo=P&&P.mineOut&&P.mineOut.length?`<p class="fnote">${P.mineOut.map(x=>`Not in this plan: <button type="button" class="lnk" data-open="${esc(x.id)}">${esc(x.name)}</button>, ${esc(x.k==="closed"?`closed ${onW}.`:x.k==="night"?"an after-dark outing, so it isn't in daytime plans.":x.k==="many"?"a plan holds five stops at most.":x.k==="late"?"there isn't enough of the day left.":String(x.why||"").replace(/^.*?(doesn't|is open|opens)/,"it $1").replace(/^it is open/,"it's open"))} <button type="button" class="tlink" data-planrm="${esc(x.id)}" aria-label="Remove ${esc(x.name)} from your plan">Remove ✕</button>`).join(" ")}</p>`:"";
  const head=AS?`<p class="tripby">${P&&P.anchorClosed?`${esc(AS.name)} is closed ${esc(onW)}, so this trip starts from the best open spot instead.`:P&&P.anchorNight?`${esc(AS.name)} ${/theat|shows/i.test(AS.name+" "+AS.about)?"opens only for its shows":"is an after-dark outing"}, so this daytime plan starts from the best open spot instead.`:P&&P.anchorWhy?esc(P.anchorWhy):P&&P.steps&&P.steps.some(x=>x.r&&x.r.s.id===AS.id)?`Built around ${esc(AS.name)}.`:P&&P.late?`${esc(AS.name)} doesn't fit in what's left of the day.`:""} <button type="button" class="tlink" data-planclear>Use the top spot instead</button></p>`:"";
- const flA=[F.star&&"Starred",F.kid&&"Kid-friendly",F.drive&&`under ${F.drive} min`,F.eff&&"effort",F.nb&&"Not been yet"].filter(Boolean);
+ const flA=[typeof cat!=="undefined"&&cat!=="all"&&catWhat(cat),F.star&&"Starred",F.kid&&"Kid-friendly",F.drive&&`under ${F.drive} min`,F.eff&&"effort",F.nb&&"Not been yet"].filter(Boolean);
  const lo=P&&P.leftOut&&P.leftOut.length?`<p class="fnote">${P.leftOut.map(x=>`Left out <button type="button" class="lnk" data-goto="${esc(x.id)}">${esc(x.name)}</button>: ${esc(x.why)} all through these hours.`).join(" ")}</p>`:"";
  if(P&&P.cleared)return head+mo+`<p class="fnote">You've taken every stop out of this plan.</p>`+rst;
  if(P&&P.allBad)return head+mo+`<p class="fnote">${P.wx?`The spots that score well ${esc(onW)} have no good time in these hours, so I didn't plan this one.`:`The spots that score well ${esc(onW)} don't fit in these hours: too far to get there and back, too long a visit, or closed then.`} Another part of the day or another day may work.</p>`+lo+rst;
  if(P&&P.steps&&!P.steps.some(x=>x.r))return head+mo+`<p class="fnote">${P.anchorWhy?"Nothing else near it fits either.":`The spots that score well ${esc(onW)} don't fit together in these hours, with the drive there and back.`} Another part of the day or another day may work.</p>`+lo+rst;
  if(!P||!P.steps||!P.steps.some(x=>x.r))return head+mo+`<p class="fnote">${P&&P.late?(P.mode==="am"?"The morning has mostly passed. Try the afternoon or another day.":"Not enough daylight left for that. Try another day or another part of the day."):RG==="view"&&!rgSpots().length?"No spots in this part of the map to plan with. Zoom the map out, or pick a part of the island.":flA.length?`Nothing open passes your filters (${esc(flA.join(", "))}) well enough to plan a day.`:`Nothing open scores well enough ${esc(onW)} to plan a day.`}</p>`+rst;
- const one=P.steps.filter(x=>x.r).length===1,fl=[F.star&&"Starred",F.kid&&"Kid-friendly",F.drive&&`under ${F.drive} min`,F.eff&&"effort",F.nb&&"Not been yet"].filter(Boolean),fon=fl.length;
+ const one=P.steps.filter(x=>x.r).length===1,fl=[typeof cat!=="undefined"&&cat!=="all"&&catWhat(cat),F.star&&"Starred",F.kid&&"Kid-friendly",F.drive&&`under ${F.drive} min`,F.eff&&"effort",F.nb&&"Not been yet"].filter(Boolean),fon=fl.length;
  const st=P.steps.filter(x=>x.r),back=legMin(st[st.length-1].r.s,HOME),dTot=st.reduce((p,x)=>p+x.drive,0)+back,dStay=st.reduce((p,x)=>p+x.dur,0),fN=farNote();
  const far=st[0].drive>=90||back>=90||dTot>dStay?`<p class="fnote">A long drive: about ${esc(durTxt(dTot))} in all, for about ${esc(durTxt(dStay))} at the stops.${fN?` <button type="button" class="tlink" data-planbase="${esc(fN.base)}">${esc(fN.btn)}</button>`:""}</p>`:"";
  const hz=P.haz,lead=!hz?"":hz.k==="flood"?`In effect: ${hz.t}.${hz.ok?" The plan keeps away from streams and waterfalls.":""}`:hz.k==="surf"?`High surf ${onW}, so ${hz.ok?"none of the stops is a swim":"stay out of the water"}.`:
@@ -7720,7 +7761,7 @@ function planHtml(){
  const when=x=>{const s=x.r.s,bf=P.BF[s.id];if(x.fit&&x.fit.bad)return ` <span class="pwarn">Heads up: ${esc(x.fit.bad)} then.</span>`;
   const w=planWhy(s,d,x,P.ctx);if(bf&&!bf.none&&x.fit&&x.fit.pen>bf.pen+4&&bf.spread>=8)return ` <span class="pwhen">A good time here; its best is around ${esc(pTxt(bf.a))}.</span>`;
   return w?` <span class="pwhen">${esc(w)}</span>`:""};
- return head+(lead?`<p class="fnote">${esc(lead)}</p>`:"")+(P.sunOnly?`<p class="fnote">It's late in the day, so this is a short trip for the sunset.</p>`:"")+(P.short?`<p class="fnote">This full day ends early: nothing else that scores well fits in the afternoon.</p>`:"")+far+mo+(one&&!P.sunOnly?`<p class="fnote">${P.anchorWhy?"Here's a stop near it that does fit.":P.seqN>1?"The other picks near it don't fit in these hours, so this trip is one stop.":`Nothing else ${fon?`that passes your filters (${esc(fl.join(", "))}) `:""}scores well enough ${esc(onW)} to add, so this trip is one stop.`}</p>`:"")+lo+`<ol class="plan">${P.steps.map(x=>x.lunch?`<li><span class="pt">${pTxt(x.arrive)}</span><div><b>Lunch break</b><small>About ${durTxt(x.dur)}</small></div></li>`:x.spare?`<li><span class="pt">${pTxt(x.arrive)}</span><div><b>Time to spare</b><small>About ${durTxt(x.dur)}, so the next stop lands at a better time</small></div></li>`:`<li><span class="pt">${pTxt(x.arrive)}</span><div><b>${(i=>i<0?"":`<span class="plt" aria-hidden="true">${"ABCDEFGH"[i]}</span>`)(st.indexOf(x))}<button type="button" class="tstop" data-open="${esc(x.r.s.id)}">${esc(x.r.s.name)}</button></b>${PLAN_ADD.includes(x.r.s.id)?'<span class="kidtag plantag">yours</span>':""}<small>${x.first?`About ${durTxt(x.drive)} from ${esc(baseName())}`:`About ${durTxt(x.drive)} from the last stop`}, stay about ${durTxt(x.dur)}${x.wx?`. Forecast then: ${esc(x.wx)}`:""}.${x.bring?" Bring lunch: this stop runs through midday.":""}${when(x)}${(P.core||[]).includes(x.r.s.id)?"":` <button type="button" class="tlink tswap" data-planswap="${esc(x.r.s.id)}" aria-label="Swap ${esc(x.r.s.name)} for another stop">Swap ↻</button>`} <button type="button" class="tlink tswap" data-planrm="${esc(x.r.s.id)}" aria-label="Remove ${esc(x.r.s.name)} from this plan">Remove ✕</button></small></div></li>`).join("")}<li><span class="pt">${pTxt(P.home)}</span><div><b>${BASE==="home"?"Back home":BASE==="here"?"Back to where you started":"Back in "+esc(baseName())}</b></div></li></ol>`+(P.al&&P.al.length?`<p class="fnote"><span class="pwarn">Heads up during these hours: ${esc(P.al.join(" · "))}.</span></p>`:"")+
+ return head+(typeof cat!=="undefined"&&cat!=="all"?`<p class="fnote">Only ${esc(catWhat(cat))}, as picked on Spots.</p>`:"")+(lead?`<p class="fnote">${esc(lead)}</p>`:"")+(P.sunOnly?`<p class="fnote">It's late in the day, so this is a short trip for the sunset.</p>`:"")+(P.short?`<p class="fnote">This full day ends early: nothing else that scores well fits in the afternoon.</p>`:"")+far+mo+(one&&!P.sunOnly?`<p class="fnote">${P.anchorWhy?"Here's a stop near it that does fit.":P.seqN>1?"The other picks near it don't fit in these hours, so this trip is one stop.":`Nothing else ${fon?`that passes your filters (${esc(fl.join(", "))}) `:""}scores well enough ${esc(onW)} to add, so this trip is one stop.`}</p>`:"")+lo+`<ol class="plan">${P.steps.map(x=>x.lunch?`<li><span class="pt">${pTxt(x.arrive)}</span><div><b>Lunch break</b><small>About ${durTxt(x.dur)}</small></div></li>`:x.spare?`<li><span class="pt">${pTxt(x.arrive)}</span><div><b>Time to spare</b><small>About ${durTxt(x.dur)}, so the next stop lands at a better time</small></div></li>`:`<li><span class="pt">${pTxt(x.arrive)}</span><div><b>${(i=>i<0?"":`<span class="plt" aria-hidden="true">${"ABCDEFGH"[i]}</span>`)(st.indexOf(x))}<button type="button" class="tstop" data-open="${esc(x.r.s.id)}">${esc(x.r.s.name)}</button></b>${PLAN_ADD.includes(x.r.s.id)?'<span class="kidtag plantag">yours</span>':""}<small>${x.first?`About ${durTxt(x.drive)} from ${esc(baseName())}`:`About ${durTxt(x.drive)} from the last stop`}, stay about ${durTxt(x.dur)}${x.wx?`. Forecast then: ${esc(x.wx)}`:""}.${x.bring?" Bring lunch: this stop runs through midday.":""}${when(x)}${(P.core||[]).includes(x.r.s.id)?"":` <button type="button" class="tlink tswap" data-planswap="${esc(x.r.s.id)}" aria-label="Swap ${esc(x.r.s.name)} for another stop">Swap ↻</button>`} <button type="button" class="tlink tswap" data-planrm="${esc(x.r.s.id)}" aria-label="Remove ${esc(x.r.s.name)} from this plan">Remove ✕</button></small></div></li>`).join("")}<li><span class="pt">${pTxt(P.home)}</span><div><b>${BASE==="home"?"Back home":BASE==="here"?"Back to where you started":"Back in "+esc(baseName())}</b></div></li></ol>`+(P.al&&P.al.length?`<p class="fnote"><span class="pwarn">Heads up during these hours: ${esc(P.al.join(" · "))}.</span></p>`:"")+
   `<p class="tacts"><a class="rbtn ghost" href="${tripUrl(P)}" target="_blank" rel="noopener">Directions, all stops</a>${PLAN_SKIP.size||planCapK(planMode)?`<button type="button" class="tlink" data-planreset>${rsW}</button>`:""}</p><p class="fnote">Each stop aims for its best hours by ${byF}, tides, light, heat and opening times. Drive times between stops are my estimate from distance and the main roads, not a real route. Directions open Google Maps with every stop in order.</p>`;
 }
 /* Today's one line about the plan (Dec 14: the planner lives on the map page). */
@@ -8555,9 +8596,12 @@ function windFor(s,d,ad){
  if(!ad){const n=(String(d.wind||"").match(/\d+/g)||[]).map(Number);if(n.length)return {mph:Math.max(...n),src:"zone"}}
  return null;
 }
+/* A spot's status entry on a Hawaiʻi date (YYYY-MM-DD; today when left out). An entry with from or ends (YYYY-MM-DD)
+   applies only between those dates, so a dated closure drops off by itself (Dec 14). */
+function stFor(id,iso){const st=(C.status||{})[id];if(!st)return st;const t=/^\d{4}-\d\d-\d\d$/.test(iso||"")?iso:new Date(Date.now()-36e6).toISOString().slice(0,10);if(st.ends&&t>st.ends)return null;if(st.from&&t<st.from)return null;return st}
 function windExposed(s){return !!(s.alt||s.view||s.ocean==="shore"||["maunaloa","humuula","maunakea","waipio","hilina","footprints","puuloa","chain"].includes(s.id))}
 function score(s,d){
- const why=[]; const st=(C.status||{})[s.id];
+ const why=[]; const st=stFor(s.id,dayISO(d));
  if(st&&st.level==="closed") return {sc:-1,why:[["m",stNote(st)]],closed:true};
  const od=shutOn(s,d);if(od)return {sc:-1,why:[["m",od]],closed:true};
  if(isTodayDay(d)){const oh=openHrs(s,d);if(oh&&nowMin()>=(oh[2]!=null?oh[2]:oh[1]))return {sc:-1,why:[["m",`Closed for today. ${oh[2]!=null?`Last entry was ${mTxt(oh[2])}`:`It closed at ${mTxt(oh[1])}`}`]],closed:true}}
@@ -8980,14 +9024,14 @@ function emptyTxt(onMap){if(!SPOTS.some(s=>inCat(s,cat)))return "Nothing in this
  return `No ${w} in ${MAP_RN[RG]||"this part of the island"}. Pick Whole island ${onMap?"above":"in Filters"}.`}
 function mapText(n,tot){if(tot==null)tot=n;
  const rg=REG_MULTI?RG:"east",rn=MAP_RN[rg]||"",cn=(CATS.find(c=>c[0]===cat)||["","All"])[1],what=catWhat(cat),bn=baseName(),T=[];
- const tl=document.getElementById("maptl");if(tl)tl.textContent="Map · Hawaiʻi Island";
+ const tl=document.getElementById("maptl");if(tl)tl.textContent="Map";
  {const mw=document.getElementById("mapwhere");if(mw){const rs=REG_MULTI?`<span class="sel"><select id="mwrg" aria-label="Part of the island">${RG==="view"?MV_OPT:""}${REGIONS.filter(r=>r[0]==="all"||regionsUsed().some(u=>u[0]===r[0])).map(([k,t])=>`<option value="${k}"${RG===k?" selected":""}>${esc(t)}</option>`).join("")}</select></span> <span class="mwfrom">from</span> `:`<span class="mwfrom">From</span> `;
   const fh=farHtml();setHtml(mw,`<div class="mwrow">${rs}<span class="sel"><select id="mwbase" aria-label="Where drive times start">${baseOpts("")}</select></span>${setHomeBtn()}</div>`+(HERE_MSG?`<p class="mwnote">${esc(HERE_MSG)}</p>`:"")+(fh?`<p class="mwnote">${fh}</p>`:""))}}
  const TR=tripRows();
  if(TR){const L="ABCDEFGH",w=({am:"morning",pm:"afternoon",full:"day"})[planMode]||"day",from=BASE===HOMEB?"home":baseName();
-  document.getElementById("mapcat").textContent="";
+  document.getElementById("mapcat").textContent="";if(tl)tl.textContent="Map · Hawaiʻi Island";
   document.getElementById("maphint").textContent=`Your ${w} plan for ${whenWord()}: ${TR.map((r,i)=>L[i]+" "+r.s.name).join(", ")}.${n<TR.length?" Zoom out to see every stop.":""} The dashed line is the drive from ${from} through the stops and back. Tap a letter to see that stop.`;return}
- document.getElementById("mapcat").textContent=tot?`top ${tot}${cat==="all"?"":" "+cn.toLowerCase()}${MZ_N[2]?" + "+MZ_N[2]:""}`:"none";
+ document.getElementById("mapcat").textContent=tot?` · top ${tot}${cat==="all"?"":" "+cn.toLowerCase()}${MZ_N[2]?" + "+MZ_N[2]:""}`:" · nothing to show";
  
  if(!tot){const pool=rgSpots().filter(s=>inCat(s,cat)),dr=F.drive,lab=rg==="view"?what+" in this part of the map":(rg==="all"?"":rn+" ")+what;let nd=0;if(dr){F.drive=0;try{nd=pool.filter(passF).length}finally{F.drive=dr}}
   const et=rg==="view"&&!rgSpots().length?"":emptyTxt(true),shut=pool.some(s=>{try{return score(s,C.days[day]).closed}catch(e){return false}});
@@ -9274,7 +9318,7 @@ function bulletinsHtml(){
  if(AIR()){const A=AIR();L.push(item("b-air",A.aqi>100?"--red":A.aqi>50?"--org":"--cyan","air",["Air",A.where,A.at].filter(Boolean).join(" · "),`Air quality ${A.aqi}${A.word?", "+A.word:""}`,[...(oldH(A.at,"air")?[`This reading is ${hrsTxt(oldH(A.at,"air"))}.`]:[]),...[[A.main?`Main pollutant: ${A.main}.`:"",A.so2!=null&&A.so2!==""?`Sulfur dioxide: ${A.so2}.`:""].filter(Boolean).join(" ")].filter(Boolean),...(A.note?[A.note]:[]),...(A.plume?[A.plume]:[]),...(A.so2t?[`Kīlauea's sulfur dioxide output: ${A.so2t}.`]:[])],[["Hilo air quality",A.src]],oldTag(oldH(A.at,"air"),"The air reading")))}
  (C.rivers||[]).forEach(r=>L.push(item("b-riv-"+r.id,r.pct>=300&&!oldTxt(r.at)?"--org":"--cyan","rain",`River · ${r.at}`,r.name,[`${r.cfs} cubic feet per second, ${r.ft} ft on the gauge${r.pct!=null?`, ${pctN(r.pct)} for the date`:""}. ${r.below} ft below flood stage.`,...(r.pct==null?["USGS's typical flow for the date wasn't read, so this can't say how high the river is for December."]:[]),...(oldH(r.at,"river")?[`This reading is ${hrsTxt(oldH(r.at,"river"))}, so the river may have risen or dropped since.`]:[]),...(r.pct>=300?["Stay out of streams and pools when the river runs high. It can rise fast."]:[])],[["River gauge",r.src]],oldTag(oldH(r.at,"river"),"The river reading"))));
  if(C.water){const op=Array.isArray(C.water.open)?C.water.open:[];L.push(item("b-water",op.length?"--red":"--cyan","surf","Brown water",op.length?"Brown water advisory":"No brown water advisory found",[...op.map(x=>x&&x.t||String(x)),...(C.water.note?[C.water.note]:[]),...(oldH(C.water.checked,"water")?[`This copy of the list is ${hrsTxt(oldH(C.water.checked,"water"))}, so check the Health Dept. list for anything newer.`]:[])],[["Health Dept. water advisories",C.water.src]],oldTag(oldH(C.water.checked,"water"),"The brown water list")))}
- {const cl=Object.entries(C.status||{}).filter(([k,x])=>x&&(x.level==="closed"||x.level==="partial")&&(z=>!z||inRG(z))(SPOTS.find(q=>q.id===k)));if(cl.length)L.push(item("b-close","--org","alert","Closures",`${cl.length} spot${cl.length===1?"":"s"} closed or partly closed`,cl.map(([k,x])=>{const z=SPOTS.find(q=>q.id===k);return `${z?z.name:k}: ${stNote(x)}`}),[["Park alerts",SRC("national park")]]))}
+ {const cl=Object.entries(C.status||{}).filter(([k,x])=>x&&stFor(k)&&(x.level==="closed"||x.level==="partial")&&(z=>!z||inRG(z))(SPOTS.find(q=>q.id===k)));if(cl.length)L.push(item("b-close","--org","alert","Closures",`${cl.length} spot${cl.length===1?"":"s"} closed or partly closed`,cl.map(([k,x])=>{const z=SPOTS.find(q=>q.id===k);return `${z?z.name:k}: ${stNote(x)}`}),[["Park alerts",SRC("national park")]]))}
  /* Dec 14: one forecast only. The island forecast shows when the Weather boxes use it; a part of the island with its own forecast shows that one instead. Surf has its own notice. */
  if(!rgWx(d).own)L.push(item("b-day",d.hsa?"--red":"--cyan","rain",`Forecast · ${d.date}`,`${d.rain}% chance of rain. ${d.sky}`,[`Temperatures: ${d.hi}.`,`Wind: ${d.wind}.`,...(C.weatherIssued?[`From the ${C.weatherIssued}.`]:[])],[["NWS forecast",SRC("nws forecast")]],oldTag(oldH(C.weatherIssued,"forecast"),"The NWS forecast")));
  L.push(item("b-surf",d.hsa?"--red":"--cyan","surf",`East-shore surf · ${d.date}`,d.surfNone?"No surf forecast yet":`East-shore surf: ${d.surf}`,[...(d.surfNote?[d.surfNote+"."]:[]),...(C.surfIssued?[`From the ${C.surfIssued}.`]:[])],[["Surf forecast",d.surfEst?SRC("southeast waters"):SRC("surf forecast")]],d.surfNone?"":oldTag(oldH(C.surfIssued,"forecast"),"The surf forecast")));
@@ -9529,7 +9573,7 @@ function sheetHTML(id){
  `<div class="meta">${esc(r.s.area)} · about ${dv(r.s)} min from ${esc(baseName())} · ${esc(effLong(r.s))} · ${esc(whenWord())}${BEEN[r.s.id]?'<span class="kidtag beentag" data-tip="Been here (Been-there passport)" tabindex="0">been ✓</span>':""}</div>`+(r.closed?"":dryLine(r.s,d)+tideLine(r.s,d)+tagLines(r.s,d,true))+
  (LA.svg?`<div class="bart">${LA.svg}${LA.words.length?`<small>${esc(LA.words.join(", "))}, from the forecast</small>`:""}</div>`:"")+oldLine()+(r.closed?"":hourStrip(r.s,d,true))+
  `<ul class="why">${whyLi([W.main,...W.rest].filter(Boolean))}</ul>`+W.notes.map(([k,t])=>`<p class="pnote">${esc(t)}</p>`).join("")+
- `${stSrcLine((C.status||{})[r.s.id])}<div class="acts"><button type="button" data-padd="${esc(r.s.id)}" aria-pressed="${PLAN_ADD.includes(r.s.id)}">${PLAN_ADD.includes(r.s.id)?"✓ In your plan":"+ Add to plan"}</button>${r.closed?"":`<button type="button" data-planfrom="${esc(r.s.id)}">Plan a day here</button>`}<button type="button" data-fav="${esc(r.s.id)}" aria-pressed="${FAV.has(r.s.id)}">${FAV.has(r.s.id)?"★ Starred":"☆ Star"}</button><button type="button" data-cmpadd="${esc(r.s.id)}" aria-pressed="${CMP.includes(r.s.id)}">${CMP.includes(r.s.id)?"✓ Comparing":"Compare"}</button><button type="button" data-been="${esc(r.s.id)}" aria-pressed="${!!BEEN[r.s.id]}">${BEEN[r.s.id]?"✓ Been there":"Been there"}</button><button type="button" data-hide="${esc(r.s.id)}">${HIDE.has(r.s.id)?"Unhide":"Hide"}</button></div>`+
+ `${stSrcLine(stFor(r.s.id))}<div class="acts"><button type="button" data-padd="${esc(r.s.id)}" aria-pressed="${PLAN_ADD.includes(r.s.id)}">${PLAN_ADD.includes(r.s.id)?"✓ In your plan":"+ Add to plan"}</button>${r.closed?"":`<button type="button" data-planfrom="${esc(r.s.id)}">Plan a day here</button>`}<button type="button" data-fav="${esc(r.s.id)}" aria-pressed="${FAV.has(r.s.id)}">${FAV.has(r.s.id)?"★ Starred":"☆ Star"}</button><button type="button" data-cmpadd="${esc(r.s.id)}" aria-pressed="${CMP.includes(r.s.id)}">${CMP.includes(r.s.id)?"✓ Comparing":"Compare"}</button><button type="button" data-been="${esc(r.s.id)}" aria-pressed="${!!BEEN[r.s.id]}">${BEEN[r.s.id]?"✓ Been there":"Been there"}</button><button type="button" data-hide="${esc(r.s.id)}">${HIDE.has(r.s.id)?"Unhide":"Hide"}</button></div>`+
  (BEEN[r.s.id]?`<label class="bnote">Your note, been there ${esc(BEEN[r.s.id].at)}<textarea data-note="${esc(r.s.id)}" rows="2" maxlength="300" placeholder="What was it like?">${esc(BEEN[r.s.id].n||"")}</textarea></label>`:"")+
  `<p class="mc-links"><a href="${dirUrl(r.s)}" target="_blank" rel="noopener">Directions</a>${r.s.link?` <a href="${safeUrl(r.s.link)}" target="_blank" rel="noopener">Notices and info</a>`:""}</p>`+
  `<div class="pack"><b>Pack list for ${esc(whenWord())}</b><ul>${packList(r.s,d).map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`+
@@ -9647,7 +9691,7 @@ function render(){
  const code=v.code?String(v.code).toLowerCase():"";
  const tile=(k,b,sm,w,raw,ic,ex,bid,tg)=>`<div class="tile${w?" warn":""}"${bid?` data-b="${bid}" role="button" tabindex="0" aria-label="${esc(k)}: ${esc(b)}${(m=>m?`, ${esc(m[1].split(" ").pop().toLowerCase())} ${hrsTxt(+m[2])}`:"")(String(tg||"").match(/title="([^"]*) is (\d+) hours old"/))}. Open the full notice"`:""}><div class="th"><small>${esc(k)}</small>${ic?wTip(ic,!bid):""}</div><strong>${esc(b)}</strong>${tg||""}${ex||""}${raw?sm:`<span>${esc(sm)}</span>`}</div>`;
  const op=C.water&&Array.isArray(C.water.open)?C.water.open:[];
- const cl=Object.entries(C.status||{}).filter(([k,x])=>x&&(x.level==="closed"||x.level==="partial")&&(z=>!z||inRG(z))(SPOTS.find(q=>q.id===k)));
+ const cl=Object.entries(C.status||{}).filter(([k,x])=>x&&stFor(k)&&(x.level==="closed"||x.level==="partial")&&(z=>!z||inRG(z))(SPOTS.find(q=>q.id===k)));
  const S=starsFor(d);
  const fH=oldH(C.weatherIssued,"forecast"),sH=oldH(C.surfIssued,"forecast"),vH=oldH(v.asOf,"volcano"),aH=AIR()?oldH(AIR().at,"air"):0;
  const G=[
@@ -10374,7 +10418,7 @@ function prefSave(){PREF_T=Date.now();LSset("eo-pref-t",PREF_T)}
 /* Newer conditions (saved on this phone, or read just now) replace the snapshot above.
    Spots added at BUILD_AT keep their built-in status and the Kaʻū forecast until a refresh newer than that.
    STICKY spots keep their built-in status whenever a refresh leaves them out. */
-const BUILD_AT="2026-12-11T21:30:00-10:00", NEW_SPOTS=["punaluu","whittington","botanicalworld","waiale","footprints","hilina","maunaloalookout","kupinaipali","boilingpots","mkvis","waiolena"], STICKY=["redroad","kumukahi","mokuola","puamau","whittington","waipiofloor","manaroad","keanakolu","palila","roadtosea","glover","pitcrater","lokuana","palmtrail","paliokaeo","kealakekuakayak"];
+const BUILD_AT="2026-12-11T21:30:00-10:00", NEW_SPOTS=["punaluu","whittington","botanicalworld","waiale","footprints","hilina","maunaloalookout","kupinaipali","boilingpots","mkvis","waiolena"], STICKY=["redroad","kumukahi","mokuola","puamau","whittington","waipiofloor","manaroad","keanakolu","palila","roadtosea","glover","pitcrater","lokuana","palmtrail","paliokaeo","kealakekuakayak","halemaumau","keanakakoi","kipuka","byronledge","steamvents","treemolds","maunaloa","humuula","royalkona","beach69"];
 function valid(o){return o&&typeof o.asOf==="string"&&!isNaN(new Date(o.asOf))&&Array.isArray(o.days)&&o.days.length&&o.days.every(x=>x&&typeof x.rain==="number"&&(typeof x.surfMax==="number"||x.surfNone===true)&&typeof x.hi==="string"&&typeof x.surf==="string"&&/^[A-Z][a-z]{2},? [A-Z][a-z]{2} \d{1,2}$/.test(String(x.date)))}
 /* Drop broken entries from a fetched snapshot, so one bad value can't stop the page (Dec 12). */
 /* Air (Dec 14): with an air key there's a reading from each of the island's monitors; the one shown is the nearest to

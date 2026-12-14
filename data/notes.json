@@ -593,9 +593,11 @@
    "src": "Standing caution"
   },
   "keanakolu": {
-   "level": "caution",
-   "note": "4WD needed. The cabins reopened Jan 5, 2026 and must be booked on the state's camping site.",
-   "src": "State Parks, Jan 2026"
+   "level": "closed",
+   "note": "The state closed the Keanakolu cabins on Sept 30, 2026 until its staff finish damage and safety checks. The road needs 4WD.",
+   "src": "DLNR news release, Sept 30, 2026",
+   "url": "https://dlnr.hawaii.gov/blog/2026/09/30/nr26-118/",
+   "checked": "2026-09-30"
   },
   "palila": {
    "level": "caution",
@@ -647,10 +649,10 @@
   },
   "punaluu": {
    "level": "partial",
-   "note": "The park's facilities (parking, restrooms, pavilion, campground) have been closed since the county's lease ended Aug 29, 2026; the shoreline is open. The county reached a tentative deal to buy the park in mid-October and says it stays closed until the purchase is done.",
-   "src": "Hawaiʻi Tribune-Herald, Oct 14, 2026",
-   "url": "https://www.hawaiitribune-herald.com/2026/10/14/hawaii-news/county-landowner-reach-tentative-agreement-for-punalu%ca%bbu-black-sand-beach-park-2/",
-   "checked": "2026-10-14"
+   "note": "The county signed a new lease in early December that runs to Apr 2, 2027, and park signs are back up. The restrooms and lifeguard station stay closed for lack of water service, so there are no lifeguards; the county plans portable toilets. It hopes to finish buying the land by the end of March 2027.",
+   "src": "West Hawaii Today, Dec 14, 2026",
+   "url": "https://www.westhawaiitoday.com/2026/12/14/hawaii-news/county-obtains-new-lease-for-punaluu-beach-park/",
+   "checked": "2026-12-14"
   },
   "hilina": {
    "level": "closed",
@@ -686,6 +688,63 @@
    "src": "Volcanoes NP, Sep 3, 2026",
    "url": "https://www.nps.gov/havo/planyourvisit/kahuku.htm",
    "checked": "2026-09-03"
+  },
+  "halemaumau": {
+   "level": "closed",
+   "note": "The park closed Halemaʻumaʻu Trail on Oct 7, 2026 for rockfall risk while the summit inflates, along with part of Byron Ledge Trail. I found no reopening notice.",
+   "src": "Volcanoes NP news release, Oct 7, 2026",
+   "url": "https://www.nps.gov/havo/learn/news/20261007-nr-trail-closures.htm",
+   "checked": "2026-12-14"
+  },
+  "keanakakoi": {
+   "level": "closed",
+   "note": "The park closed the viewing areas on the Keanakākoʻi side of the caldera in early Oct 2026, because the nearest parking is about a mile away and they're hard to clear fast. I found no reopening notice.",
+   "src": "Volcanoes NP news release, Oct 7, 2026",
+   "url": "https://www.nps.gov/havo/learn/news/20261007-nr-trail-closures.htm",
+   "checked": "2026-12-14"
+  },
+  "byronledge": {
+   "level": "partial",
+   "note": "Part of Byron Ledge Trail has been closed since Oct 7, 2026 for rockfall risk. The park didn't say which part, so check its alerts page.",
+   "src": "Volcanoes NP news release, Oct 7, 2026",
+   "url": "https://www.nps.gov/havo/learn/news/20261007-nr-trail-closures.htm",
+   "checked": "2026-12-14"
+  },
+  "kipuka": {
+   "level": "closed",
+   "note": "Kīpukapuaulu Trail has been closed since Hurricane Nolo (Sept 27, 2026). I found no reopening notice.",
+   "src": "Volcanoes NP news release, Sept 27, 2026",
+   "url": "https://www.nps.gov/havo/learn/news/20260927_post_nolo.htm",
+   "checked": "2026-12-14"
+  },
+  "steamvents": {
+   "level": "partial",
+   "note": "The Sulphur Banks bridge has been closed since Hurricane Nolo (Sept 27, 2026), so reach the boardwalk from the Steam Vents side.",
+   "src": "Volcanoes NP news release, Sept 27, 2026",
+   "url": "https://www.nps.gov/havo/learn/news/20260927_post_nolo.htm",
+   "checked": "2026-12-14"
+  },
+  "maunaloa": {
+   "level": "caution",
+   "note": "Crews cut a temporary road over the 2022 lava in 2026 to restore access to the observatory, but I couldn't confirm it's open to the public or to hikers, so ask the park (808-985-6011) before you go. Overnight hikers must register with the park.",
+   "src": "Big Island Video News, May 20, 2026",
+   "url": "https://www.bigislandvideonews.com/2026/05/20/mauna-loa-observatory-road-restored-3-years-after-lava-flow/"
+  },
+  "humuula": {
+   "level": "closed",
+   "note": "The Humuʻula Trail is closed Dec 14–15, 2026 for aerial work against invasive species on the mountain.",
+   "src": "Maunakea visitor station page, read Dec 14, 2026",
+   "url": "https://hilo.hawaii.edu/maunakea/visitor-information/station",
+   "checked": "2026-12-14",
+   "from": "2026-12-14",
+   "ends": "2026-12-15"
+  },
+  "royalkona": {
+   "level": "closed",
+   "note": "The Royal Kona Coffee Center closed in June 2026 and laid off its staff. I found no reopening.",
+   "src": "Hawaii News Now, June 26, 2026",
+   "url": "https://www.hawaiinewsnow.com/2026/06/26/royal-kona-coffee-center-closed-employee-layoffs/",
+   "checked": "2026-12-14"
   }
  },
  "alerts": [
