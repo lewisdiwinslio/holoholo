@@ -8985,7 +8985,7 @@ function mapText(n,tot){if(tot==null)tot=n;
   const fh=farHtml();setHtml(mw,`<div class="mwrow">${rs}<span class="sel"><select id="mwbase" aria-label="Where drive times start">${baseOpts("")}</select></span>${setHomeBtn()}</div>`+(HERE_MSG?`<p class="mwnote">${esc(HERE_MSG)}</p>`:"")+(fh?`<p class="mwnote">${fh}</p>`:""))}}
  const TR=tripRows();
  if(TR){const L="ABCDEFGH",w=({am:"morning",pm:"afternoon",full:"day"})[planMode]||"day",from=BASE===HOMEB?"home":baseName();
-  document.getElementById("mapcat").textContent=`plan · ${TR.length} stop${TR.length>1?"s":""}`;
+  document.getElementById("mapcat").textContent="";
   document.getElementById("maphint").textContent=`Your ${w} plan for ${whenWord()}: ${TR.map((r,i)=>L[i]+" "+r.s.name).join(", ")}.${n<TR.length?" Zoom out to see every stop.":""} The dashed line is the drive from ${from} through the stops and back. Tap a letter to see that stop.`;return}
  document.getElementById("mapcat").textContent=tot?`top ${tot}${cat==="all"?"":" "+cn.toLowerCase()}${MZ_N[2]?" + "+MZ_N[2]:""}`:"none";
  
