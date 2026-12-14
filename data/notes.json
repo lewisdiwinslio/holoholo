@@ -1,5 +1,5 @@
 {
- "asOf": "2026-12-14T06:24:37-10:00",
+ "asOf": "2026-12-14T09:09:56-10:00",
  "days": [
   {
    "key": "mon",
@@ -40,7 +40,7 @@
     "surf": "1–3 ft",
     "surfMax": 3,
     "hsa": false,
-    "surfNote": "A moderate northwest swell peaks overnight below advisory level and eases Tuesday. A larger northwest swell arrives Tuesday night and peaks Wednesday, with warning-level surf likely on exposed north and west shores; another large one peaks Friday, a little smaller.",
+    "surfNote": "A moderate northwest swell builds today, giving moderate surf on north and west shores by evening below advisory level, and fades slowly Tuesday. An extra-large northwest swell arrives Tuesday night and peaks Wednesday, with warning-level surf expected on exposed north and west shores; another large one arrives Thursday night and peaks Friday, possibly warning level again but likely smaller.",
     "tides": [
      [
       "7:16 AM",
@@ -63,13 +63,13 @@
     "surf": "2–4 ft",
     "surfMax": 4,
     "hsa": false,
-    "surfNote": "A moderate northwest swell peaks overnight below advisory level and eases Tuesday. A larger northwest swell arrives Tuesday night and peaks Wednesday, with warning-level surf likely on exposed north and west shores; another large one peaks Friday, a little smaller."
+    "surfNote": "A moderate northwest swell builds today, giving moderate surf on north and west shores by evening below advisory level, and fades slowly Tuesday. An extra-large northwest swell arrives Tuesday night and peaks Wednesday, with warning-level surf expected on exposed north and west shores; another large one arrives Thursday night and peaks Friday, possibly warning level again but likely smaller."
    },
    "south": {
     "surf": "2–5 ft",
     "surfMax": 5,
     "hsa": false,
-    "surfNote": "Small south-shore surf, easing in the afternoon and staying small."
+    "surfNote": "Small south-shore surf, easing in the afternoon; NWS expects south shores to stay tiny to small."
    }
   },
   {
@@ -83,7 +83,7 @@
    "surf": "5–7 ft",
    "surfMax": 7,
    "hsa": false,
-   "surfNote": "Choppy trade-wind surf on east shores, below advisory level.",
+   "surfNote": "Rough, choppy trade-wind surf on east shores, below advisory level.",
    "volcanoWindow": true,
    "tides": [
     [
@@ -103,10 +103,10 @@
     ]
    ],
    "west": {
-    "surf": "2–4 ft",
-    "surfMax": 4,
+    "surf": "1–3 ft",
+    "surfMax": 3,
     "hsa": false,
-    "surfNote": "A moderate northwest swell peaks overnight below advisory level and eases Tuesday. A larger northwest swell arrives Tuesday night and peaks Wednesday, with warning-level surf likely on exposed north and west shores; another large one peaks Friday, a little smaller.",
+    "surfNote": "A moderate northwest swell builds today, giving moderate surf on north and west shores by evening below advisory level, and fades slowly Tuesday. An extra-large northwest swell arrives Tuesday night and peaks Wednesday, with warning-level surf expected on exposed north and west shores; another large one arrives Thursday night and peaks Friday, possibly warning level again but likely smaller.",
     "tides": [
      [
       "12:41 AM",
@@ -134,13 +134,13 @@
     "surf": "2–4 ft",
     "surfMax": 4,
     "hsa": false,
-    "surfNote": "A moderate northwest swell peaks overnight below advisory level and eases Tuesday. A larger northwest swell arrives Tuesday night and peaks Wednesday, with warning-level surf likely on exposed north and west shores; another large one peaks Friday, a little smaller."
+    "surfNote": "A moderate northwest swell builds today, giving moderate surf on north and west shores by evening below advisory level, and fades slowly Tuesday. An extra-large northwest swell arrives Tuesday night and peaks Wednesday, with warning-level surf expected on exposed north and west shores; another large one arrives Thursday night and peaks Friday, possibly warning level again but likely smaller."
    },
    "south": {
     "surf": "2–4 ft",
     "surfMax": 4,
     "hsa": false,
-    "surfNote": "Small south-shore surf, staying tiny to small through the week."
+    "surfNote": "Small south-shore surf, staying tiny to small."
    }
   },
   {
@@ -184,7 +184,7 @@
     "surfMax": null,
     "hsa": false,
     "surfNone": true,
-    "surfNote": "The surf forecast only runs through Tuesday. A moderate northwest swell peaks overnight below advisory level and eases Tuesday. A larger northwest swell arrives Tuesday night and peaks Wednesday, with warning-level surf likely on exposed north and west shores; another large one peaks Friday, a little smaller.",
+    "surfNote": "The surf forecast only runs through Tuesday. A moderate northwest swell builds today, giving moderate surf on north and west shores by evening below advisory level, and fades slowly Tuesday. An extra-large northwest swell arrives Tuesday night and peaks Wednesday, with warning-level surf expected on exposed north and west shores; another large one arrives Thursday night and peaks Friday, possibly warning level again but likely smaller.",
     "tides": [
      [
       "1:54 AM",
@@ -213,7 +213,7 @@
     "surfMax": null,
     "hsa": false,
     "surfNone": true,
-    "surfNote": "The surf forecast only runs through Tuesday. A moderate northwest swell peaks overnight below advisory level and eases Tuesday. A larger northwest swell arrives Tuesday night and peaks Wednesday, with warning-level surf likely on exposed north and west shores; another large one peaks Friday, a little smaller."
+    "surfNote": "The surf forecast only runs through Tuesday. A moderate northwest swell builds today, giving moderate surf on north and west shores by evening below advisory level, and fades slowly Tuesday. An extra-large northwest swell arrives Tuesday night and peaks Wednesday, with warning-level surf expected on exposed north and west shores; another large one arrives Thursday night and peaks Friday, possibly warning level again but likely smaller."
    },
    "south": {
     "surf": "No surf forecast this far out",
@@ -264,7 +264,7 @@
     "surfMax": null,
     "hsa": false,
     "surfNone": true,
-    "surfNote": "The surf forecast only runs through Tuesday. A moderate northwest swell peaks overnight below advisory level and eases Tuesday. A larger northwest swell arrives Tuesday night and peaks Wednesday, with warning-level surf likely on exposed north and west shores; another large one peaks Friday, a little smaller.",
+    "surfNote": "The surf forecast only runs through Tuesday. A moderate northwest swell builds today, giving moderate surf on north and west shores by evening below advisory level, and fades slowly Tuesday. An extra-large northwest swell arrives Tuesday night and peaks Wednesday, with warning-level surf expected on exposed north and west shores; another large one arrives Thursday night and peaks Friday, possibly warning level again but likely smaller.",
     "tides": [
      [
       "3:41 AM",
@@ -293,7 +293,7 @@
     "surfMax": null,
     "hsa": false,
     "surfNone": true,
-    "surfNote": "The surf forecast only runs through Tuesday. A moderate northwest swell peaks overnight below advisory level and eases Tuesday. A larger northwest swell arrives Tuesday night and peaks Wednesday, with warning-level surf likely on exposed north and west shores; another large one peaks Friday, a little smaller."
+    "surfNote": "The surf forecast only runs through Tuesday. A moderate northwest swell builds today, giving moderate surf on north and west shores by evening below advisory level, and fades slowly Tuesday. An extra-large northwest swell arrives Tuesday night and peaks Wednesday, with warning-level surf expected on exposed north and west shores; another large one arrives Thursday night and peaks Friday, possibly warning level again but likely smaller."
    },
    "south": {
     "surf": "No surf forecast this far out",
@@ -339,7 +339,7 @@
     "surfMax": null,
     "hsa": false,
     "surfNone": true,
-    "surfNote": "The surf forecast only runs through Tuesday. A moderate northwest swell peaks overnight below advisory level and eases Tuesday. A larger northwest swell arrives Tuesday night and peaks Wednesday, with warning-level surf likely on exposed north and west shores; another large one peaks Friday, a little smaller.",
+    "surfNote": "The surf forecast only runs through Tuesday. A moderate northwest swell builds today, giving moderate surf on north and west shores by evening below advisory level, and fades slowly Tuesday. An extra-large northwest swell arrives Tuesday night and peaks Wednesday, with warning-level surf expected on exposed north and west shores; another large one arrives Thursday night and peaks Friday, possibly warning level again but likely smaller.",
     "tides": [
      [
       "5:45 AM",
@@ -363,7 +363,7 @@
     "surfMax": null,
     "hsa": false,
     "surfNone": true,
-    "surfNote": "The surf forecast only runs through Tuesday. A moderate northwest swell peaks overnight below advisory level and eases Tuesday. A larger northwest swell arrives Tuesday night and peaks Wednesday, with warning-level surf likely on exposed north and west shores; another large one peaks Friday, a little smaller."
+    "surfNote": "The surf forecast only runs through Tuesday. A moderate northwest swell builds today, giving moderate surf on north and west shores by evening below advisory level, and fades slowly Tuesday. An extra-large northwest swell arrives Tuesday night and peaks Wednesday, with warning-level surf expected on exposed north and west shores; another large one arrives Thursday night and peaks Friday, possibly warning level again but likely smaller."
    },
    "south": {
     "surf": "No surf forecast this far out",
@@ -414,7 +414,7 @@
     "surfMax": null,
     "hsa": false,
     "surfNone": true,
-    "surfNote": "The surf forecast only runs through Tuesday. A moderate northwest swell peaks overnight below advisory level and eases Tuesday. A larger northwest swell arrives Tuesday night and peaks Wednesday, with warning-level surf likely on exposed north and west shores; another large one peaks Friday, a little smaller.",
+    "surfNote": "The surf forecast only runs through Tuesday. A moderate northwest swell builds today, giving moderate surf on north and west shores by evening below advisory level, and fades slowly Tuesday. An extra-large northwest swell arrives Tuesday night and peaks Wednesday, with warning-level surf expected on exposed north and west shores; another large one arrives Thursday night and peaks Friday, possibly warning level again but likely smaller.",
     "tides": [
      [
       "12:42 AM",
@@ -443,7 +443,7 @@
     "surfMax": null,
     "hsa": false,
     "surfNone": true,
-    "surfNote": "The surf forecast only runs through Tuesday. A moderate northwest swell peaks overnight below advisory level and eases Tuesday. A larger northwest swell arrives Tuesday night and peaks Wednesday, with warning-level surf likely on exposed north and west shores; another large one peaks Friday, a little smaller."
+    "surfNote": "The surf forecast only runs through Tuesday. A moderate northwest swell builds today, giving moderate surf on north and west shores by evening below advisory level, and fades slowly Tuesday. An extra-large northwest swell arrives Tuesday night and peaks Wednesday, with warning-level surf expected on exposed north and west shores; another large one arrives Thursday night and peaks Friday, possibly warning level again but likely smaller."
    },
    "south": {
     "surf": "No surf forecast this far out",
@@ -494,7 +494,7 @@
     "surfMax": null,
     "hsa": false,
     "surfNone": true,
-    "surfNote": "The surf forecast only runs through Tuesday. A moderate northwest swell peaks overnight below advisory level and eases Tuesday. A larger northwest swell arrives Tuesday night and peaks Wednesday, with warning-level surf likely on exposed north and west shores; another large one peaks Friday, a little smaller.",
+    "surfNote": "The surf forecast only runs through Tuesday. A moderate northwest swell builds today, giving moderate surf on north and west shores by evening below advisory level, and fades slowly Tuesday. An extra-large northwest swell arrives Tuesday night and peaks Wednesday, with warning-level surf expected on exposed north and west shores; another large one arrives Thursday night and peaks Friday, possibly warning level again but likely smaller.",
     "tides": [
      [
       "1:28 AM",
@@ -523,7 +523,7 @@
     "surfMax": null,
     "hsa": false,
     "surfNone": true,
-    "surfNote": "The surf forecast only runs through Tuesday. A moderate northwest swell peaks overnight below advisory level and eases Tuesday. A larger northwest swell arrives Tuesday night and peaks Wednesday, with warning-level surf likely on exposed north and west shores; another large one peaks Friday, a little smaller."
+    "surfNote": "The surf forecast only runs through Tuesday. A moderate northwest swell builds today, giving moderate surf on north and west shores by evening below advisory level, and fades slowly Tuesday. An extra-large northwest swell arrives Tuesday night and peaks Wednesday, with warning-level surf expected on exposed north and west shores; another large one arrives Thursday night and peaks Friday, possibly warning level again but likely smaller."
    },
    "south": {
     "surf": "No surf forecast this far out",
@@ -535,7 +535,7 @@
   }
  ],
  "weatherIssued": "NWS zone forecast, issued 3:54 AM HST Mon Dec 14, 2026",
- "surfIssued": "NWS surf forecast, issued 5:37 AM HST Mon Dec 14, 2026",
+ "surfIssued": "NWS surf forecast, issued 8:53 AM HST Mon Dec 14, 2026",
  "volcano": {
   "level": "WATCH",
   "code": "ORANGE",
@@ -766,13 +766,13 @@
    "ends": "2026-12-14T18:00:00-10:00"
   }
  ],
- "tidesIssued": "NOAA tide predictions for Hilo and Kawaihae, read Mon Dec 14, 6:24 AM HST",
+ "tidesIssued": "NOAA tide predictions for Hilo and Kawaihae, read Mon Dec 14, 9:09 AM HST",
  "air": {
-  "aqi": 9,
+  "aqi": 13,
   "word": "Good",
   "main": "PM2.5",
   "so2": 0,
-  "at": "Mon Dec 14, 2 AM",
+  "at": "Mon Dec 14, 6 AM",
   "where": "Hilo",
   "plume": "USGS says trade winds are carrying the gas plume southwest, toward Kaʻū.",
   "so2t": "2,700 tonnes a day on Dec 12",
@@ -786,30 +786,29 @@
     "wailuku",
     "boilingpots"
    ],
-   "cfs": 944,
-   "ft": 6.91,
-   "pct": 1368,
-   "below": 11.1,
-   "at": "Mon Dec 14, 5:50 AM",
+   "cfs": 892,
+   "ft": 6.77,
+   "pct": 1293,
+   "below": 11.2,
+   "at": "Mon Dec 14, 7:50 AM",
    "src": "https://waterdata.usgs.gov/monitoring-location/USGS-16704000/"
   }
  ],
  "water": {
   "open": [],
   "note": "No brown water advisory is open on Hawaiʻi Island; the last one (Hilo Bay and the Hāmākua coast, posted Nov 5) closed Dec 2. The list was current, with a Dec 11 Kauaʻi row as its newest.",
-  "checked": "Mon Dec 14, 6:24 AM",
+  "checked": "Mon Dec 14, 9:09 AM",
   "src": "https://eha-cloud.doh.hawaii.gov/cwb/#!/landing"
  },
  "gaps": [
-  "Volcanoes NP alerts page and news feed timed out again this morning, even on retry; a news search found park releases up to Dec 3 (Kahuku floodplain comment period, Visitor Center reopening Dec 1), none closing or reopening anything new, so park entries keep their earlier checked dates. Hilina Pali Road and Mauna Loa Road closures rest on their Sep 27 sources. The Puʻuhonua o Hōnaunau page answered and lists no closures.",
+  "Volcanoes NP alerts page, its news feed, the Kahuku page and the Puʻuhonua o Hōnaunau conditions page all timed out this morning, even on retry; a news search found no park release newer than Dec 1 (Visitor Center reopening), so park entries keep their earlier checked dates. Hilina Pali Road and Mauna Loa Road closures rest on their Sep 27 sources.",
   "USGS Kīlauea update is still the 9:27 AM Sun Dec 13 one (retried), past the 6-hour limit while episode 58 is forecast through Dec 15.",
-  "Hilo air reading is from 2 AM Mon Dec 14, already past the 3-hour limit; it's the newest the station offers. Its SO2 shows no value (listed as 0).",
-  "Surf forecast runs only through Tuesday; Wed–Fri east-shore heights are estimated from the southeast waters forecast, and Sat–Sun have no surf or seas forecast. West, north and south shores have no heights after Tuesday.",
+  "Hilo air reading is from 6 AM Mon Dec 14, already past the 3-hour limit; it's the newest the station offers. Its SO2 shows no value (listed as 0).",
+  "Surf forecast runs only through Tuesday; Wed–Fri east-shore heights are estimated from the southeast waters forecast, and Sat–Sun have no surf or seas forecast. West, north and south shores have no heights after Tuesday, though NWS expects warning-level surf on exposed north and west shores around Wednesday and again Friday; no warning has been issued yet.",
   "Small Craft Advisory end time is taken as 6 PM Monday from 'through late this afternoon'.",
-  "County pages refuse live reads, so county closures (Punaluʻu, Kumukahi, Red Road, Mokuola) rest on their last dated reports; a news search found nothing on Punaluʻu newer than Oct 14, 2026.",
+  "County pages refuse live reads, so county closures (Kumukahi, Red Road, Mokuola) rest on their last dated reports; a news search found nothing newer on them. Punaluʻu rests on the Dec 14 West Hawaii Today report.",
   "Brown water CSV is very long and only its first part was read; it holds the newest rows.",
-  "Zone forecast gives a single 4,000 ft figure (around 62°F) for today, and one coast-to-4,000 ft range from Wednesday on.",
-  "Kahuku Unit is open Thursday to Sunday, 8 AM to 4 PM, and Kahuku Road above the cross fence is open to 4WD (Kahuku page, read Mon Dec 14). The page lists the Lokuʻana, Palm and Pali o Kaʻeo trails among its hikes without saying they reopened, so their cautions are kept."
+  "Zone forecast gives a single 4,000 ft figure (around 62°F) for today, and one coast-to-4,000 ft range from Wednesday on."
  ],
  "sources": [
   [
