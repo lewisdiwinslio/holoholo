@@ -471,8 +471,6 @@ main{padding:14px 0 8px}
  .talerts button{min-height:44px;padding:6px 10px;font-size:14px}
 }
 .dayacts{display:flex;flex-wrap:wrap;gap:4px 16px}
-.lnk.rfr{color:var(--yel)}
-.lnk.rfr small{color:var(--mut);font-weight:400;margin-left:4px}
 /* Score breakdown */
 .mbtn{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap}
 .mbtn:focus-visible{outline:2px solid var(--yel);outline-offset:2px}
@@ -623,6 +621,9 @@ body.shopen{overflow:hidden}
 /* v30: calmer Today */
 /* Plan my day: the am · pm · full words in the title bar are the buttons */
 .planwin .tt{padding-top:0;padding-bottom:0}
+.mapbox .mplanbar{margin:0;border-width:1px 0}
+.mapbox .mplanwin{margin:0;border-width:1px 0 0}
+.tplanwin #tplan{margin:0}
 .planwin .tt>.px:first-child{padding:7px 0}
 .planwin .tt .planrow{display:flex;flex-wrap:nowrap;align-items:center;gap:0;margin:0}
 .planwin .tt .planrow i{font-style:normal;color:var(--cyan);padding:0 2px}
@@ -985,7 +986,7 @@ html,body,.intro,button,[role=button]{touch-action:manipulation}
  <div class="dayall" id="dayall"></div>
  <section class="best" id="best"></section>
  <div class="win nextwin"><div class="tt"><span class="px">Also good</span><button type="button" class="ttlink px" data-go="spots">All spots ▸</button></div><ol class="next" id="next"></ol></div>
- <div class="win planwin"><div class="tt"><span class="px"><span lang="haw">Hoʻokele</span><small class="hwsub">Plan my day</small></span><span class="px r planrow" id="planrow" role="group" aria-label="Plan my day: morning, afternoon or full day"></span></div><div class="in" id="planin" hidden><div id="plan" aria-live="polite"></div></div></div>
+ <div class="win planwin tplanwin"><div class="tt"><span class="px"><span lang="haw">Hoʻokele</span><small class="hwsub">Plan my day</small></span><button type="button" class="ttlink px" data-go="map">On the map ▸</button></div><div class="in"><p class="fnote" id="tplan"></p></div></div>
  <div class="win skywin" id="skywin" hidden><div class="tt"><span class="px">Sunrise, sunset and stars</span></div><div class="in" id="skyin"></div></div>
 </section>
 <section class="view wrap" id="v-spots" aria-label="Spots" hidden>
@@ -998,7 +999,7 @@ html,body,.intro,button,[role=button]{touch-action:manipulation}
    <div class="pickrow" id="pickrow"><div class="chips" id="chips" role="group" aria-label="Filter by activity"></div><div class="filt" id="filt" role="group" aria-label="Your filters"></div></div>
    <div class="filt ghbox homebox" id="homebox" role="group" aria-labelledby="homelbl" aria-describedby="homenote" hidden><span class="hlbl" id="homelbl">Home for drive times <small id="homestate">No home set</small></span><button type="button" id="homeuse">Use my location</button><button type="button" id="homedel">Remove</button><p class="fnote" id="homenote" aria-live="polite">Drive times start from Keaʻau town.</p></div>
    <div class="filt ghbox" id="ghbox" role="group" aria-label="GitHub key for Claude's notes" hidden><label for="ghkey">GitHub key <small id="ghstate">No key saved</small></label><input type="password" id="ghkey" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Paste a key to save it" aria-describedby="ghnote"><button type="button" id="ghsave">Save</button><button type="button" id="ghdel">Remove</button><p class="fnote" id="ghnote">Lets Refresh start Claude's notes run (closures, Kīlauea and brown water). Kept only on this phone and sent only to api.github.com.</p></div>
-   <div class="filt ghbox" id="aqbox" role="group" aria-label="Air quality key for the Hilo monitor" hidden><label for="aqkey">Air quality key <small id="aqstate">No key saved</small></label><input type="password" id="aqkey" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Paste a key to save it" aria-describedby="aqnote"><button type="button" id="aqsave">Save</button><button type="button" id="aqdel">Remove</button><p class="fnote" id="aqnote">A free key from aqicn.org lets Refresh read the Hilo air monitor instead of a model estimate. Kept only on this phone and sent only to api.waqi.info.</p></div>
+   <div class="filt ghbox" id="aqbox" role="group" aria-label="Air quality key for the island's air monitors" hidden><label for="aqkey">Air quality key <small id="aqstate">No key saved</small></label><input type="password" id="aqkey" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Paste a key to save it" aria-describedby="aqnote"><button type="button" id="aqsave">Save</button><button type="button" id="aqdel">Remove</button><p class="fnote" id="aqnote">A free key from aqicn.org lets Refresh read the island's air monitors instead of a model estimate, and shows the one nearest the part of the island you picked. Kept only on this phone and sent only to api.waqi.info.</p></div>
    <p class="fnote" id="fnote" hidden></p>
    <p class="rgnote" id="rgnote" hidden></p>
   </div>
@@ -1010,10 +1011,11 @@ html,body,.intro,button,[role=button]{touch-action:manipulation}
  <div class="mapbox">
    <div class="tt"><span class="px"><span lang="haw">Palapala ʻāina</span><small class="hwsub" id="maptl">Map · Hawaiʻi Island</small></span><span class="px r" id="mapcat">top 10</span><button type="button" class="ikq" id="mzreset" aria-label="Back to the starting view">Reset</button><button type="button" class="ikq" data-ikey="map" aria-label="What the map marks mean">?</button></div>
    <div class="mapwhere" id="mapwhere" role="group" aria-label="Part of the island and where drive times start"></div>
+   <div class="win planwin mplanbar"><div class="tt"><span class="px"><span lang="haw">Hoʻokele</span><small class="hwsub">Plan my day</small></span><span class="px r planrow" id="planrow" role="group" aria-label="Plan my day: morning, afternoon or full day"></span></div></div>
    <div class="mapwrap" id="mapwrap"><svg class="map" id="map" viewBox="0 0 520 744" shape-rendering="crispEdges" role="group" tabindex="0" aria-label="Map of Hawaiʻi Island with the top-ranked spots. Tap a number to see that spot."></svg></div>
    <p class="maphint" id="maphint">Tap a number to see that spot.</p>
-   <div class="moreRow" id="mztrip" hidden><button type="button" class="rbtn ghost" id="mztripback">◂ Back to the plan</button><button type="button" class="rbtn ghost" id="mztripoff">Show the spots</button></div>
    <div class="mapcard" id="mapcard" aria-live="polite" hidden></div>
+   <div class="win planwin mplanwin" id="planwin" hidden><div class="in" id="planin"><div id="plan" aria-live="polite"></div></div></div>
   </div>
 </section>
 <section class="view wrap" id="v-cond" aria-label="Conditions" hidden>
@@ -7708,11 +7710,19 @@ function planHtml(){
   const w=planWhy(s,d,x,P.ctx);if(bf&&!bf.none&&x.fit&&x.fit.pen>bf.pen+4&&bf.spread>=8)return ` <span class="pwhen">A good time here; its best is around ${esc(pTxt(bf.a))}.</span>`;
   return w?` <span class="pwhen">${esc(w)}</span>`:""};
  return head+(lead?`<p class="fnote">${esc(lead)}</p>`:"")+(P.sunOnly?`<p class="fnote">It's late in the day, so this is a short trip for the sunset.</p>`:"")+(P.short?`<p class="fnote">This full day ends early: nothing else that scores well fits in the afternoon.</p>`:"")+far+mo+(one&&!P.sunOnly?`<p class="fnote">${P.anchorWhy?"Here's a stop near it that does fit.":P.seqN>1?"The other picks near it don't fit in these hours, so this trip is one stop.":`Nothing else ${fon?`that passes your filters (${esc(fl.join(", "))}) `:""}scores well enough ${esc(onW)} to add, so this trip is one stop.`}</p>`:"")+lo+`<ol class="plan">${P.steps.map(x=>x.lunch?`<li><span class="pt">${pTxt(x.arrive)}</span><div><b>Lunch break</b><small>About ${durTxt(x.dur)}</small></div></li>`:x.spare?`<li><span class="pt">${pTxt(x.arrive)}</span><div><b>Time to spare</b><small>About ${durTxt(x.dur)}, so the next stop lands at a better time</small></div></li>`:`<li><span class="pt">${pTxt(x.arrive)}</span><div><b>${(i=>i<0?"":`<span class="plt" aria-hidden="true">${"ABCDEFGH"[i]}</span>`)(st.indexOf(x))}<button type="button" class="tstop" data-open="${esc(x.r.s.id)}">${esc(x.r.s.name)}</button></b>${PLAN_ADD.includes(x.r.s.id)?'<span class="kidtag plantag">yours</span>':""}<small>${x.first?`About ${durTxt(x.drive)} from ${esc(baseName())}`:`About ${durTxt(x.drive)} from the last stop`}, stay about ${durTxt(x.dur)}${x.wx?`. Forecast then: ${esc(x.wx)}`:""}.${x.bring?" Bring lunch: this stop runs through midday.":""}${when(x)}${(P.core||[]).includes(x.r.s.id)?"":` <button type="button" class="tlink tswap" data-planswap="${esc(x.r.s.id)}" aria-label="Swap ${esc(x.r.s.name)} for another stop">Swap ↻</button>`} <button type="button" class="tlink tswap" data-planrm="${esc(x.r.s.id)}" aria-label="Remove ${esc(x.r.s.name)} from this plan">Remove ✕</button></small></div></li>`).join("")}<li><span class="pt">${pTxt(P.home)}</span><div><b>${BASE==="home"?"Back home":BASE==="here"?"Back to where you started":"Back in "+esc(baseName())}</b></div></li></ol>`+(P.al&&P.al.length?`<p class="fnote"><span class="pwarn">Heads up during these hours: ${esc(P.al.join(" · "))}.</span></p>`:"")+
-  `<p class="tacts"><a class="rbtn ghost" href="${tripUrl(P)}" target="_blank" rel="noopener">Directions, all stops</a><button type="button" class="rbtn ghost" data-planmap>See it on the map</button>${PLAN_SKIP.size||planCapK(planMode)?`<button type="button" class="tlink" data-planreset>${rsW}</button>`:""}</p><p class="fnote">Each stop aims for its best hours by ${byF}, tides, light, heat and opening times. Drive times between stops are my estimate from distance and the main roads, not a real route. Directions open Google Maps with every stop in order.</p>`;
+  `<p class="tacts"><a class="rbtn ghost" href="${tripUrl(P)}" target="_blank" rel="noopener">Directions, all stops</a>${PLAN_SKIP.size||planCapK(planMode)?`<button type="button" class="tlink" data-planreset>${rsW}</button>`:""}</p><p class="fnote">Each stop aims for its best hours by ${byF}, tides, light, heat and opening times. Drive times between stops are my estimate from distance and the main roads, not a real route. Directions open Google Maps with every stop in order.</p>`;
 }
+/* Today's one line about the plan (Dec 14: the planner lives on the map page). */
+function tplanTxt(){const W=({am:"morning",pm:"afternoon",full:"day"})[planMode];
+ if(planMode){let P=null;try{P=planDay(planMode)}catch(e){}const st=P&&P.steps?P.steps.filter(x=>x.r):[];
+  if(st.length)return `Your ${W} plan for ${esc(whenWord())}: ${st.map((x,i)=>"ABCDEFGH"[i]+" "+esc(x.r.s.name)).join(", ")}.`;
+  return `Your ${W} plan for ${esc(whenWord())} has no stops yet. The map page says why.`}
+ const S=PLAN_ADD.map(id=>SPOTS.find(z=>z.id===id)).filter(Boolean);
+ if(S.length)return `In your plan: ${S.map(s=>esc(s.name)).join(", ")}. Pick am, pm or full on the map page to plan ${S.length>1?"them":"it"} into a morning, an afternoon or a full day.`;
+ return "Pick am, pm or full on the map page, and the stops, their best times and the drive are planned for you.";}
 /* With spots added and no part of the day picked yet: what's in your plan, each with a Remove. */
 function planMine(){const S=PLAN_ADD.map(id=>SPOTS.find(z=>z.id===id)).filter(Boolean);if(!S.length)return "";
- return `<p class="fnote">In your plan: ${S.map(s=>`<button type="button" class="lnk" data-open="${esc(s.id)}">${esc(s.name)}</button> <button type="button" class="tlink" data-planrm="${esc(s.id)}" aria-label="Remove ${esc(s.name)} from your plan">✕</button>`).join(", ")}. Pick am, pm or full above to plan ${S.length>1?"them":"it"} into a morning, an afternoon or a full day.</p>`}
+ return `<p class="fnote">In your plan: ${S.map(s=>`<button type="button" class="lnk" data-open="${esc(s.id)}">${esc(s.name)}</button> <button type="button" class="tlink" data-planrm="${esc(s.id)}" aria-label="Remove ${esc(s.name)} from your plan">✕</button>`).join(", ")}. Pick am, pm or full above the map to plan ${S.length>1?"them":"it"} into a morning, an afternoon or a full day.</p>`}
 /* Compare two spots side by side. */
 function cmpHtml(){
  const all=ranked(), d=C.days[day], R=CMP.map(id=>all.find(r=>r.s.id===id)).filter(Boolean);
@@ -8728,7 +8738,7 @@ let PIN_H=13,MAP_CROWD="",MZ_X=[];
 /* dig13: room for the hint's first line (8 px padding, a 14 px line) under the map, so it shows above the fold */
 const MAP_HINT1=30;
 function mapFit(){try{const mw=document.getElementById("mapwhere"),m=document.getElementById("mapwrap"),tb=document.getElementById("tabbar"),vh=window.innerHeight;
- if(!mw||!m||!m.style||!vh||!mw.offsetParent)return;let y=mw.offsetHeight,e=mw;while(e){y+=e.offsetTop||0;e=e.offsetParent}
+ if(!mw||!m||!m.style||!vh||!mw.offsetParent)return;let y=0,e=m;while(e){y+=e.offsetTop||0;e=e.offsetParent}
  const r=tb&&tb.getBoundingClientRect?tb.getBoundingClientRect():null,bot=r&&r.height&&r.top>vh/2?r.height:0;
  m.style.setProperty("--mapoff",Math.round(y+bot+10+MAP_HINT1)+"px")}catch(e){}}
 try{window.addEventListener("resize",()=>{if(VIEW==="map"){mapFit();if(typeof mzSched==="function")mzSched()}})}catch(e){}
@@ -8813,11 +8823,12 @@ function spotRows(shown){const GR=[];shown.forEach((r,i)=>{r.rk=0;r.grk=0;r.pos=
 function spotTopRows(shown){const GR=spotRows(shown);return GR.length>SPOT_LIMIT+2?GR.slice(0,SPOT_LIMIT):GR}
 /* After Show all (Dec 13), the rows past the top 10 go on the map too, as small squares in their score's colour with no
    number or line: numbered pins for all 160-odd spots made the whole island a tangle. Zooming in ranks that part afresh. */
-/* The plan on the map (Dec 14): from a plan's "See it on the map", the map shows just that plan's stops, lettered A, B, C in order,
-   with the dashed route from home and back. Moving the map doesn't re-rank while it's on, so the plan stays the same; "Show the spots",
-   Reset, picking another part of the island or leaving the map goes back to the usual top-10 map. */
-/* Leaving it puts the map back where it was before, so Map view and the Spots list still agree. */
-let TRIP_PRE=null;
+/* The plan on the map (Dec 14): while am, pm or full is picked above the map, the map shows just that plan's stops, lettered A, B, C in order,
+   with the dashed route from home and back, framed on them whenever the stops change. Moving the map doesn't re-rank while it's on, so the plan stays the same.
+   Tapping the picked part of the day again ends the plan and puts the map back where it was before, so Map view and the Spots list still agree. */
+let TRIP_PRE=null,TRIP_K="";
+/* Dec 14: the plan lives on the map page, so the map shows it whenever a part of the day is picked. */
+function tripSync(){if(planMode&&!TRIP_MAP)tripOn();else if(!planMode&&TRIP_MAP){tripOff();TRIP_K=""}}
 function tripOn(){if(!TRIP_MAP)TRIP_PRE=MZ.key?{x:MZ.x,y:MZ.y,z:MZ.z,key:MZ.key}:null;TRIP_MAP=MZ_TRIP=true}
 function tripOff(){if(!TRIP_MAP)return;TRIP_MAP=false;if(TRIP_PRE)Object.assign(MZ,TRIP_PRE);else MZ.key=null;TRIP_PRE=null}
 function tripRows(){if(!TRIP_MAP||!planMode)return null;let P=null;try{P=planDay(planMode)}catch(e){}const st=P&&P.steps?P.steps.filter(x=>x.r).map(x=>x.r):[];return st.length?st:null}
@@ -8832,6 +8843,7 @@ function drawMap(list,bestId){
     Map view is left as the user set it. This only moves the view: it doesn't re-rank or turn on Map view. */
  const key=REG_MULTI?RG:"all",fit=MZ_FIT&&key!=="view";MZ_FIT=false;
  /* From a plan: frame the trip, whatever part of the island or Map view is on. */
+ {const TR=tripRows(),tk=TR?TR.map(r=>r.s.id).join():"";if(TR&&tk!==TRIP_K)MZ_TRIP=true;TRIP_K=tk}
  const tf=MZ_TRIP&&TRIP_MAP?mzFitTrip():null;MZ_TRIP=false;
  if(tf){MZ.key=key;Object.assign(MZ,tf)}else if(MZ.key!==key||fit){MZ.key=key;if(key!=="view")Object.assign(MZ,key==="all"&&!fit?{x:0,y:0,z:1}:mzFitPicks())}mzClamp();
  /* Map view (Dec 16): a re-rank keeps the land as drawn and redraws what's on top, so the finer land isn't rebuilt after each pan. */
@@ -8956,7 +8968,7 @@ function mapText(n,tot){if(tot==null)tot=n;
  const tl=document.getElementById("maptl");if(tl)tl.textContent="Map · Hawaiʻi Island";
  {const mw=document.getElementById("mapwhere");if(mw){const rs=REG_MULTI?`<span class="sel"><select id="mwrg" aria-label="Part of the island">${RG==="view"?MV_OPT:""}${REGIONS.filter(r=>r[0]==="all"||regionsUsed().some(u=>u[0]===r[0])).map(([k,t])=>`<option value="${k}"${RG===k?" selected":""}>${esc(t)}</option>`).join("")}</select></span> <span class="mwfrom">from</span> `:`<span class="mwfrom">From</span> `;
   const fh=farHtml();setHtml(mw,`<div class="mwrow">${rs}<span class="sel"><select id="mwbase" aria-label="Where drive times start">${baseOpts("")}</select></span></div>`+(HERE_MSG?`<p class="mwnote">${esc(HERE_MSG)}</p>`:"")+(fh?`<p class="mwnote">${fh}</p>`:""))}}
- const TR=tripRows(),tb=document.getElementById("mztrip");if(tb)tb.hidden=!TR;
+ const TR=tripRows();
  if(TR){const L="ABCDEFGH",w=({am:"morning",pm:"afternoon",full:"day"})[planMode]||"day",from=BASE===HOMEB?"home":baseName();
   document.getElementById("mapcat").textContent=`plan · ${TR.length} stop${TR.length>1?"s":""}`;
   document.getElementById("maphint").textContent=`Your ${w} plan for ${whenWord()}: ${TR.map((r,i)=>L[i]+" "+r.s.name).join(", ")}.${n<TR.length?" Zoom out to see every stop.":""} The dashed line is the drive from ${from} through the stops and back. Tap a letter to see that stop.`;return}
@@ -9317,8 +9329,6 @@ document.addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.tar
 document.getElementById("bulbtn").addEventListener("click",()=>openBulletins(null));
 /* Tapping a score meter opens that card and shows how the score adds up. */
 document.addEventListener("click",e=>{const b=e.target.closest("[data-bk]");if(!b)return;e.stopPropagation();openSheet(b.dataset.bk,"bk")},true);
-/* Refresh from Today: go to Conditions, where the progress shows, and press its Refresh button. */
-document.addEventListener("click",e=>{const b=e.target.closest("[data-refresh]");if(!b)return;navView("cond");const r=document.getElementById("rbtn")||document.getElementById("ryes");if(r)r.click()});
 document.getElementById("bullist").addEventListener("click",e=>{
  if(e.target.closest&&e.target.closest("a"))return;
  const li=e.target.closest&&e.target.closest("li.go");
@@ -9466,7 +9476,7 @@ function setView(v,keepScroll){
  if(!["today","spots","map","cond","about"].includes(v))v="today";
  VIEW=v;document.body.dataset.v=v;
  /* Skip the switch-on effect when jumping to a spot: it squashes the screen while it plays, which threw the jump off. */
- const dir=VIEW_ORDER.indexOf(v)>=VIEW_ORDER.indexOf(PREV_VIEW)?1:-1,first=!TV_DONE;TV_DONE=true;if(v!=="map")tripOff();if(v==="map"&&PREV_VIEW!=="map"){MAP_OPEN_RG=RG==="view"&&MV?MV.prev:RG;if(RG!=="view")MZ_FIT=true}PREV_VIEW=v;
+ const dir=VIEW_ORDER.indexOf(v)>=VIEW_ORDER.indexOf(PREV_VIEW)?1:-1,first=!TV_DONE;TV_DONE=true;if(v==="map"&&PREV_VIEW!=="map"){MAP_OPEN_RG=RG==="view"&&MV?MV.prev:RG;if(RG!=="view")MZ_FIT=true;if(TRIP_MAP)MZ_TRIP=true}PREV_VIEW=v;
  document.querySelectorAll(".view").forEach(x=>{x.hidden=x.id!=="v-"+v;if(!x.hidden&&x.classList){x.classList.remove("tvon","tsl","tsr");if(!keepScroll){void x.offsetWidth;x.classList.add(first?"tvon":dir>0?"tsl":"tsr")}}});
  drawTabs();
  if(v==="today"&&SKY_STALE)skyLabel();
@@ -9589,7 +9599,7 @@ function oknSweep(root){try{(root||document).querySelectorAll(".px,.rbtn,.badge,
 function shortName(s){if(SHORT_NAME[s.id])return SHORT_NAME[s.id];let n=s.name.replace(/\s*\([^)]*\)/g,"").split(/ and | & | via | to the | to | at /)[0];
  return n.replace(/ State (Recreation Area|Monument|Park)$/,"").replace(/ black sand beach$/i," Beach").replace(/ Beach Park$/," Beach").replace(/ Nature Trail$/," Trail").trim()}
 function render(){
- fixDay();
+ fixDay();tripSync();
  document.body.dataset.v=VIEW;
  const d=C.days[day], f=firstIdx();
  showAge();
@@ -9651,7 +9661,7 @@ function render(){
  const SRC=k=>{const f=(C.sources||[]).find(x=>x[0].toLowerCase().includes(k));return f?f[1]:""};
  BUL={d,v,AL,tides,SRC,sun};
  const surfShort=d.surfNone?"no surf forecast yet":d.surfEst?"rough seas":`surf ${d.surf.split(",")[0].replace(/ this morning/,"")}`;
- document.getElementById("dayall").innerHTML=`<span>${dayLineHtml(d,surfShort,hiM,hiTxt)}</span><span class="dayacts"><button type="button" class="lnk" data-go="cond">All conditions ▸</button><button type="button" class="lnk rfr" data-refresh="1">↻ Refresh <small>updated ${esc(ago(Date.now()-new Date(C.asOf)))}</small></button></span>`;
+ document.getElementById("dayall").innerHTML=`<span>${dayLineHtml(d,surfShort,hiM,hiTxt)}</span><span class="dayacts"><button type="button" class="lnk" data-go="cond">All conditions ▸</button></span>`;
  /*tabs drawn after alerts*/
  document.getElementById("chips").innerHTML=CATS.map(([k,t])=>`<button type="button" data-c="${k}" aria-pressed="${k===cat}">${catLabel(k,t)} <small>${k==="all"?rgSpots().length:rgSpots().filter(s=>inCat(s,k)).length}${k==="whales"&&!whaleSeason(C.days[day])?" · off season":""}</small></button>`).join("")+
   `<button type="button" class="kidc" data-kid="1" aria-pressed="${!!F.kid}" aria-label="Kids: kid-friendly spots only, with any activity"><u>K</u>ids${F.kid?" ✓":""} <small>${rgSpots().filter(s=>KID.has(s.id)&&inCat(s,cat)).length}</small></button>`+
@@ -9685,8 +9695,9 @@ function render(){
  {const fn=document.getElementById("fnote"),tx=[tagNote(cat,C.days[day]),F.kid?"Kid-friendly means short and easy, my own pick, not an official rating.":F.eff?"Effort is my own judgment from trail length, climb and altitude, not an official rating.":""].filter(Boolean).join(" ");fn.hidden=!tx;fn.textContent=tx;}
  if(!PICK_SET){const pr=document.getElementById("chips"),b=pr&&pr.querySelector&&pr.querySelector("[aria-pressed=true]");if(b&&pr.scrollWidth>pr.clientWidth){PICK_SET=true;pr.scrollLeft=Math.max(0,b.offsetLeft-14)}}
  document.getElementById("planrow").innerHTML=[["am","am","Plan a morning"],["pm","pm","Plan an afternoon"],["full","full","Plan a full day"]].map(([k,t,l],i)=>`${i?'<i aria-hidden="true">·</i>':""}<button type="button" data-plan="${k}" aria-pressed="${planMode===k}" aria-label="${l}">${t}</button>`).join("");
- document.getElementById("planin").hidden=!planMode&&!PLAN_ADD.length;
+ document.getElementById("planwin").hidden=!planMode&&!PLAN_ADD.length;
  setHtml(document.getElementById("plan"),planHtml());
+ setHtml(document.getElementById("tplan"),tplanTxt());
  const ah=ageH(), ob=document.getElementById("oldbox");
  ob.hidden=ah<6; ob.textContent=ah<6?"":`These conditions are ${ago(ah*36e5).replace(" ago","")} old, so scores are lowered.`;
  const catName=(CATS.find(c=>c[0]===cat)||["","All"])[1];
@@ -9718,7 +9729,7 @@ function render(){
  const one=(r,i,fold)=>{
   const [_,word,col]=r.closed?[0,"Closed","--closed"]:r.nofc?[0,"No forecast","--closed"]:rate(r.sc), W=splitWhy(r);
   return `<li class="spot${HIDE.has(r.s.id)?" hid":""}${BEEN[r.s.id]?" been":""}" id="spot-${esc(r.s.id)}" style="--c:var(${col})"><div class="top"><span class="rank">${r.closed?"×":(r.rk?String(r.rk).padStart(2,"0"):"–")}</span><h3>${FAV.has(r.s.id)?'<span class="star" role="img" aria-label="Starred" data-tip="Starred by you" tabindex="0">★</span>':""}${esc(r.s.name)}</h3><div class="tags">${catLetters(r.s)}${r.closed?`<span class="badge" data-tip="Closed that day. The card says why" tabindex="0">CLOSED</span>`:`<button type="button" class="mbtn" data-bk="${esc(r.s.id)}" aria-label="${r.nofc?`No forecast, score ${r.sc}`:`Score ${r.sc}, ${esc(word)}`}. How it adds up">${meter(r.sc,word,col)}</button>`}</div><div class="sprc">${spriteSvg(spriteFor(r.s),48,"",sprTip(spriteFor(r.s)))}</div></div>`+
-  `<div class="body"><div class="meta">${esc(r.s.area)} · about ${dv(r.s)} min from ${esc(baseName())} · ${esc(effLong(r.s))}${PLAN_ADD.includes(r.s.id)?'<span class="kidtag plantag" data-tip="In your plan (Today, Plan my day)" tabindex="0">in plan</span>':""}${BEEN[r.s.id]?'<span class="kidtag beentag" data-tip="Been here (Been-there passport)" tabindex="0">been ✓</span>':""}</div>`+(r.closed?"":dryLine(r.s,d)+tideLine(r.s,d)+tagLines(r.s,d,false))+oldLine()+(r.closed?"":hourStrip(r.s,d,true))+`<ul class="why">${whyLi(W.main?[W.main]:[])}</ul>`+(W.notes.length?W.notes.map(([k,t])=>`<p class="pnote">${esc(t)}</p>`).join(""):"")+
+  `<div class="body"><div class="meta">${esc(r.s.area)} · about ${dv(r.s)} min from ${esc(baseName())} · ${esc(effLong(r.s))}${PLAN_ADD.includes(r.s.id)?'<span class="kidtag plantag" data-tip="In your plan (Map, Plan my day)" tabindex="0">in plan</span>':""}${BEEN[r.s.id]?'<span class="kidtag beentag" data-tip="Been here (Been-there passport)" tabindex="0">been ✓</span>':""}</div>`+(r.closed?"":dryLine(r.s,d)+tideLine(r.s,d)+tagLines(r.s,d,false))+oldLine()+(r.closed?"":hourStrip(r.s,d,true))+`<ul class="why">${whyLi(W.main?[W.main]:[])}</ul>`+(W.notes.length?W.notes.map(([k,t])=>`<p class="pnote">${esc(t)}</p>`).join(""):"")+
   `<div class="acts"><button type="button" data-padd="${esc(r.s.id)}" aria-pressed="${PLAN_ADD.includes(r.s.id)}">${PLAN_ADD.includes(r.s.id)?"✓ In your plan":"+ Add to plan"}</button></div><button type="button" class="opn" data-open="${esc(r.s.id)}">Details${r.closed?"":", score"}${W.rest.length?`, +${W.rest.length} note${W.rest.length>1?"s":""}`:""}, star, pack <b>▸</b></button>${fold||""}</div></li>`};
  document.getElementById("list").innerHTML=(cut?GR.slice(0,LIMIT):GR).map(g=>{
   if(!g.sims.length)return one(g.lead);
@@ -9752,7 +9763,7 @@ document.addEventListener("keydown",e=>{
  const n=+e.key,f=firstIdx();if(n>=1&&f+n-1<C.days.length){day=f+n-1;autoNext=false;render()}
 });
 function goSpot(id){selId=selId===id?null:id;render()}
-function setRG(r){if(!REGIONS.some(x=>x[0]===r))return;tripOff();RG=r;LSset("eo-region",RG);showAll=false;selId=null;render()}
+function setRG(r){if(!REGIONS.some(x=>x[0]===r))return;TRIP_PRE=null;RG=r;LSset("eo-region",RG);showAll=false;selId=null;render()}
 document.getElementById("mapwhere").addEventListener("change",e=>{if(e.target.id==="mwrg")setRG(e.target.value);else if(e.target.id==="mwbase"){if(e.target.value==="here"){hereAsk();return}HERE_MSG="";setBase(e.target.value);showAll=false;selId=null;render()}});
 for(const id of ["mapwhere","rgnote"])document.getElementById(id).addEventListener("click",e=>{const b=e.target.closest&&e.target.closest(".mwgo");if(!b)return;const keep=RG;setBase(b.dataset.base);if(REG_MULTI&&RG!==keep){RG=keep;LSset("eo-region",RG==="view"&&MV?MV.prev:RG)}showAll=false;selId=null;render()});
 /* A tap near a pin counts (Dec 13): the nearest pin centre within about 30 px. After a tap opens a card, it scrolls into view if it's below the screen. A drag or pinch that just moved the map is not a tap (Dec 15). */
@@ -10036,7 +10047,7 @@ try{
    if(!v){aqBoxSync("Paste the key in the box first.");return}
    if(!/^[A-Za-z0-9]{20,80}$/.test(v)){aqBoxSync("That doesn't look like an aqicn.org key, so it wasn't saved.");return}
    try{localStorage.setItem(AQ_KEY,v)}catch(x){aqBoxSync("This phone's storage didn't take the key.");return}
-   aqBoxSync("Saved. The next Refresh reads the Hilo monitor.");return}
+   aqBoxSync("Saved. The next Refresh reads the island's air monitors.");return}
   if(b.id==="aqdel"){try{localStorage.removeItem(AQ_KEY)}catch(x){}if(i)i.value="";aqBoxSync("Removed. Refresh goes back to the model estimate.")}});
  document.getElementById("aqkey").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();const s=document.getElementById("aqsave");if(s)s.click()}});
 }catch(e){}
@@ -10177,7 +10188,7 @@ function _render1(){
  return out;
 };
 /* The phone's Back button: from any tab it goes back to Today, then out, like a phone app's bottom tabs. */
-let TAB_PUSHED=false;
+let TAB_PUSHED=false,PEND_TAB=null;
 try{if(history.replaceState)history.replaceState(Object.assign({},history.state||{},{eoTab:"today"}),"")}catch(e){}
 function navView(v){
  setView(v);
@@ -10186,7 +10197,7 @@ function navView(v){
   else if(TAB_PUSHED)history.replaceState({eoTab:VIEW},"");
   else{history.pushState({eoTab:VIEW},"");TAB_PUSHED=true}}catch(e){}
 }
-try{window.addEventListener("popstate",e=>{if(SHEET)return;if(Date.now()<NAV_LOCK){TAB_PUSHED=false;return}const t=(e.state&&e.state.eoTab)||"today";TAB_PUSHED=t!=="today";if(t!==VIEW)setView(t)})}catch(e){}
+try{window.addEventListener("popstate",e=>{if(SHEET)return;if(Date.now()<NAV_LOCK){TAB_PUSHED=false;if(PEND_TAB){try{history.pushState({eoTab:PEND_TAB},"");TAB_PUSHED=true}catch(x){}PEND_TAB=null}return}const t=(e.state&&e.state.eoTab)||"today";TAB_PUSHED=t!=="today";if(t!==VIEW)setView(t)})}catch(e){}
 
 /* ---- Day trip builder (Dec 11): start from any spot, swap stops, one Directions link, the route on the map. ---- */
 function tripUrl(P){const st=(P.steps||[]).filter(x=>x.r),h=`${HOME.lat},${HOME.lon}`;
@@ -10212,14 +10223,11 @@ function planFrom(id){
  try{const P=planDay("full");if(P&&P.late)planMode="pm"}catch(e){}
  /* Leaving the sheet and a tab together: one history.go(-2), because two back() calls in a row can be merged into one by the browser. */
  const nBack=(SHEET&&SH_PUSH?1:0)+(TAB_PUSHED?1:0);SH_PUSH=false;TAB_PUSHED=false;
- NAV_LOCK=Date.now()+700;closeSheetNow(true);setView("today");
- try{if(nBack)history.go(-nBack)}catch(e){}
+ /* Dec 14: the plan opens on the map page. Back from there goes to Today, like any tab. */
+ NAV_LOCK=Date.now()+700;closeSheetNow(true);tripSync();setView("map");
+ try{if(nBack){PEND_TAB="map";history.go(-nBack)}else if(history.pushState){history.pushState({eoTab:"map"},"");TAB_PUSHED=true}}catch(e){}
  render();
- /* Going back in history makes the browser put the old scroll position back a moment later, so scroll now and check again after. */
- setTimeout(scrollToPlan,80);setTimeout(()=>scrollToPlan(true),450);
 }
-function planTop(){const w=document.querySelector(".planwin");if(!w||!w.getBoundingClientRect)return null;const off=(window.innerWidth||400)>=860?100:50;/* room for the day strip that sticks to the top */return Math.max(0,Math.round(w.getBoundingClientRect().top+(window.scrollY||0)-8-off))}
-function scrollToPlan(check){try{const y=planTop();if(y===null)return;if(check&&Math.abs((window.scrollY||0)-y)<60)return;window.scrollTo({top:y,behavior:check||noMotion()?"auto":"smooth"})}catch(e){}}
 try{if("scrollRestoration" in history)history.scrollRestoration="manual"}catch(e){}
 document.getElementById("plan").addEventListener("click",e=>{const t=e.target;if(!t||!t.closest)return;
  const o=t.closest("[data-open]");if(o){openSheet(o.dataset.open);return}
@@ -10228,7 +10236,6 @@ document.getElementById("plan").addEventListener("click",e=>{const t=e.target;if
  const rm=t.closest("[data-planrm]");if(rm){planRemove(rm.dataset.planrm);return}
  if(t.closest("[data-planclear]")){PLAN_ANCHOR=null;PLAN_SKIP.clear();render();return}
  const pb=t.closest("[data-planbase]");if(pb){const keep=RG;setBase(pb.dataset.planbase);if(REG_MULTI&&RG!==keep){RG=keep;LSset("eo-region",RG==="view"&&MV?MV.prev:RG)}render();return}
- if(t.closest("[data-planmap]")){if(planMode)tripOn();navView("map");return}
 });
 /* ---- What the icons mean (dig13) ----
    Tap or keyboard-focus an icon or badge (any element with data-tip): a one-line label shows by it, and closes on a tap elsewhere, Esc or a scroll.
@@ -10274,7 +10281,7 @@ function keyHtml(){const S=[],sec=(id,t,rows)=>S.push(`<section class="ikg" id="
   keyRow("leader",ikSvg(48,36,`<path d="M8 30L32 14" stroke="#000" stroke-width="4"/><path d="M8 30L32 14" stroke="#fff" stroke-width="2"/><rect x="5" y="27" width="6" height="6" fill="#fff" stroke="#000"/>`+ikPin(33,14,4,"var(--iffy)")),"Line to a small square","A crowded pin moved aside. The line goes back to where the spot really is."),
   keyRow("home",ikSvg(64,24,`<rect x="2" y="4" width="16" height="16" fill="#000"/><rect x="6" y="8" width="8" height="8" fill="#ffff55"/><text class="ml" x="22" y="19" fill="#ffff55">HOME</text>`),"HOME, YOU or STAY","Where drive times start: HOME is your home base, YOU is where you are now (My location in the From menu), STAY is another base you picked."),
   keyRow("homeedge",ikSvg(40,36,arrow),"Yellow arrow at the edge","Home is off the map, that way."),
-  keyRow("trip",ikSvg(56,28,`<path d="M4 24L22 8L40 20" fill="none" stroke="#000" stroke-width="6"/><path class="tripline" d="M4 24L22 8L40 20" fill="none" stroke="#ffff55" stroke-width="3" stroke-dasharray="7 6"/><rect x="31" y="1" width="18" height="18" fill="#000" stroke="#ffff55" stroke-width="2"/><text class="pn" x="40" y="15" text-anchor="middle" fill="#ffff55">A</text>`),"Dashed yellow line, A, B…","After See it on the map in a plan: the plan's stops, lettered A, B, C as in the plan, and the drive from home to A, then B, and back. Show the spots goes back to the usual map."),
+  keyRow("trip",ikSvg(56,28,`<path d="M4 24L22 8L40 20" fill="none" stroke="#000" stroke-width="6"/><path class="tripline" d="M4 24L22 8L40 20" fill="none" stroke="#ffff55" stroke-width="3" stroke-dasharray="7 6"/><rect x="31" y="1" width="18" height="18" fill="#000" stroke="#ffff55" stroke-width="2"/><text class="pn" x="40" y="15" text-anchor="middle" fill="#ffff55">A</text>`),"Dashed yellow line, A, B…","While am, pm or full is picked above the map: the plan's stops, lettered A, B, C as in the plan, and the drive from home to A, then B, and back. Tap the picked one again to go back to the usual map."),
   keyRow("shore",ikSvg(64,30,`<rect x="0" y="0" width="64" height="30" fill="#000"/><text class="ml" x="32" y="13" text-anchor="middle" fill="#aaffff">EAST</text><text class="ml" x="32" y="27" text-anchor="middle" fill="#ffaa33">SURF</text>`),"Shore tag","The surf forecast for that shore: light blue is small, orange 6 feet or more, red 8 feet or more or a High Surf Advisory. SEAS means it's estimated from the offshore seas."),
   keyRow("swell",ikSvg(48,24,`<path d="M4 12L34 12" stroke="#000" stroke-width="6"/><path d="M4 12L34 12" stroke="#aaffff" stroke-width="3" stroke-dasharray="6 4"/><path d="M44 12L34 6L34 18Z" fill="#aaffff" stroke="#000" stroke-width="2"/>`),"Dashed arrows at sea","Which way the trade-wind swell is heading on the east shore, in the surf's colour."),
   keyRow("msky",ikSvg(48,24,`<rect x="0" y="0" width="48" height="24" fill="#000024"/><text class="ml" x="24" y="17" text-anchor="middle" fill="#d8d8ff">NIGHT</text>`),"NIGHT, DAWN or DUSK","On today's map: a tint for the time of day, with the moon or sun along the top.")]);
@@ -10300,9 +10307,8 @@ try{
  /* Reset on the map (Dec 13): back to the part of the island the map opened on, framed on its picks, even after panning or zooming out. */
  document.addEventListener("click",e=>{const b=e.target&&e.target.closest&&e.target.closest("#mzreset");if(b)mzReset()});
  document.addEventListener("click",e=>{const t=e.target&&e.target.closest?e.target:null;if(!t)return;
-  if(t.closest("#mztripoff")){tripOff();render();return}
-  if(t.closest("#mztripback")){navView("today");setTimeout(()=>scrollToPlan(),80)}});
- function mzReset(){if(!MZ_LAST)return;clearTimeout(MV_T);TRIP_MAP=false;MZ_Z0=null;const r=MAP_OPEN_RG||(RG==="view"&&MV?MV.prev:RG);if(REG_MULTI&&r&&r!=="view"&&REGIONS.some(x=>x[0]===r)){MV=null;RG=r;LSset("eo-region",RG)}MZ.key=null;MZ_FIT=true;showAll=false;render();if(MZ_FIT&&MZ_LAST)drawMap(MZ_LAST.list,MZ_LAST.bestId)}
+});
+ function mzReset(){if(!MZ_LAST)return;clearTimeout(MV_T);MZ_Z0=null;if(TRIP_MAP)TRIP_K="";const r=MAP_OPEN_RG||(RG==="view"&&MV?MV.prev:RG);if(REG_MULTI&&r&&r!=="view"&&REGIONS.some(x=>x[0]===r)){MV=null;RG=r;LSset("eo-region",RG)}MZ.key=null;MZ_FIT=true;showAll=false;render();if(MZ_FIT&&MZ_LAST)drawMap(MZ_LAST.list,MZ_LAST.bestId)}
  globalThis.mzReset=mzReset;
  let PTR_AT=0;const ptr=()=>{PTR_AT=Date.now()};["pointerdown","touchstart","mousedown"].forEach(k=>document.addEventListener(k,ptr,{capture:true,passive:true}));
  document.addEventListener("click",e=>{const t=e.target&&e.target.closest&&e.target.closest("[data-tip]");
@@ -10319,7 +10325,7 @@ try{window.addEventListener("keydown",e=>{if(e.key==="Escape"&&TIP_EL){tipHide()
 
 setView("today");render();
 try{const it=document.querySelector(".intro");if(it){it.addEventListener("click",e=>{if(e.target.closest("a,button,input,select,textarea"))return;nextScene()});it.addEventListener("keydown",e=>{if(e.target===it&&(e.key==="Enter"||e.key===" ")){e.preventDefault();nextScene()}})}}catch(e){}
-try{skyInit();swipeInit();setInterval(()=>{skyLabel();const u=document.querySelector(".rfr small");if(u)u.textContent=`updated ${ago(Date.now()-new Date(C.asOf))}`},60000)}catch(e){}
+try{skyInit();swipeInit();setInterval(()=>{skyLabel()},60000)}catch(e){}
 
 /* Stars, hidden spots, been-there notes, the picked base and trip base live only in this phone's storage (the eo-* keys); a home, if set, is in hh-home. */
 let PREF_T=+LS("eo-pref-t",0)||0;
