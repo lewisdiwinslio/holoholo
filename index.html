@@ -8779,9 +8779,12 @@ function spotRows(shown){const GR=[];shown.forEach((r,i)=>{r.rk=0;r.grk=0;r.pos=
  let n=0;GR.forEach(g=>{if(!g.lead.closed)g.lead.rk=++n;g.sims.forEach(r=>{r.grk=g.lead.rk})});return GR}
 /* The rows Spots shows before Show all: 10, or all of them when there are 11 or 12. */
 function spotTopRows(shown){const GR=spotRows(shown);return GR.length>SPOT_LIMIT+2?GR.slice(0,SPOT_LIMIT):GR}
+/* After Show all (Dec 13), the rows past the top 10 go on the map too, as small squares in their score's colour with no
+   number or line: numbered pins for all 160-odd spots made the whole island a tangle. Zooming in ranks that part afresh. */
+function mzDots(list){if(!showAll)return [];const GR=spotRows(list);return GR.length>SPOT_LIMIT+2?GR.slice(SPOT_LIMIT).map(g=>g.lead).filter(r=>!r.closed):[]}
 /* The pins (Dec 14): exactly the rows Spots shows before Show all, with their rank numbers; folded look-alikes get no pin of their own. */
 function mzPins(list){return spotTopRows(list).map(g=>g.lead).filter(r=>!r.closed).map(r=>({r,i:r.rk-1}))}
-function mzPinIds(list){return new Set(mzPins(list).map(q=>q.r.s.id))}
+function mzPinIds(list){return new Set(mzPins(list).map(q=>q.r.s.id).concat(mzDots(list).map(r=>r.s.id)))}
 function drawMap(list,bestId){
  MZ_LAST={list,bestId,pins:mzPins(list)};
  /* The view is kept across redraws; a new part of the island (or the first draw) opens fitted to that part. */
@@ -8837,10 +8840,14 @@ function mapOver(list,bestId){
  /* Untangle (Dec 12): where two leader lines cross, swap the two tags if that leaves fewer crossings or shorter lines. */
  {const X=(p,q)=>{if((Math.abs(p.x-p.ax)<PH-1&&Math.abs(p.y-p.ay)<PH-1)||(Math.abs(q.x-q.ax)<PH-1&&Math.abs(q.y-q.ay)<PH-1))return 0;const o=(ax,ay,bx,by,cx,cy)=>Math.sign((bx-ax)*(cy-ay)-(by-ay)*(cx-ax));
    return o(p.ax,p.ay,p.x,p.y,q.ax,q.ay)*o(p.ax,p.ay,p.x,p.y,q.x,q.y)<0&&o(q.ax,q.ay,q.x,q.y,p.ax,p.ay)*o(q.ax,q.ay,q.x,q.y,p.x,p.y)<0?1:0};
-  const cost=()=>{let c=0,L=0;for(let i=0;i<placed.length;i++){const p=placed[i];{const h=Math.hypot(p.x-p.ax,p.y-p.ay);L+=h+Math.max(0,h-60)*4}for(let j=i+1;j<placed.length;j++)c+=X(p,placed[j])}return c*200+L};
+  /* Only the two swapped lines change, so each try counts just their crossings and lengths (Dec 13: with Show all's
+     160-odd pins, recounting the whole map for every try took minutes). */
+  const lenC=p=>{const h=Math.hypot(p.x-p.ax,p.y-p.ay);return h+Math.max(0,h-60)*4};
+  const crOf=(p,k)=>{let c=0;for(const o of placed)if(o!==p&&o!==k)c+=X(p,o);return c};
+  const loc=(p,q)=>200*(crOf(p,q)+crOf(q,p)+X(p,q))+lenC(p)+lenC(q);
   const sw=(p,q)=>{const x=p.x,y=p.y;p.x=q.x;p.y=q.y;q.x=x;q.y=y};
-  let best=cost();for(let pass=0;pass<8;pass++){let moved=false;
-   for(let i=0;i<placed.length;i++)for(let j=i+1;j<placed.length;j++){const p=placed[i],q=placed[j];if(Math.hypot(p.ax-q.ax,p.ay-q.ay)>200)continue;sw(p,q);const c=cost();if(c<best-.5){best=c;moved=true}else sw(p,q)}
+  for(let pass=0;pass<8;pass++){let moved=false;
+   for(let i=0;i<placed.length;i++)for(let j=i+1;j<placed.length;j++){const p=placed[i],q=placed[j];if(Math.hypot(p.ax-q.ax,p.ay-q.ay)>200)continue;const c0=loc(p,q);sw(p,q);if(loc(p,q)<c0-.5)moved=true;else sw(p,q)}
    if(!moved)break}}
  const LD=placed.filter(q=>Math.abs(q.x-q.ax)>PH-2||Math.abs(q.y-q.ay)>PH-2);
  /* Crowded whole-island map (Dec 13): with 8 or more leader lines, the hint names the busiest part and says to zoom in there (Dec 15). */
@@ -8857,8 +8864,11 @@ function mapOver(list,bestId){
    `<rect class="hit" x="${x-HH}" y="${y-HH}" width="${2*HH}" height="${2*HH}" fill="transparent"/>`+
    `<rect x="${x-PH}" y="${y-PH}" width="${2*PH}" height="${2*PH}" fill="#000"/><rect x="${x-PH+2}" y="${y-PH+2}" width="${2*PH-4}" height="${2*PH-4}" fill="${sel?"#fff":col}"/>`+
    `<text class="pn" x="${x}" y="${y+(BIG?7:5)}" text-anchor="middle" fill="#000">${n}</text></g>`}).join("");
- MZ_N=[placed.length,top.length];MZ_X=[];
- return msk+sw+leaders+lbl+tripRoute()+(hin?home:homeEdge(placed,LB))+pins+TRIP_TAGS;
+ const DT=mzDots(list),dots=DT.map(r=>{let x,y;if(Z){const p=proj(r.s.lat,r.s.lon);x=Math.round(p[0]);y=Math.round(p[1])}else{const[c,rw]=cellAt(r.s.lat,r.s.lon);x=c*CELL+CELL/2;y=rw*CELL+CELL/2}
+  if(!inView(x,y))return "";const rt=rate(r.sc),col=`var(${r.nofc?"--closed":rt[2]})`,sel=r.s.id===selId;
+  return `<g class="pin dot${sel?" sel":""}" data-id="${esc(r.s.id)}" role="button" tabindex="0" aria-label="${r.rk}. ${esc(r.s.name)}, ${r.nofc?"no forecast":esc(String(rt[1]).toLowerCase())}"><rect class="hit" x="${x-9}" y="${y-9}" width="18" height="18" fill="transparent"/><rect x="${x-5}" y="${y-5}" width="10" height="10" fill="#000"/><rect x="${x-3}" y="${y-3}" width="6" height="6" fill="${sel?"#fff":col}"/></g>`}).join("");
+ MZ_N=[placed.length,top.length,DT.length];MZ_X=[];
+ return msk+sw+dots+leaders+lbl+tripRoute()+(hin?home:homeEdge(placed,LB))+pins+TRIP_TAGS;
 }
 /* Redraw for a new view without rebuilding the island: move the land group, redraw what's on top; on settle (a gesture ended, a button or key) also the finer land, the hint and the label. */
 function mzDraw(settle){MZ_RAF=0;if(!MZ_LAST)return;const m=document.getElementById("map"),q=s=>m&&m.querySelector?m.querySelector(s):null,w=q("#mzw"),o=q("#mzo");
@@ -8904,7 +8914,7 @@ function mapText(n,tot){if(tot==null)tot=n;
  const tl=document.getElementById("maptl");if(tl)tl.textContent="Map · Hawaiʻi Island";
  {const mw=document.getElementById("mapwhere");if(mw){const rs=REG_MULTI?`<span class="sel"><select id="mwrg" aria-label="Part of the island">${RG==="view"?MV_OPT:""}${REGIONS.filter(r=>r[0]==="all"||regionsUsed().some(u=>u[0]===r[0])).map(([k,t])=>`<option value="${k}"${RG===k?" selected":""}>${esc(t)}</option>`).join("")}</select></span> <span class="mwfrom">from</span> `:`<span class="mwfrom">From</span> `;
   const fh=farHtml();setHtml(mw,`<div class="mwrow">${rs}<span class="sel"><select id="mwbase" aria-label="Where drive times start">${baseOpts("")}</select></span></div>`+(HERE_MSG?`<p class="mwnote">${esc(HERE_MSG)}</p>`:"")+(fh?`<p class="mwnote">${fh}</p>`:""))}}
- document.getElementById("mapcat").textContent=tot?`top ${tot}${cat==="all"?"":" "+cn.toLowerCase()}`:"none";
+ document.getElementById("mapcat").textContent=tot?`top ${tot}${cat==="all"?"":" "+cn.toLowerCase()}${MZ_N[2]?" + "+MZ_N[2]:""}`:"none";
  
  if(!tot){const pool=rgSpots().filter(s=>inCat(s,cat)),dr=F.drive,lab=rg==="view"?what+" in this part of the map":(rg==="all"?"":rn+" ")+what;let nd=0;if(dr){F.drive=0;try{nd=pool.filter(passF).length}finally{F.drive=dr}}
   const et=rg==="view"&&!rgSpots().length?"":emptyTxt(true),shut=pool.some(s=>{try{return score(s,C.days[day]).closed}catch(e){return false}});
@@ -10194,7 +10204,7 @@ function keyHtml(){const S=[],sec=(id,t,rows)=>S.push(`<section class="ikg" id="
   keyRow("simbtn",`<span class="ikch" style="color:var(--cyan)">▸</span>`,"More like this nearby","Similar spots close by, folded under the best of them. Tap to open.")]);
  const arrow=`<path d="M30 12L18 6L18 18Z" fill="#ffff55" stroke="#000" stroke-width="2"/><text class="ml" x="4" y="32" fill="#ffff55">HOME</text>`;
  sec("map","On the map",[
-  keyRow("pin",ikSvg(36,36,ikPin(18,18,1,"var(--great)")),"Numbered square","A spot, numbered as on the list, in its score's colour. Tap it for the spot. The same spots as the top of the Spots list are pinned, with the same numbers."),
+  keyRow("pin",ikSvg(36,36,ikPin(18,18,1,"var(--great)")),"Numbered square","A spot, numbered as on the list, in its score's colour. Tap it for the spot. The top of the Spots list is pinned, with the same numbers. After Show all, the rest show as small squares in their score's colour; zoom in to number that part."),
   keyRow("bestpin",ikSvg(40,40,ikPin(20,20,2,"var(--good)")+`<rect class="bestpin" x="3" y="3" width="34" height="34" fill="none" stroke="#ffff55" stroke-width="3" stroke-dasharray="4 3"/>`),"Dashed yellow ring","The best bet for the day."),
   keyRow("ripple",ikSvg(36,36,ikPin(18,18,3,"#fff")),"White square","The spot you tapped. Its card is under the map."),
   keyRow("leader",ikSvg(48,36,`<path d="M8 30L32 14" stroke="#000" stroke-width="4"/><path d="M8 30L32 14" stroke="#fff" stroke-width="2"/><rect x="5" y="27" width="6" height="6" fill="#fff" stroke="#000"/>`+ikPin(33,14,4,"var(--iffy)")),"Line to a small square","A crowded pin moved aside. The line goes back to where the spot really is."),
