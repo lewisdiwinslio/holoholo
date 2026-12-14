@@ -263,6 +263,7 @@ html.big main,html.big #daybar,html.big #dstick,html.big .bulwin,html.big #shwin
 .tile .th{display:flex;justify-content:space-between;align-items:flex-start;gap:6px}
 .wi{flex:none;image-rendering:pixelated}
 .chart{display:block;width:100%;height:44px;margin-top:8px;image-rendering:pixelated}
+.bul .chart{height:56px;margin:6px 0}.chartkey{font-size:13px;color:var(--mut)}
 @media(max-width:699px){
  .tiles{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:8px;margin:18px -16px 6px;padding:0 16px 6px;scrollbar-width:none}
  .tiles::-webkit-scrollbar{display:none}
@@ -7752,7 +7753,7 @@ function planHtml(){
   const w=planWhy(s,d,x,P.ctx);if(bf&&!bf.none&&x.fit&&x.fit.pen>bf.pen+4&&bf.spread>=8)return ` <span class="pwhen">A good time here; its best is around ${esc(pTxt(bf.a))}.</span>`;
   return w?` <span class="pwhen">${esc(w)}</span>`:""};
  return head+(typeof cat!=="undefined"&&cat!=="all"?`<p class="fnote">Only ${esc(catWhat(cat))}, as picked on Spots.</p>`:"")+(lead?`<p class="fnote">${esc(lead)}</p>`:"")+(P.sunOnly?`<p class="fnote">It's late in the day, so this is a short trip for the sunset.</p>`:"")+(P.short?`<p class="fnote">This full day ends early: nothing else that scores well fits in the afternoon.</p>`:"")+far+mo+(one&&!P.sunOnly?`<p class="fnote">${P.anchorWhy?"Here's a stop near it that does fit.":P.seqN>1?"The other picks near it don't fit in these hours, so this trip is one stop.":`Nothing else ${fon?`that passes your filters (${esc(fl.join(", "))}) `:""}scores well enough ${esc(onW)} to add, so this trip is one stop.`}</p>`:"")+lo+`<ol class="plan">${P.steps.map(x=>x.lunch?`<li><span class="pt">${pTxt(x.arrive)}</span><div><b>Lunch break</b><small>About ${durTxt(x.dur)}</small></div></li>`:x.spare?`<li><span class="pt">${pTxt(x.arrive)}</span><div><b>Time to spare</b><small>About ${durTxt(x.dur)}, so the next stop lands at a better time</small></div></li>`:`<li><span class="pt">${pTxt(x.arrive)}</span><div><b>${(i=>i<0?"":`<span class="plt" aria-hidden="true">${"ABCDEFGH"[i]}</span>`)(st.indexOf(x))}<button type="button" class="tstop" data-open="${esc(x.r.s.id)}">${esc(x.r.s.name)}</button></b>${PLAN_ADD.includes(x.r.s.id)?'<span class="kidtag plantag">yours</span>':""}<small>${x.first?`About ${durTxt(x.drive)} from ${esc(baseName())}`:`About ${durTxt(x.drive)} from the last stop`}, stay about ${durTxt(x.dur)}${x.wx?`. Forecast then: ${esc(x.wx)}`:""}.${x.bring?" Bring lunch: this stop runs through midday.":""}${when(x)}${(P.core||[]).includes(x.r.s.id)?"":` <button type="button" class="tlink tswap" data-planswap="${esc(x.r.s.id)}" aria-label="Swap ${esc(x.r.s.name)} for another stop">Swap ↻</button>`} <button type="button" class="tlink tswap" data-planrm="${esc(x.r.s.id)}" aria-label="Remove ${esc(x.r.s.name)} from this plan">Remove ✕</button></small></div></li>`).join("")}<li><span class="pt">${pTxt(P.home)}</span><div><b>${BASE==="home"?"Back home":BASE==="here"?"Back to where you started":"Back in "+esc(baseName())}</b></div></li></ol>`+(P.al&&P.al.length?`<p class="fnote"><span class="pwarn">Heads up during these hours: ${esc(P.al.join(" · "))}.</span></p>`:"")+
-  `<p class="tacts"><a class="rbtn ghost" href="${tripUrl(P)}" target="_blank" rel="noopener">Directions, all stops</a>${PLAN_SKIP.size||planCapK(planMode)?`<button type="button" class="tlink" data-planreset>${rsW}</button>`:""}</p><p class="fnote">Each stop aims for its best hours by ${byF}, tides, light, heat and opening times. Drive times between stops are my estimate from distance and the main roads, not a real route. Directions open Google Maps with every stop in order.</p>`;
+  `<p class="tacts"><a class="rbtn ghost" href="${tripUrl(P)}" target="_blank" rel="noopener">Directions, all stops</a><button type="button" class="rbtn ghost" data-planshare>Share this plan</button><span class="hmsg" id="planshmsg" role="status"></span>${PLAN_SKIP.size||planCapK(planMode)?`<button type="button" class="tlink" data-planreset>${rsW}</button>`:""}</p><p class="fnote">Each stop aims for its best hours by ${byF}, tides, light, heat and opening times. Drive times between stops are my estimate from distance and the main roads, not a real route. Directions open Google Maps with every stop in order.</p>`;
 }
 /* Today's one line about the plan (Dec 14: the planner lives on the map page). */
 function tplanTxt(){const W=({am:"morning",pm:"afternoon",full:"day"})[planMode];
@@ -9249,9 +9250,12 @@ let TILE_ORD=[];
 function bulletinsHtml(){
  if(!BUL)return "";
  const {d,v,AL,tides,SRC,sun}=BUL, L=[];
+ /* Dec 14: the Hilo tide chart also sits in the surf and tide notices. */
+ let tch="";try{const di=C.days.indexOf(d);tch=tides.length&&di>=0?tideChart(di):""}catch(e){tch=""}
+ const tline=tides.length?"Hilo tides: "+tides.map(t=>`${t[1]==="H"?"High":"Low"} ${t[0]}`).join(" · ")+".":"";
  /* Each notice opens its own official page: the whole item is tappable, and its first link is that page. */
- const item=(id,k,ic,lvl,title,body,links,tg)=>{links=links.filter(l=>l[1]);const go=links[0]?safeUrl(links[0][1]):"";
-  return `<li id="${id}" style="--k:var(${k})"${go?` data-href="${go}" class="go"`:""}><div class="lvl">${esc(lvl)}${tg||""}</div><h3>${String(ic).startsWith("<svg")?ic:wIcon(ic)}${go?`<a href="${go}" target="_blank" rel="noopener">${esc(title)}</a>`:esc(title)}</h3>${body.map(t=>`<p>${esc(t)}</p>`).join("")}${links.map(([t,u],j)=>`<a class="src" href="${safeUrl(u)}" target="_blank" rel="noopener">${j?"":"Open "}${esc(t)}\u00a0▸</a>`).join("")}</li>`};
+ const item=(id,k,ic,lvl,title,body,links,tg,ex)=>{links=links.filter(l=>l[1]);const go=links[0]?safeUrl(links[0][1]):"";
+  return `<li id="${id}" style="--k:var(${k})"${go?` data-href="${go}" class="go"`:""}><div class="lvl">${esc(lvl)}${tg||""}</div><h3>${String(ic).startsWith("<svg")?ic:wIcon(ic)}${go?`<a href="${go}" target="_blank" rel="noopener">${esc(title)}</a>`:esc(title)}</h3>${body.map(t=>`<p>${esc(t)}</p>`).join("")}${ex||""}${links.map(([t,u],j)=>`<a class="src" href="${safeUrl(u)}" target="_blank" rel="noopener">${j?"":"Open "}${esc(t)}\u00a0▸</a>`).join("")}</li>`};
  AL.forEach((a,i)=>L.push(item("b-al"+i,"--red","alert",alLvl(String(a.t||"")),a.t,[a.d,...(fromTxt(a)?[`Starts ${fmtTime(a.starts)}.`]:[]),...(a.ends?[`Ends ${fmtTime(a.ends)}.`]:[])],[[alertSrc(a)[0],alertSrc(a)[1]],["All Hawaiʻi watches and warnings",SRC("watches")||"https://www.weather.gov/hfo/watchwarn"]])));
  L.push(item("b-vol","--org","volcano",`Kīlauea · ${v.level||"?"} · ${v.code||"?"}`,"Kīlauea volcano",[v.text||"No update loaded.",...(v.gas?[v.gas]:[]),...(v.asOf?[`From the ${v.asOf}${oldH(v.asOf,"volcano")?`, ${hrsTxt(oldH(v.asOf,"volcano"))}. Check USGS for anything newer`:""}.`]:[])],[["USGS Kīlauea updates",SRC("usgs")||"https://www.usgs.gov/volcanoes/kilauea/volcano-updates"],["Park alerts",SRC("national park")]],oldTag(oldH(v.asOf,"volcano"),"The USGS update")));
  if(AIR()){const A=AIR();L.push(item("b-air",A.aqi>100?"--red":A.aqi>50?"--org":"--cyan","air",["Air",A.where,A.at].filter(Boolean).join(" · "),`Air quality ${A.aqi}${A.word?", "+A.word:""}`,[...(oldH(A.at,"air")?[`This reading is ${hrsTxt(oldH(A.at,"air"))}.`]:[]),...[[A.main?`Main pollutant: ${A.main}.`:"",A.so2!=null&&A.so2!==""?`Sulfur dioxide: ${A.so2}.`:""].filter(Boolean).join(" ")].filter(Boolean),...(A.note?[A.note]:[]),...(A.plume?[A.plume]:[]),...(A.so2t?[`Kīlauea's sulfur dioxide output: ${A.so2t}.`]:[])],[["Hilo air quality",A.src]],oldTag(oldH(A.at,"air"),"The air reading")))}
@@ -9260,7 +9264,7 @@ function bulletinsHtml(){
  {const cl=Object.entries(C.status||{}).filter(([k,x])=>x&&stFor(k)&&(x.level==="closed"||x.level==="partial")&&(z=>!z||inRG(z))(SPOTS.find(q=>q.id===k)));if(cl.length)L.push(item("b-close","--org","alert","Closures",`${cl.length} spot${cl.length===1?"":"s"} closed or partly closed`,cl.map(([k,x])=>{const z=SPOTS.find(q=>q.id===k);return `${z?z.name:k}: ${stNote(x)}`}),[["Park alerts",SRC("national park")]]))}
  /* Dec 14: one forecast only. The island forecast shows when the Weather boxes use it; a part of the island with its own forecast shows that one instead. Surf has its own notice. */
  if(!rgWx(d).own)L.push(item("b-day",d.hsa?"--red":"--cyan","rain",`Forecast · ${d.date}`,`${d.rain}% chance of rain. ${d.sky}`,[`Temperatures: ${d.hi}.`,`Wind: ${d.wind}.`,...(C.weatherIssued?[`From the ${C.weatherIssued}.`]:[])],[["NWS forecast",SRC("nws forecast")]],oldTag(oldH(C.weatherIssued,"forecast"),"The NWS forecast")));
- L.push(item("b-surf",d.hsa?"--red":"--cyan","surf",`East-shore surf · ${d.date}`,d.surfNone?"No surf forecast yet":`East-shore surf: ${d.surf}`,[...(d.surfNote?[d.surfNote+"."]:[]),...(C.surfIssued?[`From the ${C.surfIssued}.`]:[])],[["Surf forecast",d.surfEst?SRC("southeast waters"):SRC("surf forecast")]],d.surfNone?"":oldTag(oldH(C.surfIssued,"forecast"),"The surf forecast")));
+ L.push(item("b-surf",d.hsa?"--red":"--cyan","surf",`East-shore surf · ${d.date}`,d.surfNone?"No surf forecast yet":`East-shore surf: ${d.surf}`,[...(d.surfNote?[d.surfNote+"."]:[]),...(C.surfIssued?[`From the ${C.surfIssued}.`]:[])],[["Surf forecast",d.surfEst?SRC("southeast waters"):SRC("surf forecast")]],d.surfNone?"":oldTag(oldH(C.surfIssued,"forecast"),"The surf forecast"),tch?`<p>${esc(tline)}</p>${tch}<p class="chartkey">The bars show the water level through the day at Hilo Bay; yellow marks low tide, the brighter part is daylight, and on today a pink line marks now.</p>`:""));
  /* Dec 14: the area forecast and daylight get their own notices, so every Weather box opens one. */
  {const W=rgWx(d);if(W.own&&(W.rain!=null||W.hi)){const g=rgDay(),a=(C.areas||{})[g&&g[0]]||{};
   L.push(item("b-area","--cyan","rain",`Forecast · ${W.at} · ${d.date}`,`${W.rain!=null?W.rain+"% chance of rain. ":""}${W.sky||""}`,[...(W.hi?[`Temperatures: ${W.hi}.`]:[]),W.wind||"No hour-by-hour wind forecast here for this day."],[["NWS point forecast",a.src]],oldTag(C.areaIssued?areaOldH((rgDay()||[])[0]):oldH(C.weatherIssued,"forecast"),"The area forecast")))}}
@@ -9268,7 +9272,7 @@ function bulletinsHtml(){
  /* Dec 14: the sky boxes open notices too. */
  {const i=C.days.indexOf(d),rb=i>=0&&rainbowFor(i);if(rb)L.push(item("b-rainbow","--cyan","rainbow",`Rainbow chance · ${d.date}`,rb.word,[rb.txt,"My estimate from the hour-by-hour forecast near Hilo, looking for sun with passing showers at the low-sun times. Not an official forecast."],[]))}
  {const T=starsFor(d);L.push(item("b-moon","--cyan",moonSvg(T.m),`Moon and stars · ${d.date}`,`Moon ${Math.round(T.m.ill*100)}% lit, ${T.m.name.toLowerCase()}`,[T.cl!=null?`Stargazing near Maunakea that night: ${T.word}, about ${T.cl}% cloud from 7 PM to 4 AM.`:"No mountain cloud forecast for that night yet.","The moon's phase is worked out by the app. The cloud comes from the hour-by-hour forecast for the mountain area. The stargazing word is my estimate, not an official forecast."],[]))}
- if(tides.length)L.push(item("b-tide","--cyan","tide",`Tides · ${d.date}`,"Hilo Bay tides",[tides.map(t=>`${t[1]==="H"?"High":"Low"} ${t[0]}${typeof t[2]==="number"?` (${t[2]} ft)`:""}`).join(" · "),...(sun&&sun[0]?[`Sunrise ${sun[0]}, sunset ${sun[1]}.`]:[])],[["NOAA tides, Hilo",SRC("tides")]]));
+ if(tides.length)L.push(item("b-tide","--cyan","tide",`Tides · ${d.date}`,"Hilo Bay tides",[tides.map(t=>`${t[1]==="H"?"High":"Low"} ${t[0]}${typeof t[2]==="number"?` (${t[2]} ft)`:""}`).join(" · "),...(sun&&sun[0]?[`Sunrise ${sun[0]}, sunset ${sun[1]}.`]:[])],[["NOAA tides, Hilo",SRC("tides")]],"",tch?`${tch}<p class="chartkey">Yellow marks low tide, the brighter part is daylight, and on today a pink line marks now.</p>`:""));
  /* Dec 14: same order as the boxes on the Conditions page; notices with no box (alerts) stay on top. */
  {const O=TILE_ORD,rk=x=>{const m=String(x).match(/^<li id="([^"]+)"/),i=m?O.indexOf(m[1]):-1;return i<0?-1:i};
   L.forEach((x,i)=>L[i]=[rk(x),i,x]);L.sort((a,b)=>a[0]-b[0]||a[1]-b[1]);L.forEach((x,i)=>L[i]=x[2])}
@@ -10213,6 +10217,19 @@ function navView(v){
 try{window.addEventListener("popstate",e=>{if(SHEET)return;if(Date.now()<NAV_LOCK){TAB_PUSHED=false;if(PEND_TAB){try{history.pushState({eoTab:PEND_TAB},"");TAB_PUSHED=true}catch(x){}PEND_TAB=null}return}const t=(e.state&&e.state.eoTab)||"today";TAB_PUSHED=t!=="today";if(t!==VIEW)setView(t)})}catch(e){}
 
 /* ---- Day trip builder (Dec 11): start from any spot, swap stops, one Directions link, the route on the map. ---- */
+/* Share a plan (Dec 14): the stops and times as plain text, with a Google Maps link through the stops only.
+   The link leaves out home, so sending the plan doesn't send where you live. */
+function planShareData(P){const W=({am:"morning",pm:"afternoon",full:"day"})[planMode]||"day",st=(P&&P.steps||[]).filter(x=>x.r);if(!st.length)return null;
+ const lines=P.steps.map(x=>x.lunch?`${pTxt(x.arrive)} Lunch break`:x.r?`${pTxt(x.arrive)} ${"ABCDEFGH"[st.indexOf(x)]}. ${x.r.s.name}${x.r.s.name.includes(x.r.s.area)?"":` (${x.r.s.area})`}`:null).filter(Boolean);
+ const ll=s=>`${s.lat},${s.lon}`,last=st[st.length-1].r.s;
+ const url=`https://www.google.com/maps/dir/?api=1&travelmode=driving&destination=${ll(last)}`+(st.length>1?`&waypoints=${st.slice(0,-1).map(x=>ll(x.r.s)).join("%7C")}`:"");
+ return {title:`Holoholo ${W} plan`,text:`My ${W} plan for ${String((C.days[day]||{}).date||whenWord()).replace(/,/g,"")}:\n${lines.join("\n")}\nDirections through the stops:`,url}}
+function planShare(){let P=null;try{P=planMode?planDay(planMode):null}catch(e){}const D=planShareData(P),m=document.getElementById("planshmsg");
+ const say=t=>{if(m)m.textContent=t};if(!D){say("There are no stops to share yet.");return}
+ const all=D.text+"\n"+D.url;
+ if(typeof navigator!=="undefined"&&navigator.share){navigator.share(D).then(()=>say(""),e=>{if(!e||e.name!=="AbortError")copyIt()});return}
+ copyIt();
+ function copyIt(){if(typeof navigator!=="undefined"&&navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(all).then(()=>say("Plan copied. Paste it into a text or email."),()=>{location.href="sms:?&body="+encodeURIComponent(all)});else location.href="sms:?&body="+encodeURIComponent(all)}}
 function tripUrl(P){const st=(P.steps||[]).filter(x=>x.r),h=`${HOME.lat},${HOME.lon}`;
  return `https://www.google.com/maps/dir/?api=1&origin=${h}&destination=${h}&travelmode=driving`+(st.length?`&waypoints=${st.map(x=>`${x.r.s.lat},${x.r.s.lon}`).join("%7C")}`:"")}
 let TRIP_ON="",TRIP_TAGS="";
@@ -10245,6 +10262,7 @@ try{if("scrollRestoration" in history)history.scrollRestoration="manual"}catch(e
 document.getElementById("plan").addEventListener("click",e=>{const t=e.target;if(!t||!t.closest)return;
  const o=t.closest("[data-open]");if(o){openSheet(o.dataset.open);return}
  const sw=t.closest("[data-planswap]");if(sw){PLAN_SKIP.add(sw.dataset.planswap);render();return}
+ if(t.closest("[data-planshare]")){planShare();return}
  if(t.closest("[data-planreset]")){PLAN_SKIP.clear();PLAN_RMD.clear();PLAN_CAP=null;render();return}
  const rm=t.closest("[data-planrm]");if(rm){planRemove(rm.dataset.planrm);return}
  if(t.closest("[data-planclear]")){PLAN_ANCHOR=null;PLAN_SKIP.clear();render();return}
