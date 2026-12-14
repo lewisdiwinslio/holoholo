@@ -8514,7 +8514,9 @@ function mapTag(LB,L,x,y,col,mid){const w=Math.max(...L.map(t=>t.length))*11+6,x
 const surfLab=w=>{const sv=String(w.surf||"").match(/\d+–\d+ ft/);return (w.surfEst?"SEAS ":"SURF ")+(sv?sv[0].toUpperCase().replace(" FT","FT"):`~${w.surfMax}FT`)}, surfCol=w=>w.hsa||w.surfMax>=8?"#ff5555":w.surfMax>=6?"#ffaa33":"#aaffff";
 /* Surf on the map follows the region (Dec 13): the east shore's for East and Whole island; elsewhere that region's own coast when its surf forecast is saved, otherwise nothing. */
 function swellArrows(LB){
- const d=C.days[day],rg=REG_MULTI?RG:"east";if(!d)return "";
+ const d=C.days[day];let rg=REG_MULTI?RG:"east";if(!d)return "";
+ /* audit: in Map view, label the shore of the part the view mostly covers */
+ if(rg==="view")rg=MV&&MV.rg||"east";
  if(rg!=="east"&&rg!=="all"){const A=MAP_A.length?MAP_A:[[260,372]],cx=A.reduce((a,p)=>a+p[0],0)/A.length,cy=A.reduce((a,p)=>a+p[1],0)/A.length;
   return (rg==="nkohala"?[["west",8,60],["north",170,60]]:rg==="south"?[["south",200,690]]:rg==="skona"?[["west",8,690]]:[["west",8,60]]).map(([k,x,y])=>{const w=d[k];
   if(!(w&&typeof w==="object"&&typeof w.surfMax==="number"&&!w.surfNone))return "";const L=[k.toUpperCase()+" SHORE",surfLab(w)];
@@ -10326,7 +10328,7 @@ function seeOnMap(id){if(!SPOTS.some(q=>q.id===id))return;
  const nBack=(SHEET&&SH_PUSH?1:0)+(TAB_PUSHED?1:0);SH_PUSH=false;TAB_PUSHED=false;
  NAV_LOCK=Date.now()+700;closeSheetNow(true);selId=id;MZ_HI=id;setView("map");MZ_GO=id;
  try{if(nBack){PEND_TAB="map";history.go(-nBack)}else if(history.pushState){history.pushState({eoTab:"map"},"");TAB_PUSHED=true}}catch(e){}
- render();if(REG_MULTI&&!TRIP_MAP)mzFollowSoon();
+ render();
 }
 function planFrom(id){
  PLAN_ANCHOR=id;PLAN_SKIP.clear();planMode="full";
