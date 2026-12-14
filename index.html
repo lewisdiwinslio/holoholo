@@ -5027,7 +5027,12 @@ const rgDay=(r=rgOf())=>r==="nkohala"&&BASE==="hawi"?["nkohala","Around Hāwī",
 /* A day's rain and temps for the day strip, pills and Conditions tiles: the region's own saved forecast, or the Hilo zone on the east side. No number when none is saved. */
 function rgWx(x,r){const g=REG_MULTI&&rgDay(r);if(!g)return {rain:x.rain,hi:x.hi,sky:x.sky,at:"Hilo",own:false};
  const a=(C.areas||{})[g[0]],y=a&&a.days&&a.days[String(x.date).replace(/,/g,"")];
- return {rain:y&&typeof y.rain==="number"?y.rain:null,hi:y&&y.hi?String(y.hi):"",sky:y&&y.sky?String(y.sky):"",at:g[2],own:true}}
+ return {rain:y&&typeof y.rain==="number"?y.rain:null,hi:y&&y.hi?String(y.hi):"",sky:y&&y.sky?String(y.sky):"",at:g[2],own:true,wind:areaWind(g[0],x)}}
+/* Dec 14: the part of the island's daytime wind (6 AM to 7 PM) from its hour-by-hour forecast, for the Temps box; "" when those hours aren't in. */
+function areaWind(k,d){const H=C.hourly,rows=H&&H.areas&&H.areas[k];if(!Array.isArray(rows)||!d)return "";const t0=new Date((H.starts&&H.starts[k])||H.start).getTime();if(isNaN(t0))return "";
+ const ds=String(d.date).replace(/,/g,""),W=[],D=[];rows.forEach((r,i)=>{const p=hstParts(t0+i*36e5);if(p.date===ds&&p.h>=6&&p.h<=19&&typeof r[3]==="number"){W.push(r[3]);if(typeof r[4]==="number")D.push(r[4])}});if(W.length<4)return "";
+ const lo=Math.round(Math.min(...W)),hi=Math.round(Math.max(...W)),N=["north","northeast","east","southeast","south","southwest","west","northwest"],c={};D.forEach(x=>{const n=N[Math.round(((x%360)+360)%360/45)%8];c[n]=(c[n]||0)+1});
+ const top=Object.entries(c).sort((a,b)=>b[1]-a[1])[0];return hi<3?"Calm in the daytime.":`Wind ${top?"from the "+top[0]+", ":""}${lo===hi?hi:lo+" to "+hi} mph in the daytime.`}
 function dayLineHtml(d,surfShort,hiM,hiTxt){
  const r=rgOf(),g=REG_MULTI&&rgDay(r);
  if(!g){const L=r==="east"&&{pahoa:["puna","Around Pāhoa"],volcano:["volcano","Around Volcano"],honokaa:["hamakua","Around Honokaʻa"]}[BASE],a=L&&(C.areas||{})[L[0]],x=a&&a.days&&a.days[String(d.date).replace(/,/g,"")],own=!!x&&typeof x.rain==="number";
@@ -9637,7 +9642,7 @@ function render(){
    tile("Temps"+L,hiM?hiM[1]:hiTxt,hiM?`${hiM[2]?hiM[2][0].toUpperCase()+hiM[2].slice(1)+". ":""}${d.wind}`:d.wind,false,false,"temp","","b-day",oldTag(fH,"The NWS forecast"))];
     const hm=W.hi.match(/\d+(?:–\d+)?°F/);return [
    tile("Rain"+L,W.rain==null?"No forecast":`${W.rain}%`,W.rain==null?`None saved for ${W.at} yet.`:W.sky,W.rain>=70,false,W.rain==null?"":W.rain>=30?"rain":"sun","","",W.rain==null?"":oldTag(C.areaIssued?areaOldH((rgDay()||[])[0]):fH,"The area forecast")),
-   tile("Temps"+L,hm?hm[0]:"No forecast",W.hi?W.hi[0].toUpperCase()+W.hi.slice(1)+".":`None saved for ${W.at} yet.`,false,false,"temp","","",W.hi?oldTag(C.areaIssued?areaOldH((rgDay()||[])[0]):fH,"The area forecast"):"")]})(rgWx(d)),
+   tile("Temps"+L,hm?hm[0]:"No forecast",W.hi?W.hi[0].toUpperCase()+W.hi.slice(1)+"."+(W.wind?" "+W.wind:" No wind forecast here for this day."):`None saved for ${W.at} yet.`,false,false,"temp","","",W.hi?oldTag(C.areaIssued?areaOldH((rgDay()||[])[0]):fH,"The area forecast"):"")]})(rgWx(d)),
    tile("Daylight",sun&&sun[0]?`${shortT(sun[0])}–${shortT(sun[1])}`:"?",sun&&sun[0]?`Sunrise ${sun[0]}, sunset ${sun[1]} in Hilo`:"",false,false,"sun",sunArc(day))]],
   ["Nalu|Surf and ocean",[
    tile("East-shore surf",d.surfNone?"No forecast yet":d.surfEst?"Rough":d.surf.split(",")[0].replace(/ this morning/,""),d.surfNote,d.hsa||d.surfMax>=7,false,"surf","","b-day",d.surfNone?"":oldTag(sH,"The surf forecast")),
