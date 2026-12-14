@@ -63,11 +63,6 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var
 }
 @keyframes drift{to{background-position:-320px 0}}
 
-/* sine scroller */
-.scroller{position:relative;background:#000;overflow:hidden;height:46px;border-block:1px solid var(--line)}
-.scroller canvas{display:block;width:100%;height:46px}
-#ticker{display:none;font:400 20px/1.2 var(--vt);color:var(--yel);padding:8px 16px}
-.scroller.still{height:auto}.scroller.still canvas{display:none}.scroller.still #ticker{display:block}
 
 /* panels */
 .win{background:var(--panel);border:1px solid var(--line)}
@@ -288,9 +283,6 @@ html.big main,html.big #daybar,html.big #dstick,html.big .bulwin,html.big #shwin
  .tabbar button[aria-pressed=true]{background:#2a00aa;color:var(--hi);box-shadow:inset 0 -3px 0 var(--yel)}
  .tabbar .all{display:grid;place-items:center;width:24px;height:24px;font:400 10px var(--px);color:#000;background:#fff}
 }
-/* banner link */
-button.scroller{display:block;width:100%;padding:0;margin:0;border:0;border-block:1px solid var(--line);text-align:left;font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
-button.scroller:focus-visible{outline:2px solid var(--yel);outline-offset:-2px}
 .bul{position:fixed;inset:0;z-index:50;background:rgba(0,0,10,.86);overflow-y:auto;padding:16px 12px calc(24px + env(safe-area-inset-bottom))}
 .bul[hidden]{display:none}
 .bulwin{max-width:720px;margin:0 auto;border:1px solid var(--cyan);box-shadow:6px 6px 0 #14005a}
@@ -310,8 +302,6 @@ button.scroller:focus-visible{outline:2px solid var(--yel);outline-offset:-2px}
 .bullist .blink{animation:none}
 .bullist .lvl{font:400 12px/1.6 var(--px);color:var(--k,var(--cyan));text-transform:uppercase}
 body.modal{overflow:hidden}
-.tapnote{position:absolute;right:0;top:0;bottom:0;z-index:3;display:flex;align-items:center;padding:0 10px 0 28px;background:linear-gradient(90deg,rgba(0,0,0,0),#000 45%);font:400 11px/1 var(--px);color:var(--cyan);pointer-events:none}
-.scroller.still .tapnote{display:none}
 
 /* dial-up screen */
 .term{background:#000;border:1px solid var(--line);padding:8px 10px;font:400 20px/1.15 var(--vt);color:var(--grn)}
@@ -1563,12 +1553,12 @@ const SNAP = {
    "https://eha-cloud.doh.hawaii.gov/cwb/#!/landing"
   ],
   [
-   "County Parks news",
-   "https://www.parks.hawaiicounty.gov/office-of-the-director/news-updates/-sortn-EDate/-sortd-desc"
+   "County Parks",
+   "https://www.parks.hawaiicounty.gov"
   ],
   [
-   "Hawaiʻi beach safety",
-   "https://hawaiibeachsafety.com"
+   "Lifeguarded beaches (state Ocean Safety)",
+   "https://oceansafety.hawaii.gov/list-of-lifeguarded-beaches/"
   ],
   [
    "NWS hourly forecast (Puna point, digital)",
@@ -9253,58 +9243,7 @@ function oldTxt(txt){const a=readAge(txt);return a!=null&&a>=OLD_H?`${Math.round
 function untilTxt(iso){const t=new Date(iso);if(isNaN(t))return "";const p=t.toLocaleString("en-US",{timeZone:"Pacific/Honolulu",weekday:"short",hour:"numeric",minute:"2-digit"}).replace(":00","").split(" ");return ` until ${p.slice(1).join(" ")} ${p[0].replace(",","")}`}
 function fmtTime(iso){const t=new Date(iso);if(isNaN(t))return "unknown time";return t.toLocaleString("en-US",{timeZone:"Pacific/Honolulu",weekday:"short",month:"short",day:"numeric",hour:"numeric",minute:"2-digit"})+" HST"}
 
-let tickTxt="", BUL=null;
-/* Sine scroller: one canvas, one animation loop, fixed speed in pixels per second.
-   Only the letters on screen are drawn each frame, so a long message costs nothing extra. */
-const TICK={txt:"",xs:[],ws:[],total:0,t0:0,run:false,cols:["#fff","#fff","#ffff55","#ffff55","#ffaa33","#ffaa33"],PXS:170};
-function setTicker(segs){
- const t=segs.map(x=>x[0]).join("   ")+"   ";
- TICK.segs=[];let at=0;for(const [txt,url] of segs){const n=Array.from(txt+"   ").length;TICK.segs.push([at,at+n,url]);at+=n}
- if(t===tickTxt)return;tickTxt=t;
- const box=document.getElementById("scroller"), el=document.getElementById("ticker"), cv=document.getElementById("tickc");
- el.textContent=t;
- const still=!cv||!cv.getContext||(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches);
- box.classList.toggle("still",!!still);
- if(still)return;
- TICK.txt=t;TICK.xs=[];TICK.t0=0;
- if(!TICK.run){TICK.run=true;requestAnimationFrame(tickFrame)}
-}
-function tickMeasure(ctx){
- let x=0;TICK.xs=[];TICK.ws=[];
- for(const ch of Array.from(TICK.txt)){const w=ctx.measureText(ch).width;TICK.xs.push(x);TICK.ws.push(w);x+=w}
- TICK.total=x;TICK.font=ctx.font;
-}
-function tickFrame(now){
- const cv=document.getElementById("tickc");
- if(!cv||document.getElementById("scroller").classList.contains("still")){TICK.run=false;return}
- const dpr=Math.min(2,window.devicePixelRatio||1), W=cv.clientWidth||360, H=46;
- if(cv.width!==Math.round(W*dpr)||cv.height!==Math.round(H*dpr)){cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);TICK.xs=[]}
- const ctx=cv.getContext("2d");
- ctx.setTransform(dpr,0,0,dpr,0,0);
- ctx.font='400 26px VT323, ui-monospace, monospace';ctx.textBaseline="middle";
- if(!TICK.xs.length||TICK.font!==ctx.font)tickMeasure(ctx);
- if(!TICK.t0)TICK.t0=now;
- // seamless loop: copies of the message sit end to end, so the end runs straight into the start
- const el=(now-TICK.t0)/1000, n=TICK.xs.length;
- ctx.clearRect(0,0,W,H);
- if(TICK.total>0){
-  const chars=Array.from(TICK.txt);
-  let base=-((el*TICK.PXS)%TICK.total);TICK.off=base;
-  for(;base<W;base+=TICK.total){
-   for(let i=0;i<n;i++){
-    const x=base+TICK.xs[i];
-    if(x>W)break;
-    if(x+TICK.ws[i]<0||chars[i]===" ")continue;
-    const y=H/2+Math.sin(el*6+i*0.32)*7;
-    ctx.fillStyle="#000";ctx.fillText(chars[i],x+2,y+2);
-    ctx.fillStyle=TICK.cols[i%6];ctx.fillText(chars[i],x,y);
-   }
-  }
- }
- requestAnimationFrame(tickFrame);
-}
-document.fonts&&document.fonts.ready&&document.fonts.ready.then(()=>{TICK.xs=[]});
-/* Tapping the banner opens the Bulletins page, which lists every banner notice in full. */
+let BUL=null;
 const alLvl=t=>/warning/i.test(t)?"Warning":/watch/i.test(t)?"Watch":/advisory/i.test(t)?"Advisory":/statement/i.test(t)?"Statement":"Alert";
 let TILE_ORD=[];
 function bulletinsHtml(){
@@ -9379,16 +9318,6 @@ function closeBulletins(){
  pg.hidden=true;document.body.classList.remove("modal");modalSync();
  if(bulLast&&bulLast.focus)bulLast.focus({preventScroll:true});
 }
-if(document.getElementById("scroller"))document.getElementById("scroller").addEventListener("click",e=>{
- const box=e.currentTarget;let id=null;
- if(!box.classList.contains("still")&&TICK.total>0&&TICK.xs.length&&TICK.segs&&e.clientX){
-  const r=box.getBoundingClientRect(), x=e.clientX-r.left;
-  const pos=((x-(TICK.off||0))%TICK.total+TICK.total)%TICK.total;
-  let idx=TICK.xs.findIndex((v,i)=>v+TICK.ws[i]>pos);if(idx<0)idx=0;
-  const seg=TICK.segs.find(g=>idx>=g[0]&&idx<g[1]);id=seg&&seg[2];
- }
- openBulletins(id);
-});
 document.getElementById("bulx").addEventListener("click",closeBulletins);
 document.addEventListener("click",e=>{
  const g=e.target.closest("[data-go]");if(g&&!e.target.closest(".bul")){navView(g.dataset.go);return}
