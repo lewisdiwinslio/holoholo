@@ -28,6 +28,7 @@ function route(url) {
   if (/api\.waterdata\.usgs\.gov\/ogcapi\/v0\/collections\/latest-continuous\/items\?monitoring_location_id=USGS-16704000&f=json$/.test(url)) return "usgs-ogc-16704000.json";
   if (/waterservices\.usgs\.gov\/nwis\/iv\/\?format=json&sites=16704000&parameterCd=00060,00065$/.test(url)) return "usgs-nwis-16704000.json";
   if (/hans-public\/api\/volcano\/getElevatedVolcanoes$/.test(url)) return "hans-elevated.json";
+  if (/api\.open-meteo\.com\/v1\/forecast\?latitude=19\.72,19\.64,19\.03,19\.82&longitude=-155\.07,-155\.99,-155\.6,-155\.47&hourly=uv_index&/.test(url)) return "openmeteo-uv.json";
   if (/air-quality-api\.open-meteo\.com\/v1\/air-quality\?latitude=19\.705&longitude=-155\.08&current=/.test(url)) return "openmeteo-air.json";
   return null;
 }
@@ -85,6 +86,10 @@ async function main() {
   const F1 = fakeFetch(), cache = memCache();
   const R = await H.fetchAll({ fetch: F1.fetch, now: NOW, cache });
   eq(R.errors, {}, "no source errors");
+  { const U = R.latest && R.latest.uv, e = U && U.pts.east.days["Mon Dec 14"], m = U && U.pts.summit.days["Mon Dec 14"];
+    ok(U && e && e.max === 10 && e.word === "very high" && e.from >= 7 && e.to <= 18, "UV read for the Hilo coast: " + JSON.stringify(e));
+    ok(m && m.max === 15 && m.word === "extreme", "UV read for Maunakea's summit");
+    ok(R.latest.sources.some(x => /UV index/.test(x[0])), "UV source listed"); }
   ok(R.latest && R.hourly1 && R.hourly2, "three docs built");
   ok(F1.inits.every(i => !i || Object.keys(i).every(k => k === "signal")), "no headers or other request options sent");
   eq(F1.calls.filter(u => /\/points\//.test(u)).length, 17, "17 point lookups the first time");
@@ -177,7 +182,7 @@ async function main() {
   sec("failures and timeouts");
   // kona's grid and hilo's forecast fail (503), the new USGS service and HANS fail, alerts and air never answer
   const konaXY = Object.keys(GRIDXY).find(k => GRIDXY[k] === "kona"), hiloXY = Object.keys(GRIDXY).find(k => GRIDXY[k] === "hilo");
-  const F4 = fakeFetch({ fail: [new RegExp(`HFO/${konaXY}$`), new RegExp(`HFO/${hiloXY}/forecast$`), /ogcapi/, /hans-public/], hang: [/alerts\/active/, /open-meteo/] });
+  const F4 = fakeFetch({ fail: [new RegExp(`HFO/${konaXY}$`), new RegExp(`HFO/${hiloXY}/forecast$`), /ogcapi/, /hans-public/], hang: [/alerts\/active/, /air-quality-api\.open-meteo/] });
   const t0 = Date.now();
   /* Air monitor key (Dec 13): with airKey the Hilo monitor wins, any failure falls back to the model estimate, the key never shows. */
   sec("air monitor");

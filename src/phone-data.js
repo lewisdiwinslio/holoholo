@@ -57,6 +57,9 @@ const RIVERS = [{ id: "wailuku", site: "16704000", name: "Wailuku River at Piʻi
   decMedianCfs: 75, floodFt: 18, src: "https://waterdata.usgs.gov/monitoring-location/USGS-16704000/" }];
 
 const AIR_AT = { lat: 19.705, lon: -155.08, where: "Hilo (model estimate)" };
+/* UV index (Dec 14): Open-Meteo's model forecast for four kinds of place, read with the rest on Refresh. */
+const UV_AT = [["east", 19.72, -155.07, "the Hilo coast"], ["west", 19.64, -155.99, "the Kona coast"], ["kau", 19.03, -155.6, "the Kaʻū coast"], ["summit", 19.82, -155.47, "Maunakea's summit"]];
+const UV_WORDS = [[2, "low"], [5, "moderate"], [7, "high"], [10, "very high"], [99, "extreme"]];
 
 /* Links the app's bulletins look up by name (SRC("nws forecast"), "surf forecast", "watches", "usgs", "national park"). */
 const SOURCES = [
@@ -68,7 +71,8 @@ const SOURCES = [
   ["USGS Kīlauea updates", "https://www.usgs.gov/volcanoes/kilauea/volcano-updates"],
   ["Volcanoes National Park alerts", "https://www.nps.gov/havo/planyourvisit/conditions.htm"],
   ["Wailuku River level (USGS)", "https://waterdata.usgs.gov/monitoring-location/USGS-16704000/"],
-  ["Air quality model (Open-Meteo)", "https://open-meteo.com/en/docs/air-quality-api"]
+  ["Air quality model (Open-Meteo)", "https://open-meteo.com/en/docs/air-quality-api"],
+  ["UV index model (Open-Meteo)", "https://open-meteo.com/en/docs"]
 ];
 /* Fields that only the Claude notes file supplies. Listed once in gaps until mergeNotes() brings them in. */
 const NOTES_GAP = "Not in this phone refresh: park closures, Kīlauea's eruption notes, brown water advisories and vog plume notes.";
@@ -397,6 +401,33 @@ function parseAir(json) {
   a.note = "Open-Meteo model estimate (CAMS), not a monitor reading; it can miss vog from Kīlauea.";
   return a;
 }
+/** Open-Meteo forecast with hourly uv_index for the UV_AT points (an array of answers, or one for one point) →
+    { at, src, note, pts: { east: { where, days: { "Mon Dec 14": { max, word, from, to } } } } }.
+    from/to: local hours (0–24) when the UV index is 6 or more (high and up); uv_index is the mean over the hour before its time. */
+function parseUv(json, fetchedMs) {
+  const L = Array.isArray(json) ? json : [json];
+  if (L.length !== UV_AT.length) throw new Error(`expected ${UV_AT.length} places, got ${L.length}`);
+  const pts = {};
+  L.forEach((j, i) => {
+    const h = j && j.hourly, [k, , , where] = UV_AT[i];
+    if (!h || !Array.isArray(h.time) || !Array.isArray(h.uv_index)) throw new Error("no hourly UV index in the answer");
+    const days = {};
+    h.time.forEach((t, n) => {
+      const v = h.uv_index[n]; if (typeof v !== "number") return;
+      const m = /^(\d{4})-(\d\d)-(\d\d)T(\d\d):/.exec(String(t)); if (!m) return;
+      let hr = +m[4], dms = Date.UTC(+m[1], +m[2] - 1, +m[3], 12) - HST;
+      if (hr === 0) { hr = 24; dms -= 24 * HR; } // midnight's value is the hour before it, on the day before
+      const lab = dateLabel(dms), D = days[lab] || (days[lab] = { max: 0 });
+      const u = Math.round(v * 10) / 10; if (u > D.max) D.max = u;
+      if (u >= 6) { if (D.from == null || hr - 1 < D.from) D.from = hr - 1; if (D.to == null || hr > D.to) D.to = hr; }
+    });
+    for (const lab in days) { const D = days[lab]; D.max = Math.round(D.max); D.word = UV_WORDS.find(w => D.max <= w[0])[1]; }
+    pts[k] = { where, days };
+  });
+  const a = { pts, src: "https://open-meteo.com/en/docs", note: "Open-Meteo model forecast of the UV index, not a measurement." };
+  if (fetchedMs) a.at = stamp(fetchedMs, true);
+  return a;
+}
 /** World Air Quality Index feeds (a token each person gets for free) → the same air shape. Its aqi is the US AQI from a
     monitor's latest hourly reading, not a model. Dec 14: the island's monitors, found by asking for the one nearest each of
     these places (the service answers with its nearest station); the app shows the one nearest the part of the island in view. */
@@ -537,6 +568,8 @@ function buildAll(raw, errors = {}) {
   }
   if (!air) air = raw.air ? safe("Air quality", () => parseAir(raw.air)) : null;
   if (!air && !raw.air) gaps.push(`Air: ${fail("air", "the Open-Meteo air estimate")}.`);
+  const uv = raw.uv ? safe("UV index", () => parseUv(raw.uv, fa("uv"))) : null;
+  if (!raw.uv) gaps.push(`UV: ${fail("uv", "the Open-Meteo UV forecast")}.`);
   gaps.push(NOTES_GAP);
 
   const latest = days.length ? {
@@ -547,7 +580,7 @@ function buildAll(raw, errors = {}) {
     gaps, sources: SOURCES.map(s => s.slice()),
     ...(tidesIssued ? { tidesIssued } : {}),
     ...(Object.keys(areas).length ? { areas, areaIssued: `NWS point forecasts for ${Object.keys(areas).length} areas, updated ${stamp(Math.min(...upd))} HST` } : {}),
-    ...(air ? { air } : {}), ...(airs.length > 1 ? { airs } : {}), ...(rivers.length ? { rivers } : {})
+    ...(air ? { air } : {}), ...(airs.length > 1 ? { airs } : {}), ...(rivers.length ? { rivers } : {}), ...(uv ? { uv } : {})
   } : null;
   if (latest && !alerts) delete latest.alerts; // unknown is not the same as "no alerts"
 
@@ -644,9 +677,10 @@ const URLS = {
   riverOld: site => `https://waterservices.usgs.gov/nwis/iv/?format=json&sites=${site}&parameterCd=00060,00065`,
   volcano: () => "https://volcanoes.usgs.gov/hans-public/api/volcano/getElevatedVolcanoes",
   waqiGeo: (lat, lon, tok) => `https://api.waqi.info/feed/geo:${lat};${lon}/?token=${encodeURIComponent(tok)}`,
+  uv: () => `https://api.open-meteo.com/v1/forecast?latitude=${UV_AT.map(p => p[1]).join(",")}&longitude=${UV_AT.map(p => p[2]).join(",")}&hourly=uv_index&timezone=Pacific%2FHonolulu&forecast_days=8`,
   air: () => `https://air-quality-api.open-meteo.com/v1/air-quality?latitude=${AIR_AT.lat}&longitude=${AIR_AT.lon}&current=pm2_5,sulphur_dioxide,us_aqi,us_aqi_pm2_5,us_aqi_sulphur_dioxide`
 };
-const TIMEOUT = { points: 10e3, grid: 20e3, fc: 15e3, alerts: 10e3, srf: 10e3, tides: 10e3, river: 10e3, volcano: 10e3, air: 10e3, waqi: 10e3 };
+const TIMEOUT = { points: 10e3, grid: 20e3, fc: 15e3, alerts: 10e3, srf: 10e3, tides: 10e3, river: 10e3, volcano: 10e3, air: 10e3, waqi: 10e3, uv: 10e3 };
 
 /** fetchAll({fetch, now, cache, timeouts, notes, airKey}) → Promise<{latest, hourly1, hourly2, errors}>. Never rejects.
     fetch: the browser's fetch (injected). No custom headers are sent: browsers forbid User-Agent, and NWS asks browser
@@ -719,6 +753,7 @@ async function fetchAll(opt = {}) {
     run("tides:west", () => get(URLS.tides(TIDE.west.id, now), TO.tides)).then(v => { (raw.tides = raw.tides || {}).west = v; }),
     run("volcano", () => get(URLS.volcano(), TO.volcano)).then(v => { raw.volcano = v; }),
     run("air", () => get(URLS.air(), TO.air)).then(v => { raw.air = v; }),
+    run("uv", () => get(URLS.uv(), TO.uv)).then(v => { raw.uv = v; }),
     ...(opt.airKey ? (raw.airWaqi = {}, WAQI_POINTS.map(([k, la, lo]) => run("airWaqi:" + k, () => get(URLS.waqiGeo(la, lo, opt.airKey), TO.waqi)).then(v => { if (v != null) raw.airWaqi[k] = v; }))) : [])
   ]);
   raw.now = clk(); // asOf = when the answers were in
@@ -730,7 +765,7 @@ async function fetchAll(opt = {}) {
 
 const HoloData = { AREAS, EAST, WEST, RIVERS, TIDE, URLS, SOURCES, NOTES_GAP, COLS,
   parseDur, expandLayer, buildHourlyRows, forecastDays, buildArea, parseSRF, parseAlerts, surfFlags, parseTides, parseRiver, buildRiver,
-  parseVolcano, parseAir, parseWaqi, buildAll, mergeNotes, fetchAll, dateLabel, stamp, isoHST };
+  parseVolcano, parseAir, parseWaqi, parseUv, UV_AT, buildAll, mergeNotes, fetchAll, dateLabel, stamp, isoHST };
 root.HoloData = HoloData;
 if (typeof module === "object" && module.exports) module.exports = HoloData;
 })(typeof globalThis !== "undefined" ? globalThis : this);
