@@ -878,7 +878,7 @@ a.rbtn{display:inline-flex;align-items:center;text-decoration:none}
 .cmpgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
 .cc h3{overflow-wrap:anywhere}
 .cc .mc-tags{flex-wrap:wrap}
-.rbtn[aria-disabled=true]{opacity:.6;cursor:default}
+.rbtn[aria-disabled=true]{opacity:.6;cursor:default} .hmsg{flex-basis:100%;font:400 13px/1.3 var(--mono);color:var(--mut)}
 /* Quick taps on the title change the scene; stop the phone reading two taps as zoom in (Dec 12) */
 html,body,.intro,button,[role=button]{touch-action:manipulation}
 /* Sunrise and stars window, low-tide line (Dec 12) */
@@ -998,7 +998,7 @@ html,body,.intro,button,[role=button]{touch-action:manipulation}
 </section>
 <section class="view wrap" id="v-map" aria-label="Map" hidden>
  <div class="mapbox">
-   <div class="tt"><span class="px"><span lang="haw">Palapala ʻāina</span><small class="hwsub" id="maptl">Map · Hawaiʻi Island</small></span><span class="px r" id="mapcat">top 12</span><button type="button" class="ikq" id="mzreset" aria-label="Back to the starting view">Reset</button><button type="button" class="ikq" data-ikey="map" aria-label="What the map marks mean">?</button></div>
+   <div class="tt"><span class="px"><span lang="haw">Palapala ʻāina</span><small class="hwsub" id="maptl">Map · Hawaiʻi Island</small></span><span class="px r" id="mapcat">top 10</span><button type="button" class="ikq" id="mzreset" aria-label="Back to the starting view">Reset</button><button type="button" class="ikq" data-ikey="map" aria-label="What the map marks mean">?</button></div>
    <div class="mapwhere" id="mapwhere" role="group" aria-label="Part of the island and where drive times start"></div>
    <div class="mapwrap" id="mapwrap"><svg class="map" id="map" viewBox="0 0 520 744" shape-rendering="crispEdges" role="group" tabindex="0" aria-label="Map of Hawaiʻi Island with the top-ranked spots. Tap a number to see that spot."></svg></div>
    <p class="maphint" id="maphint">Tap a number to see that spot.</p>
@@ -4924,20 +4924,29 @@ const isleKm=(a,b)=>Math.hypot((a[0]-b[0])*111,(a[1]-b[1])*105), estMin=km=>Math
 /* A saved home counts only as two numbers on Hawaiʻi Island. */
 function homeOk(p){return Array.isArray(p)&&p.length===2&&p.every(x=>typeof x==="number"&&isFinite(x))&&p[0]>=18.85&&p[0]<=20.35&&p[1]>=-156.15&&p[1]<=-154.75}
 const homeRound=p=>[Math.round(p[0]*100)/100,Math.round(p[1]*100)/100];
-/* Put the home node in (p) or take it out (null). Nothing else adds road points, so the home node is always the last one. */
-function homeNode(p){
- if(HOME_NODE>=0){const n=HOME_NODE;DNODE.length=n;DG.length=n;DG.forEach(r=>{r.length=n});for(const k in DROW)DROW[k].length=n;delete DROW.home;
-  for(const id in DATT)DATT[id]=DATT[id].filter(([x])=>x!==n);const i=BASES.findIndex(b=>b[0]==="home");if(i>=0)BASES.splice(i,1);HOME_NODE=-1}
- HOME_PT=p&&homeOk(p)?homeRound(p):null;if(!HOME_PT)return;
- const n=HOME_NODE=DNODE.length,link=DNODE.map((q,i)=>[i,estMin(isleKm(HOME_PT,q))]).sort((a,b)=>a[1]-b[1]).slice(0,2);
+/* Extra road points (Dec 14): home (saved on this phone) and "here" (the phone's location, picked as My location (GPS) in a
+   From menu; never saved, gone on reload). Both are rebuilt together after the built-in points, each joined to its two
+   nearest road points, with spots within 6 km given a direct last stretch. */
+const NODE_N0=DNODE.length;
+let HERE_PT=null,HERE_ASK=false,HERE_MSG="",HERE_AT=0;
+function extraNode(id,label,P,front){const n=DNODE.length,link=DNODE.map((q,i)=>[i,estMin(isleKm(P,q))]).sort((a,b)=>a[1]-b[1]).slice(0,2);
  const row=DG.map((_,y)=>Math.min(...link.map(([x,L])=>DG[x][y]+L)));
- DG.forEach((r,y)=>r.push(row[y]));DG.push([...row,0]);DNODE.push(HOME_PT);
+ DG.forEach((r,y)=>r.push(row[y]));DG.push([...row,0]);DNODE.push(P);
  for(const k in DROW)DROW[k].push(Math.min(...link.map(([x,L])=>DROW[k][x]+L)));
- DROW.home=DG[n].slice();
- BASES.unshift(["home","home",HOME_PT[0],HOME_PT[1]]);
- for(const s of SPOTS){const a=DATT[s.id],km=isleKm(HOME_PT,[s.lat,s.lon]);if(a&&km<=6)a.push([n,estMin(km)])}}
+ DROW[id]=DG[n].slice();
+ if(front)BASES.unshift([id,label,P[0],P[1]]);else BASES.push([id,label,P[0],P[1]]);
+ for(const s of SPOTS){const a=DATT[s.id],km=isleKm(P,[s.lat,s.lon]);if(a&&km<=6)a.push([n,estMin(km)])}
+ return n}
+function extraNodes(){const n=NODE_N0;
+ if(DNODE.length>n){DNODE.length=n;DG.length=n;DG.forEach(r=>{r.length=n});for(const k in DROW)DROW[k].length=n;for(const id in DATT)DATT[id]=DATT[id].filter(([x])=>x<n)}
+ delete DROW.home;delete DROW.here;for(const id of ["home","here"]){const i=BASES.findIndex(b=>b[0]===id);if(i>=0)BASES.splice(i,1)}
+ HOME_NODE=HOME_PT?extraNode("home","home",HOME_PT,true):-1;
+ if(HERE_PT)extraNode("here","where you are",HERE_PT,false)}
+/* Put the home node in (p) or take it out (null). */
+function homeNode(p){HOME_PT=p&&homeOk(p)?homeRound(p):null;extraNodes()}
 /* The nearest town base to home, for home's part of the island and its hourly forecast. */
-function homeNear(){if(!HOME_PT)return "keaau";let id="keaau",bd=1e9;for(const b of BASES)if(b[0]!=="home"){const d=isleKm(HOME_PT,[b[2],b[3]]);if(d<bd){bd=d;id=b[0]}}return id}
+function nearTown(P){let id="keaau",bd=1e9;for(const b of BASES)if(b[0]!=="home"&&b[0]!=="here"){const d=isleKm(P,[b[2],b[3]]);if(d<bd){bd=d;id=b[0]}}return id}
+function homeNear(){return HOME_PT?nearTown(HOME_PT):"keaau"}
 homeNode(LS(HOME_KEY,null));
 /* Home and a trip base (Dec 12): home stays put, and the last place you stayed is kept one tap away. Home is the one set in
    Filters, or Keaʻau town when none is. Older saved eo-home and eo-hv values are no longer read. */
@@ -4948,7 +4957,8 @@ if(BASE!==HOMEB&&!TRIPB)TRIPB=BASE;
 const bName=id=>(BASES.find(b=>b[0]===id)||[0,""])[1];
 /* The base picker, shared by the map line and the Spots filters: home first, then where you're staying. */
 function baseOpts(pre){const o=(id,t)=>`<option value="${id}"${BASE===id?" selected":""}>${pre}${esc(t)}</option>`;
- return `<optgroup label="Home">${o(HOMEB,HOMEB==="home"?"Home":bName(HOMEB)+" (home)")}</optgroup><optgroup label="Staying in">`+[TRIPB,...BASES.map(b=>b[0]).filter(x=>x!==HOMEB&&x!==TRIPB)].filter(Boolean).map(id=>o(id,bName(id))).join("")+"</optgroup>"}
+ return `<optgroup label="Home">${o(HOMEB,HOMEB==="home"?"Home":bName(HOMEB)+" (home)")}${hereOk()?o("here","My location (GPS)"):""}</optgroup><optgroup label="Staying in">`+[TRIPB,...BASES.map(b=>b[0]).filter(x=>x!==HOMEB&&x!==TRIPB&&x!=="here")].filter(Boolean).map(id=>o(id,bName(id))).join("")+"</optgroup>"}
+const hereOk=()=>typeof navigator!=="undefined"&&!!navigator&&!!navigator.geolocation&&typeof navigator.geolocation.getCurrentPosition==="function";
 const baseRow=()=>BASES.find(b=>b[0]===BASE)||BASES[0], baseName=()=>baseRow()[1];
 let HOME={lat:baseRow()[2],lon:baseRow()[3]};
 const DVC=new Map();
@@ -4957,7 +4967,7 @@ function dv(s){if(!s)return 0;if(BASE==="keaau")return s.drive;let v=DVC.get(s.i
  v=row?Math.min(...a.map(([n,L])=>row[n]+L)):s.drive;v=v>20?Math.round(v/5)*5:Math.max(3,Math.round(v));DVC.set(s.id,v);return v}
 const BASE_RG={keaau:"east",hilo:"east",pahoa:"east",volcano:"east",honokaa:"east",kona:"kona",captaincook:"skona",waikoloa:"kohala",hawi:"nkohala",waimea:"nkohala",pahala:"south",naalehu:"south",oceanview:"south"};
 if(HOME_PT)BASE_RG.home=BASE_RG[homeNear()]||"east";
-function setBase(id,quiet){if(!BASES.some(b=>b[0]===id)||id===BASE)return;BASE=id;LSset("eo-base",BASE);if(id!==HOMEB){TRIPB=id;LSset("eo-trip",TRIPB)}if(REG_MULTI){const r=BASE_RG[id]||"all";RG=regionsUsed().some(x=>x[0]===r)?r:"all";LSset("eo-region",RG)}const b=baseRow();HOME={lat:b[2],lon:b[3]};DVC.clear();if(!quiet)prefSave()}
+function setBase(id,quiet){if(!BASES.some(b=>b[0]===id)||id===BASE)return;BASE=id;if(id!=="here")LSset("eo-base",BASE);if(id!==HOMEB&&id!=="here"){TRIPB=id;LSset("eo-trip",TRIPB)}if(REG_MULTI){const r=BASE_RG[id]||"all";RG=regionsUsed().some(x=>x[0]===r)?r:"all";LSset("eo-region",RG)}const b=baseRow();HOME={lat:b[2],lon:b[3]};DVC.clear();if(!quiet)prefSave()}
 /* Regions: the island in parts. Every spot in the app today is on the east side; the picker shows once a second region has spots. */
 const REGIONS=[["east","East side"],["kona","Kona"],["skona","South Kona"],["kohala","Kohala coast"],["nkohala","North Kohala and Waimea"],["south","South Point and Kaʻū"],["all","Whole island"]];
 const regionOf=s=>s.region||"east";
@@ -7635,7 +7645,7 @@ function planHtml(){
  const when=x=>{const s=x.r.s,bf=P.BF[s.id];if(x.fit&&x.fit.bad)return ` <span class="pwarn">Heads up: ${esc(x.fit.bad)} then.</span>`;
   const w=planWhy(s,d,x,P.ctx);if(bf&&!bf.none&&x.fit&&x.fit.pen>bf.pen+4&&bf.spread>=8)return ` <span class="pwhen">A good time here; its best is around ${esc(pTxt(bf.a))}.</span>`;
   return w?` <span class="pwhen">${esc(w)}</span>`:""};
- return head+(lead?`<p class="fnote">${esc(lead)}</p>`:"")+(P.sunOnly?`<p class="fnote">It's late in the day, so this is a short trip for the sunset.</p>`:"")+(P.short?`<p class="fnote">This full day ends early: nothing else that scores well fits in the afternoon.</p>`:"")+far+(one&&!P.sunOnly?`<p class="fnote">${P.anchorWhy?"Here's a stop near it that does fit.":P.seqN>1?"The other picks near it don't fit in these hours, so this trip is one stop.":`Nothing else ${fon?`that passes your filters (${esc(fl.join(", "))}) `:""}scores well enough ${esc(onW)} to add, so this trip is one stop.`}</p>`:"")+lo+`<ol class="plan">${P.steps.map(x=>x.lunch?`<li><span class="pt">${pTxt(x.arrive)}</span><div><b>Lunch break</b><small>About ${durTxt(x.dur)}</small></div></li>`:x.spare?`<li><span class="pt">${pTxt(x.arrive)}</span><div><b>Time to spare</b><small>About ${durTxt(x.dur)}, so the next stop lands at a better time</small></div></li>`:`<li><span class="pt">${pTxt(x.arrive)}</span><div><b><button type="button" class="tstop" data-open="${esc(x.r.s.id)}">${esc(x.r.s.name)}</button></b><small>${x.first?`About ${durTxt(x.drive)} from ${esc(baseName())}`:`About ${durTxt(x.drive)} from the last stop`}, stay about ${durTxt(x.dur)}${x.wx?`. Forecast then: ${esc(x.wx)}`:""}.${x.bring?" Bring lunch: this stop runs through midday.":""}${when(x)}${x.r.s.id===P.anchorId?"":` <button type="button" class="tlink tswap" data-planswap="${esc(x.r.s.id)}" aria-label="Swap ${esc(x.r.s.name)} for another stop">Swap ↻</button>`}</small></div></li>`).join("")}<li><span class="pt">${pTxt(P.home)}</span><div><b>${BASE==="home"?"Back home":"Back in "+esc(baseName())}</b></div></li></ol>`+(P.al&&P.al.length?`<p class="fnote"><span class="pwarn">Heads up during these hours: ${esc(P.al.join(" · "))}.</span></p>`:"")+
+ return head+(lead?`<p class="fnote">${esc(lead)}</p>`:"")+(P.sunOnly?`<p class="fnote">It's late in the day, so this is a short trip for the sunset.</p>`:"")+(P.short?`<p class="fnote">This full day ends early: nothing else that scores well fits in the afternoon.</p>`:"")+far+(one&&!P.sunOnly?`<p class="fnote">${P.anchorWhy?"Here's a stop near it that does fit.":P.seqN>1?"The other picks near it don't fit in these hours, so this trip is one stop.":`Nothing else ${fon?`that passes your filters (${esc(fl.join(", "))}) `:""}scores well enough ${esc(onW)} to add, so this trip is one stop.`}</p>`:"")+lo+`<ol class="plan">${P.steps.map(x=>x.lunch?`<li><span class="pt">${pTxt(x.arrive)}</span><div><b>Lunch break</b><small>About ${durTxt(x.dur)}</small></div></li>`:x.spare?`<li><span class="pt">${pTxt(x.arrive)}</span><div><b>Time to spare</b><small>About ${durTxt(x.dur)}, so the next stop lands at a better time</small></div></li>`:`<li><span class="pt">${pTxt(x.arrive)}</span><div><b><button type="button" class="tstop" data-open="${esc(x.r.s.id)}">${esc(x.r.s.name)}</button></b><small>${x.first?`About ${durTxt(x.drive)} from ${esc(baseName())}`:`About ${durTxt(x.drive)} from the last stop`}, stay about ${durTxt(x.dur)}${x.wx?`. Forecast then: ${esc(x.wx)}`:""}.${x.bring?" Bring lunch: this stop runs through midday.":""}${when(x)}${x.r.s.id===P.anchorId?"":` <button type="button" class="tlink tswap" data-planswap="${esc(x.r.s.id)}" aria-label="Swap ${esc(x.r.s.name)} for another stop">Swap ↻</button>`}</small></div></li>`).join("")}<li><span class="pt">${pTxt(P.home)}</span><div><b>${BASE==="home"?"Back home":BASE==="here"?"Back to where you started":"Back in "+esc(baseName())}</b></div></li></ol>`+(P.al&&P.al.length?`<p class="fnote"><span class="pwarn">Heads up during these hours: ${esc(P.al.join(" · "))}.</span></p>`:"")+
   `<p class="tacts"><a class="rbtn ghost" href="${tripUrl(P)}" target="_blank" rel="noopener">Directions, all stops</a><button type="button" class="rbtn ghost" data-planmap>See it on the map</button>${PLAN_SKIP.size?`<button type="button" class="tlink" data-planreset>Bring back swapped stops</button>`:""}</p><p class="fnote">Each stop aims for its best hours by ${byF}, tides, light, heat and opening times. Drive times between stops are my estimate from distance and the main roads, not a real route. Directions open Google Maps with every stop in order.</p>`;
 }
 /* Compare two spots side by side. */
@@ -8569,7 +8579,7 @@ function mzFitPts(Q){const X=Q.map(p=>p[0]),Y=Q.map(p=>p[1]),x0=Math.min(...X),x
  const pl=44,pr=44,pt=60,pb=44;let z=Math.min(MZ_FITMAX,(520-pl-pr)/Math.max(1e-6,x1-x0),(744-pt-pb)/Math.max(1e-6,y1-y0));if(z<1.15)z=1;
  return {x:(x0+x1)/2-(pl+520-pr)/2/z,y:(y0+y1)/2-(pt+744-pb)/2/z,z}}
 function mzFitTrip(){const S=mzTripPts();if(!S.length)return null;const Q=S.map(s=>islXY(s.lat,s.lon)),a=mzFitPts(Q),b=mzFitPts([...Q,islXY(HOME.lat,HOME.lon)]);return b.z>=a.z/1.5?b:a}
-function mzFitPicks(){if(MZ_TRIP){MZ_TRIP=false;const f=mzFitTrip();if(f)return f}const S=mzTop();if(!S.length)return {x:0,y:0,z:1};
+function mzFitPicks(){if(MZ_TRIP){MZ_TRIP=false;const f=mzFitTrip();if(f)return f}const S=MZ_LAST&&MZ_LAST.pins?MZ_LAST.pins.map(q=>q.r.s):mzTop();if(!S.length)return {x:0,y:0,z:1};
  const Q=S.map(s=>islXY(s.lat,s.lon)),X=Q.map(p=>p[0]),Y=Q.map(p=>p[1]),x0=Math.min(...X),x1=Math.max(...X),y0=Math.min(...Y),y1=Math.max(...Y);
  /* padding in frame units: a pin and its number each side, a little more at the top */
  const pl=44,pr=44,pt=60,pb=44;let z=Math.min(MZ_FITMAX,(520-pl-pr)/Math.max(1e-6,x1-x0),(744-pt-pb)/Math.max(1e-6,y1-y0));if(z<1.15)z=1;
@@ -8589,7 +8599,7 @@ const MAP_LB={
 /* Home outside the close-up: a small arrow on the frame's edge pointing toward it. */
 function homeEdge(placed,LB){const[hx,hy]=proj(HOME.lat,HOME.lon),dx=hx-260,dy=hy-372,d=Math.hypot(dx,dy)||1,ux=dx/d,uy=dy/d;
  const t=Math.min(Math.abs(ux)>1e-6?232/Math.abs(ux):1e9,Math.abs(uy)>1e-6?318/Math.abs(uy):1e9),ex=260+ux*t,ey=372+uy*t,side=Math.abs(ex-260)>=231?"x":"y";
- const w=BASE===HOMEB?"HOME":"STAY",tw=w.length*11+6;
+ const w=BASE===HOMEB?"HOME":BASE==="here"?"YOU":"STAY",tw=w.length*11+6;
  for(const s of [0,18,-18,36,-36,54,-54,72,-72,108,-108,144,-144,180,-180,216,-216,252,-252]){const x=side==="x"?ex:Math.max(30,Math.min(490,ex+s)),y=side==="y"?ey:Math.max(46,Math.min(712,ey+s));
   const tx=side==="x"?(ux>0?x-14:x+14):x,ty=side==="y"?(uy>0?y-14:y+26):y+7,ta=side==="x"?(ux>0?"end":"start"):"middle";
   const bx0=Math.min(x-10,ta==="end"?tx-tw:ta==="start"?tx:tx-tw/2),bx1=Math.max(x+10,ta==="end"?tx:ta==="start"?tx+tw:tx+tw/2),by0=Math.min(y-10,ty-19),by1=Math.max(y+10,ty+5);
@@ -8727,10 +8737,9 @@ function mzDetailUpd(){clearTimeout(MZ_DT);const m=document.getElementById("map"
 const ISL_LB=[["MAUNAKEA",19.86,-155.47,"middle","#d8d8ff"],["MAUNA LOA",19.47,-155.6,"middle","#d8d8ff"],["HILO",19.73,-155.05,"start","#fff"],["KONA",19.6,-155.93,"start","#fff"],["KOHALA",20.15,-155.8,"middle","#fff"],["WAIMEA",20.0,-155.66,"middle","#fff"],["PUNA",19.45,-154.97,"middle","#fff"],["KĪLAUEA",19.34,-155.29,"middle","#ffaa33"],["KAʻŪ",19.13,-155.62,"middle","#fff"]];
 let ALL_LB=null;
 const mzAllLb=()=>ALL_LB||(ALL_LB=(()=>{const s=new Set(),o=[];for(const k of ["east","kona","skona","kohala","nkohala","south"])for(const l of MAP_LB[k]||[])if(!s.has(l[0])){s.add(l[0]);o.push(l)}return o})());
-/* The pins (dig13): the list's top 12, plus any of the five picks the map is framed on (mzTop) that rank lower, with their list numbers, so the framed picks always have pins.
-   In Map view the user set the frame, so only the top 12 of what's in it. */
-function mzPins(list){const top=list.filter(r=>!r.closed),T=top.slice(0,12).map((r,i)=>({r,i})),ids=new Set(T.map(q=>q.r.s.id));
- if(!(REG_MULTI&&RG==="view"))for(const s of mzTop())if(!ids.has(s.id)){const i=top.findIndex(r=>r.s.id===s.id);if(i>=12){T.push({r:top[i],i});ids.add(s.id)}}return T}
+/* The pins (Dec 14): the same top 10 as the Spots list, numbered as there, and nothing else, so no pin is numbered past 10. */
+const MAP_TOPN=10;
+function mzPins(list){return list.filter(r=>!r.closed).slice(0,MAP_TOPN).map((r,i)=>({r,i}))}
 function drawMap(list,bestId){
  MZ_LAST={list,bestId,pins:mzPins(list)};
  /* The view is kept across redraws; a new part of the island (or the first draw) opens fitted to that part. */
@@ -8755,8 +8764,8 @@ function mapOver(list,bestId){
  const Z=MZ.z>1.001;
  const LB=(MZ.z<1.4?ISL_LB:mzAllLb()).map(([t,la,lo,a,f])=>{const[x,y]=proj(la,lo),w=t.length*11+6,x0=a==="start"?x-3:a==="end"?x-w+3:x-w/2;return {t,x,y,a,f,box:[x0,y-19,x0+w,y+5]}});
  const hp=proj(HOME.lat,HOME.lon),hin=inView(hp[0],hp[1],8);
- /* The top 12 as before; zoomed in, only those whose real spot is in view get a pin, keeping their rank numbers. */
- const PT=MZ_LAST&&MZ_LAST.list===list&&MZ_LAST.pins?MZ_LAST.pins:mzPins(list),top=PT.filter(q=>q.i<12).map(q=>q.r),vis=[];
+ /* The top 10, as on Spots; zoomed in, only those whose real spot is in view get a pin, keeping their rank numbers. */
+ const PT=MZ_LAST&&MZ_LAST.list===list&&MZ_LAST.pins?MZ_LAST.pins:mzPins(list),top=PT.filter(q=>q.i<MAP_TOPN).map(q=>q.r),vis=[];
  PT.forEach(({r,i})=>{let ax,ay;if(Z){const p=proj(r.s.lat,r.s.lon);ax=Math.round(p[0]);ay=Math.round(p[1])}else{const[c,rw]=cellAt(r.s.lat,r.s.lon);ax=c*CELL+CELL/2;ay=rw*CELL+CELL/2}if(inView(ax,ay))vis.push({r,n:i+1,ax,ay})});
  MAP_A=vis.map(q=>[q.ax,q.ay]);
  /* HOME or STAY goes beside its square first (clear of pins); names keep off it. */
@@ -8772,7 +8781,7 @@ function mapOver(list,bestId){
  const sw=swellArrows(LB), msk=mapSky();
  // home
  if(hin)LB.push({box:HS.box});
- const home=`<g aria-hidden="true"><rect x="${hc*CELL-4}" y="${hr*CELL-4}" width="16" height="16" fill="#000"/><rect x="${hc*CELL}" y="${hr*CELL}" width="8" height="8" fill="#ffff55"/>${HS.none?"":`<text class="ml" x="${HS.tx}" y="${HS.ty}" text-anchor="${HS.ta}" fill="#ffff55">${BASE===HOMEB?"HOME":"STAY"}</text>`}</g>`;
+ const home=`<g aria-hidden="true"><rect x="${hc*CELL-4}" y="${hr*CELL-4}" width="16" height="16" fill="#000"/><rect x="${hc*CELL}" y="${hr*CELL}" width="8" height="8" fill="#ffff55"/>${HS.none?"":`<text class="ml" x="${HS.tx}" y="${HS.ty}" text-anchor="${HS.ta}" fill="#ffff55">${BASE===HOMEB?"HOME":BASE==="here"?"YOU":"STAY"}</text>`}</g>`;
  // pins: the same size at every zoom
  PIN_H=13;const PH=PIN_H,BIG=false;
  const placed=[], PG=PH*2+8, PM=Z?4:0; // PM: zoomed in, a little extra room from place names, as the close-ups had // pin grid: 26-wide tags with clear gaps, so a tap hits one pin
@@ -8806,7 +8815,7 @@ function mapOver(list,bestId){
    `<rect class="hit" x="${x-HH}" y="${y-HH}" width="${2*HH}" height="${2*HH}" fill="transparent"/>`+
    `<rect x="${x-PH}" y="${y-PH}" width="${2*PH}" height="${2*PH}" fill="#000"/><rect x="${x-PH+2}" y="${y-PH+2}" width="${2*PH-4}" height="${2*PH-4}" fill="${sel?"#fff":col}"/>`+
    `<text class="pn" x="${x}" y="${y+(BIG?7:5)}" text-anchor="middle" fill="#000">${n}</text></g>`}).join("");
- MZ_N=[placed.filter(q=>q.n<=12).length,top.length];MZ_X=placed.filter(q=>q.n>12).map(q=>q.n).sort((a,b)=>a-b);
+ MZ_N=[placed.filter(q=>q.n<=MAP_TOPN).length,top.length];MZ_X=placed.filter(q=>q.n>MAP_TOPN).map(q=>q.n).sort((a,b)=>a-b);
  return msk+sw+leaders+lbl+tripRoute()+(hin?home:homeEdge(placed,LB))+pins+TRIP_TAGS;
 }
 /* Redraw for a new view without rebuilding the island: move the land group, redraw what's on top; on settle (a gesture ended, a button or key) also the finer land, the hint and the label. */
@@ -8852,7 +8861,7 @@ function mapText(n,tot){if(tot==null)tot=n;
  const rg=REG_MULTI?RG:"east",rn=MAP_RN[rg]||"",cn=(CATS.find(c=>c[0]===cat)||["","All"])[1],what=catWhat(cat),bn=baseName(),T=[];
  const tl=document.getElementById("maptl");if(tl)tl.textContent="Map · Hawaiʻi Island";
  {const mw=document.getElementById("mapwhere");if(mw){const rs=REG_MULTI?`<span class="sel"><select id="mwrg" aria-label="Part of the island">${RG==="view"?MV_OPT:""}${REGIONS.filter(r=>r[0]==="all"||regionsUsed().some(u=>u[0]===r[0])).map(([k,t])=>`<option value="${k}"${RG===k?" selected":""}>${esc(t)}</option>`).join("")}</select></span> <span class="mwfrom">from</span> `:`<span class="mwfrom">From</span> `;
-  const fh=farHtml();setHtml(mw,`<div class="mwrow">${rs}<span class="sel"><select id="mwbase" aria-label="Where drive times start">${baseOpts("")}</select></span></div>`+(fh?`<p class="mwnote">${fh}</p>`:""))}}
+  const fh=farHtml();setHtml(mw,`<div class="mwrow">${rs}<span class="sel"><select id="mwbase" aria-label="Where drive times start">${baseOpts("")}</select></span></div>`+(HERE_MSG?`<p class="mwnote">${esc(HERE_MSG)}</p>`:"")+(fh?`<p class="mwnote">${fh}</p>`:""))}}
  document.getElementById("mapcat").textContent=tot?`top ${tot}${cat==="all"?"":" "+cn.toLowerCase()}`:"none";
  
  if(!tot){const pool=rgSpots().filter(s=>inCat(s,cat)),dr=F.drive,lab=rg==="view"?what+" in this part of the map":(rg==="all"?"":rn+" ")+what;let nd=0;if(dr){F.drive=0;try{nd=pool.filter(passF).length}finally{F.drive=dr}}
@@ -9542,7 +9551,7 @@ function render(){
  fe.innerHTML=
   `<button type="button" class="fbtn" data-f="open" aria-expanded="${FOPEN}">Filters${nOn?` <small>${nOn} on</small>`:""}${BASE!==HOMEB?` <small>from ${esc(baseName())}</small>`:""} <span aria-hidden="true">${FOPEN?"▴":"▾"}</span></button>`+
   (FOPEN?
-  `<span class="sel"><select id="fbase" aria-label="Where drive times start">${baseOpts("From ")}</select></span>`+
+  `<span class="sel"><select id="fbase" aria-label="Where drive times start">${baseOpts("From ")}</select></span>`+(HERE_MSG?`<span class="hmsg">${esc(HERE_MSG)}</span>`:"")+
   (REG_MULTI?`<span class="sel"><select id="fregion" aria-label="Part of the island">${RG==="view"?MV_OPT:""}${REGIONS.filter(r=>r[0]==="all"||regionsUsed().some(u=>u[0]===r[0])).map(([k,t])=>`<option value="${k}"${RG===k?" selected":""}>${esc(t)}</option>`).join("")}</select></span>`:"")+
   `<button type="button" data-f="star" aria-pressed="${F.star}">★ Starred <small>${FAV.size}</small></button>`+
   `<button type="button" data-f="kid" aria-pressed="${F.kid}">Kid-friendly</button>`+
@@ -9567,7 +9576,7 @@ function render(){
  if(VIEW==="map"||EAGER()){MAP_DIRTY=false;drawMap(shown,bestR&&bestR.s.id)}else MAP_DIRTY=true;
  document.getElementById("spotcount").textContent=`${listR.length} of ${Q?SPOTS.length:rgSpots().length}`;
  /* The map's title and hint are set in drawMap (mapText). */
- if(selId&&!shown.filter(r=>!r.closed).slice(0,12).some(r=>r.s.id===selId)&&!(RG!=="view"&&mzTop().some(s=>s.id===selId)))selId=null;
+ if(selId&&!shown.filter(r=>!r.closed).slice(0,MAP_TOPN).some(r=>r.s.id===selId))selId=null;
  if(selId)showMapCard(selId);else{const mc=document.getElementById("mapcard");mc.hidden=true;mc.innerHTML=""}
  const isToday=day===todayIdx();
  const when=whenWord();
@@ -9615,7 +9624,7 @@ document.getElementById("filt").addEventListener("click",e=>{const b=e.target.cl
  if(k==="big"){setBig(!BIG);render();return}
  if(k==="clear"){F={...F,star:false,kid:false,drive:0,eff:0,nb:false};showHidden=false;LSset("eo-filt",F)}
  else if(k==="hid")showHidden=!showHidden;else{F[k]=!F[k];LSset("eo-filt",F)}showAll=false;render()});
-document.getElementById("filt").addEventListener("change",e=>{if(e.target.id==="fbase"){setBase(e.target.value);showAll=false;render();return}if(e.target.id==="fregion"){setRG(e.target.value);return}if(e.target.id==="fdrive")F.drive=+e.target.value||0;else if(e.target.id==="feff")F.eff=+e.target.value||0;else return;LSset("eo-filt",F);render()});
+document.getElementById("filt").addEventListener("change",e=>{if(e.target.id==="fbase"){if(e.target.value==="here"){hereAsk();return}HERE_MSG="";setBase(e.target.value);showAll=false;render();return}if(e.target.id==="fregion"){setRG(e.target.value);return}if(e.target.id==="fdrive")F.drive=+e.target.value||0;else if(e.target.id==="feff")F.eff=+e.target.value||0;else return;LSset("eo-filt",F);render()});
 document.addEventListener("keydown",e=>{
  if(e.ctrlKey||e.metaKey||e.altKey||e.target.closest("input,textarea,select,[contenteditable]"))return;
  if(SHEET||document.querySelector(".bul:not([hidden])"))return;
@@ -9626,7 +9635,7 @@ document.addEventListener("keydown",e=>{
 });
 function goSpot(id){selId=selId===id?null:id;render()}
 function setRG(r){if(!REGIONS.some(x=>x[0]===r))return;RG=r;LSset("eo-region",RG);showAll=false;selId=null;render()}
-document.getElementById("mapwhere").addEventListener("change",e=>{if(e.target.id==="mwrg")setRG(e.target.value);else if(e.target.id==="mwbase"){setBase(e.target.value);showAll=false;selId=null;render()}});
+document.getElementById("mapwhere").addEventListener("change",e=>{if(e.target.id==="mwrg")setRG(e.target.value);else if(e.target.id==="mwbase"){if(e.target.value==="here"){hereAsk();return}HERE_MSG="";setBase(e.target.value);showAll=false;selId=null;render()}});
 for(const id of ["mapwhere","rgnote"])document.getElementById(id).addEventListener("click",e=>{const b=e.target.closest&&e.target.closest(".mwgo");if(!b)return;const keep=RG;setBase(b.dataset.base);if(REG_MULTI&&RG!==keep){RG=keep;LSset("eo-region",RG==="view"&&MV?MV.prev:RG)}showAll=false;selId=null;render()});
 /* A tap near a pin counts (Dec 13): the nearest pin centre within about 30 px. After a tap opens a card, it scrolls into view if it's below the screen. A drag or pinch that just moved the map is not a tap (Dec 15). */
 document.getElementById("map").addEventListener("click",e=>{if(Date.now()-MZ_DRAG<450)return;const m=document.getElementById("map");let g=e.target.closest&&e.target.closest(".pin");
@@ -9906,6 +9915,19 @@ function homeApply(p){homeNode(p);HOMEB=HOME_PT?"home":"keaau";
 function homeBoxSync(note){setTx(document.getElementById("homestate"),HOME_PT?"Home set on this phone":"No home set");
  const d=document.getElementById("homedel"),u=document.getElementById("homeuse");if(d)d.disabled=!HOME_PT;if(u)u.disabled=HOME_ASK;
  setTx(document.getElementById("homenote"),note!=null?note:HOME_PT?"Drive times start from home unless you pick another base. Kept only on this phone, rounded to about half a mile.":"Drive times start from Keaʻau town. Use my location to start them from your home; it's rounded to about half a mile and kept only on this phone.")}
+/* My location (GPS) in a From menu (Dec 14): read the phone's location once, each time it is picked, and start drive times
+   there. Rounded to about 100 m, kept only while the page is open, never saved. */
+function hereAsk(){if(HERE_ASK)return;const was=baseName(),G=hereOk()?navigator.geolocation:null;
+ const done=note=>{HERE_ASK=false;HERE_MSG=note;try{render()}catch(x){}};
+ if(!G){done(`This browser can't share its location, so drive times still start from ${was}.`);return}
+ HERE_ASK=true;HERE_MSG="Finding where you are…";try{render()}catch(x){}
+ try{G.getCurrentPosition(pos=>{const c=pos&&pos.coords,p=c?[Math.round(+c.latitude*1000)/1000,Math.round(+c.longitude*1000)/1000]:null;
+   if(!p||!homeOk(p)){done(`That location isn't on Hawaiʻi Island, so drive times still start from ${was}.`);return}
+   HERE_PT=p;HERE_AT=Date.now();extraNodes();const nb=nearTown(p);BASE_RG.here=BASE_RG[nb]||"east";HR_BASE.here=HR_BASE[nb]||"hilo";
+   DVC.clear();BASE="";setBase("here",true);showAll=false;selId=null;
+   done(`Drive times start from where you were at ${mTxt(nowMin())}. Not saved; pick another base, then My location again, to update it.`)},
+  err=>{const k=err&&err.code;done(k===1?`Location is turned off for this page, so drive times still start from ${was}.`:k===3?`Finding your location took too long, so drive times still start from ${was}. Try again.`:`This phone couldn't find its location, so drive times still start from ${was}.`)},
+  {enableHighAccuracy:false,timeout:20000,maximumAge:60000})}catch(x){done(`This phone couldn't find its location, so drive times still start from ${was}.`)}}
 function homeAsk(){if(HOME_ASK)return;const G=typeof navigator!=="undefined"&&navigator&&navigator.geolocation;
  if(!G||typeof G.getCurrentPosition!=="function"){homeBoxSync("This browser can't share its location, so no home was saved.");return}
  HOME_ASK=true;homeBoxSync("Asking this phone where it is…");
@@ -10100,11 +10122,11 @@ function keyHtml(){const S=[],sec=(id,t,rows)=>S.push(`<section class="ikg" id="
   keyRow("simbtn",`<span class="ikch" style="color:var(--cyan)">▸</span>`,"More like this nearby","Similar spots close by, folded under the best of them. Tap to open.")]);
  const arrow=`<path d="M30 12L18 6L18 18Z" fill="#ffff55" stroke="#000" stroke-width="2"/><text class="ml" x="4" y="32" fill="#ffff55">HOME</text>`;
  sec("map","On the map",[
-  keyRow("pin",ikSvg(36,36,ikPin(18,18,1,"var(--great)")),"Numbered square","A spot, numbered as on the list, in its score's colour. Tap it for the spot. The top 12 are pinned, and any of Today's picks below them."),
+  keyRow("pin",ikSvg(36,36,ikPin(18,18,1,"var(--great)")),"Numbered square","A spot, numbered as on the list, in its score's colour. Tap it for the spot. The same top 10 as the Spots list are pinned."),
   keyRow("bestpin",ikSvg(40,40,ikPin(20,20,2,"var(--good)")+`<rect class="bestpin" x="3" y="3" width="34" height="34" fill="none" stroke="#ffff55" stroke-width="3" stroke-dasharray="4 3"/>`),"Dashed yellow ring","The best bet for the day."),
   keyRow("ripple",ikSvg(36,36,ikPin(18,18,3,"#fff")),"White square","The spot you tapped. Its card is under the map."),
   keyRow("leader",ikSvg(48,36,`<path d="M8 30L32 14" stroke="#000" stroke-width="4"/><path d="M8 30L32 14" stroke="#fff" stroke-width="2"/><rect x="5" y="27" width="6" height="6" fill="#fff" stroke="#000"/>`+ikPin(33,14,4,"var(--iffy)")),"Line to a small square","A crowded pin moved aside. The line goes back to where the spot really is."),
-  keyRow("home",ikSvg(64,24,`<rect x="2" y="4" width="16" height="16" fill="#000"/><rect x="6" y="8" width="8" height="8" fill="#ffff55"/><text class="ml" x="22" y="19" fill="#ffff55">HOME</text>`),"HOME or STAY","Where drive times start: HOME is your home base, STAY is another base you picked in Filters."),
+  keyRow("home",ikSvg(64,24,`<rect x="2" y="4" width="16" height="16" fill="#000"/><rect x="6" y="8" width="8" height="8" fill="#ffff55"/><text class="ml" x="22" y="19" fill="#ffff55">HOME</text>`),"HOME, YOU or STAY","Where drive times start: HOME is your home base, YOU is where you are now (My location in the From menu), STAY is another base you picked."),
   keyRow("homeedge",ikSvg(40,36,arrow),"Yellow arrow at the edge","Home is off the map, that way."),
   keyRow("trip",ikSvg(56,28,`<path d="M4 24L22 8L40 20" fill="none" stroke="#000" stroke-width="6"/><path class="tripline" d="M4 24L22 8L40 20" fill="none" stroke="#ffff55" stroke-width="3" stroke-dasharray="7 6"/><rect x="31" y="1" width="18" height="18" fill="#000" stroke="#ffff55" stroke-width="2"/><text class="pn" x="40" y="15" text-anchor="middle" fill="#ffff55">A</text>`),"Dashed yellow line, A, B…","Your planned trip from Plan my day: from home to stop A, then B, and back."),
   keyRow("shore",ikSvg(64,30,`<rect x="0" y="0" width="64" height="30" fill="#000"/><text class="ml" x="32" y="13" text-anchor="middle" fill="#aaffff">EAST</text><text class="ml" x="32" y="27" text-anchor="middle" fill="#ffaa33">SURF</text>`),"Shore tag","The surf forecast for that shore: light blue is small, orange 6 feet or more, red 8 feet or more or a High Surf Advisory. SEAS means it's estimated from the offshore seas."),
