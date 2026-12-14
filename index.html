@@ -9260,6 +9260,7 @@ function tickFrame(now){
 document.fonts&&document.fonts.ready&&document.fonts.ready.then(()=>{TICK.xs=[]});
 /* Tapping the banner opens the Bulletins page, which lists every banner notice in full. */
 const alLvl=t=>/warning/i.test(t)?"Warning":/watch/i.test(t)?"Watch":/advisory/i.test(t)?"Advisory":/statement/i.test(t)?"Statement":"Alert";
+let TILE_ORD=[];
 function bulletinsHtml(){
  if(!BUL)return "";
  const {d,v,AL,tides,SRC,sun}=BUL, L=[];
@@ -9272,7 +9273,9 @@ function bulletinsHtml(){
  (C.rivers||[]).forEach(r=>L.push(item("b-riv-"+r.id,r.pct>=300&&!oldTxt(r.at)?"--org":"--cyan","rain",`River · ${r.at}`,r.name,[`${r.cfs} cubic feet per second, ${r.ft} ft on the gauge${r.pct!=null?`, ${pctN(r.pct)} for the date`:""}. ${r.below} ft below flood stage.`,...(r.pct==null?["USGS's typical flow for the date wasn't read, so this can't say how high the river is for December."]:[]),...(oldH(r.at,"river")?[`This reading is ${hrsTxt(oldH(r.at,"river"))}, so the river may have risen or dropped since.`]:[]),...(r.pct>=300?["Stay out of streams and pools when the river runs high. It can rise fast."]:[])],[["River gauge",r.src]],oldTag(oldH(r.at,"river"),"The river reading"))));
  if(C.water){const op=Array.isArray(C.water.open)?C.water.open:[];L.push(item("b-water",op.length?"--red":"--cyan","surf","Brown water",op.length?"Brown water advisory":"No brown water advisory found",[...op.map(x=>x&&x.t||String(x)),...(C.water.note?[C.water.note]:[]),...(oldH(C.water.checked,"water")?[`This copy of the list is ${hrsTxt(oldH(C.water.checked,"water"))}, so check the Health Dept. list for anything newer.`]:[])],[["Health Dept. water advisories",C.water.src]],oldTag(oldH(C.water.checked,"water"),"The brown water list")))}
  {const cl=Object.entries(C.status||{}).filter(([k,x])=>x&&(x.level==="closed"||x.level==="partial")&&(z=>!z||inRG(z))(SPOTS.find(q=>q.id===k)));if(cl.length)L.push(item("b-close","--org","alert","Closures",`${cl.length} spot${cl.length===1?"":"s"} closed or partly closed`,cl.map(([k,x])=>{const z=SPOTS.find(q=>q.id===k);return `${z?z.name:k}: ${stNote(x)}`}),[["Park alerts",SRC("national park")]]))}
- L.push(item("b-day",d.hsa?"--red":"--cyan","rain",`Forecast · ${d.date}`,`${d.rain}% chance of rain. ${d.sky}`,[`Temperatures: ${d.hi}.`,`Wind: ${d.wind}.`,`East-shore surf: ${d.surf}.${d.surfNote?" "+d.surfNote+".":""}`,...(C.weatherIssued?[`From the ${C.weatherIssued}.`]:[])],[["NWS forecast",SRC("nws forecast")],["Surf forecast",d.surfEst?SRC("southeast waters"):SRC("surf forecast")]],oldTag(oldH(C.weatherIssued,"forecast"),"The NWS forecast")));
+ /* Dec 14: one forecast only. The island forecast shows when the Weather boxes use it; a part of the island with its own forecast shows that one instead. Surf has its own notice. */
+ if(!rgWx(d).own)L.push(item("b-day",d.hsa?"--red":"--cyan","rain",`Forecast · ${d.date}`,`${d.rain}% chance of rain. ${d.sky}`,[`Temperatures: ${d.hi}.`,`Wind: ${d.wind}.`,...(C.weatherIssued?[`From the ${C.weatherIssued}.`]:[])],[["NWS forecast",SRC("nws forecast")]],oldTag(oldH(C.weatherIssued,"forecast"),"The NWS forecast")));
+ L.push(item("b-surf",d.hsa?"--red":"--cyan","surf",`East-shore surf · ${d.date}`,d.surfNone?"No surf forecast yet":`East-shore surf: ${d.surf}`,[...(d.surfNote?[d.surfNote+"."]:[]),...(C.surfIssued?[`From the ${C.surfIssued}.`]:[])],[["Surf forecast",d.surfEst?SRC("southeast waters"):SRC("surf forecast")]],d.surfNone?"":oldTag(oldH(C.surfIssued,"forecast"),"The surf forecast")));
  /* Dec 14: the area forecast and daylight get their own notices, so every Weather box opens one. */
  {const W=rgWx(d);if(W.own&&(W.rain!=null||W.hi)){const g=rgDay(),a=(C.areas||{})[g&&g[0]]||{};
   L.push(item("b-area","--cyan","rain",`Forecast · ${W.at} · ${d.date}`,`${W.rain!=null?W.rain+"% chance of rain. ":""}${W.sky||""}`,[...(W.hi?[`Temperatures: ${W.hi}.`]:[]),W.wind||"No hour-by-hour wind forecast here for this day."],[["NWS point forecast",a.src]],oldTag(C.areaIssued?areaOldH((rgDay()||[])[0]):oldH(C.weatherIssued,"forecast"),"The area forecast")))}}
@@ -9281,6 +9284,9 @@ function bulletinsHtml(){
  {const i=C.days.indexOf(d),rb=i>=0&&rainbowFor(i);if(rb)L.push(item("b-rainbow","--cyan","rainbow",`Rainbow chance · ${d.date}`,rb.word,[rb.txt,"My estimate from the hour-by-hour forecast near Hilo, looking for sun with passing showers at the low-sun times. Not an official forecast."],[]))}
  {const T=starsFor(d);L.push(item("b-moon","--cyan",moonSvg(T.m),`Moon and stars · ${d.date}`,`Moon ${Math.round(T.m.ill*100)}% lit, ${T.m.name.toLowerCase()}`,[T.cl!=null?`Stargazing near Maunakea that night: ${T.word}, about ${T.cl}% cloud from 7 PM to 4 AM.`:"No mountain cloud forecast for that night yet.","The moon's phase is worked out by the app. The cloud comes from the hour-by-hour forecast for the mountain area. The stargazing word is my estimate, not an official forecast."],[]))}
  if(tides.length)L.push(item("b-tide","--cyan","tide",`Tides · ${d.date}`,"Hilo Bay tides",[tides.map(t=>`${t[1]==="H"?"High":"Low"} ${t[0]}${typeof t[2]==="number"?` (${t[2]} ft)`:""}`).join(" · "),...(sun&&sun[0]?[`Sunrise ${sun[0]}, sunset ${sun[1]}.`]:[])],[["NOAA tides, Hilo",SRC("tides")]]));
+ /* Dec 14: same order as the boxes on the Conditions page; notices with no box (alerts) stay on top. */
+ {const O=TILE_ORD,rk=x=>{const m=String(x).match(/^<li id="([^"]+)"/),i=m?O.indexOf(m[1]):-1;return i<0?-1:i};
+  L.forEach((x,i)=>L[i]=[rk(x),i,x]);L.sort((a,b)=>a[0]-b[0]||a[1]-b[1]);L.forEach((x,i)=>L[i]=x[2])}
  return L.join("");
 }
 /* The NWS Honolulu product that carries each kind of alert. A link in the data wins when it is an NWS or NOAA page. */
@@ -9652,7 +9658,7 @@ function render(){
    tile("Temps"+L,hm?hm[0]:"No forecast",W.hi?W.hi[0].toUpperCase()+W.hi.slice(1)+"."+(W.wind?" "+W.wind:" No wind forecast here for this day."):`None saved for ${W.at} yet.`,false,false,"temp","",W.hi?"b-area":"",W.hi?oldTag(C.areaIssued?areaOldH((rgDay()||[])[0]):fH,"The area forecast"):"")]})(rgWx(d)),
    tile("Daylight",sun&&sun[0]?`${shortT(sun[0])}–${shortT(sun[1])}`:"?",sun&&sun[0]?`Sunrise ${sun[0]}, sunset ${sun[1]} in Hilo`:"",false,false,"sun",sunArc(day),sun&&sun[0]?"b-sun":"")]],
   ["Nalu|Surf and ocean",[
-   tile("East-shore surf",d.surfNone?"No forecast yet":d.surfEst?"Rough":d.surf.split(",")[0].replace(/ this morning/,""),d.surfNote,d.hsa||d.surfMax>=7,false,"surf","","b-day",d.surfNone?"":oldTag(sH,"The surf forecast")),
+   tile("East-shore surf",d.surfNone?"No forecast yet":d.surfEst?"Rough":d.surf.split(",")[0].replace(/ this morning/,""),d.surfNote,d.hsa||d.surfMax>=7,false,"surf","","b-surf",d.surfNone?"":oldTag(sH,"The surf forecast")),
    tile(nextT?"Next tide, Hilo":"Hilo tides",tideBig,tideSmall,false,false,"tide",tideChart(day),tides.length?"b-tide":""),
    ...(C.water?[tile("Brown water",op.length?"Advisory":"None found",op.length?op.map(x=>x&&x.t||String(x)).join(" · "):(C.water.checked||"Health Dept. list"),op.length>0,false,"surf","","b-water",oldTag(oldH(C.water.checked,"water"),"The brown water list"))]:[])]],
   ["ʻĀina|Land",[
@@ -9662,6 +9668,7 @@ function render(){
    tile("Closures",cl.length?`${cl.length} spot${cl.length===1?"":"s"}`:"None",cl.length?cl.slice(0,3).map(([k,x])=>{const z=SPOTS.find(q=>q.id===k);return z?z.name:k}).join(", ")+(cl.length>3?` and ${cl.length-3} more`:""):(REG_MULTI&&RG!=="east"&&RG!=="all"?(n=>`None in this part of the island.${n?` ${n} elsewhere on the island.`:""}`)(Object.values(C.status||{}).filter(x=>x&&(x.level==="closed"||x.level==="partial")).length):"No spot closures on file"),false,false,"alert","",cl.length?"b-close":"")]],
   ["Lani|Sky",[...(()=>{const rb=rainbowFor(day);return rb?[`<div class="tile" data-b="b-rainbow" role="button" tabindex="0" aria-label="Rainbow chance: ${esc(rb.word)}. Open the full notice"><div class="th"><small>Rainbow chance</small>${wTip("rainbow",false)}</div><strong>${esc(rb.word)}</strong><span>${esc(rb.txt)} My estimate, not an official forecast.</span></div>`]:[]})(),`<div class="tile" data-b="b-moon" role="button" tabindex="0" aria-label="Moon and stars: ${Math.round(S.m.ill*100)}% lit. Open the full notice"><div class="th"><small>Moon and stars</small>${moonTip(S.m,false)}</div><strong>${Math.round(S.m.ill*100)}% lit</strong><span>${esc(S.m.name)}. Stargazing near Maunakea that night: ${esc(S.word)}${S.cl!=null?`, ${S.cl}% cloud`:""}.</span></div>`]]
  ];
+ TILE_ORD=[...G.map(g=>g[1].join("")).join("").matchAll(/data-b="([^"]+)"/g)].map(m=>m[1]);
  document.getElementById("tiles").innerHTML=G.map(([h,T])=>`<section class="cgroup"><h2>${h.includes("|")?`<span lang="haw">${esc(h.split("|")[0])}</span><small class="hwsub">${esc(h.split("|")[1])}</small>`:esc(h)}</h2><div class="tiles">${T.join("")}</div></section>`).join("");
  /* Alerts: one short line each on Today, a badge on the Conditions tab, the full text in Bulletins. */
  const TA=[
