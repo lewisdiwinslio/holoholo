@@ -8737,9 +8737,15 @@ function mzDetailUpd(){clearTimeout(MZ_DT);const m=document.getElementById("map"
 const ISL_LB=[["MAUNAKEA",19.86,-155.47,"middle","#d8d8ff"],["MAUNA LOA",19.47,-155.6,"middle","#d8d8ff"],["HILO",19.73,-155.05,"start","#fff"],["KONA",19.6,-155.93,"start","#fff"],["KOHALA",20.15,-155.8,"middle","#fff"],["WAIMEA",20.0,-155.66,"middle","#fff"],["PUNA",19.45,-154.97,"middle","#fff"],["KĪLAUEA",19.34,-155.29,"middle","#ffaa33"],["KAʻŪ",19.13,-155.62,"middle","#fff"]];
 let ALL_LB=null;
 const mzAllLb=()=>ALL_LB||(ALL_LB=(()=>{const s=new Set(),o=[];for(const k of ["east","kona","skona","kohala","nkohala","south"])for(const l of MAP_LB[k]||[])if(!s.has(l[0])){s.add(l[0]);o.push(l)}return o})());
-/* The pins (Dec 14): the same top 10 as the Spots list, numbered as there, and nothing else, so no pin is numbered past 10. */
-const MAP_TOPN=10;
-function mzPins(list){return list.filter(r=>!r.closed).slice(0,MAP_TOPN).map((r,i)=>({r,i}))}
+const SPOT_LIMIT=10;
+/* Spots' rows: past the top 3, spots in the same area with the same score and the same main reason fold under the first one. Sets each spot's rank (rk). */
+function spotRows(shown){const GR=[];shown.forEach((r,i)=>{r.rk=i+1;const m=splitWhy(r).main, key=r.closed?null:`${r.s.area}|${r.sc}|${m?m[1]:""}`;
+  const g=key&&i>=3&&GR.find(x=>x.key===key&&x.lead.rk>3);if(g)g.sims.push(r);else GR.push({key,lead:r,sims:[]})});return GR}
+/* The rows Spots shows before Show all: 10, or all of them when there are 11 or 12. */
+function spotTopRows(shown){const GR=spotRows(shown);return GR.length>SPOT_LIMIT+2?GR.slice(0,SPOT_LIMIT):GR}
+/* The pins (Dec 14): exactly the rows Spots shows before Show all, with their rank numbers; folded look-alikes get no pin of their own. */
+function mzPins(list){return spotTopRows(list).map(g=>g.lead).filter(r=>!r.closed).map(r=>({r,i:r.rk-1}))}
+function mzPinIds(list){return new Set(mzPins(list).map(q=>q.r.s.id))}
 function drawMap(list,bestId){
  MZ_LAST={list,bestId,pins:mzPins(list)};
  /* The view is kept across redraws; a new part of the island (or the first draw) opens fitted to that part. */
@@ -8765,7 +8771,7 @@ function mapOver(list,bestId){
  const LB=(MZ.z<1.4?ISL_LB:mzAllLb()).map(([t,la,lo,a,f])=>{const[x,y]=proj(la,lo),w=t.length*11+6,x0=a==="start"?x-3:a==="end"?x-w+3:x-w/2;return {t,x,y,a,f,box:[x0,y-19,x0+w,y+5]}});
  const hp=proj(HOME.lat,HOME.lon),hin=inView(hp[0],hp[1],8);
  /* The top 10, as on Spots; zoomed in, only those whose real spot is in view get a pin, keeping their rank numbers. */
- const PT=MZ_LAST&&MZ_LAST.list===list&&MZ_LAST.pins?MZ_LAST.pins:mzPins(list),top=PT.filter(q=>q.i<MAP_TOPN).map(q=>q.r),vis=[];
+ const PT=MZ_LAST&&MZ_LAST.list===list&&MZ_LAST.pins?MZ_LAST.pins:mzPins(list),top=PT.map(q=>q.r),vis=[];
  PT.forEach(({r,i})=>{let ax,ay;if(Z){const p=proj(r.s.lat,r.s.lon);ax=Math.round(p[0]);ay=Math.round(p[1])}else{const[c,rw]=cellAt(r.s.lat,r.s.lon);ax=c*CELL+CELL/2;ay=rw*CELL+CELL/2}if(inView(ax,ay))vis.push({r,n:i+1,ax,ay})});
  MAP_A=vis.map(q=>[q.ax,q.ay]);
  /* HOME or STAY goes beside its square first (clear of pins); names keep off it. */
@@ -8815,7 +8821,7 @@ function mapOver(list,bestId){
    `<rect class="hit" x="${x-HH}" y="${y-HH}" width="${2*HH}" height="${2*HH}" fill="transparent"/>`+
    `<rect x="${x-PH}" y="${y-PH}" width="${2*PH}" height="${2*PH}" fill="#000"/><rect x="${x-PH+2}" y="${y-PH+2}" width="${2*PH-4}" height="${2*PH-4}" fill="${sel?"#fff":col}"/>`+
    `<text class="pn" x="${x}" y="${y+(BIG?7:5)}" text-anchor="middle" fill="#000">${n}</text></g>`}).join("");
- MZ_N=[placed.filter(q=>q.n<=MAP_TOPN).length,top.length];MZ_X=placed.filter(q=>q.n>MAP_TOPN).map(q=>q.n).sort((a,b)=>a-b);
+ MZ_N=[placed.length,top.length];MZ_X=[];
  return msk+sw+leaders+lbl+tripRoute()+(hin?home:homeEdge(placed,LB))+pins+TRIP_TAGS;
 }
 /* Redraw for a new view without rebuilding the island: move the land group, redraw what's on top; on settle (a gesture ended, a button or key) also the finer land, the hint and the label. */
@@ -9587,7 +9593,7 @@ function render(){
  if(VIEW==="map"||EAGER()){MAP_DIRTY=false;drawMap(shown,bestR&&bestR.s.id)}else MAP_DIRTY=true;
  document.getElementById("spotcount").textContent=`${listR.length} of ${Q?SPOTS.length:rgSpots().length}`;
  /* The map's title and hint are set in drawMap (mapText). */
- if(selId&&!shown.filter(r=>!r.closed).slice(0,MAP_TOPN).some(r=>r.s.id===selId))selId=null;
+ if(selId&&!mzPinIds(shown).has(selId))selId=null;
  if(selId)showMapCard(selId);else{const mc=document.getElementById("mapcard");mc.hidden=true;mc.innerHTML=""}
  const isToday=day===todayIdx();
  const when=whenWord();
@@ -9596,11 +9602,10 @@ function render(){
  nt.hidden=!isNight; nt.textContent=isNight?`It's dark now, so these are tomorrow's picks. Tap Today for tonight.`:"";
  drawBest(all,d,isToday,bestL);try{drawSky(all)}catch(e){}
  /* Spots in the same area with the same score and the same main reason fold under the first one. */
- const GR=[];
+ let GR=[];
  if(Q){const op=all.filter(r=>!r.closed);listR.forEach(r=>{r.rk=shown.indexOf(r)+1;GR.push({key:null,lead:r,sims:[]})})}
- else shown.forEach((r,i)=>{r.rk=i+1;const m=splitWhy(r).main, key=r.closed?null:`${r.s.area}|${r.sc}|${m?m[1]:""}`;
-  const g=key&&i>=3&&GR.find(x=>x.key===key&&x.lead.rk>3);if(g)g.sims.push(r);else GR.push({key,lead:r,sims:[]})});
- const LIMIT=10, cut=!Q&&!showAll&&GR.length>LIMIT+2;
+ else GR=spotRows(shown);
+ const LIMIT=SPOT_LIMIT, cut=!Q&&!showAll&&GR.length>LIMIT+2;
  const more=document.getElementById("showAll");
  more.hidden=!cut&&!(!Q&&showAll&&GR.length>LIMIT+2);
  more.textContent=cut?`Show all ${listR.length}`:"Show top 10 only";
@@ -10136,7 +10141,7 @@ function keyHtml(){const S=[],sec=(id,t,rows)=>S.push(`<section class="ikg" id="
   keyRow("simbtn",`<span class="ikch" style="color:var(--cyan)">▸</span>`,"More like this nearby","Similar spots close by, folded under the best of them. Tap to open.")]);
  const arrow=`<path d="M30 12L18 6L18 18Z" fill="#ffff55" stroke="#000" stroke-width="2"/><text class="ml" x="4" y="32" fill="#ffff55">HOME</text>`;
  sec("map","On the map",[
-  keyRow("pin",ikSvg(36,36,ikPin(18,18,1,"var(--great)")),"Numbered square","A spot, numbered as on the list, in its score's colour. Tap it for the spot. The same top 10 as the Spots list are pinned."),
+  keyRow("pin",ikSvg(36,36,ikPin(18,18,1,"var(--great)")),"Numbered square","A spot, numbered as on the list, in its score's colour. Tap it for the spot. The same spots as the top of the Spots list are pinned, with the same numbers."),
   keyRow("bestpin",ikSvg(40,40,ikPin(20,20,2,"var(--good)")+`<rect class="bestpin" x="3" y="3" width="34" height="34" fill="none" stroke="#ffff55" stroke-width="3" stroke-dasharray="4 3"/>`),"Dashed yellow ring","The best bet for the day."),
   keyRow("ripple",ikSvg(36,36,ikPin(18,18,3,"#fff")),"White square","The spot you tapped. Its card is under the map."),
   keyRow("leader",ikSvg(48,36,`<path d="M8 30L32 14" stroke="#000" stroke-width="4"/><path d="M8 30L32 14" stroke="#fff" stroke-width="2"/><rect x="5" y="27" width="6" height="6" fill="#fff" stroke="#000"/>`+ikPin(33,14,4,"var(--iffy)")),"Line to a small square","A crowded pin moved aside. The line goes back to where the spot really is."),
