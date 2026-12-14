@@ -182,19 +182,23 @@ async function main() {
   /* Air monitor key (Dec 13): with airKey the Hilo monitor wins, any failure falls back to the model estimate, the key never shows. */
   sec("air monitor");
   {
-    const W = { status: "ok", data: { aqi: 12, idx: 5270, dominentpol: "pm25", iaqi: { pm25: { v: 12 } }, time: { s: "2026-12-14 08:00:00", tz: "-10:00", iso: "2026-12-14T08:00:00-10:00" } } };
-    const wf = body => { const F = fakeFetch(); return { calls: F.calls, fetch: (u, i) => /api\.waqi\.info/.test(u) ? (F.calls.push(u), body === "net" ? Promise.reject(new TypeError("Failed to fetch")) : Promise.resolve({ ok: true, status: 200, json: async () => body })) : F.fetch(u, i) }; };
-    let F = wf(W), R = await H.fetchAll({ fetch: F.fetch, now: NOW, cache: memCache(), airKey: "abc123" });
-    ok(F.calls.some(u => u === "https://api.waqi.info/feed/@5270/?token=abc123"), "monitor URL asked for");
-    eq([R.latest.air.where, R.latest.air.aqi, R.latest.air.word, R.latest.air.main], ["Hilo (state monitor)", 12, "Good", "PM2.5"], "monitor reading used");
+    /* Dec 14: the nearest monitor to each of ten places; same station from two places counted once. */
+    const st = (idx, name, lat, lon, aqi) => ({ status: "ok", data: { aqi, idx, dominentpol: "pm25", city: { name, geo: [lat, lon] }, attributions: [{ name: "Hawaii State Department of Health" }, { name: "World Air Quality Index Project" }], time: { s: "2026-12-14 08:00:00", tz: "-10:00", iso: "2026-12-14T08:00:00-10:00" } } });
+    const pick = u => { const m = u.match(/geo:([-\d.]+);([-\d.]+)/); const la = +m[1], lo = +m[2]; return lo > -155.5 ? (la > 19.6 ? st(5270, "Hilo, Hawaii, USA", 19.72, -155.08, 12) : st(5269, "Pahala, Hawaii", 19.2, -155.48, 40)) : st(9612, "Kona, Hawaii", 19.5, -155.92, 61); };
+    const wf = body => { const F = fakeFetch(); return { calls: F.calls, fetch: (u, i) => /api\.waqi\.info/.test(u) ? (F.calls.push(u), body === "net" ? Promise.reject(new TypeError("Failed to fetch")) : Promise.resolve({ ok: true, status: 200, json: async () => (body === "geo" ? pick(u) : body) })) : F.fetch(u, i) }; };
+    let F = wf("geo"), R = await H.fetchAll({ fetch: F.fetch, now: NOW, cache: memCache(), airKey: "abc123" });
+    ok(F.calls.some(u => u === "https://api.waqi.info/feed/geo:19.7241;-155.0868/?token=abc123") && F.calls.filter(u => /waqi/.test(u)).length === 10, "ten nearest-monitor asks: " + F.calls.filter(u => /waqi/.test(u)).length);
+    eq([R.latest.air.where, R.latest.air.aqi, R.latest.air.word, R.latest.air.main], ["Hilo monitor", 12, "Good", "PM2.5"], "Hilo reading is the main one");
+    eq((R.latest.airs || []).map(a => a.where + " " + a.aqi + " " + a.lat), ["Hilo monitor 12 19.72", "Pahala monitor 40 19.2", "Kona monitor 61 19.5"], "each monitor once, with where it is");
+    ok(/Hawaii State Department of Health/.test(R.latest.air.note) && !/World Air Quality Index Project,/.test(R.latest.air.note.replace(/\(aqicn.org\)/, "")), "credit names the source: " + R.latest.air.note);
     ok(AT_RE.test(R.latest.air.at), "monitor time ages: " + R.latest.air.at);
     ok(!JSON.stringify(R).includes("abc123"), "key not in the docs or errors");
     F = wf({ status: "error", data: "Invalid key" }); R = await H.fetchAll({ fetch: F.fetch, now: NOW, cache: memCache(), airKey: "abc123" });
-    ok(R.latest.air.where === "Hilo (model estimate)", "bad key: model estimate");
-    ok((R.latest.gaps || []).some(g => /Hilo monitor couldn't be read \(Invalid key\)/.test(g)), "bad key: gap says why");
+    ok(R.latest.air.where === "Hilo (model estimate)" && !R.latest.airs, "bad key: model estimate");
+    ok((R.latest.gaps || []).some(g => /air monitors couldn't be read \(Invalid key\)/.test(g)), "bad key: gap says why");
     F = wf("net"); R = await H.fetchAll({ fetch: F.fetch, now: NOW, cache: memCache(), airKey: "abc123" });
     ok(R.latest.air.where === "Hilo (model estimate)" && !JSON.stringify(R).includes("abc123"), "offline monitor: model estimate, key hidden");
-    F = wf(W); R = await H.fetchAll({ fetch: F.fetch, now: NOW, cache: memCache() });
+    F = wf("geo"); R = await H.fetchAll({ fetch: F.fetch, now: NOW, cache: memCache() });
     ok(!F.calls.some(u => /waqi/.test(u)) && !(R.latest.gaps || []).some(g => /monitor/.test(g)), "no key: monitor never asked, no gap");
   }
   const R4 = await H.fetchAll({ fetch: F4.fetch, now: NOW, cache, timeouts: { alerts: 60, air: 60 } });

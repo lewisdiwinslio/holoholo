@@ -397,9 +397,12 @@ function parseAir(json) {
   a.note = "Open-Meteo model estimate (CAMS), not a monitor reading; it can miss vog from Kīlauea.";
   return a;
 }
-/** World Air Quality Index feed for the Hilo state monitor (station @5270, a token each person gets for free) → the
-    same air shape. Its aqi is the US AQI from the monitor's latest hourly reading, not a model. */
-const WAQI_STATION = 5270;
+/** World Air Quality Index feeds (a token each person gets for free) → the same air shape. Its aqi is the US AQI from a
+    monitor's latest hourly reading, not a model. Dec 14: the island's monitors, found by asking for the one nearest each of
+    these places (the service answers with its nearest station); the app shows the one nearest the part of the island in view. */
+const WAQI_POINTS = [["hilo", 19.7241, -155.0868], ["mtview", 19.556, -155.108], ["pahoa", 19.4961, -154.945], ["volcano", 19.429, -155.234],
+  ["pahala", 19.202, -155.479], ["oceanview", 19.104, -155.768], ["captaincook", 19.497, -155.9217], ["kona", 19.64, -155.9969],
+  ["waikoloa", 19.93, -155.79], ["waimea", 20.02, -155.67]];
 function parseWaqi(json) {
   if (!json || json.status !== "ok" || !json.data || typeof json.data !== "object") {
     const why = json && typeof json.data === "string" ? json.data.slice(0, 80) : "no reading";
@@ -412,9 +415,15 @@ function parseWaqi(json) {
   if (dom) a.main = dom;
   const t = d.time && (Date.parse(d.time.iso) || (typeof d.time.v === "number" ? d.time.v * 1e3 : NaN));
   if (t && !isNaN(t)) a.at = stamp(t, true);
-  a.where = "Hilo (state monitor)";
-  a.src = `https://aqicn.org/city/@${WAQI_STATION}/`;
-  a.note = "Hilo monitor reading from Hawaiʻi DOH and US EPA, via the World Air Quality Index Project (aqicn.org).";
+  const c = d.city && typeof d.city === "object" ? d.city : {}, idx = Number(d.idx);
+  /* "Hilo, Hawaii, USA" → "Hilo"; plain text only */
+  const nm = String(c.name || "").split(",")[0].replace(/[<>&"]/g, "").replace(/_/g, " ").trim().slice(0, 40);
+  a.where = nm ? `${nm} monitor` : idx === 5270 ? "Hilo monitor" : "an island monitor";
+  if (isFinite(idx)) a.idx = idx;
+  if (Array.isArray(c.geo) && isFinite(+c.geo[0]) && isFinite(+c.geo[1])) { a.lat = +c.geo[0]; a.lon = +c.geo[1]; }
+  a.src = isFinite(idx) ? `https://aqicn.org/city/@${idx}/` : "https://aqicn.org/map/hawaii/";
+  const att = Array.isArray(d.attributions) ? d.attributions.map(x => String((x && x.name) || "").replace(/[<>&"]/g, "").trim()).filter(x => x && !/World Air Quality/i.test(x)).slice(0, 2) : [];
+  a.note = `${a.where} reading via the World Air Quality Index Project (aqicn.org)${att.length ? `, from ${att.join(" and ")}` : ""}.`;
   return a;
 }
 
@@ -512,9 +521,17 @@ function buildAll(raw, errors = {}) {
   }
   const volcano = raw.volcano ? safe("Kīlauea alert level", () => parseVolcano(raw.volcano, fa("volcano"))) : null;
   if (!raw.volcano) gaps.push(`Kīlauea: ${fail("volcano", "the USGS alert level list")}.`);
-  let air = null;
-  if (raw.airWaqi) { try { air = parseWaqi(raw.airWaqi); } catch (e) { errors.airWaqi = errors.airWaqi || e.message; } }
-  if (raw.airWaqi !== undefined && !air) gaps.push(`Air: ${fail("airWaqi", "the Hilo monitor")}, so the model estimate is shown.`);
+  let air = null; const airs = [];
+  if (raw.airWaqi) {
+    const seen = new Set();
+    for (const [k] of WAQI_POINTS) {
+      const j = raw.airWaqi[k]; if (j === undefined) continue;
+      try { const a = parseWaqi(j); if (a.idx != null && seen.has(a.idx)) continue; if (a.idx != null) seen.add(a.idx); airs.push(a); }
+      catch (e) { errors["airWaqi:" + k] = errors["airWaqi:" + k] || e.message; }
+    }
+    air = airs.find(a => a.idx === 5270) || airs.find(a => /hilo/i.test(a.where)) || airs[0] || null;
+    if (!airs.length) { const k = Object.keys(errors).find(x => /^airWaqi/.test(x)); gaps.push(`Air: ${fail(k, "the island's air monitors")}, so the model estimate is shown.`); }
+  }
   if (!air) air = raw.air ? safe("Air quality", () => parseAir(raw.air)) : null;
   if (!air && !raw.air) gaps.push(`Air: ${fail("air", "the Open-Meteo air estimate")}.`);
   gaps.push(NOTES_GAP);
@@ -527,7 +544,7 @@ function buildAll(raw, errors = {}) {
     gaps, sources: SOURCES.map(s => s.slice()),
     ...(tidesIssued ? { tidesIssued } : {}),
     ...(Object.keys(areas).length ? { areas, areaIssued: `NWS point forecasts for ${Object.keys(areas).length} areas, updated ${stamp(Math.min(...upd))} HST` } : {}),
-    ...(air ? { air } : {}), ...(rivers.length ? { rivers } : {})
+    ...(air ? { air } : {}), ...(airs.length > 1 ? { airs } : {}), ...(rivers.length ? { rivers } : {})
   } : null;
   if (latest && !alerts) delete latest.alerts; // unknown is not the same as "no alerts"
 
@@ -623,7 +640,7 @@ const URLS = {
   riverOgc: site => `https://api.waterdata.usgs.gov/ogcapi/v0/collections/latest-continuous/items?monitoring_location_id=USGS-${site}&f=json`,
   riverOld: site => `https://waterservices.usgs.gov/nwis/iv/?format=json&sites=${site}&parameterCd=00060,00065`,
   volcano: () => "https://volcanoes.usgs.gov/hans-public/api/volcano/getElevatedVolcanoes",
-  waqi: tok => `https://api.waqi.info/feed/@${WAQI_STATION}/?token=${encodeURIComponent(tok)}`,
+  waqiGeo: (lat, lon, tok) => `https://api.waqi.info/feed/geo:${lat};${lon}/?token=${encodeURIComponent(tok)}`,
   air: () => `https://air-quality-api.open-meteo.com/v1/air-quality?latitude=${AIR_AT.lat}&longitude=${AIR_AT.lon}&current=pm2_5,sulphur_dioxide,us_aqi,us_aqi_pm2_5,us_aqi_sulphur_dioxide`
 };
 const TIMEOUT = { points: 10e3, grid: 20e3, fc: 15e3, alerts: 10e3, srf: 10e3, tides: 10e3, river: 10e3, volcano: 10e3, air: 10e3, waqi: 10e3 };
@@ -699,7 +716,7 @@ async function fetchAll(opt = {}) {
     run("tides:west", () => get(URLS.tides(TIDE.west.id, now), TO.tides)).then(v => { (raw.tides = raw.tides || {}).west = v; }),
     run("volcano", () => get(URLS.volcano(), TO.volcano)).then(v => { raw.volcano = v; }),
     run("air", () => get(URLS.air(), TO.air)).then(v => { raw.air = v; }),
-    ...(opt.airKey ? [run("airWaqi", () => get(URLS.waqi(opt.airKey), TO.waqi)).then(v => { raw.airWaqi = v; })] : [])
+    ...(opt.airKey ? (raw.airWaqi = {}, WAQI_POINTS.map(([k, la, lo]) => run("airWaqi:" + k, () => get(URLS.waqiGeo(la, lo, opt.airKey), TO.waqi)).then(v => { if (v != null) raw.airWaqi[k] = v; }))) : [])
   ]);
   raw.now = clk(); // asOf = when the answers were in
   let out;
