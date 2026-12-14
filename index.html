@@ -623,6 +623,7 @@ body.shopen{overflow:hidden}
 .planwin .tt{padding-top:0;padding-bottom:0}
 .tprow{display:flex;gap:6px;margin-top:8px}.tprow button{font:600 14px var(--mono);min-height:44px;padding:8px 14px;border:1px solid var(--line);background:#000;color:var(--ink);cursor:pointer}.tprow button[aria-pressed=true]{background:var(--yel);color:#000;border-color:var(--yel)}
 .keyswin{margin:14px 0}.keyswin>summary{list-style:none;cursor:pointer}.keyswin>summary::-webkit-details-marker{display:none}
+.mapbox .mplanbar{margin:0;border-width:1px 0}
 .mapctl{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;padding:6px 10px;border-bottom:1px solid var(--line)}
 .mapctl .mapwhere{padding:0;border:0;flex:0 1 auto;min-width:0}.mapctl .mapwhere:empty{display:none}.mapctl .mapwhere .mwnote{margin:4px 0 0}
 .mplan{display:flex;align-items:center;gap:6px}.mplbl{font:400 10px var(--px);color:var(--yel)}.mplan .planrow{margin:0;flex-wrap:nowrap;gap:4px}.mplan .planrow i{display:none}
@@ -1018,7 +1019,8 @@ html,body,.intro,button,[role=button]{touch-action:manipulation}
 <section class="view wrap" id="v-map" aria-label="Map" hidden>
  <div class="mapbox">
    <div class="tt"><span class="px"><span lang="haw">Palapala ʻāina</span><small class="hwsub"><span id="maptl">Map · Hawaiʻi Island</span><span id="mapcat"></span></small></span><button type="button" class="ikq" id="mzreset" aria-label="Back to the starting view">Reset</button><button type="button" class="ikq" data-ikey="map" aria-label="What the map marks mean">?</button></div>
-   <div class="mapctl"><div class="mapwhere" id="mapwhere" role="group" aria-label="Part of the island"></div><div class="mplan"><span class="mplbl">Plan</span><span class="planrow" id="planrow" role="group" aria-label="Plan my day: morning, afternoon or full day"></span></div></div>
+   <div class="mapwhere" id="mapwhere" role="group" aria-label="Part of the island"></div>
+   <div class="win planwin mplanbar"><div class="tt"><span class="px"><span lang="haw">Hoʻokele</span><small class="hwsub">Plan my day</small></span><span class="px r planrow" id="planrow" role="group" aria-label="Plan my day: morning, afternoon or full day"></span></div></div>
    <div class="mapwrap" id="mapwrap"><svg class="map" id="map" viewBox="0 0 520 744" shape-rendering="crispEdges" role="group" tabindex="0" aria-label="Map of Hawaiʻi Island with the top-ranked spots. Tap a number to see that spot."></svg><div class="mapcard" id="mapcard" aria-live="polite" hidden></div></div>
    <p class="maphint" id="maphint">Tap a number to see that spot.</p>
    <div class="win planwin mplanwin" id="planwin" hidden><div class="in" id="planin"><div id="plan" aria-live="polite"></div></div></div>
@@ -7796,14 +7798,13 @@ function planHtml(){
   `<p class="tacts"><a class="rbtn ghost" href="${tripUrl(P)}" target="_blank" rel="noopener">Directions, all stops</a><button type="button" class="rbtn ghost" data-planshare>Share this plan</button><span class="hmsg" id="planshmsg" role="status"></span>${PLAN_SKIP.size||planCapK(planMode)?`<button type="button" class="tlink" data-planreset>${rsW}</button>`:""}</p><p class="fnote">Each stop aims for its best hours by ${byF}, tides, light, heat and opening times. Drive times between stops are my estimate from distance and the main roads, not a real route. Directions open Google Maps with every stop in order.</p>`;
 }
 /* Today's one line about the plan (Dec 14: the planner lives on the map page). */
-function tplanTxt(){return tplanTxt0()+`<span class="tprow">${[["am","Plan a morning"],["pm","Plan an afternoon"],["full","Plan a full day"]].map(([k,l])=>`<button type="button" data-tplan="${k}" aria-pressed="${planMode===k}" aria-label="${l} on the map">${k}</button>`).join("")}</span>`}
-function tplanTxt0(){const W=({am:"morning",pm:"afternoon",full:"day"})[planMode];
+function tplanTxt(){const W=({am:"morning",pm:"afternoon",full:"day"})[planMode];
  if(planMode){let P=null;try{P=planDay(planMode)}catch(e){}const st=P&&P.steps?P.steps.filter(x=>x.r):[];
   if(st.length)return `Your ${W} plan for ${esc(whenWord())}: ${st.map((x,i)=>"ABCDEFGH"[i]+" "+esc(x.r.s.name)).join(", ")}.`;
   return `Your ${W} plan for ${esc(whenWord())} has no stops yet. The map page says why.`}
  const S=PLAN_ADD.map(id=>SPOTS.find(z=>z.id===id)).filter(Boolean);
- if(S.length)return `In your plan: ${S.map(s=>esc(s.name)).join(", ")}. Pick am, pm or full to plan ${S.length>1?"them":"it"} into a morning, an afternoon or a full day.`;
- return "Pick am, pm or full, and the stops, their best times and the drive are planned for you on the map.";}
+ if(S.length)return `In your plan: ${S.map(s=>esc(s.name)).join(", ")}. Pick am, pm or full on the map page to plan ${S.length>1?"them":"it"} into a morning, an afternoon or a full day.`;
+ return "Pick am, pm or full on the map page, and the stops, their best times and the drive are planned for you.";}
 /* With spots added and no part of the day picked yet: what's in your plan, each with a Remove. */
 function planMine(){const S=PLAN_ADD.map(id=>SPOTS.find(z=>z.id===id)).filter(Boolean);if(!S.length)return "";
  return `<p class="fnote">In your plan: ${S.map(s=>`<button type="button" class="lnk" data-open="${esc(s.id)}">${esc(s.name)}</button> <button type="button" class="tlink" data-planrm="${esc(s.id)}" aria-label="Remove ${esc(s.name)} from your plan">✕</button>`).join(", ")}. Pick am, pm or full above the map to plan ${S.length>1?"them":"it"} into a morning, an afternoon or a full day.</p>`}
