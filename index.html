@@ -8647,6 +8647,7 @@ function score(s,d){
   else if(ve==="maybe"){sc+=3;pts.push(["Kīlauea may fountain",3]);why.push(["n",volRep()?`USGS reported fountaining${volAt()}. It may have stopped, so check USGS before you go`:"Kīlauea may start fountaining in this window. Check USGS before you go"])}
   else why.push(["n","Kīlauea isn't expected to fountain. Check USGS for the latest"]);
  }
+ if(s.ocean&&(s.shore==="w"||s.shore==="s")&&jellyDay(d))why.push(["n","Box jellyfish days: 7 to 10 days after a full moon they can drift in to leeward beaches, as at Spencer Beach in 2022. Look before you swim, and ask a lifeguard"]);
  /* Whale season (Dec 14): whale-watching spots gain points in season, most at the peak (NOAA's sanctuary: November to April, peak January to March). */
  if(inCat(s,"whales")&&whaleSeason(d)){const pk=[0,1,2].includes(whaleMo(d)),b=pk?8:4;sc+=b;pts.push([pk?"Peak whale season":"Whale season",b]);
   why.push(["p",pk?"Peak whale season: humpbacks are often seen offshore, January to March (NOAA). Not a live sighting":"Whale season: humpbacks are around November to April (NOAA). Not a live sighting"])}
@@ -9533,6 +9534,14 @@ let SHEET=null,SH_PUSH=false,SH_FROM=null,SH_CLOSING=false,SH_CT=null;
 function dayPills(r){const f=firstIdx(),lab=RG==="all"||RG==="view"||(!!r&&r!==rgOf());return C.days.map((x,i)=>{if(i<f)return "";const W=rgWx(x,r);
  return `<button type="button" data-di="${i}" aria-pressed="${i===day}" aria-label="${esc(dayLabel(i))}, ${esc(String(x.date).split(" ").slice(1).join(" "))}, ${W.rain==null?`no rain forecast saved for ${esc(W.at)}`:`${W.rain}% rain${lab?` in ${esc(W.at)}`:""}`}">${esc(dayLabel(i))} <small>${W.rain==null?"–":W.rain+"%"}${lab?" "+esc(W.at):""}</small></button>`}).join("")}
 function centerIn(box){if(!box||!box.querySelector)return;const b=box.querySelector('[aria-pressed="true"]');if(!b||box.scrollWidth<=box.clientWidth)return;try{box.scrollLeft=Math.max(0,b.offsetLeft-(box.clientWidth-b.offsetWidth)/2)}catch(e){}}
+/* Box jellyfish days (Dec 14): they can come in to leeward beaches 7 to 10 days after a full moon (Hawaiʻi County Civil Defense, as reported by
+   Big Island Video News, Jan 27 2022, when DLNR reported them at Spencer Beach and other West Hawaiʻi beaches). Day 0 is the full moon itself. */
+function jellyDay(d){const p=String(dayISO(d)).split("-").map(Number);if(p.length<3||!p[0])return false;const t=Date.UTC(p[0],p[1]-1,p[2],22),syn=29.530588853,age=(((t-Date.UTC(2000,0,6,18,14))/864e5)%syn+syn)%syn;
+ const after=((age-syn/2)%syn+syn)%syn;return after>=6.5&&after<10.5}
+/* Live webcams (Dec 14), checked Dec 14: USGS's Kīlauea summit and Mauna Loa pages, and CFHT's Maunakea summit cameras. */
+const CAMS={kil:["Kīlauea summit webcams (USGS)","https://www.usgs.gov/volcanoes/kilauea/summit-webcams"],ml:["Mauna Loa webcams (USGS)","https://www.usgs.gov/volcanoes/mauna-loa/webcams"],mk:["Maunakea summit webcams (CFHT)","https://www.cfht.hawaii.edu/en/gallery/webcams.php"]};
+const CAM_OF={summit:"kil",kupinaipali:"kil",keanakakoi:"kil",craterrim:"kil",kilaueaiki:"kil",halemaumau:"kil",maunaloa:"ml",maunaloalookout:"ml",maunakea:"mk",mkvis:"mk",humuula:"mk"};
+const camFor=id=>CAMS[CAM_OF[id]]||null;
 /* UV (Dec 14): Open-Meteo's UV forecast, read on Refresh, for the nearest of four kinds of place. */
 function uvFor(sp,d){const U=C.uv&&C.uv.pts;if(!U||!d)return null;const rg=regionOf(sp),k=sp.alt?"summit":rg==="south"?"kau":["kona","skona","kohala","nkohala"].includes(rg)?"west":"east";
  const P=U[k],x=P&&P.days&&P.days[d.date];return x&&typeof x.max==="number"?{...x,where:P.where}:null}
@@ -9565,7 +9574,7 @@ function sheetHTML(id){
  `<ul class="why">${whyLi([W.main,...W.rest].filter(Boolean))}</ul>`+W.notes.map(([k,t])=>`<p class="pnote">${esc(t)}</p>`).join("")+
  `${stSrcLine(stFor(r.s.id))}<div class="acts"><button type="button" data-padd="${esc(r.s.id)}" aria-pressed="${PLAN_ADD.includes(r.s.id)}">${PLAN_ADD.includes(r.s.id)?"✓ In your plan":"+ Add to plan"}</button>${r.closed?"":`<button type="button" data-planfrom="${esc(r.s.id)}">Plan a day here</button>`}<button type="button" data-fav="${esc(r.s.id)}" aria-pressed="${FAV.has(r.s.id)}">${FAV.has(r.s.id)?"★ Starred":"☆ Star"}</button><button type="button" data-cmpadd="${esc(r.s.id)}" aria-pressed="${CMP.includes(r.s.id)}">${CMP.includes(r.s.id)?"✓ Comparing":"Compare"}</button><button type="button" data-been="${esc(r.s.id)}" aria-pressed="${!!BEEN[r.s.id]}">${BEEN[r.s.id]?"✓ Been there":"Been there"}</button><button type="button" data-hide="${esc(r.s.id)}">${HIDE.has(r.s.id)?"Unhide":"Hide"}</button></div>`+
  `<label class="bnote">${BEEN[r.s.id]?`Your note, been there ${esc(BEEN[r.s.id].at)}`:"Your note"} <small>(only on this phone)</small><textarea data-note="${esc(r.s.id)}" rows="2" maxlength="500" placeholder="${BEEN[r.s.id]?"What was it like?":"A parking tip, where the trail starts, what to bring next time"}">${esc(myNote(r.s.id))}</textarea></label>`+
- `<p class="mc-links"><a href="${dirUrl(r.s)}" target="_blank" rel="noopener">Directions</a>${r.s.link?` <a href="${safeUrl(r.s.link)}" target="_blank" rel="noopener">Notices and info</a>`:""}</p>`+
+ `<p class="mc-links"><a href="${dirUrl(r.s)}" target="_blank" rel="noopener">Directions</a>${r.s.link?` <a href="${safeUrl(r.s.link)}" target="_blank" rel="noopener">Notices and info</a>`:""}${(c=>c?` <a href="${c[1]}" target="_blank" rel="noopener">${esc(c[0])}</a>`:"")(camFor(r.s.id))}</p>`+
  `<div class="pack"><b>Pack list for ${esc(whenWord())}</b><ul>${packList(r.s,d).map(x=>`<li>${esc(x)}</li>`).join("")}</ul>${gasNotes([r.s]).map(t=>`<p class="gasn">⛽ ${esc(t)}</p>`).join("")}</div>`+
  (r.closed?"":breakdown(r))+
  `<p>${esc(r.s.about)}</p><div class="tcslot">${(()=>{try{return tradingCard(r.s,d)}catch(e){return ""}})()}</div>`;
