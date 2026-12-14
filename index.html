@@ -995,6 +995,7 @@ html,body,.intro,button,[role=button]{touch-action:manipulation}
    <div class="pickrow" id="pickrow"><div class="chips" id="chips" role="group" aria-label="Filter by activity"></div><div class="filt" id="filt" role="group" aria-label="Your filters"></div></div>
    <div class="filt ghbox homebox" id="homebox" role="group" aria-labelledby="homelbl" aria-describedby="homenote" hidden><span class="hlbl" id="homelbl">Home for drive times <small id="homestate">No home set</small></span><button type="button" id="homeuse">Use my location</button><button type="button" id="homedel">Remove</button><p class="fnote" id="homenote" aria-live="polite">Drive times start from Keaʻau town.</p></div>
    <div class="filt ghbox" id="ghbox" role="group" aria-label="GitHub key for Claude's notes" hidden><label for="ghkey">GitHub key <small id="ghstate">No key saved</small></label><input type="password" id="ghkey" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Paste a key to save it" aria-describedby="ghnote"><button type="button" id="ghsave">Save</button><button type="button" id="ghdel">Remove</button><p class="fnote" id="ghnote">Lets Refresh start Claude's notes run (closures, Kīlauea and brown water). Kept only on this phone and sent only to api.github.com.</p></div>
+   <div class="filt ghbox" id="aqbox" role="group" aria-label="Air quality key for the Hilo monitor" hidden><label for="aqkey">Air quality key <small id="aqstate">No key saved</small></label><input type="password" id="aqkey" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Paste a key to save it" aria-describedby="aqnote"><button type="button" id="aqsave">Save</button><button type="button" id="aqdel">Remove</button><p class="fnote" id="aqnote">A free key from aqicn.org lets Refresh read the Hilo air monitor instead of a model estimate. Kept only on this phone and sent only to api.waqi.info.</p></div>
    <p class="fnote" id="fnote" hidden></p>
    <p class="rgnote" id="rgnote" hidden></p>
   </div>
@@ -8771,8 +8772,11 @@ let ALL_LB=null;
 const mzAllLb=()=>ALL_LB||(ALL_LB=(()=>{const s=new Set(),o=[];for(const k of ["east","kona","skona","kohala","nkohala","south"])for(const l of MAP_LB[k]||[])if(!s.has(l[0])){s.add(l[0]);o.push(l)}return o})());
 const SPOT_LIMIT=10;
 /* Spots' rows: past the top 3, spots in the same area with the same score and the same main reason fold under the first one. Sets each spot's rank (rk). */
-function spotRows(shown){const GR=[];shown.forEach((r,i)=>{r.rk=i+1;const m=splitWhy(r).main, key=r.closed?null:`${r.s.area}|${r.sc}|${m?m[1]:""}`;
-  const g=key&&i>=3&&GR.find(x=>x.key===key&&x.lead.rk>3);if(g)g.sims.push(r);else GR.push({key,lead:r,sims:[]})});return GR}
+/* Numbers (Dec 13): each row Spots shows gets the next number, 1, 2, 3 and on, so the top 10 are numbered 1 to 10. Closed
+   rows (shown as ×) and look-alikes folded under a row take no number of their own; a folded one keeps its row's number in grk. */
+function spotRows(shown){const GR=[];shown.forEach((r,i)=>{r.rk=0;r.grk=0;r.pos=i;const m=splitWhy(r).main, key=r.closed?null:`${r.s.area}|${r.sc}|${m?m[1]:""}`;
+  const g=key&&i>=3&&GR.find(x=>x.key===key&&x.lead.pos>=3);if(g)g.sims.push(r);else GR.push({key,lead:r,sims:[]})});
+ let n=0;GR.forEach(g=>{if(!g.lead.closed)g.lead.rk=++n;g.sims.forEach(r=>{r.grk=g.lead.rk})});return GR}
 /* The rows Spots shows before Show all: 10, or all of them when there are 11 or 12. */
 function spotTopRows(shown){const GR=spotRows(shown);return GR.length>SPOT_LIMIT+2?GR.slice(0,SPOT_LIMIT):GR}
 /* The pins (Dec 14): exactly the rows Spots shows before Show all, with their rank numbers; folded look-alikes get no pin of their own. */
@@ -9599,6 +9603,7 @@ function render(){
  {const nOn=(F.star?1:0)+(F.kid?1:0)+(F.drive?1:0)+(F.eff?1:0)+(F.nb?1:0)+(showHidden?1:0), fe=document.getElementById("filt");
  fe.classList.toggle("open",FOPEN);
  {const g=document.getElementById("ghbox");if(g&&g.hidden!==!FOPEN)g.hidden=!FOPEN;try{ghBoxSync()}catch(e){}}
+ {const g=document.getElementById("aqbox");if(g&&g.hidden!==!FOPEN)g.hidden=!FOPEN;try{aqBoxSync()}catch(e){}}
  {const g=document.getElementById("homebox");if(g&&g.hidden!==!FOPEN)g.hidden=!FOPEN;try{homeBoxSync()}catch(e){}}
  fe.innerHTML=
   `<button type="button" class="fbtn" data-f="open" aria-expanded="${FOPEN}">Filters${nOn?` <small>${nOn} on</small>`:""}${BASE!==HOMEB?` <small>from ${esc(baseName())}</small>`:""} <span aria-hidden="true">${FOPEN?"▴":"▾"}</span></button>`+
@@ -9638,7 +9643,7 @@ function render(){
  drawBest(all,d,isToday,bestL);try{drawSky(all)}catch(e){}
  /* Spots in the same area with the same score and the same main reason fold under the first one. */
  let GR=[];
- if(Q){const op=all.filter(r=>!r.closed);listR.forEach(r=>{r.rk=shown.indexOf(r)+1;GR.push({key:null,lead:r,sims:[]})})}
+ if(Q){spotRows(shown);listR.forEach(r=>{if(!r.rk)r.rk=r.grk||0;GR.push({key:null,lead:r,sims:[]})})}
  else GR=spotRows(shown);
  const LIMIT=SPOT_LIMIT, cut=!Q&&!showAll&&GR.length>LIMIT+2;
  const more=document.getElementById("showAll");
@@ -9777,6 +9782,11 @@ function docT(iso){const t=+new Date(iso);if(isNaN(t))return "";const p=hstParts
 function capW(w){return w?w[0].toUpperCase()+w.slice(1):w}
 /* The GitHub key is read only when a request to api.github.com is made; it is never written into the page or logged. */
 function ghKey(){try{const k=localStorage.getItem(GH_KEY);return typeof k==="string"?k:""}catch(e){return ""}}
+/* Air quality key (Dec 13): a free aqicn.org token, kept only in this phone's storage (hh-air-key), never in this file. */
+const AQ_KEY="hh-air-key";
+function aqKey(){try{const k=localStorage.getItem(AQ_KEY);return typeof k==="string"?k:""}catch(e){return ""}}
+function aqBoxSync(note){const k=!!aqKey();setTx(document.getElementById("aqstate"),k?"Key saved on this phone":"No key saved");
+ const d=document.getElementById("aqdel");if(d)d.disabled=!k;if(note!=null)setTx(document.getElementById("aqnote"),note)}
 /* A Claude notes run that is being waited for: {start, before, tag}. Kept in storage so reopening the app resumes the wait. */
 function ghWait(){const w=LS(GH_WAIT,null);return w&&typeof w==="object"&&+w.start>0?w:null}
 function setWait(w){try{if(w)localStorage.setItem(GH_WAIT,JSON.stringify(w));else localStorage.removeItem(GH_WAIT)}catch(e){}}
@@ -9865,13 +9875,13 @@ async function notesLoad(){try{const r=await fetch("./data/notes.json",{cache:"n
 function phoneLoad(){if(PHONE_RUN)return PHONE_RUN;
  PHONE_RUN=(async()=>{const H=HD();if(!H)return {ok:false,why:"nolib"};
   await notesLoad();let r=null;
-  try{r=await H.fetchAll({fetch:(u,o)=>fetch(u,o),cache:PT_CACHE})}catch(e){r=null}
+  try{r=await H.fetchAll({fetch:(u,o)=>fetch(u,o),cache:PT_CACHE,airKey:aqKey()||undefined})}catch(e){r=null}
   if(!r||!r.latest)return {ok:false,why:"net",errors:r&&r.errors||{}};
   PHONE={latest:r.latest,hourly1:r.hourly1||null,hourly2:r.hourly2||null};docsSave();applyPhone(false);
   return {ok:true,errors:r.errors||{}}})();
  return PHONE_RUN.then(x=>{PHONE_RUN=null;return x},()=>{PHONE_RUN=null;return {ok:false,why:"net"}})}
 function phoneMsg(r){const now=docT(new Date(Date.now()).toISOString());
- if(r&&r.ok)return `Forecasts read at ${now} from NWS, NOAA, USGS and Open-Meteo.${Object.keys(r.errors||{}).length?" Some of them couldn't be read this time; About ▸ What it can't check lists them.":""}`;
+ if(r&&r.ok)return `Forecasts read at ${now} from NWS, NOAA, USGS${aqKey()?", Open-Meteo and aqicn.org":" and Open-Meteo"}.${Object.keys(r.errors||{}).length?" Some of them couldn't be read this time; About ▸ What it can't check lists them.":""}`;
  const saved=isNaN(new Date(C.asOf))?"":` These are the conditions from ${fmtTime(C.asOf)}.`;
  if(r&&r.why==="nolib")return `The forecast reader didn't load (no connection?), so nothing new could be read.${saved}`;
  return `Couldn't reach the forecast services (NWS, NOAA, USGS).${saved}`}
@@ -9957,6 +9967,14 @@ try{
    ghBoxSync("Saved. Refresh now also starts Claude's notes run.");return}
   if(b.id==="ghdel"){try{localStorage.removeItem(GH_KEY)}catch(x){}if(i)i.value="";ghBoxSync("Removed. Refresh now reads the forecasts only.");if(ghWait())ghPollSoon(0)}});
  document.getElementById("ghkey").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();const s=document.getElementById("ghsave");if(s)s.click()}});
+ document.getElementById("aqbox").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const i=document.getElementById("aqkey");
+  if(b.id==="aqsave"){const v=String(i&&i.value||"").trim();if(i)i.value="";
+   if(!v){aqBoxSync("Paste the key in the box first.");return}
+   if(!/^[A-Za-z0-9]{20,80}$/.test(v)){aqBoxSync("That doesn't look like an aqicn.org key, so it wasn't saved.");return}
+   try{localStorage.setItem(AQ_KEY,v)}catch(x){aqBoxSync("This phone's storage didn't take the key.");return}
+   aqBoxSync("Saved. The next Refresh reads the Hilo monitor.");return}
+  if(b.id==="aqdel"){try{localStorage.removeItem(AQ_KEY)}catch(x){}if(i)i.value="";aqBoxSync("Removed. Refresh goes back to the model estimate.")}});
+ document.getElementById("aqkey").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();const s=document.getElementById("aqsave");if(s)s.click()}});
 }catch(e){}
 /* Home for drive times (Spots ▸ Filters): one location read per press, rounded to 2 decimals and kept only in this phone's
    storage (hh-home). The panel says only whether a home is set, never where. */
@@ -10284,34 +10302,13 @@ function bootDocs(){const n=LS(K_NOTES,null);NOTES=notesOk(n)?n:null;
  const L=LS(K_LATEST,null),M=LS(K_MERGED,null);
  if(L&&typeof L==="object"&&!Array.isArray(L)){PHONE={latest:L,hourly1:LS(K_H1,null),hourly2:LS(K_H2,null),merged:M&&typeof M==="object"&&!Array.isArray(M)?M:null};try{applyPhone(false)}catch(e){}}}
 try{bootDocs()}catch(e){}
-try{ghBoxSync()}catch(e){}
+try{ghBoxSync()}catch(e){}try{aqBoxSync()}catch(e){}
 try{homeBoxSync()}catch(e){}
 if(typeof fetch==="function"){
  const run=phoneLoad();LAST_MSG="Reading the latest forecasts from NWS, NOAA, USGS and Open-Meteo…";try{showAge()}catch(e){}
  run.then(r=>{LAST_MSG=phoneMsg(r);showAge()});
  if(ghWait())ghPollSoon(1500);
 }
-/* Saves brought over by link (Dec 13): #saves= holds stars, hidden spots and been-there marks as base64 JSON, made from
-   another copy of the app. Opening the link asks once (the browser's own OK box) and only adds; what is already on this phone stays, and the link part is taken off
-   the address, so a reload doesn't add anything twice. The data never reaches a server:
-   the part after # stays in the browser. */
-function impFrom(h){const m=/^#saves=([A-Za-z0-9_-]+)$/.exec(h||"");if(!m)return null;
- let o;try{const b=m[1].replace(/-/g,"+").replace(/_/g,"/");o=JSON.parse(decodeURIComponent(escape(atob(b+"===".slice((b.length+3)%4)))))}catch(e){return null}
- if(!o||typeof o!=="object"||Array.isArray(o))return null;const ok=x=>typeof x==="string"&&SPOTS.some(z=>z.id===x);
- const fav=(Array.isArray(o.fav)?o.fav:[]).filter(ok).filter(x=>!FAV.has(x)),hide=(Array.isArray(o.hide)?o.hide:[]).filter(ok).filter(x=>!HIDE.has(x)),been={},note={};
- if(o.been&&typeof o.been==="object")for(const [k,v] of Object.entries(o.been)){if(!ok(k)||!v||typeof v!=="object")continue;const e={at:String(v.at||"").slice(0,40),n:String(v.n||"").slice(0,300)};if(!BEEN[k])been[k]=e;else if(!BEEN[k].n&&e.n)note[k]=e.n}
- return {fav,hide,been,note}}
-function impWords(x){const n=(k,a,b)=>k?`${k} ${k===1?a:b}`:"",nb=Object.keys(x.been).length,nn=Object.keys(x.note).length;
- return [n(x.fav.length,"starred spot","starred spots"),n(nb,"been-there mark","been-there marks"),n(x.hide.length,"hidden spot","hidden spots"),n(nn,"been-there note","been-there notes")].filter(Boolean)}
-function impApply(x){x.fav.forEach(i=>FAV.add(i));x.hide.forEach(i=>HIDE.add(i));Object.assign(BEEN,x.been);for(const [k,t] of Object.entries(x.note))BEEN[k].n=t;
- LSset("eo-fav",[...FAV]);LSset("eo-hide",[...HIDE]);LSset("eo-been",BEEN);prefSave();try{render()}catch(e){}}
-function impStart(){const h=location.hash;if(!/^#saves=/.test(h||""))return;
- try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}
- const x=impFrom(h);if(!x){toast("That saves link couldn't be read");return}
- const w=impWords(x);if(!w.length){toast("Those saves are already on this phone");return}
- const t=w.join(", ").replace(/, ([^,]*)$/," and $1");if(!confirm("Add "+t+" to this phone? What's already saved here stays."))return;impApply(x);toast("Added "+t);
- const el=document.getElementById("toast");if(el){clearTimeout(toastT);toastT=setTimeout(()=>el.classList.remove("on"),5000)}}
-try{impStart()}catch(e){}
 try{if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("./sw.js").catch(()=>{})}catch(e){}
 }
 </script>

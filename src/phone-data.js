@@ -397,6 +397,26 @@ function parseAir(json) {
   a.note = "Open-Meteo model estimate (CAMS), not a monitor reading; it can miss vog from Kīlauea.";
   return a;
 }
+/** World Air Quality Index feed for the Hilo state monitor (station @5270, a token each person gets for free) → the
+    same air shape. Its aqi is the US AQI from the monitor's latest hourly reading, not a model. */
+const WAQI_STATION = 5270;
+function parseWaqi(json) {
+  if (!json || json.status !== "ok" || !json.data || typeof json.data !== "object") {
+    const why = json && typeof json.data === "string" ? json.data.slice(0, 80) : "no reading";
+    throw new Error(why);
+  }
+  const d = json.data, aqi = Math.round(Number(d.aqi));
+  if (!isFinite(aqi) || aqi < 0) throw new Error("the monitor gave no AQI");
+  const a = { aqi, word: AQI_WORDS.find(w => aqi <= w[0])[1] };
+  const dom = { pm25: "PM2.5", pm10: "PM10", so2: "SO2", o3: "O3", no2: "NO2", co: "CO" }[d.dominentpol];
+  if (dom) a.main = dom;
+  const t = d.time && (Date.parse(d.time.iso) || (typeof d.time.v === "number" ? d.time.v * 1e3 : NaN));
+  if (t && !isNaN(t)) a.at = stamp(t, true);
+  a.where = "Hilo (state monitor)";
+  a.src = `https://aqicn.org/city/@${WAQI_STATION}/`;
+  a.note = "Hilo monitor reading from Hawaiʻi DOH and US EPA, via the World Air Quality Index Project (aqicn.org).";
+  return a;
+}
 
 /* ---------- assembling the docs ---------- */
 
@@ -492,8 +512,11 @@ function buildAll(raw, errors = {}) {
   }
   const volcano = raw.volcano ? safe("Kīlauea alert level", () => parseVolcano(raw.volcano, fa("volcano"))) : null;
   if (!raw.volcano) gaps.push(`Kīlauea: ${fail("volcano", "the USGS alert level list")}.`);
-  const air = raw.air ? safe("Air quality", () => parseAir(raw.air)) : null;
-  if (!raw.air) gaps.push(`Air: ${fail("air", "the Open-Meteo air estimate")}.`);
+  let air = null;
+  if (raw.airWaqi) { try { air = parseWaqi(raw.airWaqi); } catch (e) { errors.airWaqi = errors.airWaqi || e.message; } }
+  if (raw.airWaqi !== undefined && !air) gaps.push(`Air: ${fail("airWaqi", "the Hilo monitor")}, so the model estimate is shown.`);
+  if (!air) air = raw.air ? safe("Air quality", () => parseAir(raw.air)) : null;
+  if (!air && !raw.air) gaps.push(`Air: ${fail("air", "the Open-Meteo air estimate")}.`);
   gaps.push(NOTES_GAP);
 
   const latest = days.length ? {
@@ -600,11 +623,12 @@ const URLS = {
   riverOgc: site => `https://api.waterdata.usgs.gov/ogcapi/v0/collections/latest-continuous/items?monitoring_location_id=USGS-${site}&f=json`,
   riverOld: site => `https://waterservices.usgs.gov/nwis/iv/?format=json&sites=${site}&parameterCd=00060,00065`,
   volcano: () => "https://volcanoes.usgs.gov/hans-public/api/volcano/getElevatedVolcanoes",
+  waqi: tok => `https://api.waqi.info/feed/@${WAQI_STATION}/?token=${encodeURIComponent(tok)}`,
   air: () => `https://air-quality-api.open-meteo.com/v1/air-quality?latitude=${AIR_AT.lat}&longitude=${AIR_AT.lon}&current=pm2_5,sulphur_dioxide,us_aqi,us_aqi_pm2_5,us_aqi_sulphur_dioxide`
 };
-const TIMEOUT = { points: 10e3, grid: 20e3, fc: 15e3, alerts: 10e3, srf: 10e3, tides: 10e3, river: 10e3, volcano: 10e3, air: 10e3 };
+const TIMEOUT = { points: 10e3, grid: 20e3, fc: 15e3, alerts: 10e3, srf: 10e3, tides: 10e3, river: 10e3, volcano: 10e3, air: 10e3, waqi: 10e3 };
 
-/** fetchAll({fetch, now, cache, timeouts, notes}) → Promise<{latest, hourly1, hourly2, errors}>. Never rejects.
+/** fetchAll({fetch, now, cache, timeouts, notes, airKey}) → Promise<{latest, hourly1, hourly2, errors}>. Never rejects.
     fetch: the browser's fetch (injected). No custom headers are sent: browsers forbid User-Agent, and NWS asks browser
     apps not to add one. cache: {get(k), set(k, v)}, sync or async, used only for NWS /points (they don't change). */
 async function fetchAll(opt = {}) {
@@ -674,7 +698,8 @@ async function fetchAll(opt = {}) {
     run("tides:east", () => get(URLS.tides(TIDE.east.id, now), TO.tides)).then(v => { (raw.tides = raw.tides || {}).east = v; }),
     run("tides:west", () => get(URLS.tides(TIDE.west.id, now), TO.tides)).then(v => { (raw.tides = raw.tides || {}).west = v; }),
     run("volcano", () => get(URLS.volcano(), TO.volcano)).then(v => { raw.volcano = v; }),
-    run("air", () => get(URLS.air(), TO.air)).then(v => { raw.air = v; })
+    run("air", () => get(URLS.air(), TO.air)).then(v => { raw.air = v; }),
+    ...(opt.airKey ? [run("airWaqi", () => get(URLS.waqi(opt.airKey), TO.waqi)).then(v => { raw.airWaqi = v; })] : [])
   ]);
   raw.now = clk(); // asOf = when the answers were in
   let out;
@@ -685,7 +710,7 @@ async function fetchAll(opt = {}) {
 
 const HoloData = { AREAS, EAST, WEST, RIVERS, TIDE, URLS, SOURCES, NOTES_GAP, COLS,
   parseDur, expandLayer, buildHourlyRows, forecastDays, buildArea, parseSRF, parseAlerts, surfFlags, parseTides, parseRiver, buildRiver,
-  parseVolcano, parseAir, buildAll, mergeNotes, fetchAll, dateLabel, stamp, isoHST };
+  parseVolcano, parseAir, parseWaqi, buildAll, mergeNotes, fetchAll, dateLabel, stamp, isoHST };
 root.HoloData = HoloData;
 if (typeof module === "object" && module.exports) module.exports = HoloData;
 })(typeof globalThis !== "undefined" ? globalThis : this);

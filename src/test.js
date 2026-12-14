@@ -179,6 +179,24 @@ async function main() {
   const konaXY = Object.keys(GRIDXY).find(k => GRIDXY[k] === "kona"), hiloXY = Object.keys(GRIDXY).find(k => GRIDXY[k] === "hilo");
   const F4 = fakeFetch({ fail: [new RegExp(`HFO/${konaXY}$`), new RegExp(`HFO/${hiloXY}/forecast$`), /ogcapi/, /hans-public/], hang: [/alerts\/active/, /open-meteo/] });
   const t0 = Date.now();
+  /* Air monitor key (Dec 13): with airKey the Hilo monitor wins, any failure falls back to the model estimate, the key never shows. */
+  sec("air monitor");
+  {
+    const W = { status: "ok", data: { aqi: 12, idx: 5270, dominentpol: "pm25", iaqi: { pm25: { v: 12 } }, time: { s: "2026-12-14 08:00:00", tz: "-10:00", iso: "2026-12-14T08:00:00-10:00" } } };
+    const wf = body => { const F = fakeFetch(); return { calls: F.calls, fetch: (u, i) => /api\.waqi\.info/.test(u) ? (F.calls.push(u), body === "net" ? Promise.reject(new TypeError("Failed to fetch")) : Promise.resolve({ ok: true, status: 200, json: async () => body })) : F.fetch(u, i) }; };
+    let F = wf(W), R = await H.fetchAll({ fetch: F.fetch, now: NOW, cache: memCache(), airKey: "abc123" });
+    ok(F.calls.some(u => u === "https://api.waqi.info/feed/@5270/?token=abc123"), "monitor URL asked for");
+    eq([R.latest.air.where, R.latest.air.aqi, R.latest.air.word, R.latest.air.main], ["Hilo (state monitor)", 12, "Good", "PM2.5"], "monitor reading used");
+    ok(AT_RE.test(R.latest.air.at), "monitor time ages: " + R.latest.air.at);
+    ok(!JSON.stringify(R).includes("abc123"), "key not in the docs or errors");
+    F = wf({ status: "error", data: "Invalid key" }); R = await H.fetchAll({ fetch: F.fetch, now: NOW, cache: memCache(), airKey: "abc123" });
+    ok(R.latest.air.where === "Hilo (model estimate)", "bad key: model estimate");
+    ok((R.latest.gaps || []).some(g => /Hilo monitor couldn't be read \(Invalid key\)/.test(g)), "bad key: gap says why");
+    F = wf("net"); R = await H.fetchAll({ fetch: F.fetch, now: NOW, cache: memCache(), airKey: "abc123" });
+    ok(R.latest.air.where === "Hilo (model estimate)" && !JSON.stringify(R).includes("abc123"), "offline monitor: model estimate, key hidden");
+    F = wf(W); R = await H.fetchAll({ fetch: F.fetch, now: NOW, cache: memCache() });
+    ok(!F.calls.some(u => /waqi/.test(u)) && !(R.latest.gaps || []).some(g => /monitor/.test(g)), "no key: monitor never asked, no gap");
+  }
   const R4 = await H.fetchAll({ fetch: F4.fetch, now: NOW, cache, timeouts: { alerts: 60, air: 60 } });
   ok(Date.now() - t0 < 3000, "hung sources give up at their timeout (" + (Date.now() - t0) + " ms)");
   eq(Object.keys(R4.errors).sort(), ["air", "alerts", "fc:hilo", "grid:kona", "volcano"], "errors recorded per source");
