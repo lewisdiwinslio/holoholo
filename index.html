@@ -1019,7 +1019,7 @@ html,body,.intro,button,[role=button]{touch-action:manipulation}
 <section class="view wrap" id="v-map" aria-label="Map" hidden>
  <div class="mapbox">
    <div class="tt"><span class="px"><span lang="haw">Palapala ʻāina</span><small class="hwsub"><span id="maptl">Map · Hawaiʻi Island</span><span id="mapcat"></span></small></span><button type="button" class="ikq" id="mzreset" aria-label="Back to the starting view">Reset</button><button type="button" class="ikq" data-ikey="map" aria-label="What the map marks mean">?</button></div>
-   <div class="mapwhere" id="mapwhere" role="group" aria-label="Part of the island"></div>
+   <div class="mapwhere" id="mapwhere" role="group" aria-label="Part of the island and where drive times start"></div>
    <div class="win planwin mplanbar"><div class="tt"><span class="px"><span lang="haw">Hoʻokele</span><small class="hwsub">Plan my day</small></span><span class="px r planrow" id="planrow" role="group" aria-label="Plan my day: morning, afternoon or full day"></span></div></div>
    <div class="mapwrap" id="mapwrap"><svg class="map" id="map" viewBox="0 0 520 744" shape-rendering="crispEdges" role="group" tabindex="0" aria-label="Map of Hawaiʻi Island with the top-ranked spots. Tap a number to see that spot."></svg><div class="mapcard" id="mapcard" aria-live="polite" hidden></div></div>
    <p class="maphint" id="maphint">Tap a number to see that spot.</p>
@@ -7813,7 +7813,7 @@ function cmpHtml(){
  const all=ranked(), d=C.days[day], R=CMP.map(id=>all.find(r=>r.s.id===id)).filter(Boolean);
  return R.map(r=>{const [_,word,c]=r.closed?[0,"Closed","--closed"]:r.nofc?[0,"No forecast","--closed"]:rate(r.sc);const H=hoursFor(r.s,d),bw=H&&bestWin(H.out);
   return `<div class="cc" style="--c:var(${c})">${spotArt(r.s)}<h3>${esc(r.s.name)}</h3><div class="mc-tags">${r.closed?'<span class="badge" data-tip="Closed that day. The card says why" tabindex="0">CLOSED</span>':meter(r.sc,word,c)}</div>`+
-  `<dl><dt>Rain, all day</dt><dd>${esc(rainTxt(r.rain!==undefined?r.rain:rainOf(r.s,d,areaDay(r.s,d))))}</dd><dt>Driest</dt><dd>${bw?(bw.flat?(bw.pop<=5?"Dry all day":`${bw.pop}% all day`):esc(rangeTxt(bw.from,bw.to))):"No clear window"}</dd><dt>Drive</dt><dd>${dv(r.s)} min</dd><dt>Effort</dt><dd>${effW(r.s)}</dd><dt>Kids</dt><dd>${KID.has(r.s.id)?"Yes":"Not my pick"}</dd><dt>Been</dt><dd>${BEEN[r.s.id]?esc("Yes, "+BEEN[r.s.id].at):"Not yet"}</dd></dl>`+
+  `<dl><dt>Score</dt><dd>${r.closed?"Closed":`${r.sc}, ${esc(word)}`}</dd><dt>Rain</dt><dd>${esc(rainTxt(r.rain!==undefined?r.rain:rainOf(r.s,d,areaDay(r.s,d))))}</dd><dt>Driest</dt><dd>${bw?(bw.flat?(bw.pop<=5?"Dry all day":`${bw.pop}% all day`):esc(rangeTxt(bw.from,bw.to))):"No clear window"}</dd><dt>Drive</dt><dd>${dv(r.s)} min</dd><dt>Effort</dt><dd>${effW(r.s)}</dd><dt>Kids</dt><dd>${KID.has(r.s.id)?"Yes":"Not my pick"}</dd><dt>Been</dt><dd>${BEEN[r.s.id]?esc("Yes, "+BEEN[r.s.id].at):"Not yet"}</dd></dl>`+
   `<p class="mc-links"><button type="button" class="go" data-cpadd="${esc(r.s.id)}" aria-pressed="${PLAN_ADD.includes(r.s.id)}">${PLAN_ADD.includes(r.s.id)?"✓ In your plan":"+ Add to plan"}</button><button type="button" class="go" data-cgo="${esc(r.s.id)}">Details ▸</button></p>`+
   `<ul class="why">${r.why.map(([k,t])=>`<li class="${k}">${esc(t)}</li>`).join("")}</ul></div>`}).join("");
 }
@@ -9090,7 +9090,7 @@ function mapText(n,tot){if(tot==null)tot=n;
  const rg=REG_MULTI?RG:"east",rn=MAP_RN[rg]||"",cn=(CATS.find(c=>c[0]===cat)||["","All"])[1],what=catWhat(cat),bn=baseName(),T=[];
  const tl=document.getElementById("maptl");if(tl)tl.textContent="Map";
  {const mw=document.getElementById("mapwhere");if(mw){const rs=REG_MULTI?`<span class="sel"><select id="mwrg" aria-label="Part of the island">${RG==="view"?MV_OPT:""}${REGIONS.filter(r=>r[0]==="all"||regionsUsed().some(u=>u[0]===r[0])).map(([k,t])=>`<option value="${k}"${RG===k?" selected":""}>${esc(t)}</option>`).join("")}</select></span> <span class="mwfrom">from</span> `:`<span class="mwfrom">From</span> `;
-  const fh=farHtml();setHtml(mw,(REG_MULTI?`<div class="mwrow">${rs.replace(/ <span class="mwfrom">from<\/span> $/,"")}</div>`:"")+(HERE_MSG?`<p class="mwnote">${esc(HERE_MSG)}</p>`:"")+(fh?`<p class="mwnote">${fh}</p>`:""))}}
+  const fh=farHtml();setHtml(mw,`<div class="mwrow">${rs}<span class="sel"><select id="mwbase" aria-label="Where drive times start">${baseOpts("")}</select></span>${setHomeBtn()}</div>`+(HERE_MSG?`<p class="mwnote">${esc(HERE_MSG)}</p>`:"")+(fh?`<p class="mwnote">${fh}</p>`:""))}}
  const TR=tripRows();
  if(TR){const L="ABCDEFGH",w=({am:"morning",pm:"afternoon",full:"day"})[planMode]||"day",from=BASE===HOMEB?"home":baseName();
   document.getElementById("mapcat").textContent="";if(tl)tl.textContent="Map · Hawaiʻi Island";
@@ -9666,7 +9666,7 @@ document.getElementById("sheet").addEventListener("click",e=>{
  const fb=e.target.closest("[data-fav]"),hb=e.target.closest("[data-hide]"),cb=e.target.closest("[data-cmpadd]"),bb=e.target.closest("[data-been]");
  if(fb){FAV.has(id)?FAV.delete(id):FAV.add(id);LSset("eo-fav",[...FAV]),prefSave();render();return}
  if(hb){HIDE.has(id)?HIDE.delete(id):HIDE.add(id);LSset("eo-hide",[...HIDE]),prefSave();if(!HIDE.size)showHidden=false;render();toast(HIDE.has(id)?"Hidden from your lists":"Back in your lists");return}
- if(cb){CMP=CMP.includes(id)?CMP.filter(x=>x!==id):(CMP.length<2?[...CMP,id]:[CMP[1],id]);render();if(CMP.length===2){closeSheetNow();openCmp()}return}
+ if(cb){CMP=CMP.includes(id)?CMP.filter(x=>x!==id):(CMP.length<2?[...CMP,id]:[CMP[1],id]);render();if(CMP.length===2){closeSheetNow();openCmp()}else if(CMP.includes(id))toast("Pick one more spot to compare");return}
  if(bb){if(BEEN[id])delete BEEN[id];else BEEN[id]={at:hstParts(Date.now()).date,n:""};LSset("eo-been",BEEN),prefSave();render();return}
 });
 document.getElementById("sheet").addEventListener("input",e=>{const t=e.target.closest&&e.target.closest("textarea[data-note]");if(!t)return;myNoteSet(t.dataset.note,t.value);LIST_DIRTY=true});
@@ -9809,6 +9809,7 @@ function render(){
   `<span class="sel"><select id="fbase" aria-label="Where drive times start">${baseOpts("From ")}</select></span>${setHomeBtn()}`+(HERE_MSG?`<span class="hmsg">${esc(HERE_MSG)}</span>`:"")+
   (REG_MULTI?`<span class="sel"><select id="fregion" aria-label="Part of the island">${RG==="view"?MV_OPT:""}${REGIONS.filter(r=>r[0]==="all"||regionsUsed().some(u=>u[0]===r[0])).map(([k,t])=>`<option value="${k}"${RG===k?" selected":""}>${esc(t)}</option>`).join("")}</select></span>`:"")+
   `<button type="button" data-f="star" aria-pressed="${F.star}">★ Starred <small>${FAV.size}</small></button>`+
+  `<button type="button" data-f="kid" aria-pressed="${F.kid}">Kid-friendly</button>`+
   `<span class="sel"><select id="fdrive" aria-label="Drive time from ${esc(baseName())}">${[[0,"Any drive"],[30,"Drive ≤30 min"],[45,"Drive ≤45 min"],[60,"Drive ≤60 min"],[90,"Drive ≤90 min"],[120,"Drive ≤2 hours"]].map(([v,t])=>`<option value="${v}"${F.drive===v?" selected":""}>${t}</option>`).join("")}</select></span>`+
   `<span class="sel"><select id="feff" aria-label="How hard">${[[0,"Any effort"],[1,"Easy only"],[2,"Up to moderate"]].map(([v,t])=>`<option value="${v}"${F.eff===v?" selected":""}>${t}</option>`).join("")}</select></span>`+
   `<button type="button" data-f="nb" aria-pressed="${!!F.nb}">Not been yet <small>${rgSpots().filter(z=>BEEN[z.id]).length}/${rgSpots().length} visited</small></button>`+
@@ -9858,7 +9859,7 @@ function render(){
   const [_,word,col]=r.closed?[0,"Closed","--closed"]:r.nofc?[0,"No forecast","--closed"]:rate(r.sc), W=splitWhy(r);
   return `<li class="spot${HIDE.has(r.s.id)?" hid":""}${BEEN[r.s.id]?" been":""}" id="spot-${esc(r.s.id)}" style="--c:var(${col})"><div class="top"><span class="rank">${r.closed?"×":(r.rk?String(r.rk).padStart(2,"0"):"–")}</span><h3>${FAV.has(r.s.id)?'<span class="star" role="img" aria-label="Starred" data-tip="Starred by you" tabindex="0">★</span>':""}${esc(r.s.name)}</h3><div class="tags">${catLetters(r.s)}${r.closed?`<span class="badge" data-tip="Closed that day. The card says why" tabindex="0">CLOSED</span>`:`<button type="button" class="mbtn" data-bk="${esc(r.s.id)}" aria-label="${r.nofc?`No forecast, score ${r.sc}`:`Score ${r.sc}, ${esc(word)}`}. How it adds up">${meter(r.sc,word,col)}</button>`}</div><div class="sprc">${spriteSvg(spriteFor(r.s),48,"",sprTip(spriteFor(r.s)))}</div></div>`+
   `<div class="body"><div class="meta">${r.best?'<span class="kidtag besttag">Best bet</span> ':""}${esc(r.s.area)} · about ${dv(r.s)} min from ${esc(baseName())} · ${esc(effLong(r.s))}${PLAN_ADD.includes(r.s.id)?'<span class="kidtag plantag" data-tip="In your plan (Map, Plan my day)" tabindex="0">in plan</span>':""}${BEEN[r.s.id]?'<span class="kidtag beentag" data-tip="Been here (Been-there passport)" tabindex="0">been ✓</span>':""}${myNote(r.s.id).trim()?'<span class="kidtag notetag" data-tip="You wrote a note on this spot" tabindex="0">note ✎</span>':""}</div>`+(r.closed?"":dryLine(r.s,d)+tideLine(r.s,d)+tagLines(r.s,d,false))+oldLine()+hkStrip(r)+`<ul class="why">${whyLi(W.main?[W.main]:[])}</ul>`+(W.notes.length?W.notes.map(([k,t])=>`<p class="pnote">${esc(t)}</p>`).join(""):"")+
-  `<div class="acts"><button type="button" data-padd="${esc(r.s.id)}" aria-pressed="${PLAN_ADD.includes(r.s.id)}">${PLAN_ADD.includes(r.s.id)?"✓ In your plan":"+ Add to plan"}</button><button type="button" data-cmpadd="${esc(r.s.id)}" aria-pressed="${CMP.includes(r.s.id)}">${CMP.includes(r.s.id)?"✓ Comparing":"Compare"}</button></div><button type="button" class="opn" data-open="${esc(r.s.id)}">Details${W.rest.length?` · ${W.rest.length} more note${W.rest.length>1?"s":""}`:""} <b>▸</b></button>${fold||""}</div></li>`};
+  `<div class="acts"><button type="button" data-padd="${esc(r.s.id)}" aria-pressed="${PLAN_ADD.includes(r.s.id)}">${PLAN_ADD.includes(r.s.id)?"✓ In your plan":"+ Add to plan"}</button></div><button type="button" class="opn" data-open="${esc(r.s.id)}">Details${W.rest.length?` · ${W.rest.length} more note${W.rest.length>1?"s":""}`:""} <b>▸</b></button>${fold||""}</div></li>`};
  document.getElementById("list").innerHTML=(cut?GR.slice(0,LIMIT):GR).map(g=>{
   if(!g.sims.length)return one(g.lead);
   const open=FOLDS.has(g.lead.s.id)||g.sims.some(x=>x.s.id===forceId);
