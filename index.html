@@ -866,6 +866,7 @@ a.rbtn{display:inline-flex;align-items:center;text-decoration:none}
 [data-tip][tabindex]:focus-visible{outline:2px solid var(--yel);outline-offset:2px}
 .wtip{display:inline-flex;flex:none}
 .chips .keyc{color:var(--yel)}
+.ikq.sethome{min-height:44px;margin-left:0;padding:0 10px}
 .ikq{flex:none;margin-left:6px;min-width:32px;min-height:32px;padding:0 6px;border:0;background:var(--yel);color:#000;font:400 11px/1 var(--px);cursor:pointer;box-shadow:2px 2px 0 #000}
 .mapbox .tt #mapcat{margin-left:auto}
 .ikbtn{margin:0 0 14px}
@@ -8980,7 +8981,7 @@ function mapText(n,tot){if(tot==null)tot=n;
  const rg=REG_MULTI?RG:"east",rn=MAP_RN[rg]||"",cn=(CATS.find(c=>c[0]===cat)||["","All"])[1],what=catWhat(cat),bn=baseName(),T=[];
  const tl=document.getElementById("maptl");if(tl)tl.textContent="Map · Hawaiʻi Island";
  {const mw=document.getElementById("mapwhere");if(mw){const rs=REG_MULTI?`<span class="sel"><select id="mwrg" aria-label="Part of the island">${RG==="view"?MV_OPT:""}${REGIONS.filter(r=>r[0]==="all"||regionsUsed().some(u=>u[0]===r[0])).map(([k,t])=>`<option value="${k}"${RG===k?" selected":""}>${esc(t)}</option>`).join("")}</select></span> <span class="mwfrom">from</span> `:`<span class="mwfrom">From</span> `;
-  const fh=farHtml();setHtml(mw,`<div class="mwrow">${rs}<span class="sel"><select id="mwbase" aria-label="Where drive times start">${baseOpts("")}</select></span></div>`+(HERE_MSG?`<p class="mwnote">${esc(HERE_MSG)}</p>`:"")+(fh?`<p class="mwnote">${fh}</p>`:""))}}
+  const fh=farHtml();setHtml(mw,`<div class="mwrow">${rs}<span class="sel"><select id="mwbase" aria-label="Where drive times start">${baseOpts("")}</select></span>${setHomeBtn()}</div>`+(HERE_MSG?`<p class="mwnote">${esc(HERE_MSG)}</p>`:"")+(fh?`<p class="mwnote">${fh}</p>`:""))}}
  const TR=tripRows();
  if(TR){const L="ABCDEFGH",w=({am:"morning",pm:"afternoon",full:"day"})[planMode]||"day",from=BASE===HOMEB?"home":baseName();
   document.getElementById("mapcat").textContent=`plan · ${TR.length} stop${TR.length>1?"s":""}`;
@@ -9707,7 +9708,7 @@ function render(){
  fe.innerHTML=
   `<button type="button" class="fbtn" data-f="open" aria-expanded="${FOPEN}">Filters${nOn?` <small>${nOn} on</small>`:""}${BASE!==HOMEB?` <small>from ${esc(baseName())}</small>`:""} <span aria-hidden="true">${FOPEN?"▴":"▾"}</span></button>`+
   (FOPEN?
-  `<span class="sel"><select id="fbase" aria-label="Where drive times start">${baseOpts("From ")}</select></span>`+(HERE_MSG?`<span class="hmsg">${esc(HERE_MSG)}</span>`:"")+
+  `<span class="sel"><select id="fbase" aria-label="Where drive times start">${baseOpts("From ")}</select></span>${setHomeBtn()}`+(HERE_MSG?`<span class="hmsg">${esc(HERE_MSG)}</span>`:"")+
   (REG_MULTI?`<span class="sel"><select id="fregion" aria-label="Part of the island">${RG==="view"?MV_OPT:""}${REGIONS.filter(r=>r[0]==="all"||regionsUsed().some(u=>u[0]===r[0])).map(([k,t])=>`<option value="${k}"${RG===k?" selected":""}>${esc(t)}</option>`).join("")}</select></span>`:"")+
   `<button type="button" data-f="star" aria-pressed="${F.star}">★ Starred <small>${FAV.size}</small></button>`+
   `<button type="button" data-f="kid" aria-pressed="${F.kid}">Kid-friendly</button>`+
@@ -10106,6 +10107,13 @@ function hereAsk(){if(HERE_ASK)return;const was=baseName(),G=hereOk()?navigator.
    done(`Drive times start from where you were at ${mTxt(nowMin())}. Not saved; pick another base, then My location again, to update it.`)},
   err=>{const k=err&&err.code;done(k===1?`Location is turned off for this page, so drive times still start from ${was}.`:k===3?`Finding your location took too long, so drive times still start from ${was}. Try again.`:`This phone couldn't find its location, so drive times still start from ${was}.`)},
   {enableHighAccuracy:false,timeout:20000,maximumAge:60000})}catch(x){done(`This phone couldn't find its location, so drive times still start from ${was}.`)}}
+/* Set home (Dec 14): beside the From menu while drive times start from My location (GPS). Saves where you are as home on this phone, rounded to about half a mile. */
+function setHomeBtn(){return BASE==="here"&&HERE_PT&&!HERE_ASK?`<button type="button" class="ikq sethome" data-sethome="1">Set home</button>`:""}
+function hereToHome(){if(!HERE_PT)return;const p=homeRound(HERE_PT),had=!!HOME_PT;if(!homeOk(p))return;
+ try{localStorage.setItem(HOME_KEY,JSON.stringify(p))}catch(x){HERE_MSG="This phone's storage didn't take the home.";try{render()}catch(y){}return}
+ homeApply(p);HERE_MSG=`Home saved on this phone${had?", in place of the one saved before":""}. Drive times now start from home.`;showAll=false;selId=null;
+ try{render()}catch(x){}try{homeBoxSync("Home saved. Drive times now start from home.")}catch(x){}}
+document.addEventListener("click",e=>{const b=e.target&&e.target.closest&&e.target.closest("[data-sethome]");if(b){e.preventDefault();hereToHome()}});
 function homeAsk(){if(HOME_ASK)return;const G=typeof navigator!=="undefined"&&navigator&&navigator.geolocation;
  if(!G||typeof G.getCurrentPosition!=="function"){homeBoxSync("This browser can't share its location, so no home was saved.");return}
  HOME_ASK=true;homeBoxSync("Asking this phone where it is…");
