@@ -7762,6 +7762,8 @@ function planHtml(){
   const w=planWhy(s,d,x,P.ctx);if(bf&&!bf.none&&x.fit&&x.fit.pen>bf.pen+4&&bf.spread>=8)return ` <span class="pwhen">A good time here; its best is around ${esc(pTxt(bf.a))}.</span>`;
   return w?` <span class="pwhen">${esc(w)}</span>`:""};
  return head+(typeof cat!=="undefined"&&cat!=="all"?`<p class="fnote">Only ${esc(catWhat(cat))}, as picked on Spots.</p>`:"")+(lead?`<p class="fnote">${esc(lead)}</p>`:"")+(P.sunOnly?`<p class="fnote">It's late in the day, so this is a short trip for the sunset.</p>`:"")+(P.short?`<p class="fnote">This full day ends early: nothing else that scores well fits in the afternoon.</p>`:"")+far+gas+uvP+mo+(one&&!P.sunOnly?`<p class="fnote">${P.anchorWhy?"Here's a stop near it that does fit.":P.seqN>1?"The other picks near it don't fit in these hours, so this trip is one stop.":`Nothing else ${fon?`that passes your filters (${esc(fl.join(", "))}) `:""}scores well enough ${esc(onW)} to add, so this trip is one stop.`}</p>`:"")+lo+`<ol class="plan">${P.steps.map(x=>x.lunch?`<li><span class="pt">${pTxt(x.arrive)}</span><div><b>Lunch break</b><small>About ${durTxt(x.dur)}</small></div></li>`:x.spare?`<li><span class="pt">${pTxt(x.arrive)}</span><div><b>Time to spare</b><small>About ${durTxt(x.dur)}, so the next stop lands at a better time</small></div></li>`:`<li><span class="pt">${pTxt(x.arrive)}</span><div><b>${(i=>i<0?"":`<span class="plt" aria-hidden="true">${"ABCDEFGH"[i]}</span>`)(st.indexOf(x))}<button type="button" class="tstop" data-open="${esc(x.r.s.id)}">${esc(x.r.s.name)}</button></b>${PLAN_ADD.includes(x.r.s.id)?'<span class="kidtag plantag">yours</span>':""}<small>${x.first?`About ${durTxt(x.drive)} from ${esc(baseName())}`:`About ${durTxt(x.drive)} from the last stop`}, stay about ${durTxt(x.dur)}${x.wx?`. Forecast then: ${esc(x.wx)}`:""}.${x.bring?" Bring lunch: this stop runs through midday.":""}${when(x)}${(P.core||[]).includes(x.r.s.id)?"":` <button type="button" class="tlink tswap" data-planswap="${esc(x.r.s.id)}" aria-label="Swap ${esc(x.r.s.name)} for another stop">Swap ↻</button>`} <button type="button" class="tlink tswap" data-planrm="${esc(x.r.s.id)}" aria-label="Remove ${esc(x.r.s.name)} from this plan">Remove ✕</button></small></div></li>`).join("")}<li><span class="pt">${pTxt(P.home)}</span><div><b>${BASE==="home"?"Back home":BASE==="here"?"Back to where you started":"Back in "+esc(baseName())}</b></div></li></ol>`+(P.al&&P.al.length?`<p class="fnote"><span class="pwarn">Heads up during these hours: ${esc(P.al.join(" · "))}.</span></p>`:"")+
+  (()=>{const seen=new Set(),L=[];for(const x of st)for(const it of packList(x.r.s,d)){const k=it.split(/[;,]/)[0].toLowerCase();if(!seen.has(k)){seen.add(k);L.push(it)}}
+   return L.length?`<div class="pack ppack"><b>What to bring for this plan</b><ul>${L.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`:""})()+
   `<p class="tacts"><a class="rbtn ghost" href="${tripUrl(P)}" target="_blank" rel="noopener">Directions, all stops</a><button type="button" class="rbtn ghost" data-planshare>Share this plan</button><span class="hmsg" id="planshmsg" role="status"></span>${PLAN_SKIP.size||planCapK(planMode)?`<button type="button" class="tlink" data-planreset>${rsW}</button>`:""}</p><p class="fnote">Each stop aims for its best hours by ${byF}, tides, light, heat and opening times. Drive times between stops are my estimate from distance and the main roads, not a real route. Directions open Google Maps with every stop in order.</p>`;
 }
 /* Today's one line about the plan (Dec 14: the planner lives on the map page). */
@@ -8912,17 +8914,29 @@ function drawMap(list,bestId){
  const tf=MZ_TRIP&&TRIP_MAP?mzFitTrip():null;MZ_TRIP=false;
  if(tf){MZ.key=key;Object.assign(MZ,tf)}else if(MZ.key!==key||fit){MZ.key=key;if(key!=="view")Object.assign(MZ,key==="all"&&!fit?{x:0,y:0,z:1}:mzFitPicks())}mzClamp();
  /* Map view (Dec 16): a re-rank keeps the land as drawn and redraws what's on top, so the finer land isn't rebuilt after each pan. */
- if(key==="view"&&MAP_B0){const m=document.getElementById("map"),q=s=>m&&m.querySelector?m.querySelector(s):null,w=q("#mzw"),o=q("#mzo");if(w&&o&&w.setAttribute){mzDraw(true);mapFit();return}}
+ if(key==="view"&&MAP_B0){const m=document.getElementById("map"),q=s=>m&&m.querySelector?m.querySelector(s):null,w=q("#mzw"),o=q("#mzo");if(w&&o&&w.setAttribute){const rr=q("#mzr");if(rr)rr.innerHTML=mapRain();mzDraw(true);mapFit();return}}
  if(!GRIDS[1])GRIDS[1]=buildGrid();
  if(!MAP_B0)MAP_B0=mapBase();
  const D=mzDetail();MZ_DK=D.k;
  const m=document.getElementById("map");
  try{m.setAttribute("aria-label",mzAria())}catch(e){}
  try{m.classList.toggle("mz1",MZ.z<=1.001)}catch(e){}
- m.innerHTML=`<g id="mzw" transform="${mzTf()}">${MAP_B0}<g id="mzd">${D.s()}</g></g><g id="mzo">${mapOver(list,bestId)}</g>`;
+ m.innerHTML=`<g id="mzw" transform="${mzTf()}">${MAP_B0}<g id="mzd">${D.s()}</g><g id="mzr" pointer-events="none" aria-hidden="true">${mapRain()}</g></g><g id="mzo">${mapOver(list,bestId)}</g>`;
  try{mapText(MZ_N[0],MZ_N[1])}catch(e){}
  mapFit();
 }
+/* Rain shading (Dec 14): each land cell takes the rain chance of the nearest NWS area forecast for the day picked (Hilo's from the day itself).
+   Blue dots where it's 40% or more, denser at 70% or more; no dots where it's drier or no forecast is saved. Drawn in island units, under the pins. */
+let RAIN_K="",RAIN_S="";
+function rainAt(d){const A=HD()&&HD().AREAS;if(!A||!d)return null;const pts=[];for(const k in A){const r=k==="hilo"?numR(d.rain):(()=>{const a=(C.areas||{})[k],x=a&&a.days&&a.days[String(d.date).replace(/,/g,"")];return x?numR(x.rain):null})();
+  pts.push([A[k].lat,A[k].lon,r])}return pts}
+function mapRain(){const d=C.days[day];if(!d||!GRIDS[1])return "";const k=[d.date,C.asOf,Object.keys(C.areas||{}).length].join("|");if(k===RAIN_K)return RAIN_S;
+ const P=rainAt(d);if(!P){RAIN_K=k;RAIN_S="";return ""}const g=GRIDS[1],out=[];
+ for(let r=0;r<GH;r++){let run=null;const flush=c=>{if(run&&run.lv)out.push(`<rect x="${run.c*CELL}" y="${r*CELL}" width="${(c-run.c)*CELL}" height="${CELL}" fill="url(#rain${run.lv})"/>`);run=null};
+  for(let c=0;c<=GW;c++){let lv=0;if(c<GW&&g[r][c]){const[la,lo]=iunproj(c*CELL+CELL/2,r*CELL+CELL/2);let b=null,bd=1e9;for(const p of P){const dd=Math.hypot((la-p[0])*111,(lo-p[1])*105);if(dd<bd){bd=dd;b=p}}
+    const rn=b&&b[2];lv=rn==null?0:rn>=70?2:rn>=40?1:0}
+   if(!run||run.lv!==lv){flush(c);if(c<GW)run={c,lv}}}}
+ RAIN_K=k;RAIN_S=out.length?`<defs><pattern id="rain1" width="8" height="8" patternUnits="userSpaceOnUse"><rect x="2" y="2" width="3" height="3" fill="#55ffff"/></pattern><pattern id="rain2" width="4" height="4" patternUnits="userSpaceOnUse"><rect x="1" y="1" width="2" height="2" fill="#55ffff"/></pattern></defs><g opacity=".7">${out.join("")}</g>`:"";return RAIN_S}
 /* Everything drawn over the land, in frame units for the current view: names, surf, HOME, the trip, leader lines and pins. */
 function mapOver(list,bestId){
  const Z=MZ.z>1.001;
@@ -10346,6 +10360,7 @@ function keyHtml(){const S=[],sec=(id,t,rows)=>S.push(`<section class="ikg" id="
  const arrow=`<path d="M30 12L18 6L18 18Z" fill="#ffff55" stroke="#000" stroke-width="2"/><text class="ml" x="4" y="32" fill="#ffff55">HOME</text>`;
  sec("map","On the map",[
   keyRow("pin",ikSvg(36,36,ikPin(18,18,1,"var(--great)")),"Numbered square","A spot, numbered as on the list, in its score's colour. Tap it for the spot. The top of the Spots list is pinned, with the same numbers. After Show all, the rest show as small squares in their score's colour; zoom in to number that part."),
+  keyRow("rainsh",ikSvg(36,36,`<rect x="2" y="2" width="32" height="32" fill="#1d5a30"/><g fill="#55ffff"><rect x="5" y="5" width="2" height="2"/><rect x="13" y="5" width="2" height="2"/><rect x="21" y="5" width="2" height="2"/><rect x="29" y="5" width="2" height="2"/><rect x="9" y="9" width="2" height="2"/><rect x="17" y="9" width="2" height="2"/><rect x="25" y="9" width="2" height="2"/><rect x="5" y="13" width="2" height="2"/><rect x="13" y="13" width="2" height="2"/><rect x="21" y="13" width="2" height="2"/><rect x="29" y="13" width="2" height="2"/><rect x="5" y="21" width="2" height="2"/><rect x="13" y="21" width="2" height="2"/><rect x="21" y="21" width="2" height="2"/><rect x="29" y="21" width="2" height="2"/><rect x="5" y="29" width="2" height="2"/><rect x="13" y="29" width="2" height="2"/><rect x="21" y="29" width="2" height="2"/><rect x="29" y="29" width="2" height="2"/></g>`),"Blue dots on the land","Rain likely there that day: 40% or more in the nearest NWS area forecast, and denser dots at 70% or more. No dots means drier, or no forecast saved for that area."),
   keyRow("pinshut",ikSvg(36,36,`<rect x="12" y="12" width="12" height="12" fill="#000"/><rect x="14" y="14" width="8" height="8" fill="var(--closed)"/><path d="M15 15L21 21M21 15L15 21" stroke="#000" stroke-width="1.5"/>`),"Grey square with ×","Closed that day, so it has no number. Tap it to see why."),
   keyRow("pinplan",ikSvg(40,40,ikPin(18,22,5,"var(--good)")+`<rect x="25" y="7" width="8" height="8" fill="#ffff55" stroke="#000" stroke-width="2"/>`),"Yellow corner","In your plan: you added it with Add to plan. Every plan from Plan my day includes it when it fits."),
   keyRow("bestpin",ikSvg(40,40,ikPin(20,20,2,"var(--good)")+`<rect class="bestpin" x="3" y="3" width="34" height="34" fill="none" stroke="#ffff55" stroke-width="3" stroke-dasharray="4 3"/>`),"Dashed yellow ring","The best bet for the day."),
