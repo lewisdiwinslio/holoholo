@@ -1018,7 +1018,7 @@ html,body,.intro,button,[role=button]{touch-action:manipulation}
 </section>
 <section class="view wrap" id="v-map" aria-label="Map" hidden>
  <div class="mapbox">
-   <div class="tt"><span class="px"><span lang="haw">Palapala ʻāina</span><small class="hwsub"><span id="maptl">Map · Hawaiʻi Island</span><span id="mapcat"></span></small></span><button type="button" class="ikq" id="mzreset" aria-label="Back to the starting view">Reset</button><button type="button" class="ikq" data-ikey="map" aria-label="What the map marks mean">?</button></div>
+   <div class="tt"><span class="px"><span lang="haw">Palapala ʻāina</span><small class="hwsub"><span id="maptl">Map · Hawaiʻi Island</span><span id="mapcat"></span></small></span><button type="button" class="ikq" id="mzreset" aria-label="Reset: back to the starting view">Reset</button><button type="button" class="ikq" data-ikey="map" aria-label="What the map marks mean">?</button></div>
    <div class="mapwhere" id="mapwhere" role="group" aria-label="Part of the island and where drive times start"></div>
    <div class="win planwin mplanbar"><div class="tt"><span class="px"><span lang="haw">Hoʻokele</span><small class="hwsub">Plan my day</small></span><span class="px r planrow" id="planrow" role="group" aria-label="Plan my day: morning, afternoon or full day"></span></div></div>
    <div class="mapwrap" id="mapwrap"><svg class="map" id="map" viewBox="0 0 520 744" shape-rendering="crispEdges" role="group" tabindex="0" aria-label="Map of Hawaiʻi Island with the top-ranked spots. Tap a number to see that spot."></svg><div class="mapcard" id="mapcard" aria-live="polite" hidden></div></div>
@@ -1054,7 +1054,7 @@ html,body,.intro,button,[role=button]{touch-action:manipulation}
   <div class="cols">
    <div class="win"><div class="tt"><span class="px">sysop.txt</span><span class="px r">1/3</span></div><div class="in">
     <h2>How the ranking works</h2>
-    <p class="note">Every spot starts at 75. Rain takes off up to 35 points, depending on how much rain hurts that spot (muddy trails a lot, a lava tube little). Waterfalls gain a few points after heavy rain, for viewing only. Ocean spots lose up to 40 points as the surf on their own shore (east, west, north or south) rises past 4, 6 and 8 feet, or under a High Surf Advisory; sheltered ponds lose less. Volcano viewing spots gain 12 points while USGS expects a fountaining episode. Whale-watching spots gain 4 points in whale season (November to April) and 8 at its peak (January to March). Long drives from your home base cost a little. Drive times start from Keaʻau town unless you set a home or pick another base in Filters. From Keaʻau town they're checked against published trip times; from a home you set and from other bases they're my estimate from the main highways and routing data. Closed spots drop to the bottom, partial closures lose 10. A brown water advisory costs ocean spots 10, and poor air costs volcano spots 10. When a river is running high, the falls get a warning. Each card's hour-by-hour strip marks the driest three hours.</p>
+    <p class="note">Every spot starts at 75. Rain takes off up to 35 points, depending on how much rain hurts that spot (muddy trails a lot, a lava tube little). Waterfalls gain a few points after heavy rain, for viewing only. Ocean spots lose up to 40 points as the surf on their own shore (east, west, north or south) rises past 4, 6 and 8 feet, or under a High Surf Advisory; sheltered ponds lose less. Volcano viewing spots gain 12 points while USGS expects a fountaining episode. Whale-watching spots gain 4 points in whale season (November to April) and 8 at its peak (January to March). Long drives from your home base cost a little. Trails, views and coast spots gain up to 12 points on a clear, dry day, and strong wind (20 mph or more) takes 3 to 12 off exposed spots. After dark, spots that face the sunrise gain 4 for tomorrow morning. When the saved conditions are 6 hours old, every score drops 10, and 20 once they're a day old. Drive times start from Keaʻau town unless you set a home or pick another base in Filters. From Keaʻau town they're checked against published trip times; from a home you set and from other bases they're my estimate from the main highways and routing data. Closed spots drop to the bottom, partial closures lose 10. A brown water advisory costs ocean spots 10, and poor air costs volcano spots 10. When a river is running high, the falls get a warning. Each card's hour-by-hour strip marks the driest three hours.</p>
     <p class="note">Activity tags (Snorkel, Whales, Tide pools, Sunrise/sunset, Stargazing, Birds, Food &amp; markets) are more ways to look for a spot. Each lists only places that fit from the spot's own description, the app's own sunrise and sunset lists, or an official page (NOAA's humpback whale sanctuary, the Sanctuary Ocean Count sites, DLNR, the park service, Maunakea's visitor station). A tag never changes a score. With Sunrise/sunset picked, spots whose hourly forecast shows a clear sky at that time move up the list (only when every listed spot has a figure, so one spot can't jump the rest), and a sunrise or sunset that has already passed today moves down. Snorkel spots are ranked by the usual surf and rain scoring, which already favors calm water. Humpbacks are generally here November through April, peaking January to March (NOAA); the Whales list is where to look from shore, never a live sighting. Kids shows the kid-friendly spots within any activity.</p>
    </div></div>
    <div class="win"><div class="tt"><span class="px">caveats.txt</span><span class="px r">2/3</span></div><div class="in">
@@ -4342,7 +4342,7 @@ const SPOTS = [
  {id:"kalopa",name:"Kalōpā State Recreation Area",area:"Hāmākua",cat:["hike","park"],drive:70,lat:20.037,lon:-155.44,rain:.7,
   about:"Cool native forest at 2,000 ft with a 0.7-mile loop and longer trails next door. Free, 7 AM to 8 PM.",link:"https://dlnr.hawaii.gov/dsp/parks/hawaii/kalopa-state-recreation-area"},
  {id:"waipio",name:"Waipiʻo Valley Lookout",area:"Hāmākua",cat:["park"],drive:95,lat:20.118,lon:-155.584,rain:.35,
-  about:"Free lookout over the valley and its black-sand beach. Under the county rule only residents, permitted tours and Native Hawaiian practitioners may drive the very steep road down, in low-range 4WD (AWD doesn't count), and nobody may walk it.",link:"https://www.hawaiicounty.gov/Home/Components/News/News/4569/720"},
+  about:"Free lookout over the valley and its black-sand beach. Under the county rule only Hawaiʻi County residents, permitted tours and Native Hawaiian practitioners may drive the very steep road down, in low-range 4WD (AWD doesn't count), and nobody may walk it.",link:"https://www.hawaiicounty.gov/Home/Components/News/News/4569/720"},
  {id:"huluhulu",name:"Puʻu Huluhulu (Saddle Road)",area:"Saddle Road",cat:["hike"],drive:50,lat:19.6886,lon:-155.4667,rain:.5,alt:1,
   about:"About half a mile up a forested cinder cone with views of Maunakea and Mauna Loa. Hunters use the area, so wear something bright. Nearest public restrooms: Gilbert Kahele Recreation Area (the Mauna Kea Recreation Area card), a few miles west on Saddle Road.",link:"https://dlnr.hawaii.gov/recreation/nah/"},
  {id:"kaulanamanu",name:"Kaulana Manu Nature Trail",area:"Saddle Road",cat:["hike"],drive:40,lat:19.6705,lon:-155.3665,rain:.5,alt:1,
@@ -4540,7 +4540,7 @@ const SPOTS = [
  {id:"kamstatue",region:"nkohala",shore:"w",name:"Original Kamehameha statue",area:"Kapaʻau, North Kohala",cat:["park"],drive:130,lat:20.2303,lon:-155.7983,rain:0.55,
   about:"The first Kamehameha statue, cast in 1880, lost at sea on the way from Europe and later recovered. It stands in front of the North Kohala Civic Center and is draped in long lei on Kamehameha Day, June 11. Roadside and free.",link:"https://www.gohawaii.com/islands/hawaii-big-island/regions/kohala/kamehameha-statue-kapaau"},
  {id:"kalahikiola",region:"nkohala",shore:"w",name:"Kalāhikiola Church",area:"Kapaʻau, North Kohala",cat:["park"],drive:130,lat:20.223,lon:-155.7946,rain:0.55,
-  about:"A stone mission church from 1855 under big banyans, a short way up ʻIole Road above the highway. A quiet detour; it's an active church, so I couldn't find visiting hours.",link:"https://www.lonelyplanet.com/usa/hawaii/kapa-au/attractions/kalahikiola-church/a/poi-sig/454275/1333375"},
+  about:"A stone mission church from 1855 under big banyans, a short way up ʻIole Road above the highway. A quiet detour. It's an active church, and I couldn't find set visiting hours.",link:"https://www.lonelyplanet.com/usa/hawaii/kapa-au/attractions/kalahikiola-church/a/poi-sig/454275/1333375"},
  {id:"kamrock",region:"nkohala",shore:"w",name:"Kamehameha Rock",area:"Kapaʻau, North Kohala",cat:["park"],drive:130,lat:20.2246,lon:-155.7691,rain:0.6,
   about:"A big boulder that Kamehameha is said to have carried as a young man, on the mauka side of the highway past Kapaʻau, on a curve after a small bridge. Easy to miss, and there's little room to stop, so pull off only where it's safe.",link:"https://www.lonelyplanet.com/points-of-interest/kamehameha-rock/1418104"},
  {id:"wildlifectr",region:"nkohala",shore:"w",name:"Hawaiʻi Wildlife Center",area:"Kapaʻau, North Kohala",cat:["park"],drive:130,lat:20.238,lon:-155.783,rain:0.55,
@@ -4578,7 +4578,7 @@ const SPOTS = [
  {id:"honokaa",name:"Honokaʻa town and People's Theatre",area:"Honokaʻa, Hāmākua",cat:["park"],drive:70,lat:20.0792,lon:-155.4677,rain:0.6,
   about:"A plantation-era main street with antique shops, cafés and the 1930 People's Theatre, which still shows films. A good rainy-day stop on the way to Waipiʻo.",link:"https://www.hawaiimagazine.com/?p=42074"},
  {id:"waipiofloor",name:"Waipiʻo Valley floor",area:"Waipiʻo, Hāmākua",cat:["beach","park"],drive:100,lat:20.119,lon:-155.5905,rain:0.55,ocean:"shore",
-  about:"The valley floor below the lookout, with taro fields, waterfalls on the back walls and a black-sand beach with strong currents. Under the county rule (in place since 2022 and renewed by the mayor every few months), only residents, permitted tour operators and Native Hawaiian practitioners may drive down, in low-range 4WD (AWD isn't enough). Walking, ATVs and horses on the road are banned.",link:"https://www.hawaiicounty.gov/Home/Components/News/News/4569/720"},
+  about:"The valley floor below the lookout, with taro fields, waterfalls on the back walls and a black-sand beach with strong currents. Under the county rule (in place since 2022 and renewed by the mayor every few months), only Hawaiʻi County residents, permitted tour operators and Native Hawaiian practitioners may drive down, in low-range 4WD (AWD isn't enough). Walking, ATVs and horses on the road are banned.",link:"https://www.hawaiicounty.gov/Home/Components/News/News/4569/720"},
  {id:"keanakolu",region:"east",name:"Keanakolu cabins",area:"Maunakea, north slope",cat:["park","hike"],drive:120,lat:19.9214,lon:-155.3428,rain:0.6,alt:1,
   about:"Rustic bunkhouse and ranger cabins in old koa and eucalyptus forest high on Maunakea, reached on a long dirt road that needs 4WD. The state closed the cabins again on Sept 30, 2026 until its staff finish damage and safety checks; book on the state's camping site once they reopen.",link:"https://dlnr.hawaii.gov/blog/2026/09/30/nr26-118/"},
  {id:"palila",region:"east",shore:"w",name:"Palila Forest Discovery Trail",area:"Maunakea, west slope",cat:["hike"],drive:80,lat:19.8326,lon:-155.597,rain:0.4,alt:1,
@@ -4965,7 +4965,7 @@ function tagNote(k,d){
 function tagSort(L){if(cat!=="sun")return L;const d=C.days[day];if(!d)return L;
  const X=L.map(r=>({r,a:r.closed?null:sunAt(r.s,d)})),full=X.every(x=>!x.a||x.a.passed||x.a.late||x.a.cl!=null);
  X.forEach(x=>{const a=x.a;x.r.tadj=!a?0:a.passed||a.late?-10:full&&a.cl!=null?(a.cl<=30?6:a.cl>=70?-6:0):0});
- return X.map(x=>x.r).sort((p,q)=>(q.sc+q.tadj)-(p.sc+p.tadj)||dv(p.s)-dv(q.s))}
+ return X.map(x=>x.r).sort((p,q)=>(!!p.closed-!!q.closed)||(q.sc+q.tadj)-(p.sc+p.tadj)||dv(p.s)-dv(q.s))}
 
 const RATE=[[70,"Great pick","--great"],[55,"Good","--good"],[40,"Iffy","--iffy"],[0,"Skip it","--skip"]];
 
@@ -5052,7 +5052,7 @@ const RG_BASE={east:"hilo",kona:"kona",skona:"captaincook",kohala:"waikoloa",nko
 function farNote(){const vw=REG_MULTI&&RG==="view",rg=vw?rgOf():REG_MULTI?RG:"east";if(rg==="all")return null;const m=rgSpots().map(dv).sort((a,b)=>a-b);if(!m.length)return null;const md=m[m.length>>1];if(md<60)return null;
  const sb=BASE_RG[HOMEB]===rg?HOMEB:TRIPB&&BASE_RG[TRIPB]===rg?TRIPB:RG_BASE[rg];if(!sb||sb===BASE)return null;
  const rn=vw?"This part of the map":(REGIONS.find(r=>r[0]===rg)||[0,""])[1],t=md<75?Math.round(md/5)*5+" min":Math.round(md/30)/2+" h";
- return {text:`${rn} is about ${t} from ${baseName()}.`,base:sb,btn:sb===HOMEB?`Plan from home`:`Plan from ${bName(sb)}`}}
+ return {text:`${rn} is about ${t} from ${baseName()}.`,base:sb,btn:sb===HOMEB?`Drive times from home`:`Drive times from ${bName(sb)}`}}
 /* Dec 14 audit: after the map is moved, Today and Spots show just that area. Say so, with one tap back. */
 /* Dec 14 audit: when the ocean spots in your part of the island all score poorly, say where on the island they're better, with one tap to go there. */
 function otherSide(){try{if(!REG_MULTI||RG==="all"||Q||!["beach","swim","snorkel","pools"].includes(cat))return "";const d=C.days[day],mine=rgSpots().filter(s=>inCat(s,cat)&&passF(s)&&!HIDE.has(s.id));if(!mine.length)return "";
@@ -5205,7 +5205,8 @@ function hourStrip(s,d,quiet){
 }
 /* Moon phase and a stargazing guess for the high mountain area. */
 function moonAt(t){const syn=29.530588853,age=(((t-Date.UTC(2000,0,6,18,14))/864e5)%syn+syn)%syn,ill=(1-Math.cos(2*Math.PI*age/syn))/2;
- const nm=[[1.85,"New moon"],[5.54,"Waxing crescent"],[9.23,"First quarter"],[12.92,"Waxing gibbous"],[16.61,"Full moon"],[20.3,"Waning gibbous"],[23.99,"Last quarter"],[27.68,"Waning crescent"],[31,"New moon"]];
+ /* Named phases only within about a day of the exact new, quarter or full moon (Dec 14). */
+ const nm=[[1,"New moon"],[6.38,"Waxing crescent"],[8.38,"First quarter"],[13.77,"Waxing gibbous"],[15.77,"Full moon"],[21.15,"Waning gibbous"],[23.15,"Last quarter"],[28.53,"Waning crescent"],[31,"New moon"]];
  return {age,ill,wax:age<syn/2,name:nm.find(x=>age<x[0])[1]}}
 function dayT(d,h){const p=String(d.date).replace(/,/g,"").split(" "),mi=MON.indexOf(p[1]),dd=+p[2];const a=new Date(new Date(C.asOf)-36e6),y0=a.getUTCFullYear(),yr=mi<a.getUTCMonth()-6?y0+1:y0;return Date.UTC(yr,mi,dd,h+10)}
 function starsFor(d){
@@ -7583,7 +7584,7 @@ const OPEN_HRS={greenwellfarms:[510,840],puakopetro:[480,1080],holoholokai:[480,
 /* Puʻuhonua o Hōnaunau's gates are open 8:15 AM until sunset; only the visitor center closes at 4:30 (Dec 13). */
 const SUNSET_CLOSE=new Set(["puuhonua","puuhonuatide","trail1871"]);
 /* Entry only at set times (Dec 13): [start, end] in minutes. Lyman Museum's own page: 10:00-12:00, 12:15-2:15, 2:30-4:30. */
-const SESS_AT={lyman:[[600,720],[735,855],[870,990]]};
+const SESS_AT={lyman:[[600,720],[735,855],[870,990]],seahorse:[[600,660],[720,780],[840,900]],annaranch:[[600,690],[795,885]]};
 /* The first session that starts at or after a (5 minutes' grace), or null. */
 function sessAt(s,a){const L=SESS_AT[s.id];return L?L.find(([x])=>x>=a-5)||null:null}
 function openHrs(s,d){if(SUNSET_CLOSE.has(s.id)){const sn=d&&sunSideT(d.date,sunSide(s)),e=sn&&sn[1]?tmin(sn[1]):-1;return [495,e>600?e:990]}if(s.id==="isaacs"&&/^Sat/.test(String(d&&d.date)))return [540,720];if(s.id==="dryforest"&&d&&!/ (Nov|Dec|Jan) /.test(" "+String(d.date).replace(/,/g,"")+" "))return [1020,1140];return OPEN_HRS[s.id]||null}
@@ -7651,8 +7652,11 @@ function alertHit(t,s){const w=String(t).toLowerCase().normalize("NFD").replace(
 const planAlOK=(t,stops)=>MARINE_AL.test(t)?stops.some(s=>s.ocean&&alertHit(t,s)):stops.some(s=>alertHit(t,s));
 const FLOODY=s=>!!(s.fall||s.river||s.cat.includes("waterfall")||!s.ocean&&/\b(stream|river)\b/i.test(s.about));
 function planFlood(d){return planAl(d).filter(x=>/flood (watch|warning)/i.test(x[2].t)&&!/coastal/i.test(x[2].t)).map(x=>[x[0],x[1],/flash flood warning/i.test(x[2].t)?"a flash flood warning is in effect":/flood warning/i.test(x[2].t)?"a flood warning is in effect":"a flood watch is in effect"])}
-function planCapK(m){return PLAN_CAP&&PLAN_CAP.k===m+"|"+day?PLAN_CAP.ids:null}
-function planDay(mode){const d=C.days[day],k=JSON.stringify([mode,day,d&&d.date,PLAN_ANCHOR,[...PLAN_SKIP],typeof F==="object"?F:0,[...HIDE],typeof cat==="undefined"?0:cat,BASE,typeof RG!=="undefined"?RG+(RG==="view"&&MV?MV.k:""):0,C.asOf,C.hourly&&C.hourly.starts,C.hourly&&C.hourly.areas&&Object.keys(C.hourly.areas).join(),isTodayDay(d)?Math.floor(nowMin()/15):-1,BEEN&&Object.keys(BEEN).length,FAV&&FAV.size,PLAN_ADD.join(),(planCapK(mode)||[null]).join(),PLAN_CAP&&PLAN_CAP.ord?PLAN_CAP.ord.join()+"@"+PLAN_CAP.off:""]);
+/* Swap and Remove edits belong to one plan (Dec 14 dig): the same mode, day, part of the island, base, home, activity and filters. Change any of them and the edits are dropped. */
+function planCtxK(m){return [m,day,typeof RG!=="undefined"?RG+(RG==="view"&&MV?MV.k:""):"",BASE,typeof HOME!=="undefined"&&HOME?HOME.lat+","+HOME.lon:"",typeof cat==="undefined"?"":cat,typeof F==="object"?JSON.stringify(F):""].join("|")}
+function planEditsSync(){if(!PLAN_CAP||!planMode||PLAN_CAP.k!==planCtxK(planMode)){PLAN_CAP=null;PLAN_SKIP.clear();PLAN_RMD.clear()}}
+function planCapK(m){return PLAN_CAP&&PLAN_CAP.k===planCtxK(m)?PLAN_CAP.ids:null}
+function planDay(mode){const d=C.days[day],k=JSON.stringify([mode,day,d&&d.date,PLAN_ANCHOR,[...PLAN_SKIP],typeof F==="object"?F:0,[...HIDE],typeof cat==="undefined"?0:cat,BASE,typeof HOME!=="undefined"&&HOME?HOME.lat+","+HOME.lon:"",typeof RG!=="undefined"?RG+(RG==="view"&&MV?MV.k:""):0,C.asOf,C.hourly&&C.hourly.starts,C.hourly&&C.hourly.areas&&Object.keys(C.hourly.areas).join(),isTodayDay(d)?Math.floor(nowMin()/15):-1,BEEN&&Object.keys(BEEN).length,FAV&&FAV.size,PLAN_ADD.join(),(planCapK(mode)||[null]).join(),PLAN_CAP&&PLAN_CAP.ord?PLAN_CAP.ord.join()+"@"+PLAN_CAP.off:""]);
  if(PLAN_MEMO&&PLAN_MEMO.k===k)return PLAN_MEMO.v;const v=planDay0(mode);PLAN_MEMO={k,v};return v}
 function planDay0(mode){
  const d=C.days[day], RK=ranked(), minSc=PLAN_ANCHOR?30:40, poolA=freshOrder(RK.filter(r=>!r.closed&&passF(r.s)&&(typeof cat==="undefined"||inCat(r.s,cat))&&!HIDE.has(r.s.id)&&!PLAN_SKIP.has(r.s.id)&&r.sc>=minSc&&!nightSp(r.s)),d);
@@ -7676,7 +7680,8 @@ function planDay0(mode){
   rows:(s,a,dur)=>{const H=ctx.hrs(s);if(!H)return [];const h0=Math.max(6,Math.floor(a/60)),h1=Math.min(19,Math.max(h0,Math.floor((a+dur-1)/60)));return H.out.filter(x=>x.h>=h0&&x.h<=h1)},
   dayWx:s=>{const a=areaDay(s,d),sk=String((a&&a.sky)||""),ww=/very windy/i.test(sk)?"very windy":/windy/i.test(sk)?"windy":/breezy/i.test(sk)?"breezy":"";
    return {hi:a&&a.hi?num(a.hi):isW(s)||ownAK(s)?null:num(String(d.hi||"").split(",")[0]),wind:ww?{"very windy":28,windy:24,breezy:18}[ww]:isW(s)?null:num(d.wind),ww}},hrs:s=>{if(!HC.has(s.id))HC.set(s.id,hoursFor(s,d));return HC.get(s.id)},sd:s=>{if(!SC.has(s.id))SC.set(s.id,sDay(s,d));return SC.get(s.id)},dayRain:s=>{const r=rainOf(s,d,areaDay(s,d));return typeof r==="number"?r:null}};
- const baseDur=s=>mode==="full"?visitMin(s)+Math.min(30,Math.round(visitMin(s)*.2)):visitMin(s);
+ /* Dec 14 dig: a full day started late today keeps the usual visit lengths, so it never holds fewer stops than an afternoon plan. */
+ const baseDur=s=>mode==="full"&&!(isTodayDay(d)&&start>=11*60)?visitMin(s)+Math.min(30,Math.round(visitMin(s)*.2)):visitMin(s);
  /* Each spot's best slot in the plan's hours, and whether it has any slot that isn't bad. */
  const BF={};const bestOf=s=>{if(BF[s.id])return BF[s.id];let b=null,w=0,why="";const late=duskSp(s,d)&&mode!=="am"?duskOf(s)+20:end,back=legMin(s,HOME),oh=openHrs(s,d);
   const AS=SESS_AT[s.id]?SESS_AT[s.id].map(q=>q[0]).filter(x=>x>=start+dv(s)-5):null;
@@ -7686,7 +7691,7 @@ function planDay0(mode){
  if(sunOnly&&!all.length&&!core.length)return {late:true,mode,anchorClosed,anchorNight,mineOut};
  const wxWhy=w=>!!w&&w!=="it's closed then";
  if(!all.length&&!core.length)return {allBad:true,leftOut,mineOut,wx:pool.some(r=>wxWhy(bestOf(r.s).why))};
- const used=new Set(), cats=new Set();
+ const used=new Set(), cats=new Set(), SWC=[], SWMISS=[];
  const take=r=>{used.add(r.s.id);r.s.cat.forEach(c=>cats.add(c));return r};
  const val=(c,r)=>r.sc-(r.s.cat.some(k=>cats.has(k))?10:0)-legMin(c.s,r.s)*.3-bestOf(r.s).pen*.3;
  const sameStart=r=>[...used].some(id=>{const u=SPOTS.find(z=>z.id===id);return u&&samePl(u,r.s)});
@@ -7701,9 +7706,16 @@ function planDay0(mode){
  /* after a Remove: no more planner picks than were left */
  if(cap){const kp=[];let sw=0;for(const id of cap){if(PLAN_SKIP.has(id)){sw++;continue}const r=RK.find(q=>q.s.id===id&&!q.closed&&!nightSp(q.s)&&!isCore(q));if(r)kp.push(take(r))}
   /* a Swap on a kept pick gets a new one near the first stop */
-  seq=core.concat(kp);const swd=cap.filter(id=>PLAN_SKIP.has(id)&&!PLAN_RMD.has(id));for(let i=0;i<sw&&seq.length;i++){const was=SPOTS.find(z=>z.id===swd[i]),c=(was&&near({s:was}))||near(seq[0]);if(c){if(swd[i])c.swapFor=swd[i];seq.push(c)}}}
+  seq=core.concat(kp);const swd=cap.filter(id=>PLAN_SKIP.has(id)&&!PLAN_RMD.has(id));
+  /* Dec 14 dig: the new stop is near the old one, not at the same place, and takes about as long, so it fits the old one's slot; the next few are kept in case it doesn't. */
+  for(let i=0;i<sw&&seq.length;i++){const was=SPOTS.find(z=>z.id===swd[i]);if(!was)continue;const vw=visitMin(was)+30;
+   const ok=r=>!used.has(r.s.id)&&!sameStart(r)&&!samePl(r.s,was),fit=r=>visitMin(r.s)<=vw?0:1,
+    L0=all.filter(r=>ok(r)&&legMin(was,r.s)<=30).sort((x,y)=>fit(x)-fit(y)||val({s:was},y)-val({s:was},x)),
+    /* then ones near the first stop, as before */
+    L1=seq[0]?all.filter(r=>ok(r)&&!L0.includes(r)&&legMin(seq[0].s,r.s)<=30).sort((x,y)=>fit(x)-fit(y)||val(seq[0],y)-val(seq[0],x)):[],L=L0.concat(L1);
+   if(L[0]){const c=take(L[0]);c.swapFor=was.id;SWC.push({c,alts:L.slice(1,6),was});seq.push(c)}else SWMISS.push(was.name)}}
  /* Dec 14 audit: after a Swap or a Remove the stops keep their order and, where they still fit, their start, so only the changed stop moves. */
- const ORD=cap&&PLAN_CAP.ord?PLAN_CAP.ord:null;if(ORD){const pos=r=>{let i=ORD.indexOf(r.s.id);if(i<0&&r.swapFor)i=ORD.indexOf(r.swapFor);return i<0?99:i};seq.sort((x,y)=>pos(x)-pos(y))}
+ const ORD=cap&&PLAN_CAP.ord?PLAN_CAP.ord:null,pos=r=>{let i=ORD.indexOf(r.s.id);if(i<0&&r.swapFor)i=ORD.indexOf(r.swapFor);return i<0?99:i};if(ORD)seq.sort((x,y)=>pos(x)-pos(y));
  if(!seq.length)return {cleared:true,mineOut};
  /* Lay the stops out from a start time: at each stop, wait a little when a later arrival fits its best hours (or its opening time) much better. */
  const build=(seq,off)=>{
@@ -7732,6 +7744,12 @@ function planDay0(mode){
  const run=q=>{let o=null;for(const x of q.length<=5?perm(q):[q])for(const f of offs){const b=build(x,f);if(!o||b.cost<o.cost-.01)o=b}return o};
  let out=null;for(const q of orders)for(const o of offs){const b=build(q,o);if(!out||b.cost<out.cost-.01)out=b}
  if(ORD&&PLAN_CAP.off!=null){const b=build(seq,PLAN_CAP.off),n=x=>x.steps.filter(q=>q.r).length;if(n(b)>=n(out))out=b}
+ /* Dec 14 dig: when a swapped-in stop doesn't fit, or pushes out a stop you kept, try the next one near the old stop; with none that fits, the slot stays empty and the plan says so. */
+ {const nIn=o=>o.steps.filter(q=>q.r).length,lay=q=>{q=ORD?q.slice().sort((x,y)=>pos(x)-pos(y)):q;let o=null;for(const f of offs){const b=build(q,f);if(!o||b.cost<o.cost-.01)o=b}if(ORD&&PLAN_CAP.off!=null){const b=build(q,PLAN_CAP.off);if(nIn(b)>=nIn(o))o=b}return {o,q}};
+  for(const w of SWC){if(nIn(out)>=seq.length)break;let got=null;
+   for(const alt of w.alts){const t={...alt,swapFor:w.was.id},q=seq.map(x=>x===w.c?t:x),L=lay(q);if(nIn(L.o)>=q.length){got=L;break}}
+   if(!got){const q=seq.filter(x=>x!==w.c),L=lay(q);if(nIn(L.o)>=nIn(out)){got=L;SWMISS.push(w.was.name)}}
+   if(got){out=got.o;seq=got.q}}}
  for(let k=0;k<3&&!cap;k++){const got=new Set(out.steps.filter(x=>x.r).map(x=>x.r)),miss=seq.filter(r=>!got.has(r)&&!isCore(r));if(!miss.length)break;
   const hub=seq.find(r=>got.has(r));if(!hub)break;const keep=seq.filter(r=>got.has(r)||isCore(r)),add=miss.map(()=>near(hub)).filter(Boolean);
   seq=keep.concat(add);out=run(seq);if(!add.length)break}
@@ -7762,11 +7780,13 @@ function planDay0(mode){
   else if(tmp!=null&&tmp>=88){const hot=W.filter(o=>HOT_SP.has(o.s.id));haz={k:"heat",v:tmp,ok:!hot.length?(pool.some(r=>HOT_SP.has(r.s.id))?"none":""):hot.every(o=>{const H=ctx.hrs(o.s);if(!o.R.length||!H)return false;const top=Math.max(...H.out.filter(q=>q.h>=8&&q.h<=17).map(q=>q.temp));return Math.max(...o.R.map(q=>q.temp))<=top-3})?"cool":""}}
   else if(land.length)haz={k:"alert",t:land[0]}}
  if(sunOnly&&!rs.length)return {late:true,mode,anchorClosed,anchorNight};
- return {...out,amLate:mode==="am"&&isTodayDay(d)&&end-start<=150,anchorClosed,anchorNight,sunOnly,short,haz,anchorId:anchorR?anchorR.s.id:null,anchorWhy,seqN:seq.length,al,leftOut,ctx,BF,core:core.map(r=>r.s.id),mineOut};
+ return {...out,swapMiss:SWMISS,amLate:mode==="am"&&isTodayDay(d)&&end-start<=150,anchorClosed,anchorNight,sunOnly,short,haz,anchorId:anchorR?anchorR.s.id:null,anchorWhy,seqN:seq.length,al,leftOut,ctx,BF,core:core.map(r=>r.s.id),mineOut};
 }
 function planHtml(){
  if(!planMode)return PLAN_ADD.length?planMine():"";const P=planDay(planMode),AS=PLAN_ANCHOR&&SPOTS.find(z=>z.id===PLAN_ANCHOR),d=C.days[day];
  const onW=(w=>/^(today|tomorrow)$/.test(w)?w:"on "+String(w).replace(/,/g,""))(whenWord()),rsW=planCapK(planMode)||[...PLAN_RMD].some(id=>PLAN_SKIP.has(id))?"Bring back the stops you took out":"Bring back swapped stops",rst=PLAN_SKIP.size||planCapK(planMode)?`<p class="tacts"><button type="button" class="tlink" data-planreset>${rsW}</button></p>`:"";
+ /* Dec 14 dig: a Swap that found nothing to fit in its place says so. */
+ const swm=P&&P.swapMiss&&P.swapMiss.length?`<p class="fnote">Nothing near ${esc(P.swapMiss.join(" or "))} fits in its place, so that stop is left out.</p>`:"";
  /* yours that aren't in this plan, each with why and a Remove */
  const mo=P&&P.mineOut&&P.mineOut.length?`<p class="fnote">${P.mineOut.map(x=>`Not in this plan: <button type="button" class="lnk" data-open="${esc(x.id)}">${esc(x.name)}</button>, ${esc(x.k==="closed"?`closed ${onW}.`:x.k==="night"?"an after-dark outing, so it isn't in daytime plans.":x.k==="many"?"a plan holds five stops at most.":x.k==="late"?"there isn't enough of the day left.":String(x.why||"").replace(/^.*?(doesn't|is open|opens)/,"it $1").replace(/^it is open/,"it's open"))} <button type="button" class="tlink" data-planrm="${esc(x.id)}" aria-label="Remove ${esc(x.name)} from your plan">Remove ✕</button>`).join(" ")}</p>`:"";
  const head=AS?`<p class="tripby">${P&&P.anchorClosed?`${esc(AS.name)} is closed ${esc(onW)}, so this trip starts from the best open spot instead.`:P&&P.anchorNight?`${esc(AS.name)} ${/theat|shows/i.test(AS.name+" "+AS.about)?"opens only for its shows":"is an after-dark outing"}, so this daytime plan starts from the best open spot instead.`:P&&P.anchorWhy?esc(P.anchorWhy):P&&P.steps&&P.steps.some(x=>x.r&&x.r.s.id===AS.id)?`Built around ${esc(AS.name)}.`:P&&P.late?`${esc(AS.name)} doesn't fit in what's left of the day.`:""} <button type="button" class="tlink" data-planclear>Use the top spot instead</button></p>`:"";
@@ -7792,7 +7812,7 @@ function planHtml(){
  const when=x=>{const s=x.r.s,bf=P.BF[s.id];if(x.fit&&x.fit.bad)return ` <span class="pwarn">Heads up: ${esc(x.fit.bad)} then.</span>`;
   const w=planWhy(s,d,x,P.ctx);if(bf&&!bf.none&&x.fit&&x.fit.pen>bf.pen+4&&bf.spread>=8)return ` <span class="pwhen">A good time here; its best is around ${esc(pTxt(bf.a))}.</span>`;
   return w?` <span class="pwhen">${esc(w)}</span>`:""};
- return head+amL+(typeof cat!=="undefined"&&cat!=="all"?`<p class="fnote">Only ${esc(catWhat(cat))}, as picked on Spots.</p>`:"")+(lead?`<p class="fnote">${esc(lead)}</p>`:"")+(P.sunOnly?`<p class="fnote">It's late in the day, so this is a short trip for the sunset.</p>`:"")+(P.short?`<p class="fnote">This full day ends early: nothing else that scores well fits in the afternoon.</p>`:"")+far+gas+uvP+mo+(one&&!P.sunOnly?`<p class="fnote">${P.anchorWhy?"Here's a stop near it that does fit.":P.seqN>1?"The other picks near it don't fit in these hours, so this trip is one stop.":`Nothing else ${fon?`that passes your filters (${esc(fl.join(", "))}) `:""}scores well enough ${esc(onW)} to add, so this trip is one stop.`}</p>`:"")+lo+`<ol class="plan">${P.steps.map(x=>x.lunch?`<li><span class="pt">${pTxt(x.arrive)}</span><div><b>Lunch break</b><small>About ${durTxt(x.dur)}</small></div></li>`:x.spare?`<li><span class="pt">${pTxt(x.arrive)}</span><div><b>Time to spare</b><small>About ${durTxt(x.dur)}, so the next stop lands at a better time</small></div></li>`:`<li><span class="pt">${pTxt(x.arrive)}</span><div><b>${(i=>i<0?"":`<span class="plt" aria-hidden="true">${"ABCDEFGH"[i]}</span>`)(st.indexOf(x))}<button type="button" class="tstop" data-open="${esc(x.r.s.id)}">${esc(x.r.s.name)}</button></b>${PLAN_ADD.includes(x.r.s.id)?'<span class="kidtag plantag">yours</span>':""}<small>${x.first?`About ${durTxt(x.drive)} from ${esc(baseName())}`:`About ${durTxt(x.drive)} from the last stop`}, stay about ${durTxt(x.dur)}${x.wx?`. Forecast then: ${esc(x.wx)}`:""}.${x.bring?" Bring lunch: this stop runs through midday.":""}${when(x)}${(P.core||[]).includes(x.r.s.id)?"":` <button type="button" class="tlink tswap" data-planswap="${esc(x.r.s.id)}" aria-label="Swap ${esc(x.r.s.name)} for another stop">Swap ↻</button>`} <button type="button" class="tlink tswap" data-planrm="${esc(x.r.s.id)}" aria-label="Remove ${esc(x.r.s.name)} from this plan">Remove ✕</button></small></div></li>`).join("")}<li><span class="pt">${pTxt(P.home)}</span><div><b>${BASE==="home"?"Back home":BASE==="here"?"Back to where you started":"Back in "+esc(baseName())}</b></div></li></ol>`+(P.al&&P.al.length?`<p class="fnote"><span class="pwarn">Heads up during these hours: ${esc(P.al.join(" · "))}.</span></p>`:"")+
+ return head+amL+(typeof cat!=="undefined"&&cat!=="all"?`<p class="fnote">Only ${esc(catWhat(cat))}, as picked on Spots.</p>`:"")+(lead?`<p class="fnote">${esc(lead)}</p>`:"")+(P.sunOnly?`<p class="fnote">It's late in the day, so this is a short trip for the sunset.</p>`:"")+(P.short?`<p class="fnote">This full day ends early: nothing else that scores well fits in the afternoon.</p>`:"")+far+gas+uvP+mo+swm+(one&&!P.sunOnly?`<p class="fnote">${P.anchorWhy?"Here's a stop near it that does fit.":P.seqN>1?"The other picks near it don't fit in these hours, so this trip is one stop.":`Nothing else ${fon?`that passes your filters (${esc(fl.join(", "))}) `:""}scores well enough ${esc(onW)} to add, so this trip is one stop.`}</p>`:"")+lo+`<ol class="plan">${P.steps.map(x=>x.lunch?`<li><span class="pt">${pTxt(x.arrive)}</span><div><b>Lunch break</b><small>About ${durTxt(x.dur)}</small></div></li>`:x.spare?`<li><span class="pt">${pTxt(x.arrive)}</span><div><b>Time to spare</b><small>About ${durTxt(x.dur)}, so the next stop lands at a better time</small></div></li>`:`<li><span class="pt">${pTxt(x.arrive)}</span><div><b>${(i=>i<0?"":`<span class="plt" aria-hidden="true">${"ABCDEFGH"[i]}</span>`)(st.indexOf(x))}<button type="button" class="tstop" data-open="${esc(x.r.s.id)}">${esc(x.r.s.name)}</button></b>${PLAN_ADD.includes(x.r.s.id)?'<span class="kidtag plantag">yours</span>':""}<small>${x.first?`About ${durTxt(x.drive)} from ${esc(baseName())}`:`About ${durTxt(x.drive)} from the last stop`}, stay about ${durTxt(x.dur)}${x.wx?`. Forecast then: ${esc(x.wx)}`:""}.${x.bring?" Bring lunch: this stop runs through midday.":""}${when(x)}${(P.core||[]).includes(x.r.s.id)?"":` <button type="button" class="tlink tswap" data-planswap="${esc(x.r.s.id)}" aria-label="Swap ${esc(x.r.s.name)} for another stop">Swap ↻</button>`} <button type="button" class="tlink tswap" data-planrm="${esc(x.r.s.id)}" aria-label="Remove ${esc(x.r.s.name)} from this plan">Remove ✕</button></small></div></li>`).join("")}<li><span class="pt">${pTxt(P.home)}</span><div><b>${BASE==="home"?"Back home":BASE==="here"?"Back to where you started":"Back in "+esc(baseName())}</b></div></li></ol>`+(P.al&&P.al.length?`<p class="fnote"><span class="pwarn">Heads up during these hours: ${esc(P.al.join(" · "))}.</span></p>`:"")+
   (()=>{const seen=new Set(),L=[];for(const x of st)for(const it of packList(x.r.s,d)){const k=it.split(/[;,]/)[0].toLowerCase();if(!seen.has(k)){seen.add(k);L.push(it)}}
    return L.length?`<div class="pack ppack"><b>What to bring for this plan</b><ul>${L.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`:""})()+
   `<p class="tacts"><a class="rbtn ghost" href="${tripUrl(P)}" target="_blank" rel="noopener">Directions, all stops</a><button type="button" class="rbtn ghost" data-planshare>Share this plan</button><span class="hmsg" id="planshmsg" role="status"></span>${PLAN_SKIP.size||planCapK(planMode)?`<button type="button" class="tlink" data-planreset>${rsW}</button>`:""}</p><p class="fnote">Each stop aims for its best hours by ${byF}, tides, light, heat and opening times. Drive times between stops are my estimate from distance and the main roads, not a real route. Directions open Google Maps with every stop in order.</p>`;
@@ -7813,7 +7833,7 @@ function cmpHtml(){
  const all=ranked(), d=C.days[day], R=CMP.map(id=>all.find(r=>r.s.id===id)).filter(Boolean);
  return R.map(r=>{const [_,word,c]=r.closed?[0,"Closed","--closed"]:r.nofc?[0,"No forecast","--closed"]:rate(r.sc);const H=hoursFor(r.s,d),bw=H&&bestWin(H.out);
   return `<div class="cc" style="--c:var(${c})">${spotArt(r.s)}<h3>${esc(r.s.name)}</h3><div class="mc-tags">${r.closed?'<span class="badge" data-tip="Closed that day. The card says why" tabindex="0">CLOSED</span>':meter(r.sc,word,c)}</div>`+
-  `<dl><dt>Score</dt><dd>${r.closed?"Closed":`${r.sc}, ${esc(word)}`}</dd><dt>Rain</dt><dd>${esc(rainTxt(r.rain!==undefined?r.rain:rainOf(r.s,d,areaDay(r.s,d))))}</dd><dt>Driest</dt><dd>${bw?(bw.flat?(bw.pop<=5?"Dry all day":`${bw.pop}% all day`):esc(rangeTxt(bw.from,bw.to))):"No clear window"}</dd><dt>Drive</dt><dd>${dv(r.s)} min</dd><dt>Effort</dt><dd>${effW(r.s)}</dd><dt>Kids</dt><dd>${KID.has(r.s.id)?"Yes":"Not my pick"}</dd><dt>Been</dt><dd>${BEEN[r.s.id]?esc("Yes, "+BEEN[r.s.id].at):"Not yet"}</dd></dl>`+
+  `<dl><dt>Score</dt><dd>${r.closed?"Closed":`${r.sc}, ${esc(word)}`}</dd><dt>Rain</dt><dd>${esc(rainTxt(r.rain!==undefined?r.rain:rainOf(r.s,d,areaDay(r.s,d))))}</dd><dt>Driest</dt><dd>${bw?(bw.flat?(bw.pop<=5?"Dry all day":`${bw.pop}% all day`):esc(rangeTxt(bw.from,bw.to))):H?"No clear window":"No hourly forecast"}</dd><dt>Drive</dt><dd>${dv(r.s)} min</dd><dt>Effort</dt><dd>${effW(r.s)}</dd><dt>Kids</dt><dd>${KID.has(r.s.id)?"Yes":"Not my pick"}</dd><dt>Been</dt><dd>${BEEN[r.s.id]?esc("Yes, "+BEEN[r.s.id].at):"Not yet"}</dd></dl>`+
   `<p class="mc-links"><button type="button" class="go" data-cpadd="${esc(r.s.id)}" aria-pressed="${PLAN_ADD.includes(r.s.id)}">${PLAN_ADD.includes(r.s.id)?"✓ In your plan":"+ Add to plan"}</button><button type="button" class="go" data-cgo="${esc(r.s.id)}">Details ▸</button></p>`+
   `<ul class="why">${r.why.map(([k,t])=>`<li class="${k}">${esc(t)}</li>`).join("")}</ul></div>`}).join("");
 }
@@ -7822,12 +7842,17 @@ function cmpBar(){
  b.hidden=!N.length;b.innerHTML=N.length?`<span>${N.length<2?`Compare <b>${esc(N[0])}</b> with… tap Compare on another spot`:`<b>${esc(N[0])}</b> vs <b>${esc(N[1])}</b>`}</span>${N.length===2?'<button type="button" data-cmp="open" class="go">Compare</button>':""}<button type="button" data-cmp="clear">Clear</button>`:"";
 }
 let OV_FROM=null;
+/* Phone Back (Dec 14 dig): Bulletins, Compare, Passport and the Key each add a history step when they open, so Back closes them, as it does a spot's page, instead of changing the tab behind them. */
+let OV_PUSH=false,OV_SKIP=false;
+function ovPush(){try{if(!OV_PUSH&&history.pushState){history.pushState({eoTab:typeof VIEW!=="undefined"?VIEW:"today",eoOv:1},"");OV_PUSH=true}}catch(e){OV_PUSH=false}}
+function ovPop(){if(!OV_PUSH)return;OV_PUSH=false;try{OV_SKIP=true;history.back()}catch(e){OV_SKIP=false}}
+function ovOpenAny(){return ["bulletins","cmp","pass","ikey"].some(id=>{const e=document.getElementById(id);return e&&!e.hidden})}
 /* While a dialog is open (spot sheet, Compare, Passport, Bulletins), the page behind it is inert, so Tab and a screen reader stay in the dialog (Dec 13). */
 function modalSync(){try{const bul=["bulletins","cmp","pass","ikey"].some(id=>{const e=document.getElementById(id);return e&&!e.hidden}),on=bul||!!SHEET;
  document.querySelectorAll("main,#tabbar,#daybar,footer,.top-bar,.intro,#dstick,#cmpbar").forEach(e=>{if(on)e.setAttribute("inert","");else e.removeAttribute("inert")});
  const sh=document.getElementById("sheet");if(sh&&sh.setAttribute){if(bul&&SHEET)sh.setAttribute("inert","");else sh.removeAttribute("inert")}}catch(e){}}
 function ovBack(){try{if(OV_FROM&&OV_FROM.focus&&document.body.contains(OV_FROM)&&!SHEET)OV_FROM.focus({preventScroll:true})}catch(e){}OV_FROM=null}
-function openCmp(){const pg=document.getElementById("cmp");if(pg.hidden)OV_FROM=document.activeElement||null;document.getElementById("cmpgrid").innerHTML=cmpHtml();document.getElementById("cmpsub").textContent=`For ${whenWord()}. Scores use the same rules as the list.`;pg.hidden=false;document.body.classList.add("modal");modalSync();document.getElementById("cmpx").focus({preventScroll:true})}
+function openCmp(){const pg=document.getElementById("cmp");if(pg.hidden){OV_FROM=document.activeElement||null;ovPush()}document.getElementById("cmpgrid").innerHTML=cmpHtml();document.getElementById("cmpsub").textContent=`For ${whenWord()}. Scores use the same rules as the list.`;pg.hidden=false;document.body.classList.add("modal");modalSync();document.getElementById("cmpx").focus({preventScroll:true})}
 function passHtml(){
  const n=SPOTS.filter(s=>BEEN[s.id]).length,N=SPOTS.length,seg=20,on=N?Math.round(n/N*seg):0;
  const P=(la,lo)=>[8+(lo+156.08)*250,8+(20.3-la)*250];
@@ -7844,9 +7869,9 @@ function passHtml(){
   `<div class="pbar" role="img" aria-label="${n} of ${N} visited">${Array.from({length:seg},(_,i)=>`<i${i<on?' class="on"':""}></i>`).join("")}</div>`+
   `<svg class="pmap" viewBox="0 0 341 372" role="img" aria-label="Map of Hawaiʻi Island with the spots you've been to in yellow"><path d="${isl}" fill="#1d5a30" stroke="#55ffff" stroke-width="1.5"/>${dots}</svg>`+stamps;
 }
-function openPass(){const pg=document.getElementById("pass");if(pg.hidden)OV_FROM=document.activeElement||null;document.getElementById("passin").innerHTML=passHtml();pg.hidden=false;document.body.classList.add("modal");modalSync();document.getElementById("passx").focus({preventScroll:true})}
-function closePass(){const pg=document.getElementById("pass");if(pg.hidden)return;pg.hidden=true;document.body.classList.remove("modal");modalSync();ovBack()}
-function closeCmp(){const pg=document.getElementById("cmp");if(pg.hidden)return;pg.hidden=true;document.body.classList.remove("modal");modalSync();ovBack()}
+function openPass(){const pg=document.getElementById("pass");if(pg.hidden){OV_FROM=document.activeElement||null;ovPush()}document.getElementById("passin").innerHTML=passHtml();pg.hidden=false;document.body.classList.add("modal");modalSync();document.getElementById("passx").focus({preventScroll:true})}
+function closePass(){const pg=document.getElementById("pass");if(pg.hidden)return;pg.hidden=true;ovPop();document.body.classList.remove("modal");modalSync();ovBack()}
+function closeCmp(){const pg=document.getElementById("cmp");if(pg.hidden)return;pg.hidden=true;ovPop();document.body.classList.remove("modal");modalSync();ovBack()}
 /* The sky behind the title follows the real time of day and the forecast for this hour near Keaʻau. */
 const SKY={cv:null,ctx:null,stars:[],clouds:[],drops:[],t:0,last:0,still:false};
 function skyInit(){
@@ -8592,7 +8617,8 @@ function toast(t){const el=document.getElementById("toast");if(!el)return;el.tex
 /* Which forecast day is today in Hawaiʻi time, so "Today" follows the real date. */
 function hstDate(){return new Date().toLocaleDateString("en-US",{timeZone:"Pacific/Honolulu",weekday:"short",month:"short",day:"numeric"}).replace(/,/g,"")}
 function todayIdx(){const t=hstDate();return C.days.findIndex(x=>String(x.date).replace(/,/g,"")===t)}
-function firstIdx(){const i=todayIdx();return i>=0?i:0}
+/* Old data (Dec 14): open on the first day that hasn't passed, or the last day there is, never the oldest past day. */
+function firstIdx(){const i=todayIdx();if(i>=0)return i;const t=new Date(Date.now()-36e6).toISOString().slice(0,10),j=C.days.findIndex(d=>dayISO(d)>=t);return j>=0?j:Math.max(0,C.days.length-1)}
 function stale(){return todayIdx()<0}
 /* Hawaiian weekday names on the day picker, with the English under them (Dec 12). */
 const HAW_DAY={Mon:"Pōʻakahi",Tue:"Pōʻalua",Wed:"Pōʻakolu",Thu:"Pōʻahā",Fri:"Pōʻalima",Sat:"Pōʻaono",Sun:"Lāpule"};
@@ -8623,9 +8649,9 @@ function volState(d){
 /* Clear days and wind (Dec 12): dry, clear days lift spots that are best in good weather; strong wind lowers exposed ones. */
 const CLEAR_SKIP=new Set(["laupahoehoetrain","hamakuaharvest","kaucoffeemill","konamarket","keauhoumarket","sadieseymour","hamakuamacnut","hawimarket","macnut","uncleroberts","kaimumarket","purekona","imiloa","tsunamimuseum","lyman","volcanomarket","starofthesea","kalakauapark","hilofriday","akatsuka","mokupapapa","hilofarmers","makuu","pahoatown","banyandrive","stainback","zoo","wailoa","kaumana","nahuku","htbg","onomea","botanicalworld","kahauale","niaulani","lavatree","kalopa","liliu"]);
 function clearSpot(s){return !CLEAR_SKIP.has(s.id)&&!s.fall&&!s.cat.includes("cave")&&!!(s.view||s.alt||s.ocean||s.summit||s.cat.includes("hike"))}
-function dayCloud(s,d){const H=hoursFor(s,d);if(!H)return null;const w=H.out.filter(x=>x.h>=8&&x.h<=16);return w.length?Math.round(w.reduce((a,x)=>a+x.sky,0)/w.length):null}
+function dayCloud(s,d){const H=hoursFor(s,d,true);if(!H)return null;const w=H.out.filter(x=>x.h>=8&&x.h<=16);return w.length>=7?Math.round(w.reduce((a,x)=>a+x.sky,0)/w.length):null}
 function windFor(s,d,ad){
- const H=hoursFor(s,d);if(H){const w=H.out.filter(x=>x.h>=8&&x.h<=17&&typeof x.wind==="number");if(w.length)return {mph:Math.max(...w.map(x=>x.wind)),src:"hourly"}}
+ const H=hoursFor(s,d,true);if(H&&(!H.part||H.endH>=16)){const w=H.out.filter(x=>x.h>=8&&x.h<=17&&typeof x.wind==="number");if(w.length)return {mph:Math.max(...w.map(x=>x.wind)),src:"hourly"}}
  if(!ad&&ownAK(s))return null;
  const sky=String((ad?ad.sky:d.sky)||"").toLowerCase();
  if(/very windy/.test(sky))return {mph:32,src:"very windy"};if(/\bwindy\b/.test(sky))return {mph:24,src:"windy"};if(/breezy/.test(sky))return {mph:16,src:"breezy"};
@@ -8641,6 +8667,8 @@ function score(s,d){
  if(st&&st.level==="closed") return {sc:-1,why:[["m",stNote(st)]],closed:true};
  const od=shutOn(s,d);if(od)return {sc:-1,why:[["m",od]],closed:true};
  if(isTodayDay(d)){const oh=openHrs(s,d);if(oh&&nowMin()>=(oh[2]!=null?oh[2]:oh[1]))return {sc:-1,why:[["m",`Closed for today. ${oh[2]!=null?`Last entry was ${mTxt(oh[2])}`:`It closed at ${mTxt(oh[1])}`}`]],closed:true}}
+ /* Arrival after closing (Dec 14): leaving now, you'd get there after it closes or stops letting people in. */
+ if(isTodayDay(d)){const oh=openHrs(s,d),lc=oh&&(oh[2]!=null?oh[2]:oh[1]);if(oh&&nowMin()>=oh[0]-dv(s)&&nowMin()+dv(s)>=lc)return {sc:-1,why:[["m",`Too late for today. Leaving now you'd get there about ${mTxt(nowMin()+dv(s))}, and ${oh[2]!=null?`last entry is ${mTxt(oh[2])}`:`it closes at ${mTxt(oh[1])}`}`]],closed:true}}
  let sc=75; const pts=[];
  {const hk=dayISO(d).slice(5);if(HOLI_CHECK[hk]&&(OPEN_HRS[s.id]||OPEN_DAYS[s.id])&&!CLOSED_ON[s.id])why.push(["n",HOLI_CHECK[hk]+": holiday hours may differ, so check before you go"])}
  const ad=areaDay(s,d), D=sDay(s,d), rain=rainOf(s,d,ad);
@@ -8686,7 +8714,7 @@ function score(s,d){
  if(s.alt&&ad) why.push(["n","High up, so it's cold. Bring layers"]);
  if(s.summit&&!ad) why.push(["n","Cooler up here. Bring a jacket"]);
  const dp=Math.round(Math.max(0,dv(s)-20)*.15);sc-=dp;if(dp)pts.push(["Drive time",-dp]);
- if(dv(s)>=45) why.push(["m",`About ${dv(s)} minutes from ${baseName()}`]);
+ if(dv(s)>=45) why.push(["m",`A long drive: about ${durTxt(dv(s))} from ${baseName()}`]);
  /* Time of day: today's picks account for how much daylight is left. */
  const sn=sunSideT(d.date,sunSide(s));
  if(isTodayDay(d)&&sn&&sn[1]){
@@ -8696,7 +8724,7 @@ function score(s,d){
    else if(s.view&&volState(d)==="maybe"){sc-=15;pts.push(["Dark now",-15]);why.unshift(["m",`It's dark now. You'd only see glow if Kīlauea ${volRep()?"is still":"starts"} fountaining`])}
    else{sc-=30;pts.push(["Dark now",-30]);why.unshift(["m",`It's dark now. Sunset was ${sn[1]}`])}
   }else if(left<dv(s)+30&&!s.view&&!(SUNK[s.id]==="s"&&left>dv(s))){sc-=15;pts.push(["Close to sunset",-15]);why.unshift(["m",`You'd get there close to sunset, ${sn[1]}`])}
- }else if(day===todayIdx()+1&&afterDark(todayIdx())&&sn&&sn[0]&&C.days[day]===d&&s.ocean&&s.lon>-155.15){sc+=4;pts.push(["Sunrise view",4]);why.push(["p",`Faces the sunrise, ${sn[0]}`])}
+ }else if(C.days.indexOf(d)===todayIdx()+1&&afterDark(todayIdx())&&sn&&sn[0]&&SUNK[s.id]==="r"){sc+=4;pts.push(["Sunrise view",4]);why.push(["p",`Faces the sunrise, ${sn[0]}`])}
  const rv=(C.rivers||[]).find(x=>(x.spots||[]).includes(s.id)||x.id===s.river);
  if(rv&&rv.pct>=200)why.push(["m",`${rv.name} was running about ${Math.round(rv.pct/100)} times normal (${rv.at}${oldH(rv.at,"river")?`, ${hrsTxt(oldH(rv.at,"river"))}`:""}). Stay out of the water`]);
  const wo=C.water&&Array.isArray(C.water.open)?C.water.open:[];
@@ -9102,6 +9130,7 @@ function mapText(n,tot){if(tot==null)tot=n;
   if(rg==="view"&&!rgSpots().length)T.push("No spots in this part of the map. Zoom all the way out, or pick Whole island, to see the whole island.");else if(et)T.push(et);else T.push(dr&&nd?`No ${lab} within ${dr>=120?"2 hours":dr+" min"} of ${bn}. Change the drive filter or base.`:F.star||F.kid||F.eff||F.nb||dr?`No ${lab} fit your filters. Change them on Spots.`:`No ${shut?"open ":""}${lab} for ${whenWord()}.`)}
  else if(!n)T.push(`None of the top ${tot} ${what} for ${whenWord()} are in this part of the map. Zoom out to see them.`);
  else{T.push(rg==="view"?`Showing the top ${tot} ${what} in this part of the map for ${whenWord()}${n<tot?`, ${n} of them in view now`:""}.`:`Showing the top ${tot} ${what} for ${whenWord()}${n<tot?`, ${n} of them in this part of the map`:""}.`);if(MZ_X.length)T.push(`Also pinned: ${MZ_X.length>1?"numbers "+MZ_X.slice(0,-1).join(", ")+" and "+MZ_X[MZ_X.length-1]:"number "+MZ_X[0]}, among the picks Today shows.`);if(TRIP_ON)T.push(/ to /.test(TRIP_ON)?`The dashed line is your planned trip, stops ${TRIP_ON}.`:`The dashed line is your planned trip to stop ${TRIP_ON}.`);T.push("Tap a number to see that spot. Drag to move the map and pinch to zoom; the picks follow what's in view. Change the activity on Spots.");if(MAP_CROWD)T.push(MAP_CROWD)}
+ if(tot&&n&&MZ_N[2])T.push(`The small dots are the other ${MZ_N[2]}, ranked below them.`);
  document.getElementById("maphint").textContent=T.join(" ");
 }
 let selId=null;
@@ -9128,14 +9157,14 @@ function showMapCard(id){
  if(!r){el.innerHTML="";el.hidden=true;return}
  /* the card's number is the pin's: its rank on Spots, or its letter on the plan's map */
  const pq=MZ_LAST&&MZ_LAST.pins?MZ_LAST.pins.find(q=>q.r.s.id===id):null,dq=pq?null:(MZ_LAST?mzDots(MZ_LAST.list).find(q=>q.s.id===id):null),
-  lab=r.closed?"×":pq?(pq.L||String(pq.r.rk||pq.i+1).padStart(2,"0")):dq&&dq.rk?String(dq.rk).padStart(2,"0"):i<0?"•":String(i+1).padStart(2,"0");
+  lab=r.closed?"×":pq?(pq.L||String(pq.r.rk||pq.i+1).padStart(2,"0")):dq&&dq.rk?String(dq.rk).padStart(2,"0"):"•";
  const [_,word,col]=r.closed?[0,"Closed","--closed"]:r.nofc?[0,"No forecast","--closed"]:rate(r.sc);
  el.hidden=false;
  el.style.setProperty("--c",`var(${col})`);
  setHtml(el,`<div class="mc-top"><span class="rank">${lab}</span>${spriteSvg(spriteFor(r.s),40,"",sprTip(spriteFor(r.s)))}<div><h3>${FAV.has(r.s.id)?'<span class="star" role="img" aria-label="Starred" data-tip="Starred by you" tabindex="0">★</span>':""}${esc(r.s.name)}</h3><div class="meta">${esc(r.s.area)} · about ${dv(r.s)} min · ${effW(r.s)}</div></div><button type="button" class="x" id="mcx" aria-label="Close">×</button></div>`+
   `<div class="mc-tags">${catLetters(r.s)}${r.closed?'<span class="badge">CLOSED</span>':meter(r.sc,word,col)}</div>`+
   `<ul class="why">${(W=>whyLi([W.main,...W.rest.filter(w=>w[2]!=="fc")].filter(Boolean).slice(0,3))+W.notes.map(([k,t])=>`<li class="m">${esc(t)}</li>`).join(""))(splitWhy(r))}</ul>`+
-  `<p class="mc-links"><a href="${dirUrl(r.s)}" target="_blank" rel="noopener">Directions</a>${pq&&pq.L&&!PLAN_ADD.includes(r.s.id)?`<button type="button" class="go" data-planswap="${esc(r.s.id)}" aria-label="Swap ${esc(r.s.name)} for another stop">Swap ↻</button><button type="button" class="go" data-planrm="${esc(r.s.id)}" aria-label="Remove ${esc(r.s.name)} from this plan">Remove ✕</button>`:`<button type="button" class="go" data-padd="${esc(r.s.id)}" aria-pressed="${PLAN_ADD.includes(r.s.id)}">${PLAN_ADD.includes(r.s.id)?"✓ In your plan":"+ Add to plan"}</button>`}<button type="button" class="go" data-goto="${esc(r.s.id)}">Spot details ▸</button></p>`);
+  `<p class="mc-links"><a href="${dirUrl(r.s)}" target="_blank" rel="noopener">Directions</a>${pq&&pq.L?`${(()=>{try{return planMode&&(planDay(planMode).core||[]).includes(r.s.id)}catch(e){return false}})()?"":`<button type="button" class="go" data-planswap="${esc(r.s.id)}" aria-label="Swap ${esc(r.s.name)} for another stop">Swap ↻</button>`}<button type="button" class="go" data-planrm="${esc(r.s.id)}" aria-label="Remove ${esc(r.s.name)} from this plan">Remove ✕</button>`:`<button type="button" class="go" data-padd="${esc(r.s.id)}" aria-pressed="${PLAN_ADD.includes(r.s.id)}">${PLAN_ADD.includes(r.s.id)?"✓ In your plan":"+ Add to plan"}</button>`}<button type="button" class="go" data-goto="${esc(r.s.id)}">Spot details ▸</button></p>`);
 }
 /* Dec 14: a stop of the plan gets Swap and Remove on its map card, like on the plan list. */
 document.getElementById("mapcard").addEventListener("click",e=>{const t=e.target;if(!t||!t.closest)return;
@@ -9391,14 +9420,14 @@ function openBulletins(focusId){
  const pg=document.getElementById("bulletins");
  document.getElementById("bullist").innerHTML=bulletinsHtml();
  document.getElementById("bulsub").textContent=`All notices in full. Tap one to open its official page. Conditions updated ${fmtTime(C.asOf)}.`;
- bulLast=document.activeElement;pg.hidden=false;document.body.classList.add("modal");modalSync();
+ bulLast=document.activeElement;if(pg.hidden)ovPush();pg.hidden=false;document.body.classList.add("modal");modalSync();
  const t=focusId&&document.getElementById(focusId);
  pg.scrollTop=0;if(t){t.classList.add("hit");bulJump(pg,t)}
  document.getElementById("bulx").focus({preventScroll:true});
 }
 function closeBulletins(){
  const pg=document.getElementById("bulletins");if(pg.hidden)return;
- pg.hidden=true;document.body.classList.remove("modal");modalSync();
+ pg.hidden=true;ovPop();document.body.classList.remove("modal");modalSync();
  if(bulLast&&bulLast.focus)bulLast.focus({preventScroll:true});
 }
 document.getElementById("bulx").addEventListener("click",closeBulletins);
@@ -9619,7 +9648,7 @@ function sheetHTML(id){
  (()=>{const b=(String(r.s.about||"").match(/[^.]*\b(book ahead|reservation|by appointment)[^.]*\./i)||[])[0];return b?`<p class="pnote bookn">📅 ${esc(b.trim().replace(/^book ahead:\s*/i,"Book ahead: "))}</p>`:""})()+
 (r.closed?"":dryLine(r.s,d)+tideLine(r.s,d)+tagLines(r.s,d,true))+
 (()=>{const t=r.closed?"":uvLine(r.s,d);return t?`<p class="uvl">☀ ${esc(t)}</p>`:""})()+
- `<ul class="why">${whyLi([W.main,...W.rest].filter(Boolean))}</ul>`+W.notes.map(([k,t])=>`<p class="pnote">${esc(t)}</p>`).join("")+
+ `<ul class="why">${whyLi([W.main,...W.rest].filter(Boolean).filter(w=>r.closed||!tagsOf(r.s).includes("whales")||!/^(Peak whale season|Whale season):/.test(w[1])))}</ul>`+W.notes.map(([k,t])=>`<p class="pnote">${esc(t)}</p>`).join("")+
  `<p class="sabout">${esc(r.s.about)}</p>`+
  (LA.svg?`<div class="bart">${LA.svg}${LA.words.length?`<small>${esc(LA.words.join(", "))}, from the forecast</small>`:""}</div>`:"")+oldLine()+(r.closed?"":hourStrip(r.s,d,true))+
  `<label class="bnote">${BEEN[r.s.id]?`Your note, been there ${esc(BEEN[r.s.id].at)}`:"Your note"} <small>(only on this phone)</small><textarea data-note="${esc(r.s.id)}" rows="2" maxlength="500" placeholder="${BEEN[r.s.id]?"What was it like?":"A parking tip, where the trail starts, what to bring next time"}">${esc(myNote(r.s.id))}</textarea></label>`+
@@ -9638,11 +9667,11 @@ function fillSheet0(keep){const sh=document.getElementById("sheet"),y=keep?sh.sc
  document.getElementById("shin").innerHTML=sheetHTML(SHEET);if(keep)sh.scrollTop=y;
 }
 function openSheet(id,where){
- const s=SPOTS.find(z=>z.id===id);if(!s)return;if(SH_CLOSING)closeSheetNow(true);closePass();closeCmp();
+ const s=SPOTS.find(z=>z.id===id);if(!s)return;if(SH_CLOSING)closeSheetNow(true);const ovE=OV_PUSH&&!SH_PUSH;OV_PUSH=false;closePass();closeCmp();
  const sh=document.getElementById("sheet");SH_FROM=document.activeElement||null;SHEET=id;PF_ASK=null;fillSheet();
  sh.hidden=false;sh.scrollTop=0;document.body.classList.add("shopen");modalSync();stickUpd();centerIn(document.getElementById("shdays"));
  const w=document.getElementById("shwin");if(w&&w.classList){w.classList.remove("shgo");w.style.transform="";w.style.transition=""}
- try{if(!SH_PUSH&&history.pushState){history.pushState({eoSheet:1},"");SH_PUSH=true}}catch(e){SH_PUSH=false}
+ try{if(ovE&&history.replaceState){history.replaceState({eoSheet:1},"");SH_PUSH=true}else if(!SH_PUSH&&history.pushState){history.pushState({eoSheet:1},"");SH_PUSH=true}}catch(e){SH_PUSH=false}
  try{document.getElementById("shx").focus({preventScroll:true})}catch(e){}
  if(where==="bk"){const k=sh.querySelector&&sh.querySelector(".bk");if(k&&k.scrollIntoView)setTimeout(()=>k.scrollIntoView({block:"start"}),60)}
 }
@@ -9722,7 +9751,7 @@ function oknSweep(root){try{(root||document).querySelectorAll(".px,.rbtn,.badge,
 function shortName(s){if(SHORT_NAME[s.id])return SHORT_NAME[s.id];let n=s.name.replace(/\s*\([^)]*\)/g,"").split(/ and | & | via | to the | to | at /)[0];
  return n.replace(/ State (Recreation Area|Monument|Park)$/,"").replace(/ black sand beach$/i," Beach").replace(/ Beach Park$/," Beach").replace(/ Nature Trail$/," Trail").trim()}
 function render(){
- fixDay();tripSync();
+ fixDay();tripSync();planEditsSync();
  document.body.dataset.v=VIEW;
  const d=C.days[day], f=firstIdx();
  showAge();
@@ -9789,7 +9818,7 @@ function render(){
  /*tabs drawn after alerts*/
  document.getElementById("chips").innerHTML=CATS.map(([k,t])=>`<button type="button" data-c="${k}" aria-pressed="${k===cat}">${catLabel(k,t)} <small>${k==="all"?rgSpots().length:rgSpots().filter(s=>inCat(s,k)).length}${k==="whales"&&!whaleSeason(C.days[day])?" · off season":""}</small></button>`).join("")+
   `<button type="button" class="kidc" data-kid="1" aria-pressed="${!!F.kid}" aria-label="Kids: kid-friendly spots only, with any activity"><u>K</u>ids${F.kid?" ✓":""} <small>${rgSpots().filter(s=>KID.has(s.id)&&inCat(s,cat)).length}</small></button>`+
-  `<button type="button" class="keyc" data-ikey="act" aria-label="What the icons mean">? Key</button>`;
+  `<button type="button" class="keyc" data-ikey="act" aria-label="Key: what the icons mean">? Key</button>`;
  document.getElementById("nspots").textContent=`${rgSpots().length} spots ${RG_SPAN[REG_MULTI?RG:"east"]||""}`;
  const all=ranked();
  /* One answer everywhere (Dec 14 audit): the day's best bet leads the Spots list and is pin 1 on the map, as on Today and the day buttons. */
@@ -9821,7 +9850,7 @@ function render(){
  {const tv=document.getElementById("tdview");if(tv){const h=viewBar();tv.hidden=!h;tv.innerHTML=h}}
  {const fn=document.getElementById("fnote"),tx=[tagNote(cat,C.days[day]),F.kid?"Kid-friendly means short and easy, my own pick, not an official rating.":F.eff?"Effort is my own judgment from trail length, climb and altitude, not an official rating.":""].filter(Boolean).join(" ");fn.hidden=!tx;fn.textContent=tx;}
  if(!PICK_SET){const pr=document.getElementById("chips"),b=pr&&pr.querySelector&&pr.querySelector("[aria-pressed=true]");if(b&&pr.scrollWidth>pr.clientWidth){PICK_SET=true;pr.scrollLeft=Math.max(0,b.offsetLeft-14)}}
- document.getElementById("planrow").innerHTML=[["am","am","Plan a morning"],["pm","pm","Plan an afternoon"],["full","full","Plan a full day"]].map(([k,t,l],i)=>`${i?'<i aria-hidden="true">·</i>':""}<button type="button" data-plan="${k}" aria-pressed="${planMode===k}" aria-label="${l}">${t}</button>`).join("");
+ document.getElementById("planrow").innerHTML=[["am","am","am: plan a morning"],["pm","pm","pm: plan an afternoon"],["full","full","full: plan a full day"]].map(([k,t,l],i)=>`${i?'<i aria-hidden="true">·</i>':""}<button type="button" data-plan="${k}" aria-pressed="${planMode===k}" aria-label="${l}">${t}</button>`).join("");
  document.getElementById("planwin").hidden=!planMode&&!PLAN_ADD.length;
  setHtml(document.getElementById("plan"),planHtml());
  setHtml(document.getElementById("tplan"),tplanTxt());
@@ -9839,7 +9868,7 @@ function render(){
  const when=whenWord();
  document.getElementById("listTitle").textContent=Q?`${listR.length?listR.length:"No"} match${listR.length===1?"":"es"} for “${Q}”, ${when}`:(cat==="all"?`Ranked for ${when}`:`${catName} for ${when}`)+(REG_MULTI&&RG==="view"?" in the map's area":"")+(stale()&&!isToday?" (old forecast)":"");
  const nt=document.getElementById("night"), isNight=autoNext&&day===todayIdx()+1;
- nt.hidden=!isNight; nt.textContent=isNight?`It's dark now, so these are tomorrow's picks. Tap Today for tonight.`:"";
+ nt.hidden=!isNight; nt.textContent=isNight?`It's dark now, so these are tomorrow's picks. Tap I kēia lā (today) for tonight.`:"";
  drawBest(all,d,isToday,bestL);try{drawSky(all)}catch(e){}
  /* Spots in the same area with the same score and the same main reason fold under the first one. */
  let GR=[];
@@ -9958,11 +9987,11 @@ document.getElementById("cmpbar").addEventListener("click",e=>{const b=e.target.
 document.getElementById("cmpx").addEventListener("click",closeCmp);
 document.getElementById("passbtn").addEventListener("click",openPass);
 document.getElementById("passx").addEventListener("click",closePass);
-document.getElementById("pass").addEventListener("click",e=>{if(e.target.id==="pass"){closePass();return}const b=e.target.closest("[data-pgo]");if(b){closePass();goToSpot(b.dataset.pgo)}});
+document.getElementById("pass").addEventListener("click",e=>{if(e.target.id==="pass"){closePass();return}const b=e.target.closest("[data-pgo]");if(b)goToSpot(b.dataset.pgo)});
 document.addEventListener("keydown",e=>{if(e.key==="Escape")closePass()},true);
 document.getElementById("cmp").addEventListener("click",e=>{if(e.target.id==="cmp"){closeCmp();return}
  const pa=e.target.closest&&e.target.closest("[data-cpadd]");if(pa){const on=planAddToggle(pa.dataset.cpadd);render();document.getElementById("cmpgrid").innerHTML=cmpHtml();toast(on?"Added to your plan":"Taken out of your plan");return}
- const go=e.target.closest&&e.target.closest("[data-cgo]");if(go){closeCmp();openSheet(go.dataset.cgo);return}});
+ const go=e.target.closest&&e.target.closest("[data-cgo]");if(go){openSheet(go.dataset.cgo);return}});
 document.addEventListener("keydown",e=>{if(e.key==="Escape")closeCmp()},true);
 /* How current the data is, and the Refresh button. */
 const HDOCS={};
@@ -10299,7 +10328,7 @@ function scG(){const sec=Math.floor(Date.now()/1000);
  const k=[BASE,ti,ah>=6,ah>=24,C.areaIssued?keptH(C.areaIssued):0,aq==null||aq>6,(C.rivers||[]).map(r=>oldH(r.at,"river")).join(","),Math.floor(Date.now()/9e5),
   Object.keys(C.areas||{}).join(","),(C.days||[]).map(x=>Object.keys(x||{}).length).join(",")].join("|");
  SCK={c:C,b:BASE,day,g:RGEN,sec,nm:NOW_M,k,ti,nmin:nowMin(),dark:ti>=0&&afterDark(ti)};return SCK}
-function scDKey(d){const G=scG();return G.k+"#"+(G.ti>=0&&C.days[G.ti]===d?"t"+G.nmin:C.days[day]===d&&day===G.ti+1&&G.dark?"s":"")}
+function scDKey(d){const G=scG();return G.k+"#"+(G.ti>=0&&C.days[G.ti]===d?"t"+G.nmin:C.days.indexOf(d)===G.ti+1&&G.dark?"s":"")}
 score=function(s,d){
  if(!s||!d)return _score(s,d);
  if(!SCM||SCM.c!==C||SCM.h!==C.hourly)SCM={c:C,h:C.hourly,m:new Map()};
@@ -10342,7 +10371,7 @@ function navView(v){
   else if(TAB_PUSHED)history.replaceState({eoTab:VIEW},"");
   else{history.pushState({eoTab:VIEW},"");TAB_PUSHED=true}}catch(e){}
 }
-try{window.addEventListener("popstate",e=>{if(SHEET)return;if(Date.now()<NAV_LOCK){TAB_PUSHED=false;if(PEND_TAB){try{history.pushState({eoTab:PEND_TAB},"");TAB_PUSHED=true}catch(x){}PEND_TAB=null}return}const t=(e.state&&e.state.eoTab)||"today";TAB_PUSHED=t!=="today";if(t!==VIEW)setView(t)})}catch(e){}
+try{window.addEventListener("popstate",e=>{if(OV_SKIP){OV_SKIP=false;return}if(SHEET)return;if(OV_PUSH&&ovOpenAny()){OV_PUSH=false;closeBulletins();closeCmp();closePass();closeKey();return}if(Date.now()<NAV_LOCK){TAB_PUSHED=false;if(PEND_TAB){try{history.pushState({eoTab:PEND_TAB},"");TAB_PUSHED=true}catch(x){}PEND_TAB=null}return}const t=(e.state&&e.state.eoTab)||"today";TAB_PUSHED=t!=="today";if(t!==VIEW)setView(t)})}catch(e){}
 
 /* ---- Day trip builder (Dec 11): start from any spot, swap stops, one Directions link, the route on the map. ---- */
 /* Share a plan (Dec 14): the stops and times as plain text, with a Google Maps link through the stops only.
@@ -10375,13 +10404,13 @@ function planRemove(id){let P=null;try{P=planMode?planDay(planMode):null}catch(e
  if(mine){PLAN_ADD=PLAN_ADD.filter(x=>x!==id);LSset("hh-plan",PLAN_ADD)}
  if(id===PLAN_ANCHOR)PLAN_ANCHOR=null;
  if(!mine){PLAN_SKIP.add(id);PLAN_RMD.add(id)}
- if(planMode&&P&&P.steps)PLAN_CAP={k:planMode+"|"+day,ids:au.filter(x=>x!==id),ord:planOrdOf(P),off:P.off};
+ if(planMode&&P&&P.steps)PLAN_CAP={k:planCtxK(planMode),ids:au.filter(x=>x!==id),ord:planOrdOf(P),off:P.off};
  render();try{toast(mine?"Taken out of your plan":"Taken out of this plan")}catch(e){}}
-/* Swap (Dec 14 audit): one stop changes for another near it; the rest of the plan stays as it was. */
+/* Swap (Dec 14 audit): one stop changes for another near it that fits its slot; the other stops stay, in the same order, re-timed around the new one. */
 function planSwap(id){let P=null;try{P=planMode?planDay(planMode):null}catch(e){}
  if(planMode&&P&&P.steps){const au=P.steps.filter(x=>x.r&&!(P.core||[]).includes(x.r.s.id)).map(x=>x.r.s.id);
-  PLAN_CAP={k:planMode+"|"+day,ids:au,ord:planOrdOf(P),off:P.off}}
- PLAN_SKIP.add(id);render()}
+  PLAN_CAP={k:planCtxK(planMode),ids:au,ord:planOrdOf(P),off:P.off}}
+ PLAN_SKIP.add(id);PLAN_RMD.delete(id);render()}
 /* See on map (Dec 14): from a spot's page to the map, closed in on the spot with its card up. Back goes to Today, like any tab. */
 function seeOnMap(id){if(!SPOTS.some(q=>q.id===id))return;
  const nBack=(SHEET&&SH_PUSH?1:0)+(TAB_PUSHED?1:0);SH_PUSH=false;TAB_PUSHED=false;
@@ -10468,9 +10497,9 @@ function keyHtml(){const S=[],sec=(id,t,rows)=>S.push(`<section class="ikg" id="
   keyRow("warn",`<span class="ikwarn">RAIN</span>`,"Red edge and words","A level worth a look: a high rain chance, high surf, a brown water advisory, unhealthy air or a high river."),
   keyRow("tbadge",`<span class="ikbadge">2</span>`,"Number on Conditions","How many weather alerts are in effect.")]);
  return `<p class="bulsub">Tap or focus an icon anywhere in the app to see its name. Here is everything at once.</p>`+S.join("")}
-function openKey(at){const pg=document.getElementById("ikey");if(!pg)return;tipHide();if(pg.hidden)OV_FROM=document.activeElement||null;document.getElementById("ikeyin").innerHTML=keyHtml();pg.hidden=false;document.body.classList.add("modal");modalSync();
+function openKey(at){const pg=document.getElementById("ikey");if(!pg)return;tipHide();if(pg.hidden){OV_FROM=document.activeElement||null;ovPush()}document.getElementById("ikeyin").innerHTML=keyHtml();pg.hidden=false;document.body.classList.add("modal");modalSync();
  try{const s=at&&document.getElementById("ik-"+at);pg.scrollTop=0;if(s)bulJump(pg,s);document.getElementById("ikeyx").focus({preventScroll:true})}catch(e){}}
-function closeKey(){const pg=document.getElementById("ikey");if(!pg||pg.hidden)return;pg.hidden=true;document.body.classList.remove("modal");modalSync();ovBack()}
+function closeKey(){const pg=document.getElementById("ikey");if(!pg||pg.hidden)return;pg.hidden=true;ovPop();document.body.classList.remove("modal");modalSync();ovBack()}
 /* The one-line label. */
 let TIP_EL=null,TIP_T=null;
 function tipHide(){if(TIP_EL){TIP_EL.hidden=true;TIP_EL=null}TIP_T=null}
