@@ -344,7 +344,7 @@ body.modal{overflow:hidden}
 .hstrip .hl{display:flex;justify-content:space-between;gap:4px 10px;flex-wrap:wrap;font-size:12.5px;color:var(--mut)}
 .hstrip .hl b{color:var(--yel);font-weight:600}
 .hstrip svg{display:block;width:100%;height:auto;margin-top:4px}
-.hstrip text{fill:#c8c8e0;font:600 10px var(--mono)}.hstrip .tp{fill:#ffffff}
+.hstrip text{fill:#c8c8e0;font:600 8.5px var(--mono)}.hstrip .tp{fill:#ffffff}
 .hk{display:flex;gap:6px;align-items:center;font-size:13px;color:var(--mut);margin-top:2px;flex-wrap:wrap}
 .hk i{display:inline-block;width:10px;height:10px}.hk .k1{background:#55aaff}.hk .k2{background:linear-gradient(90deg,#ffff55 50%,#aaaaaa 50%);height:5px}.hk .k4{background:#ffff55;height:5px}.hk .k5{background:#aaaaaa;height:5px}.hk .k3{background:#26265a;outline:1px solid #55aaff}
 .tcard{float:right;width:min(46%,210px);margin:4px 0 8px 12px;border:2px solid var(--yel);background:#000;padding:4px;box-shadow:3px 3px 0 #14005a}
@@ -5227,7 +5227,7 @@ function hourStrip(s,d,quiet){
   g+=`<g${past?' opacity=".3"':""}>`+(inW?`<rect x="${X}" y="0" width="${W}" height="28" fill="#26265a"/>`:"")+
   (x.sky>=80?`<rect x="${X+3}" y="1" width="${W-6}" height="4" fill="#aaaaaa"/>`:x.sky>=50?`<rect x="${X+3}" y="1" width="${(W-6)/2}" height="4" fill="#ffff55"/><rect x="${X+3+(W-6)/2}" y="1" width="${(W-6)/2}" height="4" fill="#aaaaaa"/>`:`<rect x="${X+3}" y="1" width="${W-6}" height="4" fill="#ffff55"/>`)+
   `<rect x="${X+3}" y="${27-bh}" width="${W-6}" height="${bh}" fill="${x.pop>=60?"#3a7aff":x.pop>=30?"#55aaff":"#55ffff"}"/>`+
-  (i%3===0&&i<=n-3?`<text x="${X+1}" y="39">${hLbl(x.h)}<tspan class="tp" dx="3">${x.temp}°</tspan></text>`:"")+`</g>`});
+  (i%3===0&&i<=n-3?`<text x="${X+1}" y="38">${hLbl(x.h)}<tspan class="tp" dx="3">${x.temp}°</tspan></text>`:"")+`</g>`});
  const lab=bw?(bw.flat?(H.part?(bw.pop<=5?`Dry through ${hTxt(H.endH)}`:`Steady through ${hTxt(H.endH)}, ${bw.pop}% rain chance each hour`):bw.pop<=5?"Dry all day":`Steady all day, ${bw.pop}% rain chance each hour`):`Driest ${rangeTxt(bw.from,bw.to)}, ${bw.pop}% rain chance each hour`):"";
  return `<div class="hstrip${quiet?" q":""}"><div class="hl"><span>Hour by hour, ${esc(H.k==="hilo"?"for Hilo":((C.areas||{})[H.k]||{}).short||"nearby")}${(x=>x.length?esc(` (forecast ${x.join(", ")})`):"")([...(H.part?[`ends ${hTxt(H.endH)}`]:[]),...(h=>h?[hrsTxt(h)]:[])(hrOld(H.k).h)])}</span></div><svg viewBox="0 0 ${n*W} 42" role="img" aria-label="Hourly rain chance and clouds. ${esc(lab)}">${g}</svg><div class="hk"><i class="k1"></i>rain chance <i class="k4"></i>sunny <i class="k2"></i>part cloud <i class="k5"></i>cloudy${bw&&!bw.flat?' <i class="k3"></i>driest':""}</div></div>`;
 }
