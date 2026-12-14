@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Holoholo phone test</title>
+<style>
+body{margin:0;padding:16px;background:#000;color:#55ff55;font:18px/1.4 monospace}
+h1{color:#ffff55;font-size:20px;margin:0 0 8px}
+p{color:#aaa;margin:0 0 12px}
+li{margin:0 0 10px;list-style:none}
+ul{padding:0}
+.ok{color:#55ff55}.bad{color:#ff5555}.wait{color:#aaa}
+small{color:#aaa;display:block}
+button{font:inherit;background:#ffff55;color:#000;border:0;padding:10px 14px;margin:8px 8px 0 0}
+textarea{width:100%;height:160px;background:#111;color:#ddd;font:13px monospace;margin-top:10px}
+</style></head><body>
+<h1>Holoholo phone test</h1>
+<p>Each line checks whether this phone can read one data source directly. It takes about 30 seconds. When it's done, tap Copy results and paste them back to Claude.</p>
+<ul id="out"></ul>
+<button id="again">Run again</button><button id="copy">Copy results</button>
+<textarea id="res" readonly></textarea>
+<script>
+const LAT=19.62,LON=-155.04,today=new Date().toISOString().slice(0,10).replace(/-/g,"");
+const T=[
+ ["Weather: NWS point lookup","https://api.weather.gov/points/"+LAT+","+LON,j=>j.properties&&j.properties.forecastGridData?"grid found":"no grid"],
+ ["Weather: NWS 7-day hourly grid",async()=>{const p=await (await fetch("https://api.weather.gov/points/"+LAT+","+LON)).json();return p.properties.forecastGridData},j=>{const v=j.properties&&j.properties.skyCover&&j.properties.skyCover.values;return v?v.length+" cloud-cover periods":"missing"}],
+ ["Weather: NWS forecast text",async()=>{const p=await (await fetch("https://api.weather.gov/points/"+LAT+","+LON)).json();return p.properties.forecast},j=>(j.properties&&j.properties.periods||[]).length+" periods"],
+ ["Alerts: NWS active alerts for Hawaii","https://api.weather.gov/alerts/active?area=HI",j=>(j.features||[]).length+" active alerts"],
+ ["Surf: NWS surf forecast list","https://api.weather.gov/products/types/SRF/locations/HFO",j=>{const g=j["@graph"]||[];return g.length?"latest "+g[0].issuanceTime:"none listed"}],
+ ["Tides: NOAA Hilo predictions","https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?product=predictions&station=1617760&datum=MLLW&time_zone=lst_ldt&units=english&interval=hilo&format=json&date=today",j=>j.predictions?j.predictions.length+" tides today":"error "+JSON.stringify(j.error||j).slice(0,60)],
+ ["Rivers: USGS new service (Honoli'i)","https://api.waterdata.usgs.gov/ogcapi/v0/collections/latest-continuous/items?monitoring_location_id=USGS-16717000&f=json",j=>(j.features||[]).length+" readings"],
+ ["Rivers: USGS old service (Honoli'i)","https://waterservices.usgs.gov/nwis/iv/?format=json&sites=16717000&parameterCd=00060",j=>{const s=j.value&&j.value.timeSeries||[];return s.length?"latest "+s[0].values[0].value.slice(-1)[0].value+" cfs":"no data"}],
+ ["Volcano: USGS alert levels","https://volcanoes.usgs.gov/hans-public/api/volcano/getElevatedVolcanoes",j=>Array.isArray(j)?j.length+" elevated volcanoes":"read"],
+ ["Air: Open-Meteo air quality","https://air-quality-api.open-meteo.com/v1/air-quality?latitude="+LAT+"&longitude="+LON+"&current=pm2_5,sulphur_dioxide",j=>j.current?"PM2.5 "+j.current.pm2_5+", SO2 "+j.current.sulphur_dioxide:"missing"],
+ ["Weather backup: Open-Meteo 7 days","https://api.open-meteo.com/v1/forecast?latitude="+LAT+"&longitude="+LON+"&hourly=precipitation_probability,cloud_cover&forecast_days=7",j=>j.hourly?j.hourly.time.length+" hours":"missing"]
+];
+const out=document.getElementById("out"),res=document.getElementById("res");
+async function run(){out.innerHTML="";const lines=["Holoholo phone test "+new Date().toString(),navigator.userAgent];
+ await Promise.all(T.map(async([name,url,sum])=>{const li=document.createElement("li");li.className="wait";li.textContent="… "+name;out.appendChild(li);const t0=performance.now();
+  try{const u=typeof url==="function"?await url():url;const r=await fetch(u);const ms=Math.round(performance.now()-t0);if(!r.ok)throw new Error("HTTP "+r.status);const j=await r.json();const s=sum(j);
+   li.className="ok";li.innerHTML="OK "+name+"<small>"+s+" ("+ms+" ms)</small>";lines.push("OK   "+name+" | "+s+" | "+ms+"ms")}
+  catch(e){const ms=Math.round(performance.now()-t0);li.className="bad";li.innerHTML="FAIL "+name+"<small>"+String(e.message||e).slice(0,120)+" ("+ms+" ms)</small>";lines.push("FAIL "+name+" | "+String(e.message||e).slice(0,120))}
+ }));res.value=lines.join("\n")}
+document.getElementById("again").onclick=run;
+document.getElementById("copy").onclick=async()=>{res.select();try{await navigator.clipboard.writeText(res.value);document.getElementById("copy").textContent="Copied"}catch(e){document.execCommand("copy");document.getElementById("copy").textContent="Copied"}};
+run();
+</script></body></html>
