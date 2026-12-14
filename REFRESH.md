@@ -96,6 +96,17 @@ forecast an Oct 5 copy, while the same addresses with ?r= added gave that mornin
 - Volcanoes NP news releases (closures and reopenings): read the park's news feed
   https://www.nps.gov/feeds/getNewsRSS.htm?id=havo&r=R (the news page itself loads its list by script and reads empty).
   Use only items from the last 60 days that open, close or reopen something.
+- When a park page doesn't answer (added Dec 14): on Dec 13 and 14 the Volcanoes NP conditions page, its news feed, the
+  Kahuku page and the Puʻuhonua conditions page all timed out, even on retry, while single news release pages under
+  https://www.nps.gov/havo/learn/news/ still answered. So in round 3, for any of those that failed, use WebSearch, if
+  this run has it, for Hawaiʻi Volcanoes National Park news releases (and Puʻuhonua o Hōnaunau ones, if that page
+  failed) from the last 60 days, and read each release it lists under nps.gov/havo/learn/news/ or
+  nps.gov/puho/learn/news/ that is newer than the db's checked date for the park entries, in one message. Use only those
+  that open, close or reopen something; a release's own date is its checked date. Say in gaps which pages timed out and
+  that the releases were read instead.
+- County closures the same way (added Dec 14): use WebSearch for County of Hawaiʻi or local news from the last 30 days
+  on Kumukahi, the Red Road (Highway 137), Mokuola (Coconut Island) and Punaluʻu, and read the newest report for each
+  with WebFetch. If nothing newer than the db's note turns up, carry the entry over as now.
 - Waipiʻo Valley road rule (county emergency rule; keep the waipio caution unless it changes)
 
 - NOAA tide predictions, Hilo (JSON, read with WebFetch):
