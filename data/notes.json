@@ -1,5 +1,5 @@
 {
- "asOf": "2026-12-13T21:48:05-10:00",
+ "asOf": "2026-12-13T21:57:34-10:00",
  "days": [
   {
    "key": "sun",
@@ -612,20 +612,6 @@
    "note": "4WD only, and current legal access couldn't be confirmed.",
    "src": "Standing caution"
   },
-  "glover": {
-   "level": "closed",
-   "note": "The park closed Kahuku Road above the shoe-cleaning station on Sep 3, 2026, and no reopening notice was found.",
-   "src": "Volcanoes NP, Sep 3, 2026",
-   "url": "https://www.nps.gov/havo/planyourvisit/kahuku.htm",
-   "checked": "2026-09-03"
-  },
-  "pitcrater": {
-   "level": "closed",
-   "note": "The park closed Kahuku Road above the shoe-cleaning station on Sep 3, 2026, and no reopening notice was found.",
-   "src": "Volcanoes NP, Sep 3, 2026",
-   "url": "https://www.nps.gov/havo/planyourvisit/kahuku.htm",
-   "checked": "2026-09-03"
-  },
   "kealakekuakayak": {
    "level": "caution",
    "note": "Every kayak and paddleboard on the bay needs a State Parks permit, so rent from or go with a permitted company; no launching from the Nāpōʻopoʻo wharf.",
@@ -645,9 +631,9 @@
   "kupinaipali": {
    "level": "caution",
    "note": "Park at the Kīlauea Visitor Center, which reopened Dec 1, 2026 (9 AM to 5 PM); its 38-space lot fills early on eruption days.",
-   "src": "Volcanoes NP, Dec 1, 2026",
-   "url": "https://www.nps.gov/havo/planyourvisit/conditions.htm",
-   "checked": "2026-12-01"
+   "src": "Volcanoes NP news release, Dec 1, 2026",
+   "url": "https://www.nps.gov/havo/learn/news/newsreleases.htm",
+   "checked": "2026-12-13"
   },
   "kumukahi": {
    "level": "caution",
@@ -705,7 +691,9 @@
  "cleared": [
   "kalae",
   "onekahakaha",
-  "waiolena"
+  "waiolena",
+  "glover",
+  "pitcrater"
  ],
  "alerts": [
   {
@@ -714,7 +702,7 @@
    "ends": "2026-12-14T18:00:00-10:00"
   }
  ],
- "tidesIssued": "NOAA tide predictions for Hilo and Kawaihae, read Sun Dec 13, 9:46 PM HST",
+ "tidesIssued": "NOAA tide predictions for Hilo and Kawaihae, read Sun Dec 13, 9:56 PM HST",
  "air": {
   "aqi": 17,
   "word": "Good",
@@ -745,11 +733,12 @@
  "water": {
   "open": [],
   "note": "No brown water advisory is open on Hawaiʻi Island; the last one (Hilo Bay and the Hāmākua coast, posted Nov 5) closed Dec 2. The list was current, with a Dec 11 Kauaʻi row as its newest.",
-  "checked": "Sun Dec 13, 9:46 PM",
+  "checked": "Sun Dec 13, 9:56 PM",
   "src": "https://eha-cloud.doh.hawaii.gov/cwb/#!/landing"
  },
  "gaps": [
-  "Volcanoes NP alerts page, news feed, Kahuku page and Puʻuhonua o Hōnaunau conditions page didn't answer (timed out twice), so park entries rest on their earlier dated sources and no Puʻuhonua entries were added.",
+  "Volcanoes NP alerts page lists no dated closures, and the Puʻuhonua o Hōnaunau conditions page shows an empty alerts list, so no Puʻuhonua entries were added; Hilina Pali Road and Mauna Loa Road closures rest on their Sep 27 sources.",
+  "Dropped the glover and pitcrater closures: the Kahuku page now says Kahuku Road above the cross fence is open to 4WD, giving access to the Glover trails (decontaminate at the quarantine gate). It doesn't say the Lokuana, Palm and Pali o Kaʻeo trails reopened, so those cautions stay.",
   "Dropped kalae, onekahakaha and waiolena, and the South Point Road sentence from papakolea: no source since Nov 30 names them (seven-day rule).",
   "USGS Kīlauea update is from 9:27 AM Sun Dec 13, already past the 6-hour limit while episode 58 is forecast for today; no newer update was posted.",
   "Surf forecast runs only through Monday; Tue–Fri east-shore heights are estimated from the southeast waters forecast, and Saturday has no surf or seas forecast. West, north and south shores have no heights after Monday.",
@@ -757,7 +746,8 @@
   "County pages refuse live reads, so county closures (Punaluʻu, Kumukahi, Red Road, Mokuola) rest on their last dated reports; Punaluʻu's newest news is Oct 14, 2026 and the beatofhawaii.com report couldn't be reached from this session.",
   "Brown water CSV is very long and only its first part was read; it holds the newest rows.",
   "Zone forecast's Tuesday-on highs are given as one coast-to-4,000 ft range.",
-  "Air SO2 reading at the Hilo station shows no value (listed as 0)."
+  "Air SO2 reading at the Hilo station shows no value (listed as 0).",
+  "Kahuku Unit is open Thursday to Sunday, 8 AM to 4 PM (Kahuku page)."
  ],
  "sources": [
   [
