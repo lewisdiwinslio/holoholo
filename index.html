@@ -9862,7 +9862,11 @@ function ghKey(){try{const k=localStorage.getItem(GH_KEY);return typeof k==="str
 const AQ_KEY="hh-air-key";
 function aqKey(){try{const k=localStorage.getItem(AQ_KEY);return typeof k==="string"?k:""}catch(e){return ""}}
 function aqBoxSync(note){const k=!!aqKey();setTx(document.getElementById("aqstate"),k?"Key saved on this phone":"No key saved");
- const d=document.getElementById("aqdel");if(d)d.disabled=!k;if(note!=null)setTx(document.getElementById("aqnote"),note)}
+ const d=document.getElementById("aqdel");if(d)d.disabled=!k;if(note!=null){setTx(document.getElementById("aqnote"),note);return}
+ /* Dec 14: with a key saved, the note says what the last Refresh got from the monitors, so a failure doesn't hide in About. */
+ if(!k)return;const A=Array.isArray(C.airs)&&C.airs.length?C.airs:C.air&&/monitor/i.test(C.air.where||"")?[C.air]:[],g=(C.gaps||[]).find(x=>/^Air: the island's air monitors/.test(String(x)));
+ const t=A.length?`The last Refresh read ${A.length===1?"1 monitor":A.length+" monitors"}: ${A.map(a=>String(a.where||"").replace(/ monitor$/,"")).join(", ")}.`:g?`The last Refresh couldn't read the monitors${(String(g).match(/couldn't be read( \(.*\))/)||["",""])[1]}, so the model estimate is shown.`:"The monitors haven't been read yet. Tap Refresh conditions.";
+ setTx(document.getElementById("aqnote"),t)}
 /* A Claude notes run that is being waited for: {start, before, tag}. Kept in storage so reopening the app resumes the wait. */
 function ghWait(){const w=LS(GH_WAIT,null);return w&&typeof w==="object"&&+w.start>0?w:null}
 function setWait(w){try{if(w)localStorage.setItem(GH_WAIT,JSON.stringify(w));else localStorage.removeItem(GH_WAIT)}catch(e){}}
