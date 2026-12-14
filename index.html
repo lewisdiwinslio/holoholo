@@ -361,6 +361,7 @@ body.modal{overflow:hidden}
 .bnote textarea{display:block;width:100%;box-sizing:border-box;margin-top:4px;background:#000;color:var(--ink);border:1px solid var(--line);font:15px var(--mono);padding:6px}
 details::after{content:"";display:block;clear:both}
 .beentag{border-color:var(--grn)!important;color:var(--grn)!important}
+.plantag{border-color:var(--yel)!important;color:var(--yel)!important}
 .spot.been .rank{color:var(--grn)}
 .planrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
 .planrow .px{font-size:12px;color:var(--yel);flex-basis:100%}
@@ -418,6 +419,7 @@ main{padding:14px 0 8px}
 .planwin .planrow{margin-top:0}
 .mapbox{margin-top:4px}
 .mapcard .go{font:600 14px var(--mono);min-height:44px;padding:6px 12px;border:1px solid var(--yel);background:#000;color:var(--yel);cursor:pointer}
+.mapcard .go[aria-pressed=true]{background:var(--yel);color:#000}
 .bulbtn{display:flex;align-items:center;gap:10px;width:100%;margin:12px 0 0;min-height:48px;padding:8px 12px;border:1px solid var(--line);border-left:4px solid var(--k,var(--cyan));background:#000;color:var(--hi);font:600 15px/1.3 var(--mono);text-align:left;cursor:pointer}
 .bulbtn::after{content:"▸";margin-left:auto;color:var(--yel)}
 .bulbtn.about{border-left-color:var(--cyan);color:var(--ink);font-weight:400;margin-top:18px}
@@ -5087,6 +5089,11 @@ function passF(s){return ((showHidden||!HIDE.has(s.id))&&(!F.star||FAV.has(s.id)
 const DOW=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"], MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
 const BEEN=LS("eo-been",{});
 let keepOpen=null, CMP=[], planMode=null, PLAN_ANCHOR=null, NAV_LOCK=0;const PLAN_SKIP=new Set();
+/* Your plan (Dec 14): spots added with Add to plan, kept on this phone until removed. Every plan (morning, afternoon or day) is built
+   around them, with the planner's own picks filling the rest. PLAN_CAP: after a Remove, the planner picks that plan keeps,
+   so a removed stop isn't replaced and the others stay put; it holds for that plan (part of the day and day) until Bring back. */
+let PLAN_ADD=(()=>{const v=LS("hh-plan",[]);return Array.isArray(v)?v.filter(x=>typeof x==="string"):[]})(), PLAN_CAP=null;const PLAN_RMD=new Set();
+function planAddToggle(id){if(!SPOTS.some(z=>z.id===id))return false;const on=PLAN_ADD.includes(id);PLAN_ADD=on?PLAN_ADD.filter(x=>x!==id):PLAN_ADD.concat([id]);if(!on)PLAN_SKIP.delete(id);LSset("hh-plan",PLAN_ADD);return !on}
 function hstParts(t){const L=new Date(t-36e6);return {date:`${DOW[L.getUTCDay()]} ${MON[L.getUTCMonth()]} ${L.getUTCDate()}`,h:L.getUTCHours(),m:L.getUTCMinutes()}}
 function nearArea(s){const A=C.areas||{};let best="",bd=9;for(const k in A){if(!s.alt&&(k==="mountain"||k==="saddle"))continue;const p=String(A[k].point||"").split(",").map(Number);if(p.length<2||isNaN(p[0]))continue;const dd=Math.hypot(p[0]-s.lat,p[1]-s.lon);if(dd<bd){bd=dd;best=k}}return best}
 // hourly only: Hilo-zone spots use Hilo's own hourly feed, or none (never a neighbour's)
@@ -7567,19 +7574,24 @@ function alertHit(t,s){const w=String(t).toLowerCase().normalize("NFD").replace(
 const planAlOK=(t,stops)=>MARINE_AL.test(t)?stops.some(s=>s.ocean&&alertHit(t,s)):stops.some(s=>alertHit(t,s));
 const FLOODY=s=>!!(s.fall||s.river||s.cat.includes("waterfall")||!s.ocean&&/\b(stream|river)\b/i.test(s.about));
 function planFlood(d){return planAl(d).filter(x=>/flood (watch|warning)/i.test(x[2].t)&&!/coastal/i.test(x[2].t)).map(x=>[x[0],x[1],/flash flood warning/i.test(x[2].t)?"a flash flood warning is in effect":/flood warning/i.test(x[2].t)?"a flood warning is in effect":"a flood watch is in effect"])}
-function planDay(mode){const d=C.days[day],k=JSON.stringify([mode,day,d&&d.date,PLAN_ANCHOR,[...PLAN_SKIP],typeof F==="object"?F:0,[...HIDE],BASE,typeof RG!=="undefined"?RG+(RG==="view"&&MV?MV.k:""):0,C.asOf,C.hourly&&C.hourly.starts,C.hourly&&C.hourly.areas&&Object.keys(C.hourly.areas).join(),isTodayDay(d)?Math.floor(nowMin()/15):-1,BEEN&&Object.keys(BEEN).length,FAV&&FAV.size]);
+function planCapK(m){return PLAN_CAP&&PLAN_CAP.k===m+"|"+day?PLAN_CAP.ids:null}
+function planDay(mode){const d=C.days[day],k=JSON.stringify([mode,day,d&&d.date,PLAN_ANCHOR,[...PLAN_SKIP],typeof F==="object"?F:0,[...HIDE],BASE,typeof RG!=="undefined"?RG+(RG==="view"&&MV?MV.k:""):0,C.asOf,C.hourly&&C.hourly.starts,C.hourly&&C.hourly.areas&&Object.keys(C.hourly.areas).join(),isTodayDay(d)?Math.floor(nowMin()/15):-1,BEEN&&Object.keys(BEEN).length,FAV&&FAV.size,PLAN_ADD.join(),(planCapK(mode)||[null]).join()]);
  if(PLAN_MEMO&&PLAN_MEMO.k===k)return PLAN_MEMO.v;const v=planDay0(mode);PLAN_MEMO={k,v};return v}
 function planDay0(mode){
  const d=C.days[day], RK=ranked(), minSc=PLAN_ANCHOR?30:40, poolA=freshOrder(RK.filter(r=>!r.closed&&passF(r.s)&&!HIDE.has(r.s.id)&&!PLAN_SKIP.has(r.s.id)&&r.sc>=minSc&&!nightSp(r.s)),d);
  const anchorR=PLAN_ANCHOR?RK.find(r=>r.s.id===PLAN_ANCHOR&&!r.closed&&!nightSp(r.s))||null:null, anchorNight=!!PLAN_ANCHOR&&!anchorR&&RK.some(r=>r.s.id===PLAN_ANCHOR&&!r.closed), anchorClosed=!!PLAN_ANCHOR&&!anchorR&&!anchorNight;
+ /* Your spots: always tried, whatever the filters, part of the island or score; closed or after-dark ones are named, not planned. Five stops at most. */
+ const mineOut=[],core=anchorR?[anchorR]:[];for(const id of PLAN_ADD){if(id===PLAN_ANCHOR)continue;const r=RK.find(q=>q.s.id===id);if(!r)continue;
+  if(r.closed)mineOut.push({id,name:r.s.name,k:"closed"});else if(nightSp(r.s))mineOut.push({id,name:r.s.name,k:"night"});else if(core.length>=5)mineOut.push({id,name:r.s.name,k:"many"});else core.push(r)}
+ const isCore=r=>core.includes(r), cap=planCapK(mode);
  /* Sunset by side of the island (Dec 13): the Kona coast time for stops west of the saddle, as in the Sky panel, Hilo's for the rest. */
  const DK={},duskOf=s=>{const k=sunSide(s);if(DK[k]==null){const sn=sunSideT(d.date,k);DK[k]=sn&&sn[1]?tmin(sn[1]):18*60}return DK[k]}, dusk=duskOf(HOME);
  let start=mode==="pm"?12*60+30:8*60;const end=mode==="am"?12*60+30:dusk-15, homeBy=dusk+60;
  if(isTodayDay(d)){const nm=Math.ceil((nowMin()+15)/30)*30;if(nm>start)start=nm}
  /* Late in the day (Dec 13), a short trip is still offered when a sunset spot can be reached before dusk. */
- let sunOnly=false;if(end-start<90){if(mode!=="am"&&(!anchorR||duskSp(anchorR.s,d))&&poolA.some(r=>duskSp(r.s,d)&&duskOf(r.s)+20-start-dv(r.s)>=30))sunOnly=true;else return {late:true,mode,anchorClosed,anchorNight}}
+ let sunOnly=false;if(end-start<90){if(mode!=="am"&&(!core.length||core.every(r=>duskSp(r.s,d)))&&poolA.some(r=>duskSp(r.s,d)&&duskOf(r.s)+20-start-dv(r.s)>=30))sunOnly=true;else return {late:true,mode,anchorClosed,anchorNight,mineOut:mineOut.concat(core.filter(r=>r!==anchorR).map(r=>({id:r.s.id,name:r.s.name,k:"late"})))}}
  const pool=sunOnly?poolA.filter(r=>duskSp(r.s,d)):poolA;
- if(!pool.length&&!anchorR)return anchorClosed||anchorNight?{anchorClosed,anchorNight}:null;
+ if(!pool.length&&!core.length)return anchorClosed||anchorNight||mineOut.length?{anchorClosed,anchorNight,mineOut}:null;
  const HC=new Map(),SC=new Map();
  const num=v=>{const m=String(v||"").match(/\d+/g);return m?Math.max(...m.map(Number)):null};
  const ctx={d,dusk,duskOf,flood:planFlood(d),memo:new Map(),
@@ -7593,17 +7605,27 @@ function planDay0(mode){
   const AS=SESS_AT[s.id]?SESS_AT[s.id].map(q=>q[0]).filter(x=>x>=start+dv(s)-5):null;
   for(let k=0,a=AS?AS[0]:start+dv(s);a!=null&&a+30<=late&&a+30+back<=homeBy;k++,a=AS?AS[k]:a+30){const ss=sessAt(s,a),dur=Math.min(baseDur(s),late-a,homeBy-back-a,oh?oh[1]-a:1e9,ss?ss[1]-a:1e9);if(dur<Math.min(20,visitMin(s))||dur<visitMin(s)*.6)break;const f=planFit(s,d,a,dur,ctx);if(f.bad){why=why||f.bad;continue}if(!b||f.pen<b.pen)b={pen:f.pen,a};w=Math.max(w,f.pen)}
   return BF[s.id]=b?{...b,spread:w-b.pen}:{none:true,why}};
- const all=pool.filter(r=>!bestOf(r.s).none), leftOut=pool.slice(0,3).filter(r=>bestOf(r.s).none&&bestOf(r.s).why&&r!==anchorR).slice(0,2).map(r=>({name:r.s.name,id:r.s.id,why:bestOf(r.s).why}));
- if(sunOnly&&!all.length)return {late:true,mode,anchorClosed,anchorNight};
+ const all=pool.filter(r=>!bestOf(r.s).none), leftOut=pool.slice(0,3).filter(r=>bestOf(r.s).none&&bestOf(r.s).why&&!isCore(r)).slice(0,2).map(r=>({name:r.s.name,id:r.s.id,why:bestOf(r.s).why}));
+ if(sunOnly&&!all.length&&!core.length)return {late:true,mode,anchorClosed,anchorNight,mineOut};
  const wxWhy=w=>!!w&&w!=="it's closed then";
- if(!all.length&&!anchorR)return {allBad:true,leftOut,wx:pool.some(r=>wxWhy(bestOf(r.s).why))};
+ if(!all.length&&!core.length)return {allBad:true,leftOut,mineOut,wx:pool.some(r=>wxWhy(bestOf(r.s).why))};
  const used=new Set(), cats=new Set();
  const take=r=>{used.add(r.s.id);r.s.cat.forEach(c=>cats.add(c));return r};
  const val=(c,r)=>r.sc-(r.s.cat.some(k=>cats.has(k))?10:0)-legMin(c.s,r.s)*.3-bestOf(r.s).pen*.3;
  const sameStart=r=>[...used].some(id=>{const u=SPOTS.find(z=>z.id===id);return u&&samePl(u,r.s)});
  const near=c=>{const L=all.filter(r=>!used.has(r.s.id)&&!sameStart(r)&&legMin(c.s,r.s)<=30).sort((x,y)=>val(c,y)-val(c,x));return L[0]?take(L[0]):null};
- const a=take(anchorR||all[0]);let seq=[a,near(a)].filter(Boolean);
- if(mode==="full"&&end-start>=6*60){const b=all.filter(r=>!used.has(r.s.id)&&!sameStart(r)&&legMin(a.s,r.s)>=20).sort((x,y)=>(y.sc-legMin(a.s,y.s)*.3-bestOf(y.s).pen*.3)-(x.sc-legMin(a.s,x.s)*.3-bestOf(x.s).pen*.3))[0];if(b){take(b);seq=seq.concat([b,near(b)].filter(Boolean))}else{const c=near(a);if(c)seq.push(c)}}
+ core.forEach(take);
+ const a=core.length?core[0]:all[0]?take(all[0]):null;if(!a)return {cleared:true,mineOut};let seq;
+ if(core.length>1){
+  /* two or more of yours: the planner's picks go near them, in the order you added them, up to two stops for half a day and four for a day */
+  seq=core.slice();const target=mode==="full"&&end-start>=6*60?4:2;for(let k=0;seq.length<target&&k<seq.length;k++){const c=near(seq[k]);if(c)seq.push(c)}}
+ else{seq=[a,near(a)].filter(Boolean);
+  if(mode==="full"&&end-start>=6*60){const b=all.filter(r=>!used.has(r.s.id)&&!sameStart(r)&&legMin(a.s,r.s)>=20).sort((x,y)=>(y.sc-legMin(a.s,y.s)*.3-bestOf(y.s).pen*.3)-(x.sc-legMin(a.s,x.s)*.3-bestOf(x.s).pen*.3))[0];if(b){take(b);seq=seq.concat([b,near(b)].filter(Boolean))}else{const c=near(a);if(c)seq.push(c)}}}
+ /* after a Remove: no more planner picks than were left */
+ if(cap){const kp=[];let sw=0;for(const id of cap){if(PLAN_SKIP.has(id)){sw++;continue}const r=RK.find(q=>q.s.id===id&&!q.closed&&!nightSp(q.s)&&!isCore(q));if(r)kp.push(take(r))}
+  /* a Swap on a kept pick gets a new one near the first stop */
+  seq=core.concat(kp);for(let i=0;i<sw&&seq.length;i++){const c=near(seq[0]);if(c)seq.push(c)}}
+ if(!seq.length)return {cleared:true,mineOut};
  /* Lay the stops out from a start time: at each stop, wait a little when a later arrival fits its best hours (or its opening time) much better. */
  const build=(seq,off)=>{
   let t=start+off,prev=null,lunch=mode!=="full"||start>=11*60,cost=off*.1,drv=0;const steps=[];
@@ -7616,8 +7638,8 @@ function planDay0(mode){
     if(arr+30>late||arr+30+back>homeBy)break;
     let dur=Math.min(base,late-arr,homeBy-back-arr);if(oh)dur=Math.min(dur,oh[1]-arr);if(ss)dur=Math.min(dur,ss[1]-arr);
     if(duskSp(r.s,d)&&mode!=="am"&&arr+dur<ds+10&&arr<=ds-15&&ds+10-arr<=base+60)dur=Math.min(ds+10-arr,homeBy-back-arr);
-    if(dur<Math.min(20,visitMin(r.s))||dur<visitMin(r.s)*.6)continue;const f=planFit(r.s,d,arr,dur,ctx);if(f.bad&&r!==anchorR)continue;const c=f.pen*1.5+(f.bad?500:0)+(oh&&(arr<oh[0]||arr>(oh[2]||oh[1]-30))?900:0)+(arr-t0-drive)*.25;if(!pick||c<pick.c)pick={c,w:arr-t0-drive,arr,dur,f}}
-   if(!pick){cost+=r===anchorR?5000:r===a?1500:1000;continue}
+    if(dur<Math.min(20,visitMin(r.s))||dur<visitMin(r.s)*.6)continue;const f=planFit(r.s,d,arr,dur,ctx);if(f.bad&&!isCore(r))continue;const c=f.pen*1.5+(f.bad?500:0)+(oh&&(arr<oh[0]||arr>(oh[2]||oh[1]-30))?900:0)+(arr-t0-drive)*.25;if(!pick||c<pick.c)pick={c,w:arr-t0-drive,arr,dur,f}}
+   if(!pick){cost+=isCore(r)?5000:r===a?1500:1000;continue}
    if(ln){steps.push({lunch:true,arrive:t<11*60?t+drive:t,dur:45});lunch=true;t=t0}
    if(pick.w&&prev){const L=steps[steps.length-1];if(L&&L.lunch){const ext=pick.w<=45?pick.w:30;L.dur+=ext;if(pick.w>ext)steps.push({spare:true,arrive:L.arrive+L.dur,dur:pick.w-ext})}else if(L&&L.r&&L.r.s===prev){const ohp=openHrs(prev,d),ext=Math.min(pick.w,30,ohp?Math.max(0,ohp[1]-(L.arrive+L.dur)):30);L.dur+=ext;if(pick.w-ext>=15)steps.push({spare:true,arrive:L.arrive+L.dur,dur:pick.w-ext})}else if(pick.w>=15)steps.push({spare:true,arrive:t+drive,dur:pick.w})}
    const x=ctx.hrs(r.s),o=x&&x.out.find(q=>q.h===Math.floor(pick.arr/60));
@@ -7630,18 +7652,20 @@ function planDay0(mode){
  const orders=seq.length<=5?perm(seq):[seq],offs=[0,45,90,150,210];
  const run=q=>{let o=null;for(const x of q.length<=5?perm(q):[q])for(const f of offs){const b=build(x,f);if(!o||b.cost<o.cost-.01)o=b}return o};
  let out=null;for(const q of orders)for(const o of offs){const b=build(q,o);if(!out||b.cost<out.cost-.01)out=b}
- for(let k=0;k<3;k++){const got=new Set(out.steps.filter(x=>x.r).map(x=>x.r)),miss=seq.filter(r=>!got.has(r)&&r!==anchorR);if(!miss.length)break;
-  const hub=seq.find(r=>got.has(r));if(!hub)break;const keep=seq.filter(r=>got.has(r)||r===anchorR),add=miss.map(()=>near(hub)).filter(Boolean);
+ for(let k=0;k<3&&!cap;k++){const got=new Set(out.steps.filter(x=>x.r).map(x=>x.r)),miss=seq.filter(r=>!got.has(r)&&!isCore(r));if(!miss.length)break;
+  const hub=seq.find(r=>got.has(r));if(!hub)break;const keep=seq.filter(r=>got.has(r)||isCore(r)),add=miss.map(()=>near(hub)).filter(Boolean);
   seq=keep.concat(add);out=run(seq);if(!add.length)break}
  let short=false;const want=Math.min(end-120,start+6*60),inOut=o=>o.steps.filter(x=>x.r).map(x=>x.r);
- if(mode==="full"&&end-start>=6*60&&inOut(out).length&&out.home<want&&(!anchorR||inOut(out).includes(anchorR))){
+ if(mode==="full"&&end-start>=6*60&&!cap&&inOut(out).length&&out.home<want&&core.every(r=>inOut(out).includes(r))){
   const have=inOut(out),fresh=r=>!have.some(h=>samePl(h.s,r.s)),cands=all.filter(r=>fresh(r)&&legMin(a.s,r.s)>=20).sort((x,y)=>(y.sc-legMin(a.s,y.s)*.3-bestOf(y.s).pen*.3)-(x.sc-legMin(a.s,x.s)*.3-bestOf(x.s).pen*.3)).slice(0,5);
   for(const c of cands){if(have.length>4)break;const n2=all.filter(r=>r!==c&&fresh(r)&&!samePl(r.s,c.s)&&legMin(c.s,r.s)<=30).sort((x,y)=>val(c,y)-val(c,x))[0],q=have.concat([c,n2].filter(Boolean)).slice(0,5),o=run(q),got=inOut(o);
    if(got.includes(c)&&have.every(r=>got.includes(r))&&o.home>out.home+30){out=o;seq=q;break}}
   if(out.home<want)short=true}
- let anchorWhy="";if(anchorR&&!out.steps.some(x=>x.r===anchorR)){const s=anchorR.s,oh=openHrs(s,d),go=dv(s),back=legMin(s,HOME),v=visitMin(s),late=duskSp(s,d)&&mode!=="am"?duskOf(s)+20:end,room=Math.min(late,homeBy-back)-(start+go);
-  const span=mode==="am"?"a morning":mode==="pm"?"an afternoon":isTodayDay(d)&&start>8*60?"the daylight left today":"a day";
-  anchorWhy=room<Math.max(Math.min(20,v),v*.6)?`${s.name} doesn't fit in ${span}: it takes about ${durTxt(v)} there, plus about ${durTxt(go+back)} of driving.`:oh?(start+go>(oh[2]||oh[1]-30)?`${s.name} is open ${mTxt(oh[0])} to ${mTxt(oh[1])}, so it's closed by the time you'd get there.`:oh[0]+30>late?`${s.name} opens at ${mTxt(oh[0])}, after these hours.`:`${s.name} is open ${mTxt(oh[0])} to ${mTxt(oh[1])}, so with the drive it doesn't fit in ${span}.`):`${s.name} doesn't fit in ${span}.`}
+ const span=mode==="am"?"a morning":mode==="pm"?"an afternoon":isTodayDay(d)&&start>8*60?"the daylight left today":"a day";
+ const whyOut=s=>{const oh=openHrs(s,d),go=dv(s),back=legMin(s,HOME),v=visitMin(s),late=duskSp(s,d)&&mode!=="am"?duskOf(s)+20:end,room=Math.min(late,homeBy-back)-(start+go);
+  return room<Math.max(Math.min(20,v),v*.6)?`${s.name} doesn't fit in ${span}: it takes about ${durTxt(v)} there, plus about ${durTxt(go+back)} of driving.`:oh?(start+go>(oh[2]||oh[1]-30)?`${s.name} is open ${mTxt(oh[0])} to ${mTxt(oh[1])}, so it's closed by the time you'd get there.`:oh[0]+30>late?`${s.name} opens at ${mTxt(oh[0])}, after these hours.`:`${s.name} is open ${mTxt(oh[0])} to ${mTxt(oh[1])}, so with the drive it doesn't fit in ${span}.`):`${s.name} doesn't fit in ${span} with the other stops.`};
+ let anchorWhy="";if(anchorR&&!out.steps.some(x=>x.r===anchorR))anchorWhy=whyOut(anchorR.s).replace(/ with the other stops\.$/,".");
+ for(const r of core)if(r!==anchorR&&!out.steps.some(x=>x.r===r))mineOut.push({id:r.s.id,name:r.s.name,k:"fit",why:whyOut(r.s)});
  const rs=out.steps.filter(x=>x.r);let al=[];if(rs.length){const p0=rs[0].arrive-rs[0].drive,p1=out.home;al=planAl(d).filter(x=>x[0]<p1&&x[1]>p0).map(x=>String(x[2].t||"")).filter(t=>t&&planAlOK(t,rs.map(x=>x.r.s)))}
  /* The day's main hazard for these stops (Dec 13), and whether the plan already steers around it. Only forecast numbers, never guesses. */
  let haz=null;if(rs.length){
@@ -7658,17 +7682,20 @@ function planDay0(mode){
   else if(tmp!=null&&tmp>=88){const hot=W.filter(o=>HOT_SP.has(o.s.id));haz={k:"heat",v:tmp,ok:!hot.length?(pool.some(r=>HOT_SP.has(r.s.id))?"none":""):hot.every(o=>{const H=ctx.hrs(o.s);if(!o.R.length||!H)return false;const top=Math.max(...H.out.filter(q=>q.h>=8&&q.h<=17).map(q=>q.temp));return Math.max(...o.R.map(q=>q.temp))<=top-3})?"cool":""}}
   else if(land.length)haz={k:"alert",t:land[0]}}
  if(sunOnly&&!rs.length)return {late:true,mode,anchorClosed,anchorNight};
- return {...out,anchorClosed,anchorNight,sunOnly,short,haz,anchorId:anchorR?anchorR.s.id:null,anchorWhy,seqN:seq.length,al,leftOut,ctx,BF};
+ return {...out,anchorClosed,anchorNight,sunOnly,short,haz,anchorId:anchorR?anchorR.s.id:null,anchorWhy,seqN:seq.length,al,leftOut,ctx,BF,core:core.map(r=>r.s.id),mineOut};
 }
 function planHtml(){
- if(!planMode)return "";const P=planDay(planMode),AS=PLAN_ANCHOR&&SPOTS.find(z=>z.id===PLAN_ANCHOR),d=C.days[day];
- const onW=(w=>/^(today|tomorrow)$/.test(w)?w:"on "+String(w).replace(/,/g,""))(whenWord()),rst=PLAN_SKIP.size?`<p class="tacts"><button type="button" class="tlink" data-planreset>Bring back swapped stops</button></p>`:"";
+ if(!planMode)return PLAN_ADD.length?planMine():"";const P=planDay(planMode),AS=PLAN_ANCHOR&&SPOTS.find(z=>z.id===PLAN_ANCHOR),d=C.days[day];
+ const onW=(w=>/^(today|tomorrow)$/.test(w)?w:"on "+String(w).replace(/,/g,""))(whenWord()),rsW=planCapK(planMode)||[...PLAN_RMD].some(id=>PLAN_SKIP.has(id))?"Bring back the stops you took out":"Bring back swapped stops",rst=PLAN_SKIP.size||planCapK(planMode)?`<p class="tacts"><button type="button" class="tlink" data-planreset>${rsW}</button></p>`:"";
+ /* yours that aren't in this plan, each with why and a Remove */
+ const mo=P&&P.mineOut&&P.mineOut.length?`<p class="fnote">${P.mineOut.map(x=>`Not in this plan: <button type="button" class="lnk" data-open="${esc(x.id)}">${esc(x.name)}</button>, ${esc(x.k==="closed"?`closed ${onW}.`:x.k==="night"?"an after-dark outing, so it isn't in daytime plans.":x.k==="many"?"a plan holds five stops at most.":x.k==="late"?"there isn't enough of the day left.":String(x.why||"").replace(/^.*?(doesn't|is open|opens)/,"it $1").replace(/^it is open/,"it's open"))} <button type="button" class="tlink" data-planrm="${esc(x.id)}" aria-label="Remove ${esc(x.name)} from your plan">Remove ✕</button>`).join(" ")}</p>`:"";
  const head=AS?`<p class="tripby">${P&&P.anchorClosed?`${esc(AS.name)} is closed ${esc(onW)}, so this trip starts from the best open spot instead.`:P&&P.anchorNight?`${esc(AS.name)} ${/theat|shows/i.test(AS.name+" "+AS.about)?"opens only for its shows":"is an after-dark outing"}, so this daytime plan starts from the best open spot instead.`:P&&P.anchorWhy?esc(P.anchorWhy):P&&P.steps&&P.steps.some(x=>x.r&&x.r.s.id===AS.id)?`Built around ${esc(AS.name)}.`:P&&P.late?`${esc(AS.name)} doesn't fit in what's left of the day.`:""} <button type="button" class="tlink" data-planclear>Use the top spot instead</button></p>`:"";
  const flA=[F.star&&"Starred",F.kid&&"Kid-friendly",F.drive&&`under ${F.drive} min`,F.eff&&"effort",F.nb&&"Not been yet"].filter(Boolean);
  const lo=P&&P.leftOut&&P.leftOut.length?`<p class="fnote">${P.leftOut.map(x=>`Left out <button type="button" class="lnk" data-goto="${esc(x.id)}">${esc(x.name)}</button>: ${esc(x.why)} all through these hours.`).join(" ")}</p>`:"";
- if(P&&P.allBad)return head+`<p class="fnote">${P.wx?`The spots that score well ${esc(onW)} have no good time in these hours, so I didn't plan this one.`:`The spots that score well ${esc(onW)} don't fit in these hours: too far to get there and back, too long a visit, or closed then.`} Another part of the day or another day may work.</p>`+lo+rst;
- if(P&&P.steps&&!P.steps.some(x=>x.r))return head+`<p class="fnote">${P.anchorWhy?"Nothing else near it fits either.":`The spots that score well ${esc(onW)} don't fit together in these hours, with the drive there and back.`} Another part of the day or another day may work.</p>`+lo+rst;
- if(!P||!P.steps||!P.steps.some(x=>x.r))return head+`<p class="fnote">${P&&P.late?(P.mode==="am"?"The morning has mostly passed. Try the afternoon or another day.":"Not enough daylight left for that. Try another day or another part of the day."):RG==="view"&&!rgSpots().length?"No spots in this part of the map to plan with. Zoom the map out, or pick a part of the island.":flA.length?`Nothing open passes your filters (${esc(flA.join(", "))}) well enough to plan a day.`:`Nothing open scores well enough ${esc(onW)} to plan a day.`}</p>`+rst;
+ if(P&&P.cleared)return head+mo+`<p class="fnote">You've taken every stop out of this plan.</p>`+rst;
+ if(P&&P.allBad)return head+mo+`<p class="fnote">${P.wx?`The spots that score well ${esc(onW)} have no good time in these hours, so I didn't plan this one.`:`The spots that score well ${esc(onW)} don't fit in these hours: too far to get there and back, too long a visit, or closed then.`} Another part of the day or another day may work.</p>`+lo+rst;
+ if(P&&P.steps&&!P.steps.some(x=>x.r))return head+mo+`<p class="fnote">${P.anchorWhy?"Nothing else near it fits either.":`The spots that score well ${esc(onW)} don't fit together in these hours, with the drive there and back.`} Another part of the day or another day may work.</p>`+lo+rst;
+ if(!P||!P.steps||!P.steps.some(x=>x.r))return head+mo+`<p class="fnote">${P&&P.late?(P.mode==="am"?"The morning has mostly passed. Try the afternoon or another day.":"Not enough daylight left for that. Try another day or another part of the day."):RG==="view"&&!rgSpots().length?"No spots in this part of the map to plan with. Zoom the map out, or pick a part of the island.":flA.length?`Nothing open passes your filters (${esc(flA.join(", "))}) well enough to plan a day.`:`Nothing open scores well enough ${esc(onW)} to plan a day.`}</p>`+rst;
  const one=P.steps.filter(x=>x.r).length===1,fl=[F.star&&"Starred",F.kid&&"Kid-friendly",F.drive&&`under ${F.drive} min`,F.eff&&"effort",F.nb&&"Not been yet"].filter(Boolean),fon=fl.length;
  const st=P.steps.filter(x=>x.r),back=legMin(st[st.length-1].r.s,HOME),dTot=st.reduce((p,x)=>p+x.drive,0)+back,dStay=st.reduce((p,x)=>p+x.dur,0),fN=farNote();
  const far=st[0].drive>=90||back>=90||dTot>dStay?`<p class="fnote">A long drive: about ${esc(durTxt(dTot))} in all, for about ${esc(durTxt(dStay))} at the stops.${fN?` <button type="button" class="tlink" data-planbase="${esc(fN.base)}">${esc(fN.btn)}</button>`:""}</p>`:"";
@@ -7680,9 +7707,12 @@ function planHtml(){
  const when=x=>{const s=x.r.s,bf=P.BF[s.id];if(x.fit&&x.fit.bad)return ` <span class="pwarn">Heads up: ${esc(x.fit.bad)} then.</span>`;
   const w=planWhy(s,d,x,P.ctx);if(bf&&!bf.none&&x.fit&&x.fit.pen>bf.pen+4&&bf.spread>=8)return ` <span class="pwhen">A good time here; its best is around ${esc(pTxt(bf.a))}.</span>`;
   return w?` <span class="pwhen">${esc(w)}</span>`:""};
- return head+(lead?`<p class="fnote">${esc(lead)}</p>`:"")+(P.sunOnly?`<p class="fnote">It's late in the day, so this is a short trip for the sunset.</p>`:"")+(P.short?`<p class="fnote">This full day ends early: nothing else that scores well fits in the afternoon.</p>`:"")+far+(one&&!P.sunOnly?`<p class="fnote">${P.anchorWhy?"Here's a stop near it that does fit.":P.seqN>1?"The other picks near it don't fit in these hours, so this trip is one stop.":`Nothing else ${fon?`that passes your filters (${esc(fl.join(", "))}) `:""}scores well enough ${esc(onW)} to add, so this trip is one stop.`}</p>`:"")+lo+`<ol class="plan">${P.steps.map(x=>x.lunch?`<li><span class="pt">${pTxt(x.arrive)}</span><div><b>Lunch break</b><small>About ${durTxt(x.dur)}</small></div></li>`:x.spare?`<li><span class="pt">${pTxt(x.arrive)}</span><div><b>Time to spare</b><small>About ${durTxt(x.dur)}, so the next stop lands at a better time</small></div></li>`:`<li><span class="pt">${pTxt(x.arrive)}</span><div><b>${(i=>i<0?"":`<span class="plt" aria-hidden="true">${"ABCDEFGH"[i]}</span>`)(st.indexOf(x))}<button type="button" class="tstop" data-open="${esc(x.r.s.id)}">${esc(x.r.s.name)}</button></b><small>${x.first?`About ${durTxt(x.drive)} from ${esc(baseName())}`:`About ${durTxt(x.drive)} from the last stop`}, stay about ${durTxt(x.dur)}${x.wx?`. Forecast then: ${esc(x.wx)}`:""}.${x.bring?" Bring lunch: this stop runs through midday.":""}${when(x)}${x.r.s.id===P.anchorId?"":` <button type="button" class="tlink tswap" data-planswap="${esc(x.r.s.id)}" aria-label="Swap ${esc(x.r.s.name)} for another stop">Swap ↻</button>`}</small></div></li>`).join("")}<li><span class="pt">${pTxt(P.home)}</span><div><b>${BASE==="home"?"Back home":BASE==="here"?"Back to where you started":"Back in "+esc(baseName())}</b></div></li></ol>`+(P.al&&P.al.length?`<p class="fnote"><span class="pwarn">Heads up during these hours: ${esc(P.al.join(" · "))}.</span></p>`:"")+
-  `<p class="tacts"><a class="rbtn ghost" href="${tripUrl(P)}" target="_blank" rel="noopener">Directions, all stops</a><button type="button" class="rbtn ghost" data-planmap>See it on the map</button>${PLAN_SKIP.size?`<button type="button" class="tlink" data-planreset>Bring back swapped stops</button>`:""}</p><p class="fnote">Each stop aims for its best hours by ${byF}, tides, light, heat and opening times. Drive times between stops are my estimate from distance and the main roads, not a real route. Directions open Google Maps with every stop in order.</p>`;
+ return head+(lead?`<p class="fnote">${esc(lead)}</p>`:"")+(P.sunOnly?`<p class="fnote">It's late in the day, so this is a short trip for the sunset.</p>`:"")+(P.short?`<p class="fnote">This full day ends early: nothing else that scores well fits in the afternoon.</p>`:"")+far+mo+(one&&!P.sunOnly?`<p class="fnote">${P.anchorWhy?"Here's a stop near it that does fit.":P.seqN>1?"The other picks near it don't fit in these hours, so this trip is one stop.":`Nothing else ${fon?`that passes your filters (${esc(fl.join(", "))}) `:""}scores well enough ${esc(onW)} to add, so this trip is one stop.`}</p>`:"")+lo+`<ol class="plan">${P.steps.map(x=>x.lunch?`<li><span class="pt">${pTxt(x.arrive)}</span><div><b>Lunch break</b><small>About ${durTxt(x.dur)}</small></div></li>`:x.spare?`<li><span class="pt">${pTxt(x.arrive)}</span><div><b>Time to spare</b><small>About ${durTxt(x.dur)}, so the next stop lands at a better time</small></div></li>`:`<li><span class="pt">${pTxt(x.arrive)}</span><div><b>${(i=>i<0?"":`<span class="plt" aria-hidden="true">${"ABCDEFGH"[i]}</span>`)(st.indexOf(x))}<button type="button" class="tstop" data-open="${esc(x.r.s.id)}">${esc(x.r.s.name)}</button></b>${PLAN_ADD.includes(x.r.s.id)?'<span class="kidtag plantag">yours</span>':""}<small>${x.first?`About ${durTxt(x.drive)} from ${esc(baseName())}`:`About ${durTxt(x.drive)} from the last stop`}, stay about ${durTxt(x.dur)}${x.wx?`. Forecast then: ${esc(x.wx)}`:""}.${x.bring?" Bring lunch: this stop runs through midday.":""}${when(x)}${(P.core||[]).includes(x.r.s.id)?"":` <button type="button" class="tlink tswap" data-planswap="${esc(x.r.s.id)}" aria-label="Swap ${esc(x.r.s.name)} for another stop">Swap ↻</button>`} <button type="button" class="tlink tswap" data-planrm="${esc(x.r.s.id)}" aria-label="Remove ${esc(x.r.s.name)} from this plan">Remove ✕</button></small></div></li>`).join("")}<li><span class="pt">${pTxt(P.home)}</span><div><b>${BASE==="home"?"Back home":BASE==="here"?"Back to where you started":"Back in "+esc(baseName())}</b></div></li></ol>`+(P.al&&P.al.length?`<p class="fnote"><span class="pwarn">Heads up during these hours: ${esc(P.al.join(" · "))}.</span></p>`:"")+
+  `<p class="tacts"><a class="rbtn ghost" href="${tripUrl(P)}" target="_blank" rel="noopener">Directions, all stops</a><button type="button" class="rbtn ghost" data-planmap>See it on the map</button>${PLAN_SKIP.size||planCapK(planMode)?`<button type="button" class="tlink" data-planreset>${rsW}</button>`:""}</p><p class="fnote">Each stop aims for its best hours by ${byF}, tides, light, heat and opening times. Drive times between stops are my estimate from distance and the main roads, not a real route. Directions open Google Maps with every stop in order.</p>`;
 }
+/* With spots added and no part of the day picked yet: what's in your plan, each with a Remove. */
+function planMine(){const S=PLAN_ADD.map(id=>SPOTS.find(z=>z.id===id)).filter(Boolean);if(!S.length)return "";
+ return `<p class="fnote">In your plan: ${S.map(s=>`<button type="button" class="lnk" data-open="${esc(s.id)}">${esc(s.name)}</button> <button type="button" class="tlink" data-planrm="${esc(s.id)}" aria-label="Remove ${esc(s.name)} from your plan">✕</button>`).join(", ")}. Pick am, pm or full above to plan ${S.length>1?"them":"it"} into a morning, an afternoon or a full day.</p>`}
 /* Compare two spots side by side. */
 function cmpHtml(){
  const all=ranked(), d=C.days[day], R=CMP.map(id=>all.find(r=>r.s.id===id)).filter(Boolean);
@@ -8872,13 +8902,13 @@ function mapOver(list,bestId){
  const pins=(rings?`<g aria-hidden="true">${rings}</g>`:"")+placed.slice().sort((a,b)=>a.n-b.n).map(({x,y,r,n,L})=>{
   const rt=rate(r.sc),col=`var(${r.nofc?"--closed":rt[2]})`,sel=r.s.id===selId;
   const best=r.s.id===bestId;
-  return `<g class="pin${sel?" sel":""}${BIG?" big":""}" data-id="${esc(r.s.id)}" role="button" tabindex="0" aria-label="${L?"Stop "+L:n}. ${esc(r.s.name)}, ${r.nofc?"no forecast":esc(String(rt[1]).toLowerCase())}${best?", best bet":""}">`+
+  return `<g class="pin${sel?" sel":""}${BIG?" big":""}" data-id="${esc(r.s.id)}" role="button" tabindex="0" aria-label="${L?"Stop "+L:n}. ${esc(r.s.name)}, ${r.nofc?"no forecast":esc(String(rt[1]).toLowerCase())}${best?", best bet":""}${!L&&PLAN_ADD.includes(r.s.id)?", in your plan":""}">`+
    `<rect class="hit" x="${x-HH}" y="${y-HH}" width="${2*HH}" height="${2*HH}" fill="transparent"/>`+
    `<rect x="${x-PH}" y="${y-PH}" width="${2*PH}" height="${2*PH}" fill="#000"/><rect x="${x-PH+2}" y="${y-PH+2}" width="${2*PH-4}" height="${2*PH-4}" fill="${sel?"#fff":col}"/>`+
-   `<text class="pn" x="${x}" y="${y+(BIG?7:5)}" text-anchor="middle" fill="#000">${L||n}</text></g>`}).join("");
+   `<text class="pn" x="${x}" y="${y+(BIG?7:5)}" text-anchor="middle" fill="#000">${L||n}</text>${!L&&PLAN_ADD.includes(r.s.id)?`<rect x="${x+PH-6}" y="${y-PH-2}" width="8" height="8" fill="#ffff55" stroke="#000" stroke-width="2"/>`:""}</g>`}).join("");
  const DT=mzDots(list),dots=DT.map(r=>{let x,y;if(Z){const p=proj(r.s.lat,r.s.lon);x=Math.round(p[0]);y=Math.round(p[1])}else{const[c,rw]=cellAt(r.s.lat,r.s.lon);x=c*CELL+CELL/2;y=rw*CELL+CELL/2}
   if(!inView(x,y))return "";const rt=rate(r.sc),col=`var(${r.nofc?"--closed":rt[2]})`,sel=r.s.id===selId;
-  return `<g class="pin dot${sel?" sel":""}" data-id="${esc(r.s.id)}" role="button" tabindex="0" aria-label="${r.rk}. ${esc(r.s.name)}, ${r.nofc?"no forecast":esc(String(rt[1]).toLowerCase())}"><rect class="hit" x="${x-9}" y="${y-9}" width="18" height="18" fill="transparent"/><rect x="${x-5}" y="${y-5}" width="10" height="10" fill="#000"/><rect x="${x-3}" y="${y-3}" width="6" height="6" fill="${sel?"#fff":col}"/></g>`}).join("");
+  return `<g class="pin dot${sel?" sel":""}" data-id="${esc(r.s.id)}" role="button" tabindex="0" aria-label="${r.rk}. ${esc(r.s.name)}, ${r.nofc?"no forecast":esc(String(rt[1]).toLowerCase())}"><rect class="hit" x="${x-9}" y="${y-9}" width="18" height="18" fill="transparent"/><rect x="${x-5}" y="${y-5}" width="10" height="10" fill="#000"/><rect x="${x-3}" y="${y-3}" width="6" height="6" fill="${sel?"#fff":col}"/>${PLAN_ADD.includes(r.s.id)?`<rect x="${x+2}" y="${y-8}" width="6" height="6" fill="#ffff55" stroke="#000" stroke-width="1"/>`:""}</g>`}).join("");
  MZ_N=[placed.length,top.length,DT.length];MZ_X=[];
  return msk+sw+dots+leaders+lbl+tripRoute()+(hin?home:homeEdge(placed,LB))+pins;
 }
@@ -8956,15 +8986,20 @@ function dirUrl(s){return `https://www.google.com/maps/dir/?api=1&destination=${
 function inCat(s,c){return c==="all"||(c==="swim"?s.ocean==="swim":s.cat.includes(c)||tagsOf(s).includes(c))}
 function shownList(){return tagSort(ranked().filter(r=>inCat(r.s,cat)&&passF(r.s)))}
 function showMapCard(id){
- const L=shownList(), i=L.findIndex(r=>r.s.id===id), el=document.getElementById("mapcard");
- if(i<0){el.innerHTML="";el.hidden=true;return}
- const r=L[i],[_,word,col]=r.nofc?[0,"No forecast","--closed"]:rate(r.sc);
+ const L=shownList(), el=document.getElementById("mapcard");let i=L.findIndex(r=>r.s.id===id);
+ /* a stop of the plan can be outside the filters; the card still shows it */
+ let r=i>=0?L[i]:null;if(!r&&tripRows())r=ranked().find(q=>q.s.id===id)||null;
+ if(!r){el.innerHTML="";el.hidden=true;return}
+ /* the card's number is the pin's: its rank on Spots, or its letter on the plan's map */
+ const pq=MZ_LAST&&MZ_LAST.pins?MZ_LAST.pins.find(q=>q.r.s.id===id):null,dq=pq?null:(MZ_LAST?mzDots(MZ_LAST.list).find(q=>q.s.id===id):null),
+  lab=pq?(pq.L||String(pq.r.rk||pq.i+1).padStart(2,"0")):dq&&dq.rk?String(dq.rk).padStart(2,"0"):String(i+1).padStart(2,"0");
+ const [_,word,col]=r.nofc?[0,"No forecast","--closed"]:rate(r.sc);
  el.hidden=false;
  el.style.setProperty("--c",`var(${col})`);
- setHtml(el,`<div class="mc-top"><span class="rank">${String(i+1).padStart(2,"0")}</span>${spriteSvg(spriteFor(r.s),40,"",sprTip(spriteFor(r.s)))}<div><h3>${FAV.has(r.s.id)?'<span class="star" role="img" aria-label="Starred" data-tip="Starred by you" tabindex="0">★</span>':""}${esc(r.s.name)}</h3><div class="meta">${esc(r.s.area)} · about ${dv(r.s)} min · ${effW(r.s)}</div></div><button type="button" class="x" id="mcx" aria-label="Close">×</button></div>`+
+ setHtml(el,`<div class="mc-top"><span class="rank">${lab}</span>${spriteSvg(spriteFor(r.s),40,"",sprTip(spriteFor(r.s)))}<div><h3>${FAV.has(r.s.id)?'<span class="star" role="img" aria-label="Starred" data-tip="Starred by you" tabindex="0">★</span>':""}${esc(r.s.name)}</h3><div class="meta">${esc(r.s.area)} · about ${dv(r.s)} min · ${effW(r.s)}</div></div><button type="button" class="x" id="mcx" aria-label="Close">×</button></div>`+
   `<div class="mc-tags">${catLetters(r.s)}${meter(r.sc,word,col)}</div>`+
   `<ul class="why">${(W=>whyLi([W.main,...W.rest.filter(w=>w[2]!=="fc")].filter(Boolean).slice(0,3))+W.notes.map(([k,t])=>`<li class="m">${esc(t)}</li>`).join(""))(splitWhy(r))}</ul>`+
-  `<p class="mc-links"><a href="${dirUrl(r.s)}" target="_blank" rel="noopener">Directions</a><button type="button" class="go" data-goto="${esc(r.s.id)}">Spot details ▸</button></p>`);
+  `<p class="mc-links"><a href="${dirUrl(r.s)}" target="_blank" rel="noopener">Directions</a><button type="button" class="go" data-padd="${esc(r.s.id)}" aria-pressed="${PLAN_ADD.includes(r.s.id)}">${PLAN_ADD.includes(r.s.id)?"✓ In your plan":"+ Add to plan"}</button><button type="button" class="go" data-goto="${esc(r.s.id)}">Spot details ▸</button></p>`);
 }
 function daytimeLow(d){const L=(d.tides||[]).filter(t=>t[1]==="L"&&/AM|PM/.test(t[0])&&tmin(t[0])>=360&&tmin(t[0])<=1110);return L.length?L.sort((a,b)=>a[2]-b[2])[0]:null}
 function nowMin(){const p=new Date().toLocaleTimeString("en-US",{timeZone:"Pacific/Honolulu",hour12:false,hour:"2-digit",minute:"2-digit"}).split(":");return (+p[0]%24)*60+ +p[1]}
@@ -9456,7 +9491,7 @@ function sheetHTML(id){
  `<div class="meta">${esc(r.s.area)} · about ${dv(r.s)} min from ${esc(baseName())} · ${esc(effLong(r.s))} · ${esc(whenWord())}${BEEN[r.s.id]?'<span class="kidtag beentag" data-tip="Been here (Been-there passport)" tabindex="0">been ✓</span>':""}</div>`+(r.closed?"":dryLine(r.s,d)+tideLine(r.s,d)+tagLines(r.s,d,true))+
  (LA.svg?`<div class="bart">${LA.svg}${LA.words.length?`<small>${esc(LA.words.join(", "))}, from the forecast</small>`:""}</div>`:"")+oldLine()+(r.closed?"":hourStrip(r.s,d,true))+
  `<ul class="why">${whyLi([W.main,...W.rest].filter(Boolean))}</ul>`+W.notes.map(([k,t])=>`<p class="pnote">${esc(t)}</p>`).join("")+
- `${stSrcLine((C.status||{})[r.s.id])}<div class="acts">${r.closed?"":`<button type="button" data-planfrom="${esc(r.s.id)}">Plan a day here</button>`}<button type="button" data-fav="${esc(r.s.id)}" aria-pressed="${FAV.has(r.s.id)}">${FAV.has(r.s.id)?"★ Starred":"☆ Star"}</button><button type="button" data-cmpadd="${esc(r.s.id)}" aria-pressed="${CMP.includes(r.s.id)}">${CMP.includes(r.s.id)?"✓ Comparing":"Compare"}</button><button type="button" data-been="${esc(r.s.id)}" aria-pressed="${!!BEEN[r.s.id]}">${BEEN[r.s.id]?"✓ Been there":"Been there"}</button><button type="button" data-hide="${esc(r.s.id)}">${HIDE.has(r.s.id)?"Unhide":"Hide"}</button></div>`+
+ `${stSrcLine((C.status||{})[r.s.id])}<div class="acts"><button type="button" data-padd="${esc(r.s.id)}" aria-pressed="${PLAN_ADD.includes(r.s.id)}">${PLAN_ADD.includes(r.s.id)?"✓ In your plan":"+ Add to plan"}</button>${r.closed?"":`<button type="button" data-planfrom="${esc(r.s.id)}">Plan a day here</button>`}<button type="button" data-fav="${esc(r.s.id)}" aria-pressed="${FAV.has(r.s.id)}">${FAV.has(r.s.id)?"★ Starred":"☆ Star"}</button><button type="button" data-cmpadd="${esc(r.s.id)}" aria-pressed="${CMP.includes(r.s.id)}">${CMP.includes(r.s.id)?"✓ Comparing":"Compare"}</button><button type="button" data-been="${esc(r.s.id)}" aria-pressed="${!!BEEN[r.s.id]}">${BEEN[r.s.id]?"✓ Been there":"Been there"}</button><button type="button" data-hide="${esc(r.s.id)}">${HIDE.has(r.s.id)?"Unhide":"Hide"}</button></div>`+
  (BEEN[r.s.id]?`<label class="bnote">Your note, been there ${esc(BEEN[r.s.id].at)}<textarea data-note="${esc(r.s.id)}" rows="2" maxlength="300" placeholder="What was it like?">${esc(BEEN[r.s.id].n||"")}</textarea></label>`:"")+
  `<p class="mc-links"><a href="${dirUrl(r.s)}" target="_blank" rel="noopener">Directions</a>${r.s.link?` <a href="${safeUrl(r.s.link)}" target="_blank" rel="noopener">Notices and info</a>`:""}</p>`+
  `<div class="pack"><b>Pack list for ${esc(whenWord())}</b><ul>${packList(r.s,d).map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`+
@@ -9494,6 +9529,7 @@ document.getElementById("sheet").addEventListener("click",e=>{
  if(e.target.id==="sheet"){closeSheet();return}
  const di=e.target.closest&&e.target.closest("[data-di]");if(di){slideSheetDay(+di.dataset.di);return}
  const id=SHEET;if(!id)return;if(e.target.closest("[data-planfrom]")){planFrom(id);return}
+ if(e.target.closest("[data-padd]")){const on=planAddToggle(id);render();fillSheet(true);toast(on?"Added to your plan":"Taken out of your plan");return}
  const fb=e.target.closest("[data-fav]"),hb=e.target.closest("[data-hide]"),cb=e.target.closest("[data-cmpadd]"),bb=e.target.closest("[data-been]");
  if(fb){FAV.has(id)?FAV.delete(id):FAV.add(id);LSset("eo-fav",[...FAV]),prefSave();render();return}
  if(hb){HIDE.has(id)?HIDE.delete(id):HIDE.add(id);LSset("eo-hide",[...HIDE]),prefSave();if(!HIDE.size)showHidden=false;render();toast(HIDE.has(id)?"Hidden from your lists":"Back in your lists");return}
@@ -9649,7 +9685,7 @@ function render(){
  {const fn=document.getElementById("fnote"),tx=[tagNote(cat,C.days[day]),F.kid?"Kid-friendly means short and easy, my own pick, not an official rating.":F.eff?"Effort is my own judgment from trail length, climb and altitude, not an official rating.":""].filter(Boolean).join(" ");fn.hidden=!tx;fn.textContent=tx;}
  if(!PICK_SET){const pr=document.getElementById("chips"),b=pr&&pr.querySelector&&pr.querySelector("[aria-pressed=true]");if(b&&pr.scrollWidth>pr.clientWidth){PICK_SET=true;pr.scrollLeft=Math.max(0,b.offsetLeft-14)}}
  document.getElementById("planrow").innerHTML=[["am","am","Plan a morning"],["pm","pm","Plan an afternoon"],["full","full","Plan a full day"]].map(([k,t,l],i)=>`${i?'<i aria-hidden="true">·</i>':""}<button type="button" data-plan="${k}" aria-pressed="${planMode===k}" aria-label="${l}">${t}</button>`).join("");
- document.getElementById("planin").hidden=!planMode;
+ document.getElementById("planin").hidden=!planMode&&!PLAN_ADD.length;
  setHtml(document.getElementById("plan"),planHtml());
  const ah=ageH(), ob=document.getElementById("oldbox");
  ob.hidden=ah<6; ob.textContent=ah<6?"":`These conditions are ${ago(ah*36e5).replace(" ago","")} old, so scores are lowered.`;
@@ -9682,8 +9718,8 @@ function render(){
  const one=(r,i,fold)=>{
   const [_,word,col]=r.closed?[0,"Closed","--closed"]:r.nofc?[0,"No forecast","--closed"]:rate(r.sc), W=splitWhy(r);
   return `<li class="spot${HIDE.has(r.s.id)?" hid":""}${BEEN[r.s.id]?" been":""}" id="spot-${esc(r.s.id)}" style="--c:var(${col})"><div class="top"><span class="rank">${r.closed?"×":(r.rk?String(r.rk).padStart(2,"0"):"–")}</span><h3>${FAV.has(r.s.id)?'<span class="star" role="img" aria-label="Starred" data-tip="Starred by you" tabindex="0">★</span>':""}${esc(r.s.name)}</h3><div class="tags">${catLetters(r.s)}${r.closed?`<span class="badge" data-tip="Closed that day. The card says why" tabindex="0">CLOSED</span>`:`<button type="button" class="mbtn" data-bk="${esc(r.s.id)}" aria-label="${r.nofc?`No forecast, score ${r.sc}`:`Score ${r.sc}, ${esc(word)}`}. How it adds up">${meter(r.sc,word,col)}</button>`}</div><div class="sprc">${spriteSvg(spriteFor(r.s),48,"",sprTip(spriteFor(r.s)))}</div></div>`+
-  `<div class="body"><div class="meta">${esc(r.s.area)} · about ${dv(r.s)} min from ${esc(baseName())} · ${esc(effLong(r.s))}${BEEN[r.s.id]?'<span class="kidtag beentag" data-tip="Been here (Been-there passport)" tabindex="0">been ✓</span>':""}</div>`+(r.closed?"":dryLine(r.s,d)+tideLine(r.s,d)+tagLines(r.s,d,false))+oldLine()+(r.closed?"":hourStrip(r.s,d,true))+`<ul class="why">${whyLi(W.main?[W.main]:[])}</ul>`+(W.notes.length?W.notes.map(([k,t])=>`<p class="pnote">${esc(t)}</p>`).join(""):"")+
-  `<button type="button" class="opn" data-open="${esc(r.s.id)}">Details${r.closed?"":", score"}${W.rest.length?`, +${W.rest.length} note${W.rest.length>1?"s":""}`:""}, star, pack <b>▸</b></button>${fold||""}</div></li>`};
+  `<div class="body"><div class="meta">${esc(r.s.area)} · about ${dv(r.s)} min from ${esc(baseName())} · ${esc(effLong(r.s))}${PLAN_ADD.includes(r.s.id)?'<span class="kidtag plantag" data-tip="In your plan (Today, Plan my day)" tabindex="0">in plan</span>':""}${BEEN[r.s.id]?'<span class="kidtag beentag" data-tip="Been here (Been-there passport)" tabindex="0">been ✓</span>':""}</div>`+(r.closed?"":dryLine(r.s,d)+tideLine(r.s,d)+tagLines(r.s,d,false))+oldLine()+(r.closed?"":hourStrip(r.s,d,true))+`<ul class="why">${whyLi(W.main?[W.main]:[])}</ul>`+(W.notes.length?W.notes.map(([k,t])=>`<p class="pnote">${esc(t)}</p>`).join(""):"")+
+  `<div class="acts"><button type="button" data-padd="${esc(r.s.id)}" aria-pressed="${PLAN_ADD.includes(r.s.id)}">${PLAN_ADD.includes(r.s.id)?"✓ In your plan":"+ Add to plan"}</button></div><button type="button" class="opn" data-open="${esc(r.s.id)}">Details${r.closed?"":", score"}${W.rest.length?`, +${W.rest.length} note${W.rest.length>1?"s":""}`:""}, star, pack <b>▸</b></button>${fold||""}</div></li>`};
  document.getElementById("list").innerHTML=(cut?GR.slice(0,LIMIT):GR).map(g=>{
   if(!g.sims.length)return one(g.lead);
   const open=FOLDS.has(g.lead.s.id)||g.sims.some(x=>x.s.id===forceId);
@@ -9761,10 +9797,12 @@ function mzInit(){const m=document.getElementById("map");if(!m||!m.addEventListe
 }
 try{mzInit()}catch(e){}
 document.getElementById("showAll").addEventListener("click",()=>{showAll=!showAll;render();if(!showAll)document.getElementById("list").scrollIntoView({block:"start"})});
-document.getElementById("mapcard").addEventListener("click",e=>{if(e.target.closest("#mcx")){selId=null;render()}});
+document.getElementById("mapcard").addEventListener("click",e=>{if(e.target.closest("#mcx")){selId=null;render();return}
+ const pa=e.target.closest("[data-padd]");if(pa){const on=planAddToggle(pa.dataset.padd);render();toast(on?"Added to your plan":"Taken out of your plan")}});
 document.getElementById("list").addEventListener("click",e=>{
  const fb=e.target.closest("[data-fav]"),hb=e.target.closest("[data-hide]");
  if(fb){const id=fb.dataset.fav;FAV.has(id)?FAV.delete(id):FAV.add(id);LSset("eo-fav",[...FAV]),prefSave();render();return}
+ const pa=e.target.closest("[data-padd]");if(pa){const on=planAddToggle(pa.dataset.padd);render();toast(on?"Added to your plan":"Taken out of your plan");return}
  const fo=e.target.closest("[data-fold]");if(fo){const id=fo.dataset.fold;FOLDS.has(id)?FOLDS.delete(id):FOLDS.add(id);render();return}
  const cb=e.target.closest("[data-cmpadd]"),bb=e.target.closest("[data-been]");
  if(cb){const id=cb.dataset.cmpadd;CMP=CMP.includes(id)?CMP.filter(x=>x!==id):(CMP.length<2?[...CMP,id]:[CMP[1],id]);render();if(CMP.length===2)openCmp();return}
@@ -10160,6 +10198,15 @@ function tripRoute(){TRIP_ON="";TRIP_TAGS="";const st=tripRows();if(!st)return "
  const pts=[cc(HOME),...st.map(r=>pt(r.s)),cc(HOME)],d=pts.map(([x,y],i)=>(i?"L":"M")+x.toFixed(0)+" "+y.toFixed(0)).join("");
  const L="ABCDEFGH";TRIP_ON=st.length>1?`${L[0]} to ${L[st.length-1]}`:"A";
  return `<g class="trip" aria-hidden="true"><path d="${d}" fill="none" stroke="#000" stroke-width="6" stroke-linejoin="round"/><path class="tripline" d="${d}" fill="none" stroke="#ffff55" stroke-width="3" stroke-dasharray="7 6" stroke-linejoin="round"/></g>`}
+/* Remove (Dec 14): one of yours leaves your plan; a planner pick or the spot the day was built around leaves this plan.
+   Either way nothing new takes its place: the plan keeps the planner picks it has now, less the one removed. */
+function planRemove(id){let P=null;try{P=planMode?planDay(planMode):null}catch(e){}
+ const au=P&&P.steps?P.steps.filter(x=>x.r&&!(P.core||[]).includes(x.r.s.id)).map(x=>x.r.s.id):[],mine=PLAN_ADD.includes(id);
+ if(mine){PLAN_ADD=PLAN_ADD.filter(x=>x!==id);LSset("hh-plan",PLAN_ADD)}
+ if(id===PLAN_ANCHOR)PLAN_ANCHOR=null;
+ if(!mine){PLAN_SKIP.add(id);PLAN_RMD.add(id)}
+ if(planMode&&P&&P.steps)PLAN_CAP={k:planMode+"|"+day,ids:au.filter(x=>x!==id)};
+ render();try{toast(mine?"Taken out of your plan":"Taken out of this plan")}catch(e){}}
 function planFrom(id){
  PLAN_ANCHOR=id;PLAN_SKIP.clear();planMode="full";
  try{const P=planDay("full");if(P&&P.late)planMode="pm"}catch(e){}
@@ -10177,7 +10224,8 @@ try{if("scrollRestoration" in history)history.scrollRestoration="manual"}catch(e
 document.getElementById("plan").addEventListener("click",e=>{const t=e.target;if(!t||!t.closest)return;
  const o=t.closest("[data-open]");if(o){openSheet(o.dataset.open);return}
  const sw=t.closest("[data-planswap]");if(sw){PLAN_SKIP.add(sw.dataset.planswap);render();return}
- if(t.closest("[data-planreset]")){PLAN_SKIP.clear();render();return}
+ if(t.closest("[data-planreset]")){PLAN_SKIP.clear();PLAN_RMD.clear();PLAN_CAP=null;render();return}
+ const rm=t.closest("[data-planrm]");if(rm){planRemove(rm.dataset.planrm);return}
  if(t.closest("[data-planclear]")){PLAN_ANCHOR=null;PLAN_SKIP.clear();render();return}
  const pb=t.closest("[data-planbase]");if(pb){const keep=RG;setBase(pb.dataset.planbase);if(REG_MULTI&&RG!==keep){RG=keep;LSset("eo-region",RG==="view"&&MV?MV.prev:RG)}render();return}
  if(t.closest("[data-planmap]")){if(planMode)tripOn();navView("map");return}
@@ -10220,6 +10268,7 @@ function keyHtml(){const S=[],sec=(id,t,rows)=>S.push(`<section class="ikg" id="
  const arrow=`<path d="M30 12L18 6L18 18Z" fill="#ffff55" stroke="#000" stroke-width="2"/><text class="ml" x="4" y="32" fill="#ffff55">HOME</text>`;
  sec("map","On the map",[
   keyRow("pin",ikSvg(36,36,ikPin(18,18,1,"var(--great)")),"Numbered square","A spot, numbered as on the list, in its score's colour. Tap it for the spot. The top of the Spots list is pinned, with the same numbers. After Show all, the rest show as small squares in their score's colour; zoom in to number that part."),
+  keyRow("pinplan",ikSvg(40,40,ikPin(18,22,5,"var(--good)")+`<rect x="25" y="7" width="8" height="8" fill="#ffff55" stroke="#000" stroke-width="2"/>`),"Yellow corner","In your plan: you added it with Add to plan. Every plan from Plan my day includes it when it fits."),
   keyRow("bestpin",ikSvg(40,40,ikPin(20,20,2,"var(--good)")+`<rect class="bestpin" x="3" y="3" width="34" height="34" fill="none" stroke="#ffff55" stroke-width="3" stroke-dasharray="4 3"/>`),"Dashed yellow ring","The best bet for the day."),
   keyRow("ripple",ikSvg(36,36,ikPin(18,18,3,"#fff")),"White square","The spot you tapped. Its card is under the map."),
   keyRow("leader",ikSvg(48,36,`<path d="M8 30L32 14" stroke="#000" stroke-width="4"/><path d="M8 30L32 14" stroke="#fff" stroke-width="2"/><rect x="5" y="27" width="6" height="6" fill="#fff" stroke="#000"/>`+ikPin(33,14,4,"var(--iffy)")),"Line to a small square","A crowded pin moved aside. The line goes back to where the spot really is."),
