@@ -10291,6 +10291,27 @@ if(typeof fetch==="function"){
  run.then(r=>{LAST_MSG=phoneMsg(r);showAge()});
  if(ghWait())ghPollSoon(1500);
 }
+/* Saves brought over by link (Dec 13): #saves= holds stars, hidden spots and been-there marks as base64 JSON, made from
+   another copy of the app. Opening the link asks once (the browser's own OK box) and only adds; what is already on this phone stays, and the link part is taken off
+   the address, so a reload doesn't add anything twice. The data never reaches a server:
+   the part after # stays in the browser. */
+function impFrom(h){const m=/^#saves=([A-Za-z0-9_-]+)$/.exec(h||"");if(!m)return null;
+ let o;try{const b=m[1].replace(/-/g,"+").replace(/_/g,"/");o=JSON.parse(decodeURIComponent(escape(atob(b+"===".slice((b.length+3)%4)))))}catch(e){return null}
+ if(!o||typeof o!=="object"||Array.isArray(o))return null;const ok=x=>typeof x==="string"&&SPOTS.some(z=>z.id===x);
+ const fav=(Array.isArray(o.fav)?o.fav:[]).filter(ok).filter(x=>!FAV.has(x)),hide=(Array.isArray(o.hide)?o.hide:[]).filter(ok).filter(x=>!HIDE.has(x)),been={},note={};
+ if(o.been&&typeof o.been==="object")for(const [k,v] of Object.entries(o.been)){if(!ok(k)||!v||typeof v!=="object")continue;const e={at:String(v.at||"").slice(0,40),n:String(v.n||"").slice(0,300)};if(!BEEN[k])been[k]=e;else if(!BEEN[k].n&&e.n)note[k]=e.n}
+ return {fav,hide,been,note}}
+function impWords(x){const n=(k,a,b)=>k?`${k} ${k===1?a:b}`:"",nb=Object.keys(x.been).length,nn=Object.keys(x.note).length;
+ return [n(x.fav.length,"starred spot","starred spots"),n(nb,"been-there mark","been-there marks"),n(x.hide.length,"hidden spot","hidden spots"),n(nn,"been-there note","been-there notes")].filter(Boolean)}
+function impApply(x){x.fav.forEach(i=>FAV.add(i));x.hide.forEach(i=>HIDE.add(i));Object.assign(BEEN,x.been);for(const [k,t] of Object.entries(x.note))BEEN[k].n=t;
+ LSset("eo-fav",[...FAV]);LSset("eo-hide",[...HIDE]);LSset("eo-been",BEEN);prefSave();try{render()}catch(e){}}
+function impStart(){const h=location.hash;if(!/^#saves=/.test(h||""))return;
+ try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}
+ const x=impFrom(h);if(!x){toast("That saves link couldn't be read");return}
+ const w=impWords(x);if(!w.length){toast("Those saves are already on this phone");return}
+ const t=w.join(", ").replace(/, ([^,]*)$/," and $1");if(!confirm("Add "+t+" to this phone? What's already saved here stays."))return;impApply(x);toast("Added "+t);
+ const el=document.getElementById("toast");if(el){clearTimeout(toastT);toastT=setTimeout(()=>el.classList.remove("on"),5000)}}
+try{impStart()}catch(e){}
 try{if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("./sw.js").catch(()=>{})}catch(e){}
 }
 </script>
