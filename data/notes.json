@@ -1,19 +1,19 @@
 {
- "asOf": "2026-12-14T09:09:56-10:00",
+ "asOf": "2026-12-14T12:52:43-10:00",
  "days": [
   {
    "key": "mon",
    "label": "Today",
    "date": "Mon Dec 14",
    "rain": 70,
-   "sky": "Mostly cloudy, numerous morning showers, scattered in the afternoon",
+   "sky": "Mostly cloudy with showers, numerous in late morning and scattered in the afternoon",
    "hi": "70–78°F at the coast, around 62°F at 4,000 ft",
    "wind": "NE up to 15 mph",
    "surf": "5–8 ft",
    "surfMax": 8,
    "hsa": false,
    "surfNote": "Rough, choppy trade-wind surf on east shores, easing a little in the afternoon; below advisory level.",
-   "volcanoWindow": true,
+   "volcanoWindow": false,
    "tides": [
     [
      "6:39 AM",
@@ -84,7 +84,7 @@
    "surfMax": 7,
    "hsa": false,
    "surfNote": "Rough, choppy trade-wind surf on east shores, below advisory level.",
-   "volcanoWindow": true,
+   "volcanoWindow": false,
    "tides": [
     [
      "7:15 AM",
@@ -354,7 +354,7 @@
      [
       "5:12 PM",
       "L",
-      0.0
+      -0.0
      ]
     ]
    },
@@ -534,16 +534,16 @@
    }
   }
  ],
- "weatherIssued": "NWS zone forecast, issued 3:54 AM HST Mon Dec 14, 2026",
+ "weatherIssued": "NWS zone forecast, issued 9:42 AM HST Mon Dec 14, 2026",
  "surfIssued": "NWS surf forecast, issued 8:53 AM HST Mon Dec 14, 2026",
  "volcano": {
-  "level": "WATCH",
-  "code": "ORANGE",
-  "asOf": "Sun Dec 13, 9:27 AM",
-  "text": "Episode 58 hasn't started: precursory overflows since Dec 8 continue, including a brief low dome fountain at 7:40 AM Sunday, and USGS expects the episode between Dec 13 and 15.",
-  "gas": "Summit SO2 averaged about 2,700 tonnes a day on Dec 12; trade winds carry the plume southwest, and Kaʻū could get ash if fountaining starts.",
-  "now": "Not fountaining as of 9:27 AM Sunday; episode 58 is still in its precursory phase.",
-  "ep": "Episode 58 likely Dec 13–15",
+  "level": "ADVISORY",
+  "code": "YELLOW",
+  "asOf": "Mon Dec 14, 12:39 PM",
+  "text": "Episode 58 fountained and ended at 4:23 AM Monday, and the summit eruption is paused; USGS now has Kīlauea at Advisory/Yellow and says episode 59 is expected in the coming weeks, too early to forecast.",
+  "gas": "SO2 wasn't measured overnight; USGS expects 2,000–5,000 tonnes a day during the pause. During episode 58 the gas plume reached about 80 miles southwest and tephra fell mainly to the southwest.",
+  "now": "Not fountaining as of 12:39 PM Monday; the eruption is paused after episode 58 ended at 4:23 AM.",
+  "ep": "Episode 59 expected in the coming weeks; no forecast window yet",
   "fountaining": false
  },
  "status": {
@@ -766,7 +766,7 @@
    "ends": "2026-12-14T18:00:00-10:00"
   }
  ],
- "tidesIssued": "NOAA tide predictions for Hilo and Kawaihae, read Mon Dec 14, 9:09 AM HST",
+ "tidesIssued": "NOAA tide predictions for Hilo and Kawaihae, read Mon Dec 14, 12:50 PM HST",
  "air": {
   "aqi": 13,
   "word": "Good",
@@ -774,7 +774,7 @@
   "so2": 0,
   "at": "Mon Dec 14, 6 AM",
   "where": "Hilo",
-  "plume": "USGS says trade winds are carrying the gas plume southwest, toward Kaʻū.",
+  "plume": "USGS says the episode 58 plume stretched about 80 miles southwest; since fountaining stopped the plume is back to its normal size near the vents.",
   "so2t": "2,700 tonnes a day on Dec 12",
   "src": "https://aqicn.org/city/@5270/hk/"
  },
@@ -786,27 +786,26 @@
     "wailuku",
     "boilingpots"
    ],
-   "cfs": 892,
-   "ft": 6.77,
-   "pct": 1293,
-   "below": 11.2,
-   "at": "Mon Dec 14, 7:50 AM",
+   "cfs": 779,
+   "ft": 6.41,
+   "pct": 1129,
+   "below": 11.6,
+   "at": "Mon Dec 14, 11:50 AM",
    "src": "https://waterdata.usgs.gov/monitoring-location/USGS-16704000/"
   }
  ],
  "water": {
   "open": [],
   "note": "No brown water advisory is open on Hawaiʻi Island; the last one (Hilo Bay and the Hāmākua coast, posted Nov 5) closed Dec 2. The list was current, with a Dec 11 Kauaʻi row as its newest.",
-  "checked": "Mon Dec 14, 9:09 AM",
+  "checked": "Mon Dec 14, 12:50 PM",
   "src": "https://eha-cloud.doh.hawaii.gov/cwb/#!/landing"
  },
  "gaps": [
-  "Volcanoes NP alerts page, its news feed, the Kahuku page and the Puʻuhonua o Hōnaunau conditions page all timed out this morning, even on retry; a news search found no park release newer than Dec 1 (Visitor Center reopening), so park entries keep their earlier checked dates. Hilina Pali Road and Mauna Loa Road closures rest on their Sep 27 sources.",
-  "USGS Kīlauea update is still the 9:27 AM Sun Dec 13 one (retried), past the 6-hour limit while episode 58 is forecast through Dec 15.",
-  "Hilo air reading is from 6 AM Mon Dec 14, already past the 3-hour limit; it's the newest the station offers. Its SO2 shows no value (listed as 0).",
+  "Volcanoes NP alerts page, news feed, Kahuku page and Puʻuhonua conditions page all answered this run. The alerts page no longer lists the Hilina Pali Road or Mauna Loa Road closures but names no reopening, and the feed has no release on them, so both closures stay on their Sep 27 sources.",
+  "Hilo air reading is from 6 AM Mon Dec 14, already past the 3-hour limit; it's the newest the station offers. Its SO2 shows no value (listed as 0). USGS didn't measure SO2 overnight, so so2t keeps the Dec 12 figure.",
   "Surf forecast runs only through Tuesday; Wed–Fri east-shore heights are estimated from the southeast waters forecast, and Sat–Sun have no surf or seas forecast. West, north and south shores have no heights after Tuesday, though NWS expects warning-level surf on exposed north and west shores around Wednesday and again Friday; no warning has been issued yet.",
   "Small Craft Advisory end time is taken as 6 PM Monday from 'through late this afternoon'.",
-  "County pages refuse live reads, so county closures (Kumukahi, Red Road, Mokuola) rest on their last dated reports; a news search found nothing newer on them. Punaluʻu rests on the Dec 14 West Hawaii Today report.",
+  "County pages refuse live reads, so county closures (Kumukahi, Red Road, Mokuola) rest on their last dated reports; a news search found nothing newer on them. Punaluʻu rests on the Dec 14 West Hawaii Today report; a search found nothing newer.",
   "Brown water CSV is very long and only its first part was read; it holds the newest rows.",
   "Zone forecast gives a single 4,000 ft figure (around 62°F) for today, and one coast-to-4,000 ft range from Wednesday on."
  ],
