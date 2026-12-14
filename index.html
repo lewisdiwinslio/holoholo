@@ -9167,13 +9167,24 @@ function alertSrc(a){
 }
 function SRC_ALL(){const f=(C.sources||[]).find(x=>x[0].toLowerCase().includes("watches"));return f?f[1]:"https://www.weather.gov/hfo/watchwarn"}
 let bulLast=null;
+/* Jump to one item in a pop-up page (Dec 14): its top lands just under the page's title bar, which stays stuck at the top
+   while the page scrolls (before, the item slid under the bar). Done again once the fonts and the ʻokina pass have
+   settled the layout, unless you have started scrolling yourself. */
+function bulJump(pg,t){if(!pg||!t)return;let mine=true;const t0=Date.now(),stop=()=>{mine=false};
+ const go=()=>{if(!mine||pg.hidden||Date.now()-t0>2500)return;try{const bar=pg.querySelector&&pg.querySelector(".bulwin>.tt"),pr=pg.getBoundingClientRect(),tr=t.getBoundingClientRect(),
+   pad=parseFloat((getComputedStyle(pg)||{}).paddingTop)||16,bh=bar?bar.getBoundingClientRect().height:0;
+   pg.scrollTop=Math.max(0,Math.round(pg.scrollTop+tr.top-pr.top-pad-bh-8))}catch(e){try{t.scrollIntoView({block:"start"})}catch(x){}}};
+ try{for(const k of ["touchstart","wheel","keydown","pointerdown"])pg.addEventListener(k,stop,{once:true,passive:true})}catch(e){}
+ go();try{requestAnimationFrame(()=>requestAnimationFrame(go))}catch(e){}try{setTimeout(go,250)}catch(e){}
+ try{document.fonts&&document.fonts.ready&&document.fonts.ready.then(go)}catch(e){}
+ try{setTimeout(()=>{for(const k of ["touchstart","wheel","keydown","pointerdown"])pg.removeEventListener(k,stop)},1500)}catch(e){}}
 function openBulletins(focusId){
  const pg=document.getElementById("bulletins");
  document.getElementById("bullist").innerHTML=bulletinsHtml();
  document.getElementById("bulsub").textContent=`All notices in full. Tap one to open its official page. Conditions updated ${fmtTime(C.asOf)}.`;
  bulLast=document.activeElement;pg.hidden=false;document.body.classList.add("modal");modalSync();
  const t=focusId&&document.getElementById(focusId);
- if(t){t.classList.add("hit");t.scrollIntoView({block:"start"})}else pg.scrollTop=0;
+ pg.scrollTop=0;if(t){t.classList.add("hit");bulJump(pg,t)}
  document.getElementById("bulx").focus({preventScroll:true});
 }
 function closeBulletins(){
@@ -10138,7 +10149,7 @@ function keyHtml(){const S=[],sec=(id,t,rows)=>S.push(`<section class="ikg" id="
   keyRow("tbadge",`<span class="ikbadge">2</span>`,"Number on Conditions","How many weather alerts are in effect.")]);
  return `<p class="bulsub">Tap or focus an icon anywhere in the app to see its name. Here is everything at once.</p>`+S.join("")}
 function openKey(at){const pg=document.getElementById("ikey");if(!pg)return;tipHide();if(pg.hidden)OV_FROM=document.activeElement||null;document.getElementById("ikeyin").innerHTML=keyHtml();pg.hidden=false;document.body.classList.add("modal");modalSync();
- try{const s=at&&document.getElementById("ik-"+at);if(s&&s.scrollIntoView)s.scrollIntoView({block:"start"});else pg.scrollTop=0;document.getElementById("ikeyx").focus({preventScroll:true})}catch(e){}}
+ try{const s=at&&document.getElementById("ik-"+at);pg.scrollTop=0;if(s)bulJump(pg,s);document.getElementById("ikeyx").focus({preventScroll:true})}catch(e){}}
 function closeKey(){const pg=document.getElementById("ikey");if(!pg||pg.hidden)return;pg.hidden=true;document.body.classList.remove("modal");modalSync();ovBack()}
 /* The one-line label. */
 let TIP_EL=null,TIP_T=null;
