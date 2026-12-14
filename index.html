@@ -9763,7 +9763,9 @@ function showAge(){
  /* The wait ended: the terminal no longer says it is waiting. */
  if(!busy&&!W&&TERM_WAIT){if(GH_END&&!GH_END.ok)term([["NO CARRIER","err"]]);else term(null)}
  if(busy||!b) return;
- if(W){if(document.getElementById("term").hidden)term([["WAITING FOR CARRIER"]],true);rbtnSet("Refreshing…",true);
+ if(W){if(document.getElementById("term").hidden)term([["WAITING FOR CARRIER"]],true);
+  if(!document.getElementById("rstop"))rowButtons('<button type="button" class="rbtn" id="rbtn" aria-disabled="true">Refreshing…</button><button type="button" class="rbtn ghost" id="rstop">Stop waiting</button>');
+  {const rb=document.getElementById("rbtn");if(rb){rb.disabled=false;setTx(rb,"Refreshing…");if(rb.setAttribute)rb.setAttribute("aria-disabled","true")}}
   const m=Math.max(0,Math.floor((Date.now()-W.start)/6e4));
   setTx(msg,`${LAST_MSG?LAST_MSG+" ":""}Claude is checking closures and volcano notes (started ${m<1?"just now":m+" min ago"}). It usually takes about 6 minutes; this page updates by itself.${W.net?" GitHub didn't answer the last check; still trying.":""}`);return}
  rbtnSet("Refresh conditions",false);
@@ -9900,6 +9902,7 @@ document.getElementById("rrow").addEventListener("click",e=>{
  const b=e.target.closest("button");if(!b||b.disabled||(b.getAttribute&&b.getAttribute("aria-disabled")==="true"))return;
  if(b.id==="rno"){confirmEarly=false;LAST_MSG=[LAST_MSG,"Kept Claude's notes as they are."].join(" ");term(null);rbtnSet("Refresh conditions",false);showAge();return}
  if(b.id==="ryes"){ghStart();return}
+ if(b.id==="rstop"){const n=NOTES?notesAsOf(NOTES):NaN;ghStop(false,`Stopped waiting for Claude's notes. Closures and volcano notes ${isNaN(n)?"aren't loaded":`are from ${fmtTime(new Date(n).toISOString())}`}.`,null);return}
  if(busy)return;doRefresh();
 });
 /* GitHub key (Spots ▸ Filters): kept only in this phone's storage, shown only as saved or not. */
