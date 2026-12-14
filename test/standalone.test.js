@@ -222,7 +222,7 @@ async function main() {
   ok(phoneCalls().length > 20 && n0 > 20, `phone sources read again (${phoneCalls().length} calls)`);
   ok(/^2026-12-14T10:00:0\d-10:00$/.test(R.C.asOf), "new phone doc shown (" + R.C.asOf + ")");
   ok(!ghCalls().length, "no GitHub calls");
-  ok(/need the GitHub key: Spots ▸ Filters ▸ GitHub key/.test(msg()), "key-needed line: " + msg());
+  ok(/need the GitHub key: the GitHub key box just below/.test(msg()), "key-needed line: " + msg());
   ok(/9600 BPS/.test(term()) && /DOWNLOAD COMPLETE/.test(term()), "terminal: " + term());
   ok(els.rbtn.textContent === "Refresh conditions" && els.rbtn.attrs["aria-disabled"] === "false", "button back to Refresh conditions");
 
@@ -321,14 +321,14 @@ async function main() {
   /* 6. The key box: save, show only whether a key is saved, remove. */
   sec("GitHub key box");
   boot({ store: { ...SAVED } }); await advance(1000);
-  R.F("FOPEN=true;render()");
-  ok(els.ghbox.hidden === false, "key box shows with Filters open");
+  R.F("render()");
+  ok(els.ghbox.hidden === false, "key box shows under Refresh");
   ok(els.ghstate.textContent === "No key saved", "no key saved");
   els.ghkey.value = "not a key"; click("ghsave");
   ok(!("hh-gh-key" in store) && /doesn't look like a GitHub key/.test(els.ghnote.textContent), "junk refused");
   els.ghkey.value = "  " + KEY + " "; click("ghsave");
   ok(store["hh-gh-key"] === KEY && els.ghkey.value === "" && els.ghstate.textContent === "Key saved on this phone", "key saved, box emptied");
-  R.F("FOPEN=false;render()"); ok(els.ghbox.hidden === true, "hidden with Filters closed");
+  R.F("FOPEN=false;render()"); ok(els.ghbox.hidden === false, "still shown with Filters closed: it lives under Refresh now");
   click("ghdel"); ok(!("hh-gh-key" in store) && els.ghstate.textContent === "No key saved", "key removed");
   ok(/type="password" id="ghkey"/.test(HTML), "key box is a password input");
 

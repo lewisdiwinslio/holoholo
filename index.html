@@ -918,6 +918,7 @@ html,body,.intro,button,[role=button]{touch-action:manipulation}
 .map .pin.big text.pn{font-size:15px}
 /* GitHub key (Dec 14), in the Filters panel */
 .ghbox{margin-top:6px}.ghbox[hidden]{display:none}
+.cond .ghbox{margin-top:12px}
 /* Home for drive times (Dec 14) uses the same look; its title is a plain span, as it has no text box. */
 .ghbox label,.ghbox .hlbl{font:600 14px var(--mono);color:var(--yel)}
 .ghbox label small,.ghbox .hlbl small{color:var(--mut);margin-left:6px}
@@ -998,8 +999,6 @@ html,body,.intro,button,[role=button]{touch-action:manipulation}
    <p class="hint">Pick an activity, then tap a spot for details.<span class="kb"> On a keyboard, press an activity's yellow letter (K for Kids), or 1 to 7 for the day.</span></p>
    <div class="pickrow" id="pickrow"><div class="chips" id="chips" role="group" aria-label="Filter by activity"></div><div class="filt" id="filt" role="group" aria-label="Your filters"></div></div>
    <div class="filt ghbox homebox" id="homebox" role="group" aria-labelledby="homelbl" aria-describedby="homenote" hidden><span class="hlbl" id="homelbl">Home for drive times <small id="homestate">No home set</small></span><button type="button" id="homeuse">Use my location</button><button type="button" id="homedel">Remove</button><p class="fnote" id="homenote" aria-live="polite">Drive times start from Keaʻau town.</p></div>
-   <div class="filt ghbox" id="ghbox" role="group" aria-label="GitHub key for Claude's notes" hidden><label for="ghkey">GitHub key <small id="ghstate">No key saved</small></label><input type="password" id="ghkey" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Paste a key to save it" aria-describedby="ghnote"><button type="button" id="ghsave">Save</button><button type="button" id="ghdel">Remove</button><p class="fnote" id="ghnote">Lets Refresh start Claude's notes run (closures, Kīlauea and brown water). Kept only on this phone and sent only to api.github.com.</p></div>
-   <div class="filt ghbox" id="aqbox" role="group" aria-label="Air quality key for the island's air monitors" hidden><label for="aqkey">Air quality key <small id="aqstate">No key saved</small></label><input type="password" id="aqkey" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Paste a key to save it" aria-describedby="aqnote"><button type="button" id="aqsave">Save</button><button type="button" id="aqdel">Remove</button><p class="fnote" id="aqnote">A free key from aqicn.org lets Refresh read the island's air monitors instead of a model estimate, and shows the one nearest the part of the island you picked. Kept only on this phone and sent only to api.waqi.info.</p></div>
    <p class="fnote" id="fnote" hidden></p>
    <p class="rgnote" id="rgnote" hidden></p>
   </div>
@@ -1027,6 +1026,8 @@ html,body,.intro,button,[role=button]{touch-action:manipulation}
      <div class="rrow" id="rrow"><button type="button" class="rbtn" id="rbtn">Refresh conditions</button></div>
      <div class="term" id="term" aria-hidden="true" hidden></div>
      <div class="rmsg" id="rmsg" role="status"></div>
+     <div class="filt ghbox" id="ghbox" role="group" aria-label="GitHub key for Claude's notes"><label for="ghkey">GitHub key <small id="ghstate">No key saved</small></label><input type="password" id="ghkey" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Paste a key to save it" aria-describedby="ghnote"><button type="button" id="ghsave">Save</button><button type="button" id="ghdel">Remove</button><p class="fnote" id="ghnote">Lets Refresh start Claude's notes run (closures, Kīlauea and brown water). Kept only on this phone and sent only to api.github.com.</p></div>
+     <div class="filt ghbox" id="aqbox" role="group" aria-label="Air quality key for the island's air monitors"><label for="aqkey">Air quality key <small id="aqstate">No key saved</small></label><input type="password" id="aqkey" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Paste a key to save it" aria-describedby="aqnote"><button type="button" id="aqsave">Save</button><button type="button" id="aqdel">Remove</button><p class="fnote" id="aqnote">A free key from aqicn.org lets Refresh read the island's air monitors instead of a model estimate, and shows the one nearest the part of the island you picked. Kept only on this phone and sent only to api.waqi.info.</p></div>
     </div>
    </div>
  <button type="button" class="bulbtn" id="bulbtn" aria-haspopup="dialog"></button>
@@ -9674,8 +9675,8 @@ function render(){
  const nh=SPOTS.filter(s=>HIDE.has(s.id)).length;
  {const nOn=(F.star?1:0)+(F.kid?1:0)+(F.drive?1:0)+(F.eff?1:0)+(F.nb?1:0)+(showHidden?1:0), fe=document.getElementById("filt");
  fe.classList.toggle("open",FOPEN);
- {const g=document.getElementById("ghbox");if(g&&g.hidden!==!FOPEN)g.hidden=!FOPEN;try{ghBoxSync()}catch(e){}}
- {const g=document.getElementById("aqbox");if(g&&g.hidden!==!FOPEN)g.hidden=!FOPEN;try{aqBoxSync()}catch(e){}}
+ try{ghBoxSync()}catch(e){}
+ try{aqBoxSync()}catch(e){}
  {const g=document.getElementById("homebox");if(g&&g.hidden!==!FOPEN)g.hidden=!FOPEN;try{homeBoxSync()}catch(e){}}
  fe.innerHTML=
   `<button type="button" class="fbtn" data-f="open" aria-expanded="${FOPEN}">Filters${nOn?` <small>${nOn} on</small>`:""}${BASE!==HOMEB?` <small>from ${esc(baseName())}</small>`:""} <span aria-hidden="true">${FOPEN?"▴":"▾"}</span></button>`+
@@ -9866,7 +9867,7 @@ function aqBoxSync(note){const k=!!aqKey();setTx(document.getElementById("aqstat
 function ghWait(){const w=LS(GH_WAIT,null);return w&&typeof w==="object"&&+w.start>0?w:null}
 function setWait(w){try{if(w)localStorage.setItem(GH_WAIT,JSON.stringify(w));else localStorage.removeItem(GH_WAIT)}catch(e){}}
 function reqAt(){const w=ghWait();return w?+w.start:0}
-const NOKEY_MSG="Claude's notes (closures, Kīlauea and brown water) need the GitHub key: Spots ▸ Filters ▸ GitHub key.";
+const NOKEY_MSG="Claude's notes (closures, Kīlauea and brown water) need the GitHub key: the GitHub key box just below.";
 function notesAsOf(n){const p=n&&typeof n==="object"?(n.payload&&typeof n.payload==="object"?n.payload:n):null;const t=p&&typeof p.asOf==="string"?+new Date(p.asOf):NaN;return t}
 function notesOk(n){return !!n&&typeof n==="object"&&!Array.isArray(n)&&!isNaN(notesAsOf(n))}
 let TERM_WAIT=false;
@@ -9973,7 +9974,7 @@ async function gh(key,method,path,body,raw){let r;
 const gone=p=>p.catch(e=>{if(e&&e.kind==="http"&&(e.status===404||e.status===422))return null;throw e});
 function ghErrText(e){const s=e&&e.status;
  if(e&&e.kind==="net")return "Couldn't reach GitHub, so Claude's notes run didn't start. Check the connection and try again.";
- if(s===401)return "GitHub didn't accept the key, so Claude's notes run didn't start. Check the key under Spots ▸ Filters ▸ GitHub key.";
+ if(s===401)return "GitHub didn't accept the key, so Claude's notes run didn't start. Check the GitHub key box below Refresh.";
  if(s===403||s===404)return "GitHub says the key can't make releases on holoholo, so Claude's notes run didn't start. The key needs Contents: read and write on the holoholo repository.";
  return `GitHub answered with an error${s?` (${s})`:""}, so Claude's notes run didn't start. Try again in a few minutes.`}
 /* Old refresh-* releases and their tags go first, then one new release starts the run. */
@@ -10005,7 +10006,7 @@ async function ghPoll(){const W=ghWait();if(!W||POLLING)return;const key=ghKey()
  if(got){notesTake(got);if(PHONE)applyPhone(true);else{const o=HD()&&HD().mergeNotes?HD().mergeNotes(C,got):null;if(o)onLatest(riverNormal(o,NOTES),true)}docsSave();
   const tt=docT(new Date(notesAsOf(got)).toISOString());
   ghStop(true,`Claude's notes came in at ${tt}: closures, Kīlauea and brown water are from that run.`,[["DOWNLOAD COMPLETE"],["CLAUDE NOTES UPDATED "+tt.toUpperCase()]]);return}
- if(err&&err.kind==="http"&&err.status===401){ghStop(false,"GitHub didn't accept the key, so the app stopped waiting for Claude's notes. Check the key under Spots ▸ Filters ▸ GitHub key.",[["NO CARRIER","err"]]);return}
+ if(err&&err.kind==="http"&&err.status===401){ghStop(false,"GitHub didn't accept the key, so the app stopped waiting for Claude's notes. Check the GitHub key box below Refresh.",[["NO CARRIER","err"]]);return}
  if(Date.now()-W.start>=WAIT_MIN*6e4){const n=NOTES?notesAsOf(NOTES):NaN;
   ghStop(false,`Claude's notes didn't come back within ${WAIT_MIN} minutes. The forecasts are the phone's own; closures and volcano notes ${isNaN(n)?"aren't loaded":`are from ${fmtTime(new Date(n).toISOString())}`}. You can try again.`,[["NO CARRIER","err"]]);return}
  const net=!!(err&&err.kind==="net");if(net!==!!W.net)setWait({...W,net});
@@ -10030,7 +10031,7 @@ document.getElementById("rrow").addEventListener("click",e=>{
  if(b.id==="rstop"){const n=NOTES?notesAsOf(NOTES):NaN;ghStop(false,`Stopped waiting for Claude's notes. Closures and volcano notes ${isNaN(n)?"aren't loaded":`are from ${fmtTime(new Date(n).toISOString())}`}.`,null);return}
  if(busy)return;doRefresh();
 });
-/* GitHub key (Spots ▸ Filters): kept only in this phone's storage, shown only as saved or not. */
+/* GitHub key (Conditions, under Refresh): kept only in this phone's storage, shown only as saved or not. */
 function ghBoxSync(note){const s=document.getElementById("ghstate"),k=!!ghKey();setTx(s,k?"Key saved on this phone":"No key saved");
  const d=document.getElementById("ghdel");if(d)d.disabled=!k;if(note!=null)setTx(document.getElementById("ghnote"),note)}
 try{
