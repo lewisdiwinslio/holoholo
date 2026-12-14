@@ -7498,7 +7498,10 @@ const VISIT={laupahoehoetrain:45,makuupoint:75,hamakuaharvest:45,kaucoffeemill:6
 const NIGHT_SP=new Set(["uncleroberts","hilofriday","mantavillage","mantaheaven","alohatheatre"]), nightSp=s=>NIGHT_SP.has(s.id)||/\bnight (snorkel|dive)\b/i.test(s.name)||/\bscheduled shows\b/i.test(s.about||"");
 /* Stops that are one place (Dec 13): one lot or one park walk, so a plan never lists them as two stops. */
 const SAME_PL=[["kaho","kahopetro","honokohau"],["lapakahi","koaie"],["puuhonua","puuhonuatide","trail1871"],["craterrim","kupinaipali"],["kahukuvisitor","lokuana"]];
-const samePl=(a,b)=>a.id===b.id||km(a,b)<.3||SAME_PL.some(g=>g.includes(a.id)&&g.includes(b.id));
+/* Dec 14: two places with their own opening hours (Hilo's Tsunami Museum and Mokupāpapa, 100 m apart) are two visits, not one place;
+   they count as one only when they share the grounds (under 80 m, like a market held at a garden). */
+const ownHrs=s=>!!(OPEN_HRS[s.id]||OPEN_DAYS[s.id]);
+const samePl=(a,b)=>a.id===b.id||km(a,b)<(ownHrs(a)&&ownHrs(b)?.08:.3)||SAME_PL.some(g=>g.includes(a.id)&&g.includes(b.id));
 function visitMin(s){if(VISIT[s.id])return VISIT[s.id];return s.ocean==="swim"?90:s.fall&&!s.cat.includes("hike")?30:s.view?60:s.cat.includes("cave")&&!s.cat.includes("hike")?45:s.cat.includes("hike")?120:60}
 const durTxt=m=>{m=Math.round(m);if(m<58)return `${Math.max(5,Math.round(m/5)*5)} min`;const q=Math.round(m/15),h=Math.floor(q/4),f=["","¼","½","¾"][q%4];return `${h}${f} hour${q===4?"":"s"}`};
 const pTxt=m=>mTxt(Math.round(m/5)*5);
@@ -7748,10 +7751,14 @@ function passHtml(){
  const P=(la,lo)=>[8+(lo+156.08)*250,8+(20.3-la)*250];
  const isl=COAST.map((q,i)=>{const[x,y]=P(q[1],q[0]);return (i?"L":"M")+x.toFixed(1)+" "+y.toFixed(1)}).join("")+"Z";
  const dots=SPOTS.slice().sort((a,b)=>(!!BEEN[a.id])-(!!BEEN[b.id])).map(s=>{const[x,y]=P(s.lat,s.lon),g=!!BEEN[s.id];return `<rect x="${(x-3).toFixed(1)}" y="${(y-3).toFixed(1)}" width="6" height="6" fill="${g?"#ffff55":"#6a6a9a"}" stroke="#000" stroke-width="1"${g?' class="pdot"':""}><title>${esc(s.name)}${g?", been there":""}</title></rect>`}).join("");
- const areas=[...new Set(SPOTS.map(s=>s.area))];
- const stamps=areas.map(a=>{const L=SPOTS.filter(s=>s.area===a),k=L.filter(s=>BEEN[s.id]).length;
+ /* Dec 14: stamps grouped by part of the island (the east side split into five), not by each spot's own area line, which made 101 groups. */
+ const pg=s=>{const r=regionOf(s),a=s.area||"";if(r!=="east")return (REGIONS.find(x=>x[0]===r)||["","Elsewhere"])[1];
+  return /Volcano|Chain of Craters|Mauna Loa Road/.test(a)?"Volcano and the national park":/Saddle|Maunakea|Mauna Loa \(/.test(a)?"Saddle Road and Maunakea":/Hāmākua|Honomū|Hakalau|Honokaʻa|Waipiʻo|Laupāhoehoe/.test(a)?"Hāmākua coast":/Puna|Kalapana|Pāhoa|Keaʻau|Paradise/.test(a)?"Puna":"Hilo"};
+ const oi=x=>{const i=ORD.indexOf(x);return i<0?99:i},ORD=["Hilo","Puna","Volcano and the national park","Saddle Road and Maunakea","Hāmākua coast",...REGIONS.filter(x=>x[0]!=="east"&&x[0]!=="all").map(x=>x[1])];
+ const areas=[...new Set(SPOTS.map(pg))].sort((x,y)=>oi(x)-oi(y));
+ const stamps=areas.map(a=>{const L=SPOTS.filter(s=>pg(s)===a).sort((x,y)=>x.name.localeCompare(y.name)),k=L.filter(s=>BEEN[s.id]).length;
   return `<section class="pgrp"><h3>${esc(a)} <small>${k} of ${L.length}</small></h3><div class="pstamps">${L.map(s=>`<button type="button" class="pstamp${BEEN[s.id]?" got":""}" data-pgo="${esc(s.id)}">${spriteSvg(spriteFor(s),28)}<span>${esc(s.name)}</span>${BEEN[s.id]?`<i>✓ ${esc(BEEN[s.id].at)}</i>`:""}</button>`).join("")}</div></section>`}).join("");
- return `<p class="bulsub">${n?`You've been to ${n} of ${N} spots.`:`No stamps yet. Tap "Been there" on any spot's card to stamp it.`} Shared between your phone and computer.</p>`+
+ return `<p class="bulsub">${n?`You've been to ${n} of ${N} spots.`:`No stamps yet. Tap "Been there" on any spot's card to stamp it.`} Kept on this phone.</p>`+
   `<div class="pbar" role="img" aria-label="${n} of ${N} visited">${Array.from({length:seg},(_,i)=>`<i${i<on?' class="on"':""}></i>`).join("")}</div>`+
   `<svg class="pmap" viewBox="0 0 341 372" role="img" aria-label="Map of Hawaiʻi Island with the spots you've been to in yellow"><path d="${isl}" fill="#1d5a30" stroke="#55ffff" stroke-width="1.5"/>${dots}</svg>`+stamps;
 }
