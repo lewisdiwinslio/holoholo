@@ -1,5 +1,5 @@
 {
- "asOf": "2026-12-14T05:52:39-10:00",
+ "asOf": "2026-12-14T06:24:37-10:00",
  "days": [
   {
    "key": "mon",
@@ -695,7 +695,7 @@
    "ends": "2026-12-14T18:00:00-10:00"
   }
  ],
- "tidesIssued": "NOAA tide predictions for Hilo and Kawaihae, read Mon Dec 14, 5:51 AM HST",
+ "tidesIssued": "NOAA tide predictions for Hilo and Kawaihae, read Mon Dec 14, 6:24 AM HST",
  "air": {
   "aqi": 9,
   "word": "Good",
@@ -715,22 +715,22 @@
     "wailuku",
     "boilingpots"
    ],
-   "cfs": 952,
-   "ft": 6.93,
-   "pct": 1380,
+   "cfs": 944,
+   "ft": 6.91,
+   "pct": 1368,
    "below": 11.1,
-   "at": "Mon Dec 14, 4:50 AM",
+   "at": "Mon Dec 14, 5:50 AM",
    "src": "https://waterdata.usgs.gov/monitoring-location/USGS-16704000/"
   }
  ],
  "water": {
   "open": [],
   "note": "No brown water advisory is open on Hawaiʻi Island; the last one (Hilo Bay and the Hāmākua coast, posted Nov 5) closed Dec 2. The list was current, with a Dec 11 Kauaʻi row as its newest.",
-  "checked": "Mon Dec 14, 5:51 AM",
+  "checked": "Mon Dec 14, 6:24 AM",
   "src": "https://eha-cloud.doh.hawaii.gov/cwb/#!/landing"
  },
  "gaps": [
-  "Volcanoes NP pages (alerts, news feed, Kahuku) and the Puʻuhonua o Hōnaunau conditions page didn't answer this morning, even on retry, so park entries keep their earlier checked dates; Hilina Pali Road and Mauna Loa Road closures rest on their Sep 27 sources.",
+  "Volcanoes NP alerts page and news feed timed out again this morning, even on retry; a news search found park releases up to Dec 3 (Kahuku floodplain comment period, Visitor Center reopening Dec 1), none closing or reopening anything new, so park entries keep their earlier checked dates. Hilina Pali Road and Mauna Loa Road closures rest on their Sep 27 sources. The Puʻuhonua o Hōnaunau page answered and lists no closures.",
   "USGS Kīlauea update is still the 9:27 AM Sun Dec 13 one (retried), past the 6-hour limit while episode 58 is forecast through Dec 15.",
   "Hilo air reading is from 2 AM Mon Dec 14, already past the 3-hour limit; it's the newest the station offers. Its SO2 shows no value (listed as 0).",
   "Surf forecast runs only through Tuesday; Wed–Fri east-shore heights are estimated from the southeast waters forecast, and Sat–Sun have no surf or seas forecast. West, north and south shores have no heights after Tuesday.",
@@ -738,7 +738,7 @@
   "County pages refuse live reads, so county closures (Punaluʻu, Kumukahi, Red Road, Mokuola) rest on their last dated reports; a news search found nothing on Punaluʻu newer than Oct 14, 2026.",
   "Brown water CSV is very long and only its first part was read; it holds the newest rows.",
   "Zone forecast gives a single 4,000 ft figure (around 62°F) for today, and one coast-to-4,000 ft range from Wednesday on.",
-  "Kahuku Unit is open Thursday to Sunday, 8 AM to 4 PM (Kahuku page, read Dec 13)."
+  "Kahuku Unit is open Thursday to Sunday, 8 AM to 4 PM, and Kahuku Road above the cross fence is open to 4WD (Kahuku page, read Mon Dec 14). The page lists the Lokuʻana, Palm and Pali o Kaʻeo trails among its hikes without saying they reopened, so their cautions are kept."
  ],
  "sources": [
   [
@@ -784,6 +784,14 @@
   [
    "Hawaiʻi Tribune-Herald, Punaluʻu, Oct 14, 2026",
    "https://www.hawaiitribune-herald.com/2026/10/14/hawaii-news/county-landowner-reach-tentative-agreement-for-punalu%ca%bbu-black-sand-beach-park-2/"
+  ],
+  [
+   "Volcanoes NP, Kahuku Unit",
+   "https://www.nps.gov/havo/planyourvisit/kahuku.htm"
+  ],
+  [
+   "Puʻuhonua o Hōnaunau conditions",
+   "https://www.nps.gov/puho/planyourvisit/conditions.htm"
   ]
  ]
 }
