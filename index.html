@@ -265,6 +265,11 @@ html.big main,html.big #daybar,html.big #dstick,html.big .bulwin,html.big #shwin
 .wi{flex:none;image-rendering:pixelated}
 .chart{display:block;width:100%;height:44px;margin-top:8px;image-rendering:pixelated}
 .bul .chart{height:56px;margin:6px 0}.chartkey{font-size:13px;color:var(--mut)}
+/* East-shore surf by day (Dec 14): one column a day, the bar spans the forecast range. */
+.schart{display:flex;gap:4px;margin:8px 0 6px}.schart>div{flex:1;text-align:center;font:400 13px/1.2 var(--mono);color:var(--mut)}
+.schart .sb{position:relative;height:56px;background:#05051e;border:1px solid var(--line)}.schart .sb i{position:absolute;left:25%;width:50%;background:var(--c);min-height:3px}
+.schart .est i{background:repeating-linear-gradient(0deg,var(--c) 0 3px,transparent 3px 6px);border:1px solid var(--c);box-sizing:border-box}
+.schart .on .sb{border-color:var(--yel);box-shadow:0 0 0 1px var(--yel)}.schart .on b{color:var(--yel)}.schart b{display:block;font-weight:600;color:#c8c8e0}
 @media(max-width:699px){
  .tiles{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:8px;margin:18px -16px 6px;padding:0 16px 6px;scrollbar-width:none}
  .tiles::-webkit-scrollbar{display:none}
@@ -331,13 +336,15 @@ body.modal{overflow:hidden}
 .tag small,.skynow{padding:0 4px;width:fit-content;max-width:100%;box-sizing:border-box;margin-left:auto;margin-right:auto}
 .tag .px{padding:0 4px}
 .skynow{display:block;color:#c8c8e0;font:400 13px/1.3 var(--mono);margin-top:6px}
+/* A see-through band behind the title captions, just the size of the words, so they read over the picture (Dec 14). */
+.tag small,.skynow{background:rgba(0,0,16,.55);border-radius:2px}
 .swp{color:var(--mut);font-size:12px}
 .hend{margin:.4em 0 0;font:13px/1.4 var(--mono,monospace);color:var(--mut)}
 .hstrip{margin:8px 0 4px;border:1px solid var(--line);background:#000;padding:6px 6px 4px;max-width:440px}
 .hstrip .hl{display:flex;justify-content:space-between;gap:4px 10px;flex-wrap:wrap;font-size:12.5px;color:var(--mut)}
 .hstrip .hl b{color:var(--yel);font-weight:600}
 .hstrip svg{display:block;width:100%;height:auto;margin-top:4px}
-.hstrip text{fill:#c8c8e0;font:600 10px var(--mono)}.hstrip text.tp{fill:#ffffff}
+.hstrip text{fill:#c8c8e0;font:600 10px var(--mono)}.hstrip .tp{fill:#ffffff}
 .hk{display:flex;gap:6px;align-items:center;font-size:13px;color:var(--mut);margin-top:2px;flex-wrap:wrap}
 .hk i{display:inline-block;width:10px;height:10px}.hk .k1{background:#55aaff}.hk .k2{background:linear-gradient(90deg,#ffff55 50%,#aaaaaa 50%);height:5px}.hk .k4{background:#ffff55;height:5px}.hk .k5{background:#aaaaaa;height:5px}.hk .k3{background:#26265a;outline:1px solid #55aaff}
 .tcard{float:right;width:min(46%,210px);margin:4px 0 8px 12px;border:2px solid var(--yel);background:#000;padding:4px;box-shadow:3px 3px 0 #14005a}
@@ -4742,6 +4749,24 @@ const SPOTS = [
 /* Hand-drawn 16x16 pixel sprites. Each letter is a colour; "." is see-through. */
 const SPR_PAL={".":null,x:"#000",G:"#2fae4a",g:"#1c6b2e",W:"#ffffff",w:"#aaffff",b:"#2a6aff",B:"#1a3aaa",y:"#ffff55",S:"#e8c070",s:"#b08840",k:"#3a3a4a",K:"#24242e",r:"#ff5555",R:"#c02a2a",o:"#ffaa33",Y:"#ffff99",O:"#ff7a1a",t:"#8a5a2a",n:"#ffcc99",p:"#ff55ff"};
 const SPR={
+/* High spots (Dec 14): a snow-topped peak. */
+mountain:[
+"................",
+".......WW.......",
+"......WWWW......",
+".....WWkWWW.....",
+"....WWkkkWWk....",
+"...kWkkKkkkkk...",
+"...kkkKkkkkKk...",
+"..kkkKkkkkkkKk..",
+"..kkKkkkkKkkkk..",
+".kkkkkkkKkkkkKk.",
+".kKkkkkKkkkkkkk.",
+"kkkkkKkkkkkKkkkk",
+"kkkKkkkkkkkkkkkK",
+"GgGGgGGGgGGgGGgG",
+"gGgGGgGGgGgGGgGg",
+"gggggggggggggggg"],
 waterfall:[
 "................",
 ".GGGG......GGGG.",
@@ -4880,7 +4905,7 @@ pools:[
 "SSSSSSSSSSSSSSSS"]
 };
 const SPR_CACHE={};
-const SPR_TIP={pools:"Tide pool spot",waterfall:"Waterfall spot",cave:"Cave spot",volcano:"Volcano spot",swim:"Swim spot",beach:"Beach spot",hike:"Hiking spot",park:"Park or sightseeing spot"};
+const SPR_TIP={pools:"Tide pool spot",waterfall:"Waterfall spot",cave:"Cave spot",volcano:"Volcano spot",swim:"Swim spot",beach:"Beach spot",hike:"Hiking spot",park:"Park or sightseeing spot",mountain:"High mountain spot"};
 /* Words for the big picture on a card, shown when it is tapped. */
 function sprTip(name){return SPR_TIP[name]||SPR_TIP.park}
 function spriteSvg(name,px,cls,tip){
@@ -4904,6 +4929,7 @@ function spriteFor(s){
  if(s.fall||s.cat.includes("waterfall"))return "waterfall";
  if(s.cat.includes("cave"))return "cave";
  if(s.cat.includes("volcano"))return "volcano";
+ if(s.alt&&(s.area==="Maunakea"||!s.cat.includes("hike")))return "mountain";
  if(s.ocean==="swim")return "swim";
  if(s.cat.includes("beach"))return "beach";
  if(s.cat.includes("hike"))return "hike";
@@ -5096,10 +5122,10 @@ function areaWind(k,d){const H=C.hourly,rows=H&&H.areas&&H.areas[k];if(!Array.is
 function dayLineHtml(d,surfShort,hiM,hiTxt){
  const r=rgOf(),g=REG_MULTI&&rgDay(r);
  if(!g){const L=r==="east"&&{pahoa:["puna","Around Pāhoa"],volcano:["volcano","Around Volcano"],honokaa:["hamakua","Around Honokaʻa"]}[BASE],a=L&&(C.areas||{})[L[0]],x=a&&a.days&&a.days[String(d.date).replace(/,/g,"")],own=!!x&&typeof x.rain==="number";
-  return `<b>${esc(own?L[1]:"Around Hilo and Keaʻau")} ${esc(whenWord())}:</b>${esc(`${own?rainTxt(x.rain):d.rain+"%"} chance of rain · ${surfShort}${d.hsa?" (High Surf Advisory)":""} · ${own?(x.hi?String(x.hi):"no high saved"):hiM&&/^at the coast$/.test(hiM[2])?`${hiM[1]} at the coast`:hiTxt}`)}`}
+  return `<b>${esc(own?L[1]:"Around Hilo and Keaʻau")} ${esc(whenWord())}:</b>${esc(`${own?rainTxt(x.rain):d.rain+"%"} chance of some rain · ${surfShort}${d.hsa?" (High Surf Advisory)":""} · ${own?(x.hi?String(x.hi):"no high saved"):hiM&&/^at the coast$/.test(hiM[2])?`${hiM[1]} at the coast`:hiTxt}`)}`}
  const a=(C.areas||{})[g[0]],x=a&&a.days&&a.days[String(d.date).replace(/,/g,"")],w=d.west;
  const parts=[];
- if(x&&typeof x.rain==="number")parts.push(`${rainTxt(x.rain)} chance of rain`);
+ if(x&&typeof x.rain==="number")parts.push(`${rainTxt(x.rain)} chance of some rain`);
  const sf=(w,p)=>w&&parts.push(w.surfNone?`no ${p}surf forecast yet`:`${p}surf ${String(w.surf||"").split(",")[0]}${w.hsa?" (High Surf Advisory)":""}`);
  if(r==="nkohala"){sf(w,"west-shore ");sf(d.north,"north-shore ")}else if(r==="south")sf(d.south,"south-shore ");else sf(w,"");
  if(x&&x.hi)parts.push(String(x.hi).replace(/^high /i,"high "));
@@ -5187,7 +5213,7 @@ function bestWin(hrs){
 function rangeTxt(f,t){const ap=h=>h<12||h===24?"AM":"PM",n=h=>(h%12)||12;return ap(f)===ap(t)?`${n(f)}–${n(t)} ${ap(t)}`:`${n(f)} ${ap(f)}–${n(t)} ${ap(t)}`}
 /* The driest three hours of the day picked, as one short line. */
 function dryWin(s,d){const H=hoursFor(s,d);if(!H)return null;return bestWin(H.out)}
-function dryLine(s,d){const bw=dryWin(s,d);if(!bw)return "";return bw.flat?`<p class="dry flat">${bw.pop<=5?"Dry all day":`About ${bw.pop}% rain chance all day`}</p>`:`<p class="dry">Driest ${esc(rangeTxt(bw.from,bw.to))}, ${bw.pop}% rain</p>`}
+function dryLine(s,d){const bw=dryWin(s,d);if(!bw)return "";return bw.flat?`<p class="dry flat">${bw.pop<=5?"Dry all day":`About ${bw.pop}% rain chance each hour, all day`}</p>`:`<p class="dry">Driest ${esc(rangeTxt(bw.from,bw.to))}, ${bw.pop}% rain chance each hour</p>`}
 /* The last hour the hourly copy covers for an area, like "Sun 4 PM", or "" (Dec 14). */
 function hrEndTxt(k){const H=C.hourly,rows=H&&H.areas&&H.areas[k];if(!Array.isArray(rows)||!rows.length)return "";const t0=new Date((H.starts&&H.starts[k])||H.start).getTime();if(isNaN(t0))return "";const p=hstParts(t0+(rows.length-1)*36e5);return `${p.date.split(" ")[0]} ${hTxt(p.h)}`}
 /* Where the hourly copy stops, for a day it doesn't reach (Dec 12) */
@@ -5197,13 +5223,13 @@ function hoursEnd(s,d){const H=C.hourly;if(!H||!H.areas||!d)return "";const k=ar
 return `<p class="hend">Hour by hour forecast runs through ${esc(p.date.split(" ")[0])} ${esc(hTxt(p.h))}.</p>`}
 function hourStrip(s,d,quiet){
  const H=hoursFor(s,d,true);if(!H)return hoursEnd(s,d);const hrs=H.out, now=Date.now(), bw=bestWin(hrs), W=18, n=hrs.length;
- let g="";hrs.forEach((x,i)=>{const X=i*W, past=x.t+36e5<=now, bh=Math.max(1,Math.round(x.pop/100*30)), inW=bw&&!bw.flat&&x.h>=bw.from&&x.h<bw.to;
-  g+=`<g${past?' opacity=".3"':""}>`+(inW?`<rect x="${X}" y="0" width="${W}" height="47" fill="#26265a"/>`:"")+
-  (x.sky>=80?`<rect x="${X+3}" y="2" width="${W-6}" height="5" fill="#aaaaaa"/>`:x.sky>=50?`<rect x="${X+3}" y="2" width="${(W-6)/2}" height="5" fill="#ffff55"/><rect x="${X+3+(W-6)/2}" y="2" width="${(W-6)/2}" height="5" fill="#aaaaaa"/>`:`<rect x="${X+3}" y="2" width="${W-6}" height="5" fill="#ffff55"/>`)+
-  `<rect x="${X+3}" y="${45-bh}" width="${W-6}" height="${bh}" fill="${x.pop>=60?"#3a7aff":x.pop>=30?"#55aaff":"#55ffff"}"/>`+
-  (i%3===0?`<text x="${X+1}" y="59">${hLbl(x.h)}</text><text x="${X+1}" y="72" class="tp">${x.temp}°</text>`:"")+`</g>`});
- const lab=bw?(bw.flat?(H.part?(bw.pop<=5?`Dry through ${hTxt(H.endH)}`:`Steady through ${hTxt(H.endH)}, ${bw.pop}% rain`):bw.pop<=5?"Dry all day":`Steady all day, ${bw.pop}% rain`):`Driest ${rangeTxt(bw.from,bw.to)}, ${bw.pop}% rain`):"";
- return `<div class="hstrip${quiet?" q":""}"><div class="hl"><span>Hour by hour, ${esc(H.k==="hilo"?"for Hilo":((C.areas||{})[H.k]||{}).short||"nearby")}${(x=>x.length?esc(` (forecast ${x.join(", ")})`):"")([...(H.part?[`ends ${hTxt(H.endH)}`]:[]),...(h=>h?[hrsTxt(h)]:[])(hrOld(H.k).h)])}</span></div><svg viewBox="0 0 ${n*W} 76" role="img" aria-label="Hourly rain chance and clouds. ${esc(lab)}">${g}</svg><div class="hk"><i class="k1"></i>rain chance <i class="k4"></i>sunny <i class="k2"></i>part cloud <i class="k5"></i>cloudy${bw&&!bw.flat?' <i class="k3"></i>driest':""}</div></div>`;
+ let g="";hrs.forEach((x,i)=>{const X=i*W, past=x.t+36e5<=now, bh=Math.max(1,Math.round(x.pop/100*18)), inW=bw&&!bw.flat&&x.h>=bw.from&&x.h<bw.to;
+  g+=`<g${past?' opacity=".3"':""}>`+(inW?`<rect x="${X}" y="0" width="${W}" height="28" fill="#26265a"/>`:"")+
+  (x.sky>=80?`<rect x="${X+3}" y="1" width="${W-6}" height="4" fill="#aaaaaa"/>`:x.sky>=50?`<rect x="${X+3}" y="1" width="${(W-6)/2}" height="4" fill="#ffff55"/><rect x="${X+3+(W-6)/2}" y="1" width="${(W-6)/2}" height="4" fill="#aaaaaa"/>`:`<rect x="${X+3}" y="1" width="${W-6}" height="4" fill="#ffff55"/>`)+
+  `<rect x="${X+3}" y="${27-bh}" width="${W-6}" height="${bh}" fill="${x.pop>=60?"#3a7aff":x.pop>=30?"#55aaff":"#55ffff"}"/>`+
+  (i%3===0&&i<=n-3?`<text x="${X+1}" y="39">${hLbl(x.h)}<tspan class="tp" dx="3">${x.temp}°</tspan></text>`:"")+`</g>`});
+ const lab=bw?(bw.flat?(H.part?(bw.pop<=5?`Dry through ${hTxt(H.endH)}`:`Steady through ${hTxt(H.endH)}, ${bw.pop}% rain chance each hour`):bw.pop<=5?"Dry all day":`Steady all day, ${bw.pop}% rain chance each hour`):`Driest ${rangeTxt(bw.from,bw.to)}, ${bw.pop}% rain chance each hour`):"";
+ return `<div class="hstrip${quiet?" q":""}"><div class="hl"><span>Hour by hour, ${esc(H.k==="hilo"?"for Hilo":((C.areas||{})[H.k]||{}).short||"nearby")}${(x=>x.length?esc(` (forecast ${x.join(", ")})`):"")([...(H.part?[`ends ${hTxt(H.endH)}`]:[]),...(h=>h?[hrsTxt(h)]:[])(hrOld(H.k).h)])}</span></div><svg viewBox="0 0 ${n*W} 42" role="img" aria-label="Hourly rain chance and clouds. ${esc(lab)}">${g}</svg><div class="hk"><i class="k1"></i>rain chance <i class="k4"></i>sunny <i class="k2"></i>part cloud <i class="k5"></i>cloudy${bw&&!bw.flat?' <i class="k3"></i>driest':""}</div></div>`;
 }
 /* Moon phase and a stargazing guess for the high mountain area. */
 function moonAt(t){const syn=29.530588853,age=(((t-Date.UTC(2000,0,6,18,14))/864e5)%syn+syn)%syn,ill=(1-Math.cos(2*Math.PI*age/syn))/2;
@@ -7835,7 +7861,7 @@ function cmpHtml(){
  const all=ranked(), d=C.days[day], R=CMP.map(id=>all.find(r=>r.s.id===id)).filter(Boolean);
  return R.map(r=>{const [_,word,c]=r.closed?[0,"Closed","--closed"]:r.nofc?[0,"No forecast","--closed"]:rate(r.sc);const H=hoursFor(r.s,d),bw=H&&bestWin(H.out);
   return `<div class="cc" style="--c:var(${c})">${spotArt(r.s)}<h3>${esc(r.s.name)}</h3><div class="mc-tags">${r.closed?'<span class="badge" data-tip="Closed that day. The card says why" tabindex="0">CLOSED</span>':meter(r.sc,word,c)}</div>`+
-  `<dl><dt>Score</dt><dd>${r.closed?"Closed":`${r.sc}, ${esc(word)}`}</dd><dt>Rain</dt><dd>${esc(rainTxt(r.rain!==undefined?r.rain:rainOf(r.s,d,areaDay(r.s,d))))}</dd><dt>Driest</dt><dd>${bw?(bw.flat?(bw.pop<=5?"Dry all day":`${bw.pop}% all day`):esc(rangeTxt(bw.from,bw.to))):H?"No clear window":(e=>e?esc("Forecast ends "+e):"No hourly forecast")(hrEndTxt(areaKey(r.s)))}</dd><dt>Drive</dt><dd>${dv(r.s)} min</dd><dt>Effort</dt><dd>${effW(r.s)}</dd><dt>Kids</dt><dd>${KID.has(r.s.id)?"Yes":"Not on my kid list"}</dd><dt>Been</dt><dd>${BEEN[r.s.id]?esc("Yes, "+BEEN[r.s.id].at):"Not yet"}</dd></dl>`+
+  `<dl><dt>Score</dt><dd>${r.closed?"Closed":`${r.sc}, ${esc(word)}`}</dd><dt>Rain</dt><dd>${esc(rainTxt(r.rain!==undefined?r.rain:rainOf(r.s,d,areaDay(r.s,d))))}</dd><dt>Driest</dt><dd>${bw?(bw.flat?(bw.pop<=5?"Dry all day":`${bw.pop}% an hour, all day`):esc(rangeTxt(bw.from,bw.to))):H?"No clear window":(e=>e?esc("Forecast ends "+e):"No hourly forecast")(hrEndTxt(areaKey(r.s)))}</dd><dt>Drive</dt><dd>${dv(r.s)} min</dd><dt>Effort</dt><dd>${effW(r.s)}</dd><dt>Kids</dt><dd>${KID.has(r.s.id)?"Yes":"Not on my kid list"}</dd><dt>Been</dt><dd>${BEEN[r.s.id]?esc("Yes, "+BEEN[r.s.id].at):"Not yet"}</dd></dl>`+
   `<p class="mc-links"><button type="button" class="go" data-cpadd="${esc(r.s.id)}" aria-pressed="${PLAN_ADD.includes(r.s.id)}">${PLAN_ADD.includes(r.s.id)?"✓ In your plan":"+ Add to plan"}</button><button type="button" class="go" data-cgo="${esc(r.s.id)}">Details ▸</button></p>`+
   `<ul class="why">${r.why.map(([k,t])=>`<li class="${k}">${esc(t)}</li>`).join("")}</ul></div>`}).join("");
 }
@@ -8562,7 +8588,7 @@ function mapSky(){
  const fill=st.ph==="night"?"#000024":"#ff7a33",op=st.ph==="night"?.42:.14;
  const x=30+Math.max(0,Math.min(1,st.f))*440;
  const mk=st.ph==="night"?`<g transform="translate(${(x-12)|0} 8) scale(2)">${moonSvg(moonAt(Date.now()),12).replace(/<svg[^>]*>|<\/svg>/g,"")}</g>`:`<rect x="${(x-8)|0}" y="10" width="16" height="16" fill="#ffaa33"/><rect x="${(x-12)|0}" y="14" width="24" height="8" fill="#ffaa33"/>`;
- return `<g class="msky" pointer-events="none" aria-hidden="true"><rect x="0" y="0" width="520" height="744" fill="${fill}" opacity="${op}"/>${mk}<text class="ml" x="${x>400?(x-20)|0:(x+20)|0}" y="24" text-anchor="${x>400?"end":"start"}" fill="${st.ph==="night"?"#d8d8ff":"#ffaa33"}">${st.ph.toUpperCase()}</text></g>`;
+ return `<g class="msky" pointer-events="none" aria-hidden="true"><rect x="0" y="0" width="520" height="${FH}" fill="${fill}" opacity="${op}"/>${mk}<text class="ml" x="${x>400?(x-20)|0:(x+20)|0}" y="24" text-anchor="${x>400?"end":"start"}" fill="${st.ph==="night"?"#d8d8ff":"#ffaa33"}">${st.ph.toUpperCase()}</text></g>`;
 }
 /* A boxed label on the map, one or more lines, kept inside the frame; its box keeps pins off it. */
 function mapTag(LB,L,x,y,col,mid){const w=Math.max(...L.map(t=>t.length))*11+6,x0=Math.max(4,Math.min(mid?x-w/2:x,516-w)),cx=x0+w/2;LB.push({box:[x0,y-19,x0+w,y+5+(L.length-1)*24]});
@@ -8576,18 +8602,18 @@ function swellArrows(LB){
  if(rg!=="east"&&rg!=="all"){const A=MAP_A.length?MAP_A:[[260,372]],cx=A.reduce((a,p)=>a+p[0],0)/A.length,cy=A.reduce((a,p)=>a+p[1],0)/A.length;
   return (rg==="nkohala"?[["west",8,60],["north",170,60]]:rg==="south"?[["south",200,690]]:rg==="skona"?[["west",8,690]]:[["west",8,60]]).map(([k,x,y])=>{const w=d[k];
   if(!(w&&typeof w==="object"&&typeof w.surfMax==="number"&&!w.surfNone))return "";const L=[k.toUpperCase()+" SHORE",surfLab(w)];
-  {const p=seaXY(LB,L,k==="west"?0:k==="north"?cx:cx,k==="west"?cy:k==="north"?0:744);if(p){x=p[0];y=p[1]}}
+  {const p=seaXY(LB,L,k==="west"?0:k==="north"?cx:cx,k==="west"?cy:k==="north"?0:FH);if(p){x=p[0];y=p[1]}}
   return mapTag(LB,L,x,y,surfCol(w))}).join("")}
  if(d.surfNone)return "";const m=String(d.wind||"").match(/^(N|NNE|NE|ENE|E|ESE|SE|SSE|S)\b/);if(!m)return "";
  const th=DIRS[m[1]]*Math.PI/180, vx=-Math.sin(th), vy=Math.cos(th), len=Math.min(56,18+(d.surfMax||4)*3.5);
  const col=d.hsa||d.surfMax>=8?"#ff5555":d.surfMax>=6?"#ffaa33":"#aaffff";
  const pts=[[20.0,-155.14],[19.79,-154.97],[19.58,-154.86],[19.38,-154.9]];
- let g="";for(const [la,lo] of pts){const [hx,hy]=proj(la,lo);if(!inView(hx,hy,8))continue;let ln=len;if(vx<0)ln=Math.min(ln,(hx-514)/vx);if(vx>0)ln=Math.min(ln,(hx-6)/vx);if(vy>0)ln=Math.min(ln,(hy-4)/vy);if(vy<0)ln=Math.min(ln,(hy-740)/vy);if(ln<14)continue;const tx=hx-vx*ln,ty=hy-vy*ln;
+ let g="";for(const [la,lo] of pts){const [hx,hy]=proj(la,lo);if(!inView(hx,hy,8))continue;let ln=len;if(vx<0)ln=Math.min(ln,(hx-514)/vx);if(vx>0)ln=Math.min(ln,(hx-6)/vx);if(vy>0)ln=Math.min(ln,(hy-4)/vy);if(vy<0)ln=Math.min(ln,(hy-FH+4)/vy);if(ln<14)continue;const tx=hx-vx*ln,ty=hy-vy*ln;
   const nx=-vy,ny=vx,a=[hx,hy],b=[hx-vx*10+nx*6,hy-vy*10+ny*6],c2=[hx-vx*10-nx*6,hy-vy*10-ny*6];
   g+=`<g class="swell" style="--dx:${(vx*5).toFixed(1)}px;--dy:${(vy*5).toFixed(1)}px"><path d="M${tx.toFixed(0)} ${ty.toFixed(0)}L${(hx-vx*8).toFixed(0)} ${(hy-vy*8).toFixed(0)}" stroke="#000" stroke-width="6"/><path d="M${tx.toFixed(0)} ${ty.toFixed(0)}L${(hx-vx*8).toFixed(0)} ${(hy-vy*8).toFixed(0)}" stroke="${col}" stroke-width="3" stroke-dasharray="6 4"/><path d="M${a.join(" ")}L${b.map(v=>v.toFixed(0)).join(" ")}L${c2.map(v=>v.toFixed(0)).join(" ")}Z" fill="${col}" stroke="#000" stroke-width="1.5"/></g>`}
  const [lx,ly]=proj(19.95,-154.95),EL=["EAST SHORE",surfLab(d)];
  /* zoomed in: the tag goes in clear sea near the east shore, and only while that shore is about in view */
- if(MZ.z>1.001){const p=inView(lx,ly,-60)?seaXY(LB,EL,lx,ly-24):null;return `<g pointer-events="none" aria-hidden="true">${g}</g>`+(p?mapTag(LB,EL,p[0],p[1],col):"")}
+ if(!MZW()){const p=inView(lx,ly,-60)?seaXY(LB,EL,lx,ly-24):null;return `<g pointer-events="none" aria-hidden="true">${g}</g>`+(p?mapTag(LB,EL,p[0],p[1],col):"")}
  return `<g pointer-events="none" aria-hidden="true">${g}</g>`+mapTag(LB,EL,lx,ly-24,col,true);
 }
 /* Swipe left or right to change the day. */
@@ -8676,13 +8702,15 @@ function score(s,d){
  const ad=areaDay(s,d), D=sDay(s,d), rain=rainOf(s,d,ad);
  if(st&&st.level==="partial"){sc-=10;pts.push(["Park notice",-10]);why.push(["m",stNote(st),"st"])}
  if(st&&st.level==="caution") why.push(["n",stNote(st),"cn"]);
- if(ad){const kh=areaOldH(ownAK(s));why.push(["n",`Forecast ${ad.area.short}: ${rainTxt(rain)} chance of rain${ad.hi?", "+ad.hi:""}${kh?` (${hrsTxt(kh)})`:""}`,"fc"])}
+ if(ad){const kh=areaOldH(ownAK(s));why.push(["n",`Forecast ${ad.area.short}: ${rainTxt(rain)} chance of some rain that day${ad.hi?", "+ad.hi:""}${kh?` (${hrsTxt(kh)})`:""}`,"fc"])}
  else if(rain==null)why.push(["n",`No ${!isW(s)&&AREA_LBL[ownAK(s)]||wName(s)} forecast saved for this day yet`,"fc"]);
  const rp=rain==null?0:Math.round(rain*s.rain*.35);
  sc-=rp;if(rp)pts.push(["Rain chance",-rp]);
- if(rp>=5&&s.rain>=.7) why.push(["m","Rain makes it slick and muddy"]);
- else if(rp>=5&&s.rain<.35&&!(s.fall&&rain>=50)) why.push(["m","Rain hurts only a little here"]);
- else if(rp>=5&&!(s.fall&&rain>=50)) why.push(["m","Less fun in the rain"]);
+ /* Dec 14: under a 40% chance, the rain line is marked light, so a card leads with something more telling when it has one (see splitWhy). */
+ const rl=rain!=null&&rain<40?"lt":undefined;
+ if(rp>=5&&s.rain>=.7) why.push(["m","Rain makes it slick and muddy",undefined,rl]);
+ else if(rp>=5&&s.rain<.35&&!(s.fall&&rain>=50)) why.push(["m","Rain hurts only a little here",undefined,rl]);
+ else if(rp>=5&&!(s.fall&&rain>=50)) why.push(["m","Less fun in the rain",undefined,rl]);
  else if(rain>=50) why.push(["p","Still good in the rain"]);
  if(clearSpot(s)&&rain!=null&&rain<=30){let k=rain<=10?1:rain<=20?.7:.35;const cl=dayCloud(s,d);if(cl!=null)k*=cl<=40?1:cl<=70?.6:.3;const b=Math.round(12*k);
   if(b>=3){sc+=b;pts.push(["Clear, dry day",b]);why.push(["p",s.ocean?"A dry day on the coast":(s.view||s.alt)?"Clear, dry weather, good for the views":"A dry day for this trail"])}}
@@ -8750,8 +8778,8 @@ const rate=sc=>RATE.find(r=>sc>=r[0])||[-1,"Closed","--skip"];
 function splitWhy(r){
  const notes=r.why.filter(w=>w[2]==="st"), rs=r.why.filter(w=>w[2]!=="st");
  if(r.closed)return {main:r.why[0],rest:[],notes:[]};
- const pick=k=>rs.find(w=>w[0]===k&&!w[2]);
- const main=(r.nofc&&rs.find(w=>w[2]==="fc"))||(r.sc>=60?pick("p")||pick("n"):pick("m")||pick("n"))||rs.find(w=>w[2]!=="fc")||rs[0]||null;
+ const pick=k=>rs.find(w=>w[0]===k&&!w[2]&&!w[3]),light=rs.find(w=>w[3]==="lt");
+ const main=(r.nofc&&rs.find(w=>w[2]==="fc"))||(r.sc>=60?pick("p")||pick("n"):pick("m")||(light&&pick("p"))||pick("n"))||light||rs.find(w=>w[2]!=="fc")||rs[0]||null;
  return {main,rest:rs.filter(w=>w!==main),notes};
 }
 const whyLi=W=>W.map(([k,t])=>`<li class="${k}">${esc(t)}</li>`).join("");
@@ -8764,16 +8792,19 @@ function ranked(){
 /* ---- One map you can move and zoom (Dec 15) ----
    The island is drawn once, in 520×744 island units, inside a group scaled to the view. Pins, names, arrows and the trip are drawn on top in frame units (the 520×744 viewBox), so they keep the same size on screen at any zoom.
    MZ is the view: x,y = the island point at the frame's top-left corner, z = zoom (1 = the whole island, up to ZMAX). proj() gives frame units for the view. */
-const ZMAX=6,MZ={x:0,y:0,z:1,key:null};let MZ_FIT=false,MZ_TRIP=false,MZ_GO=null,MZ_HI=null,TRIP_MAP=false,MZ_LAST=null,MZ_RAF=0,MZ_DRAG=0,MZ_DK="",MZ_N=[0,0],MZ_WT=0,MAP_B0="";
+const ZMAX=6,MZ={x:0,y:0,z:1,key:null};
+/* Phone map (Dec 14): on a narrow screen the frame is as tall as the screen has room for (FH frame units, full width), so the map fills the width.
+   The whole island then shows a little zoomed out (mzMin), and z=1 fills the width. On a wide screen FH stays 744 and nothing changes. */
+let FH=744;const mzMin=()=>Math.min(1,FH/744),MZW=()=>MZ.z<=mzMin()+.001,FRW=()=>Math.ceil(FH/CELL),mzWhole=()=>({x:0,y:(744-FH)/2,z:mzMin()});let MZ_FIT=false,MZ_TRIP=false,MZ_GO=null,MZ_HI=null,TRIP_MAP=false,MZ_LAST=null,MZ_RAF=0,MZ_DRAG=0,MZ_DK="",MZ_N=[0,0],MZ_WT=0,MAP_B0="";
 const islXY=(lat,lon)=>[(lon+156.09)*.942*420,(20.3-lat)*420+78];
 const iunproj=(x,y)=>[20.3-(y-78)/420,x/(.942*420)-156.09];
 /* The view never leaves the island's frame, so the island can't be lost. */
-function mzClamp(){MZ.z=Math.max(1,Math.min(ZMAX,+MZ.z||1));const w=520/MZ.z,h=744/MZ.z;MZ.x=Math.max(0,Math.min(520-w,+MZ.x||0));MZ.y=Math.max(0,Math.min(744-h,+MZ.y||0))}
+function mzClamp(){MZ.z=Math.max(mzMin(),Math.min(ZMAX,+MZ.z||1));const w=520/MZ.z,h=FH/MZ.z;MZ.x=w>=520?(520-w)/2:Math.max(0,Math.min(520-w,+MZ.x||0));MZ.y=h>=744?(744-h)/2:Math.max(0,Math.min(744-h,+MZ.y||0))}
 /* Zoom by f, keeping the frame point fx,fy over the same spot of land. */
-function mzZoom(f,fx=260,fy=372){const ix=MZ.x+fx/MZ.z,iy=MZ.y+fy/MZ.z;MZ.z=Math.max(1,Math.min(ZMAX,MZ.z*f));MZ.x=ix-fx/MZ.z;MZ.y=iy-fy/MZ.z;mzClamp()}
+function mzZoom(f,fx=260,fy=FH/2){const ix=MZ.x+fx/MZ.z,iy=MZ.y+fy/MZ.z;MZ.z=Math.max(mzMin(),Math.min(ZMAX,MZ.z*f));MZ.x=ix-fx/MZ.z;MZ.y=iy-fy/MZ.z;mzClamp()}
 /* Move by dx,dy frame units. */
 function mzPan(dx,dy){MZ.x+=dx/MZ.z;MZ.y+=dy/MZ.z;mzClamp()}
-function mzCenter(lat,lon,z){const[x,y]=islXY(lat,lon);MZ.z=z;MZ.x=x-260/Math.max(1,Math.min(ZMAX,z));MZ.y=y-372/Math.max(1,Math.min(ZMAX,z));mzClamp()}
+function mzCenter(lat,lon,z){const[x,y]=islXY(lat,lon);MZ.z=z;MZ.x=x-260/Math.max(mzMin(),Math.min(ZMAX,z));MZ.y=y-FH/2/Math.max(mzMin(),Math.min(ZMAX,z));mzClamp()}
 /* The map opens framed on the top picks (Dec 17): the best bet and the next four, ranked as Today ranks them (only the activity picked, if one is),
    with room round them for the pins, never closer than MZ_FITMAX (so some of the land round them shows) and never past the whole island.
    Picks spread over most of the island give the whole island; no picks give the whole island too. Island units only, so it needs no layout. */
@@ -8783,18 +8814,18 @@ function mzTop(){try{const d=C.days[day];if(!d)return [];const all=ranked().filt
 /* From a plan's "See it on the map" (dig13): the trip's stops, and home too unless taking it in would cost more than a third of the zoom. */
 function mzTripPts(){let P=null;try{P=planMode?planDay(planMode):null}catch(e){}const st=P&&P.steps?P.steps.filter(x=>x.r).map(x=>x.r.s):[];return st}
 function mzFitPts(Q){const X=Q.map(p=>p[0]),Y=Q.map(p=>p[1]),x0=Math.min(...X),x1=Math.max(...X),y0=Math.min(...Y),y1=Math.max(...Y);
- const pl=44,pr=44,pt=60,pb=44;let z=Math.min(MZ_FITMAX,(520-pl-pr)/Math.max(1e-6,x1-x0),(744-pt-pb)/Math.max(1e-6,y1-y0));if(z<1.15)z=1;
- return {x:(x0+x1)/2-(pl+520-pr)/2/z,y:(y0+y1)/2-(pt+744-pb)/2/z,z}}
+ const pl=44,pr=44,pt=60,pb=44;let z=Math.min(MZ_FITMAX,(520-pl-pr)/Math.max(1e-6,x1-x0),(FH-pt-pb)/Math.max(1e-6,y1-y0));if(z<1.15)z=z>=1?1:Math.max(mzMin(),z);
+ return {x:(x0+x1)/2-(pl+520-pr)/2/z,y:(y0+y1)/2-(pt+FH-pb)/2/z,z}}
 function mzFitTrip(){const S=mzTripPts();if(!S.length)return null;const Q=S.map(s=>islXY(s.lat,s.lon)),a=mzFitPts(Q),b=mzFitPts([...Q,islXY(HOME.lat,HOME.lon)]);return b.z>=a.z/1.5?b:a}
-function mzFitPicks(){const S=MZ_LAST&&MZ_LAST.pins?MZ_LAST.pins.map(q=>q.r.s):mzTop();if(!S.length)return {x:0,y:0,z:1};
+function mzFitPicks(){const S=MZ_LAST&&MZ_LAST.pins?MZ_LAST.pins.map(q=>q.r.s):mzTop();if(!S.length)return mzWhole();
  const Q=S.map(s=>islXY(s.lat,s.lon)),X=Q.map(p=>p[0]),Y=Q.map(p=>p[1]),x0=Math.min(...X),x1=Math.max(...X),y0=Math.min(...Y),y1=Math.max(...Y);
  /* padding in frame units: a pin and its number each side, a little more at the top */
- const pl=44,pr=44,pt=60,pb=44;let z=Math.min(MZ_FITMAX,(520-pl-pr)/Math.max(1e-6,x1-x0),(744-pt-pb)/Math.max(1e-6,y1-y0));if(z<1.15)z=1;
- return {x:(x0+x1)/2-(pl+520-pr)/2/z,y:(y0+y1)/2-(pt+744-pb)/2/z,z}}
+ const pl=44,pr=44,pt=60,pb=44;let z=Math.min(MZ_FITMAX,(520-pl-pr)/Math.max(1e-6,x1-x0),(FH-pt-pb)/Math.max(1e-6,y1-y0));if(z<1.15)z=z>=1?1:Math.max(mzMin(),z);
+ return {x:(x0+x1)/2-(pl+520-pr)/2/z,y:(y0+y1)/2-(pt+FH-pb)/2/z,z}}
 const mzF=v=>+(+v).toFixed(4);
 const mzTf=()=>`matrix(${mzF(MZ.z)} 0 0 ${mzF(MZ.z)} ${mzF(-MZ.x*MZ.z)} ${mzF(-MZ.y*MZ.z)})`;
-const mzAria=()=>`Map of Hawaiʻi Island${MZ.z>1.001?`, zoomed in ${MZ.z<2?MZ.z.toFixed(1):Math.round(MZ.z)} times`:""}, with the top-ranked spots. Tap a number to see that spot. Drag to move the map; pinch, a double tap or the plus and minus keys zoom it; arrow keys move it.`;
-const inView=(x,y,m=0)=>x>=m&&x<520-m&&y>=m&&y<744-m;
+const mzAria=()=>`Map of Hawaiʻi Island${!MZW()?`, zoomed in ${MZ.z<2?MZ.z.toFixed(1):Math.round(MZ.z)} times`:""}, with the top-ranked spots. Tap a number to see that spot. Drag to move the map; pinch, a double tap or the plus and minus keys zoom it; arrow keys move it.`;
+const inView=(x,y,m=0)=>x>=m&&x<520-m&&y>=m&&y<FH-m;
 /* Place names for each close-up; only those in the frame and clear of pins are drawn. */
 const MAP_LB={
  east:[["MAUNAKEA",19.86,-155.47,"middle","#d8d8ff"],["MAUNA LOA",19.5,-155.56,"middle","#d8d8ff"],["HILO",19.72,-155.07,"start","#fff"],["HĀMĀKUA",19.99,-155.33,"middle","#fff"],["PĀHOA",19.5,-154.94,"start","#fff"],["VOLCANO",19.46,-155.2,"start","#fff"],["KĪLAUEA",19.36,-155.28,"middle","#ffaa33"],["KAʻŪ",19.2,-155.45,"middle","#fff"]],
@@ -8804,10 +8835,10 @@ const MAP_LB={
  nkohala:[["HĀWĪ",20.235,-155.82,"start","#fff"],["KAWAIHAE",20.04,-155.815,"start","#fff"],["WAIMEA",20.02,-155.67,"middle","#fff"],["HONOKAʻA",20.08,-155.47,"middle","#fff"],["MAUNAKEA",19.84,-155.47,"middle","#d8d8ff"]],
  south:[["NĀʻĀLEHU",19.064,-155.575,"start","#fff"],["KA LAE",18.895,-155.68,"middle","#fff"],["PĀHALA",19.202,-155.47,"start","#fff"],["OCEAN VIEW",19.11,-155.765,"middle","#fff"]]};
 /* Home outside the close-up: a small arrow on the frame's edge pointing toward it. */
-function homeEdge(placed,LB){const[hx,hy]=proj(HOME.lat,HOME.lon),dx=hx-260,dy=hy-372,d=Math.hypot(dx,dy)||1,ux=dx/d,uy=dy/d;
- const t=Math.min(Math.abs(ux)>1e-6?232/Math.abs(ux):1e9,Math.abs(uy)>1e-6?318/Math.abs(uy):1e9),ex=260+ux*t,ey=372+uy*t,side=Math.abs(ex-260)>=231?"x":"y";
+function homeEdge(placed,LB){const[hx,hy]=proj(HOME.lat,HOME.lon),dx=hx-260,dy=hy-FH/2,d=Math.hypot(dx,dy)||1,ux=dx/d,uy=dy/d;
+ const t=Math.min(Math.abs(ux)>1e-6?232/Math.abs(ux):1e9,Math.abs(uy)>1e-6?(FH/2-54)/Math.abs(uy):1e9),ex=260+ux*t,ey=FH/2+uy*t,side=Math.abs(ex-260)>=231?"x":"y";
  const w=BASE===HOMEB?"HOME":BASE==="here"?"YOU":"STAY",tw=w.length*11+6;
- for(const s of [0,18,-18,36,-36,54,-54,72,-72,108,-108,144,-144,180,-180,216,-216,252,-252]){const x=side==="x"?ex:Math.max(30,Math.min(490,ex+s)),y=side==="y"?ey:Math.max(46,Math.min(712,ey+s));
+ for(const s of [0,18,-18,36,-36,54,-54,72,-72,108,-108,144,-144,180,-180,216,-216,252,-252]){const x=side==="x"?ex:Math.max(30,Math.min(490,ex+s)),y=side==="y"?ey:Math.max(46,Math.min(FH-32,ey+s));
   const tx=side==="x"?(ux>0?x-14:x+14):x,ty=side==="y"?(uy>0?y-14:y+26):y+7,ta=side==="x"?(ux>0?"end":"start"):"middle";
   const bx0=Math.min(x-10,ta==="end"?tx-tw:ta==="start"?tx:tx-tw/2),bx1=Math.max(x+10,ta==="end"?tx:ta==="start"?tx+tw:tx+tw/2),by0=Math.min(y-10,ty-19),by1=Math.max(y+10,ty+5);
   if(placed.some(q=>q.x+PIN_H+2>bx0&&q.x-PIN_H-2<bx1&&q.y+PIN_H+2>by0&&q.y-PIN_H-2<by1)||LB.some(({box:[a,b,c,e]})=>!(c+6<bx0||a-6>bx1||e<by0||b>by1)))continue;
@@ -8817,13 +8848,13 @@ function homeEdge(placed,LB){const[hx,hy]=proj(HOME.lat,HOME.lon),dx=hx-260,dy=h
 /* A free patch of sea for a boxed label: all sea under it, clear of other labels and pins, nearest the target point. */
 let MAP_A=[],SEAM=null,SEAK="";
 /* Land or sea for each 8-unit cell of the frame in the current view (the island grid itself on the whole island). */
-function seaMask(){const L=mzLod(),k=[MZ.x,MZ.y,MZ.z,L,Object.keys(DETG).length].join(",");if(SEAM&&SEAK===k)return SEAM;
- const g=[];for(let r=0;r<GH;r++){const row=[];for(let c=0;c<GW;c++)row.push(landAt(MZ.x+(c*CELL+CELL/2)/MZ.z,MZ.y+(r*CELL+CELL/2)/MZ.z,L));g.push(row)}SEAK=k;return SEAM=g}
+function seaMask(){const L=mzLod(),k=[MZ.x,MZ.y,MZ.z,L,Object.keys(DETG).length,FH].join(",");if(SEAM&&SEAK===k)return SEAM;
+ const g=[];for(let r=0;r<FRW();r++){const row=[];for(let c=0;c<GW;c++)row.push(landAt(MZ.x+(c*CELL+CELL/2)/MZ.z,MZ.y+(r*CELL+CELL/2)/MZ.z,L));g.push(row)}SEAK=k;return SEAM=g}
 function seaXY(LB,L,tx,ty){if(!GRIDS[1])return null;const g=seaMask();const w=Math.max(...L.map(t=>t.length))*11+6,h=22+(L.length-1)*24;let best=null,bd=1e9;
- for(let y=44;y<=742-h+17;y+=8)for(let x=4;x<=516-w;x+=8){const x0=x-3,y0=y-17,x1=x+w+3,y1=y0+h;
+ for(let y=44;y<=FH-2-h+17;y+=8)for(let x=4;x<=516-w;x+=8){const x0=x-3,y0=y-17,x1=x+w+3,y1=y0+h;
   if(LB.some(({box:[a,b,c,e]})=>!(x1+4<a||x0-4>c||y1+4<b||y0-4>e)))continue;
   if(MAP_A.some(([ax,ay])=>ax+16>x0&&ax-16<x1&&ay+16>y0&&ay-16<y1))continue;
-  let sea=true;for(let r=Math.floor(y0/CELL);sea&&r<=Math.min(GH-1,Math.floor(y1/CELL));r++)for(let c=Math.floor(x0/CELL);c<=Math.min(GW-1,Math.floor(x1/CELL));c++)if(r<0||c<0||g[r][c]){sea=false;break}
+  let sea=true;for(let r=Math.floor(y0/CELL);sea&&r<=Math.min(FRW()-1,Math.floor(y1/CELL));r++)for(let c=Math.floor(x0/CELL);c<=Math.min(GW-1,Math.floor(x1/CELL));c++)if(r<0||c<0||g[r][c]){sea=false;break}
   if(!sea)continue;const dd=Math.hypot((x0+x1)/2-tx,(y0+y1)/2-ty);if(dd<bd){bd=dd;best=[x,y]}}
  return best}
 /* Pin nudges (Dec 14): try the nearest free spot first, in 8-unit steps, so a crowded pin moves only as far as it must. */
@@ -8832,9 +8863,9 @@ function PIN_OFF(){if(!PIN_O){PIN_O=[];for(let dy=-38;dy<=38;dy++)for(let dx=-38
 /* HOME or STAY beside its square: to the right as before; in a close-up, on whichever side keeps clear of the pins. */
 function homeSpot(hc,hr){const x=hc*CELL,y=hr*CELL,w=4*11+6,sq=[x-6,y-6,x+14,y+14];
  const H=[[x+16,y+9,"start",[x+13,y-10,x+16+w,y+14]],[x-8,y+9,"end",[x-8-w,y-10,x-5,y+14]],[x+4,y+36,"middle",[x+4-w/2,y+15,x+4+w/2,y+41]],[x+4,y-12,"middle",[x+4-w/2,y-31,x+4+w/2,y-7]]];
- const bad=b=>b[0]<4||b[2]>516||b[1]<30||b[3]>740?99:MAP_A.filter(([ax,ay])=>ax+12>b[0]&&ax-12<b[2]&&ay+12>b[1]&&ay-12<b[3]).length;
+ const bad=b=>b[0]<4||b[2]>516||b[1]<30||b[3]>FH-4?99:MAP_A.filter(([ax,ay])=>ax+12>b[0]&&ax-12<b[2]&&ay+12>b[1]&&ay-12<b[3]).length;
  const u=b=>[Math.min(b[0],sq[0]),Math.min(b[1],sq[1]),Math.max(b[2],sq[2]),Math.max(b[3],sq[3])];
- if(MZ.z<=1.001)return {tx:x+16,ty:y+9,ta:"start",box:[x-6,y-6,x+64,y+14]};
+ if(MZW())return {tx:x+16,ty:y+9,ta:"start",box:[x-6,y-6,x+64,y+14]};
  let h=H[0],hb=1e9;for(const q of H){const n=bad(q[3]);if(n<hb){hb=n;h=q}}
  /* where every side has a pin, the name goes on the least crowded side and those pins move off it */
  /* zoomed in with the square at the frame's edge and no side free: the square alone (Dec 15) */
@@ -8862,7 +8893,7 @@ const ELEV=[[0,"#123c2c"],[120,"#17492e"],[300,"#1d5a30"],[550,"#2a6a2e"],[850,"
 const elevCol=e=>{let k=0;for(let i=0;i<ELEV.length;i++)if(e>=ELEV[i][0])k=i;return k};
 function unproj(x,y){return iunproj(x/MZ.z+MZ.x,y/MZ.z+MZ.y)}
 const COPPER=["#1a0f5c","#22126e","#2c1782","#381c94","#4520a2","#5424ac","#6428b2","#7430b4","#8438b0","#9440a8","#a04a9e","#aa5494"];
-function cellAt(lat,lon){const[x,y]=proj(lat,lon);return [Math.max(0,Math.min(GW-1,Math.floor(x/CELL))),Math.max(0,Math.min(GH-1,Math.floor(y/CELL)))]}
+function cellAt(lat,lon){const[x,y]=proj(lat,lon);return [Math.max(0,Math.min(GW-1,Math.floor(x/CELL))),Math.max(0,Math.min(FRW()-1,Math.floor(y/CELL)))]}
 const MAP_BASE={};
 /* Pin half-size: 13 at every zoom, so pins keep their size on screen (Dec 15). */
 let PIN_H=13,MAP_CROWD="",MZ_X=[];
@@ -8872,13 +8903,19 @@ const MAP_HINT1=30;
 function mapFit(){try{const mw=document.getElementById("mapwhere"),m=document.getElementById("mapwrap"),tb=document.getElementById("tabbar"),vh=window.innerHeight;
  if(!mw||!m||!m.style||!vh||!mw.offsetParent)return;let y=0,e=m;while(e){y+=e.offsetTop||0;e=e.offsetParent}
  const r=tb&&tb.getBoundingClientRect?tb.getBoundingClientRect():null,bot=r&&r.height&&r.top>vh/2?r.height:0;
- m.style.setProperty("--mapoff",Math.round(y+bot+10+MAP_HINT1)+"px");document.documentElement.style.setProperty("--tabbot",bot+"px")}catch(e){}}
-try{window.addEventListener("resize",()=>{if(VIEW==="map"){mapFit();if(typeof mzSched==="function")mzSched()}})}catch(e){}
+ const off=Math.round(y+bot+10+MAP_HINT1);m.style.setProperty("--mapoff",off+"px");document.documentElement.style.setProperty("--tabbot",bot+"px");
+ /* Phone (Dec 14): full width, with the frame as tall as the room left (see FH). */
+ const pw=m.parentElement&&m.parentElement.clientWidth||0;let fh=744;
+ if(pw&&pw<=700){fh=Math.round(Math.max(440,Math.min(744,520*(vh-off)/pw))/8)*8}
+ m.style.width=fh<744?"100%":"";
+ if(fh!==FH){FH=fh;SEAM=null;const sv=document.getElementById("map");if(sv&&sv.setAttribute)sv.setAttribute("viewBox",`0 0 520 ${FH}`);return true}
+ }catch(e){}return false}
+try{window.addEventListener("resize",()=>{if(VIEW==="map"){if(mapFit()){mzClamp();if(MZ_LAST)drawMap(MZ_LAST.list,MZ_LAST.bestId)}else if(typeof mzSched==="function")mzSched()}})}catch(e){}
 /* The whole island in 8-unit cells, drawn once (island units). */
 function mapBase(){
  const g=GRIDS[1], out=[];
  // sea: sparse scanline dots
- out.push(`<rect x="0" y="0" width="520" height="744" fill="#02021a"/>`);
+ out.push(`<rect x="-520" y="-744" width="1560" height="2232" fill="#02021a"/>`);
  {const dots=[];for(let r=0;r<GH;r+=3)for(let c=(r*7)%5;c<GW+6;c+=5)dots.push(`<rect x="${c*CELL+3}" y="${r*CELL+3}" width="3" height="2" fill="${r%2?"#1c2a7a":"#162060"}"/>`);out.push(`<g class="seaw">${dots.join("")}</g>`)}
  // land: shaded by rough height, with a dither where one shade meets the next
  const EV=[];for(let r=0;r<GH;r++){const row=[];for(let c=0;c<GW;c++){if(!g[r][c]){row.push(-1);continue}const[la,lo]=iunproj(c*CELL+CELL/2,r*CELL+CELL/2);row.push(elevCol(elevAt(la,lo)))}EV.push(row)}
@@ -8932,7 +8969,7 @@ function mzBlobs(L){const s=CELL>>L,b=(lat,lon,cells)=>{const[ix,iy]=islXY(lat,l
   b(19.406,-155.281,[[-2,0,"#3a1020"],[2,0,"#3a1020"],[0,-2,"#3a1020"],[0,2,"#3a1020"],[-1,1,"#5a1a1a"],[1,-1,"#5a1a1a"],[-2,-1,"#2a0a1a"],[2,1,"#2a0a1a"],[-1,-2,"#2a0a1a"],[1,2,"#2a0a1a"]])+
   `<g class="glow">`+b(19.406,-155.281,[[0,0,"#ffff55"],[1,0,"#ffaa33"],[-1,0,"#ff5555"],[0,1,"#ff5555"],[0,-1,"#ffaa33"],[1,1,"#aa0000"],[-1,-1,"#aa0000"]])+`</g>`}
 /* The tiles in view at the current detail; s() makes them, so an unchanged set costs nothing. */
-function mzDetail(){const L=mzLod(),v=[MZ.x,MZ.y,MZ.x+520/MZ.z,MZ.y+744/MZ.z],ks=[];
+function mzDetail(){const L=mzLod(),v=[MZ.x,MZ.y,MZ.x+520/MZ.z,MZ.y+FH/MZ.z],ks=[];
  if(L)for(let ty=Math.floor(v[1]/128);ty<=Math.floor((v[3]-.01)/128);ty++)for(let tx=Math.floor(v[0]/128);tx<=Math.floor((v[2]-.01)/128);tx++)ks.push([tx,ty]);
  return {k:L+"|"+ks.join(";"),need:()=>ks.filter(([tx,ty])=>DET[L+":"+tx+":"+ty]==null).map(([tx,ty])=>()=>detTile(L,tx,ty)),s:()=>ks.map(([tx,ty])=>detTile(L,tx,ty)).join("")+mzBlobs(L)}}
 /* After a gesture: new tiles are made two at a time between frames, so a fresh area doesn't freeze the page; the finer land shows when all are made. */
@@ -8979,12 +9016,14 @@ function drawMap(list,bestId){
  /* Dec 17: a switch to the Map screen (MZ_FIT) or a new part of the island frames that part's top picks; Whole island picked from the list is the whole island.
     Map view is left as the user set it. This only moves the view: it doesn't re-rank or turn on Map view. */
  const key=REG_MULTI?RG:"all",fit=MZ_FIT&&key!=="view";MZ_FIT=false;
+ /* Phone: a new frame height first; on a change, the view is fitted again. */
+ if(mapFit()&&key!=="view"&&!MZ_GO)MZ.key=null;
  /* From a plan: frame the trip, whatever part of the island or Map view is on. */
  {const TR=tripRows(),tk=TR?TR.map(r=>r.s.id).join():"";if(TR&&tk!==TRIP_K)MZ_TRIP=true;TRIP_K=tk}
  const tf=MZ_TRIP&&TRIP_MAP?mzFitTrip():null;MZ_TRIP=false;
- if(tf){MZ.key=key;Object.assign(MZ,tf)}else if(MZ.key!==key||fit){MZ.key=key;if(key!=="view")Object.assign(MZ,key==="all"&&!fit?{x:0,y:0,z:1}:mzFitPicks())}mzClamp();
+ if(tf){MZ.key=key;Object.assign(MZ,tf)}else if(MZ.key!==key||fit){MZ.key=key;if(key!=="view")Object.assign(MZ,key==="all"&&!fit?mzWhole():mzFitPicks())}mzClamp();
  /* See on map (Dec 14): close in on the spot from its page, centred. */
- if(MZ_GO){const s=SPOTS.find(q=>q.id===MZ_GO);MZ_GO=null;if(s){const[x,y]=islXY(s.lat,s.lon);MZ.z=Math.min(ZMAX,Math.max(MZ.z,4));MZ.x=x-260/MZ.z;MZ.y=y-372/MZ.z;mzClamp()}}
+ if(MZ_GO){const s=SPOTS.find(q=>q.id===MZ_GO);MZ_GO=null;if(s){const[x,y]=islXY(s.lat,s.lon);MZ.z=Math.min(ZMAX,Math.max(MZ.z,4));MZ.x=x-260/MZ.z;MZ.y=y-FH/2/MZ.z;mzClamp()}}
  /* Map view (Dec 16): a re-rank keeps the land as drawn and redraws what's on top, so the finer land isn't rebuilt after each pan. */
  if(key==="view"&&MAP_B0){const m=document.getElementById("map"),q=s=>m&&m.querySelector?m.querySelector(s):null,w=q("#mzw"),o=q("#mzo");if(w&&o&&w.setAttribute){const rr=q("#mzr");if(rr)rr.innerHTML=mapRain();mzDraw(true);mapFit();return}}
  if(!GRIDS[1])GRIDS[1]=buildGrid();
@@ -8992,11 +9031,12 @@ function drawMap(list,bestId){
  const D=mzDetail();MZ_DK=D.k;
  const m=document.getElementById("map");
  try{m.setAttribute("aria-label",mzAria())}catch(e){}
- try{m.classList.toggle("mz1",MZ.z<=1.001)}catch(e){}
+ try{m.classList.toggle("mz1",MZW())}catch(e){}
  m.innerHTML=`<g id="mzw" transform="${mzTf()}">${MAP_B0}<g id="mzd">${D.s()}</g><g id="mzr" pointer-events="none" aria-hidden="true">${mapRain()}</g></g><g id="mzo">${mapOver(list,bestId)}</g>`;
  try{mapText(MZ_N[0],MZ_N[1])}catch(e){}
- mapFit();
+ if(mapFit()&&!MAP_FH2){MAP_FH2=true;try{mzClamp();drawMap(list,bestId)}finally{MAP_FH2=false}}
 }
+let MAP_FH2=false;
 /* Rain shading (Dec 14): each land cell takes the rain chance of the nearest NWS area forecast for the day picked (Hilo's from the day itself).
    Blue dots where it's 40% or more, denser at 70% or more; no dots where it's drier or no forecast is saved. Drawn in island units, under the pins. */
 let RAIN_K="",RAIN_S="";
@@ -9011,7 +9051,7 @@ function mapRain(){const d=C.days[day];if(!d||!GRIDS[1])return "";const k=[d.dat
  RAIN_K=k;RAIN_S=out.length?`<defs><pattern id="rain1" width="8" height="8" patternUnits="userSpaceOnUse"><rect x="2" y="2" width="3" height="3" fill="#55ffff"/></pattern><pattern id="rain2" width="4" height="4" patternUnits="userSpaceOnUse"><rect x="1" y="1" width="2" height="2" fill="#55ffff"/></pattern></defs><g opacity=".7">${out.join("")}</g>`:"";return RAIN_S}
 /* Everything drawn over the land, in frame units for the current view: names, surf, HOME, the trip, leader lines and pins. */
 function mapOver(list,bestId){
- const Z=MZ.z>1.001;
+ const Z=!MZW();
  const LB=(MZ.z<1.4?ISL_LB:mzAllLb()).map(([t,la,lo,a,f])=>{const[x,y]=proj(la,lo),w=t.length*11+6,x0=a==="start"?x-3:a==="end"?x-w+3:x-w/2;return {t,x,y,a,f,box:[x0,y-19,x0+w,y+5]}});
  const hp=proj(HOME.lat,HOME.lon),hin=inView(hp[0],hp[1],8);
  /* The top 10, as on Spots; zoomed in, only those whose real spot is in view get a pin, keeping their rank numbers. */
@@ -9024,7 +9064,7 @@ function mapOver(list,bestId){
  if(Z){const keep=[],ov=(p,q,m)=>!(p[2]+m<q[0]||p[0]-m>q[2]||p[3]+m<q[1]||p[1]-m>q[3]);
   for(const l of LB){const w=l.box[2]-l.box[0],fl=l.a==="start"?["end",l.x-14]:l.a==="end"?["start",l.x+14]:null;
   for(const[a,x,d]of [[l.a,l.x,0],[l.a,l.x,22],[l.a,l.x,-22]].concat(fl?[[fl[0],fl[1],0],[fl[0],fl[1],22],[fl[0],fl[1],-22]]:[])){const x0=a==="start"?x-3:a==="end"?x-w+3:x-w/2,b=[x0,l.box[1]+d,x0+w,l.box[3]+d];
-   if(b[0]<4||b[2]>516||b[1]<36||b[3]>740||hit(b)||MAP_A.some(([x,y])=>x+15>b[0]&&x-15<b[2]&&y+15>b[1]&&y-15<b[3])||keep.some(k=>ov(b,k.box,6)))continue;
+   if(b[0]<4||b[2]>516||b[1]<36||b[3]>FH-4||hit(b)||MAP_A.some(([x,y])=>x+15>b[0]&&x-15<b[2]&&y+15>b[1]&&y-15<b[3])||keep.some(k=>ov(b,k.box,6)))continue;
    keep.push({...l,a,x,y:l.y+d,box:b});break}}
   LB.length=0;LB.push(...keep)}
  const lbl=LB.filter(l=>l.t&&!hit(l.box)).map(({t,x,y,a,f})=>`<text class="ml" x="${x.toFixed(0)}" y="${y.toFixed(0)}" text-anchor="${a}" fill="${f}">${esc(t)}</text>`).join("");
@@ -9038,7 +9078,7 @@ function mapOver(list,bestId){
  // place pins in rank order; if a tag would cover another, nudge it outward and draw a leader line back to the real spot
  for(const {r,n,L,ax,ay} of vis){
   let px=ax,py=ay;
-  const free=(x,y)=>x>PH+3&&x<517-PH&&y>PH+3&&y<741-PH&&placed.every(q=>Math.abs(q.x-x)>=PG||Math.abs(q.y-y)>=PG)&&LB.every(({box:[a,b,c,e]})=>x+PH+PM<a||x-PH-PM>c||y+PH+PM<b||y-PH-PM>e);
+  const free=(x,y)=>x>PH+3&&x<517-PH&&y>PH+3&&y<FH-3-PH&&placed.every(q=>Math.abs(q.x-x)>=PG||Math.abs(q.y-y)>=PG)&&LB.every(({box:[a,b,c,e]})=>x+PH+PM<a||x-PH-PM>c||y+PH+PM<b||y-PH-PM>e);
   if(!free(px,py))for(const[dx,dy]of PIN_OFF())if(free(ax+dx,ay+dy)){px=ax+dx;py=ay+dy;break}
   placed.push({x:px,y:py,ax,ay,r,n,L});
  }
@@ -9084,7 +9124,7 @@ function mapOver(list,bestId){
 function mzDraw(settle){MZ_RAF=0;if(!MZ_LAST)return;const m=document.getElementById("map"),q=s=>m&&m.querySelector?m.querySelector(s):null,w=q("#mzw"),o=q("#mzo");
  if(!w||!o||!w.setAttribute){drawMap(MZ_LAST.list,MZ_LAST.bestId);return}
  let fk=null;try{fk=focusKey();if(fk&&!(m.contains&&m.contains(fk.a)))fk=null}catch(e){}
- w.setAttribute("transform",mzTf());try{m.classList.toggle("mz1",MZ.z<=1.001)}catch(e){}
+ w.setAttribute("transform",mzTf());try{m.classList.toggle("mz1",MZW())}catch(e){}
  if(settle)mzDetailUpd();
  o.innerHTML=mapOver(MZ_LAST.list,MZ_LAST.bestId);
  if(fk){try{focusBack(fk);const a=document.activeElement;if(!a||a===document.body||a.isConnected===false)m.focus({preventScroll:true})}catch(e){}}
@@ -9094,14 +9134,14 @@ function mzDraw(settle){MZ_RAF=0;if(!MZ_LAST)return;const m=document.getElementB
    the part of the island becomes Map view: the spots inside the frame, less a small edge margin, are ranked, pinned, planned and picked, as a part picked from the list is.
    Zoomed back out to the whole island, it is Whole island again. Nothing re-ranks while a finger is down, and the view is kept as it is. */
 const MV_EDGE=14,MV_OPT='<option value="view" selected>Map view</option>';
-function mvBox(){const i=MV_EDGE/MZ.z;return [MZ.x+i,MZ.y+i,MZ.x+520/MZ.z-i,MZ.y+744/MZ.z-i]}
+function mvBox(){const i=MV_EDGE/MZ.z;return [MZ.x+i,MZ.y+i,MZ.x+520/MZ.z-i,MZ.y+FH/MZ.z-i]}
 function mvIn(s,b){const[x,y]=islXY(s.lat,s.lon);return x>=b[0]&&x<=b[2]&&y>=b[1]&&y<=b[3]}
 function mzFollow(){clearTimeout(MV_T);if(!REG_MULTI||!MZ_LAST||TRIP_MAP)return false;
  /* a finger is down: wait for it */
  if(MZ_HELD>0){MV_T=setTimeout(mzFollow,400);return false}
  /* dig13: a gesture that started at whole-island zoom (a one-finger swipe) leaves the part as it was */
  const z0=MZ_Z0;MZ_Z0=null;
- if(MZ.z<=1.001){if(RG==="all"||(z0!=null&&z0<=1.001))return false;MV=null;RG="all";LSset("eo-region",RG);MZ.key="all";showAll=false;render();return true}
+ if(MZW()){if(RG==="all"||(z0!=null&&z0<=mzMin()+.001))return false;MV=null;RG="all";LSset("eo-region",RG);MZ.key="all";showAll=false;render();return true}
  const b=mvBox(),k=b.map(v=>v.toFixed(1)).join(",");if(RG==="view"&&MV&&MV.k===k)return false;
  const S=SPOTS.filter(s=>mvIn(s,b)),n={};for(const s of S){const r=regionOf(s);n[r]=(n[r]||0)+1}
  let rg=Object.keys(n).sort((a,c)=>n[c]-n[a])[0];
@@ -9251,6 +9291,11 @@ function wIcon(kind){
  return `<svg class="wi" viewBox="0 0 12 12" width="24" height="24" shape-rendering="crispEdges" aria-hidden="true">${g}</svg>`;
 }
 /* Tide chart: the water level through the day as pixel columns, with lows marked and a "now" line. */
+/* Surf by day (Dec 14): the forecast range for each saved day; estimated days (offshore seas only) are striped. */
+function surfChart(di){const t0=Math.max(0,todayIdx());const D=C.days.map((d,i)=>{if(i<t0&&i!==di)return null;if(!d||d.surfNone&&!d.surfMax)return {i,none:true};const m=String(d.surf||"").match(/(\d+)\s*[–-]\s*(\d+)\s*ft/),hi=m?+m[2]:+d.surfMax||0,lo=m?+m[1]:Math.max(0,hi-2);
+ return {i,lo,hi,est:!!d.surfEst||/offshore/i.test(String(d.surf||"")),c:surfCol(d)}}).filter(Boolean);
+ const top=Math.max(10,...D.filter(x=>!x.none).map(x=>x.hi+2));if(!D.some(x=>!x.none))return "";
+ return `<div class="schart" aria-hidden="true">${D.map(x=>`<div class="${x.i===di?"on":""}${x.est?" est":""}"><div class="sb">${x.none?"":`<i style="--c:${x.c};bottom:${(x.lo/top*100).toFixed(1)}%;height:${((x.hi-x.lo)/top*100).toFixed(1)}%"></i>`}</div><b>${esc(dayLabel(x.i))}</b>${x.none?"none":`${x.lo}–${x.hi} ft`}</div>`).join("")}</div>`}
 function tideChart(i){
  const d=C.days[i], pts=[];
  const add=(day,off)=>(day&&day.tides||[]).forEach(t=>{const m=tmin(t[0]);if(m>=0&&typeof t[2]==="number")pts.push([m+off,t[2],t[1]])});
@@ -9363,9 +9408,8 @@ let TILE_ORD=[];
 function bulletinsHtml(){
  if(!BUL)return "";
  const {d,v,AL,tides,SRC,sun}=BUL, L=[];
- /* Dec 14: the Hilo tide chart also sits in the surf and tide notices. */
+ /* Dec 14: the Hilo tide chart sits in the tide notice; the surf notice has its own chart by day. */
  let tch="";try{const di=C.days.indexOf(d);tch=tides.length&&di>=0?tideChart(di):""}catch(e){tch=""}
- const tline=tides.length?"Hilo tides: "+tides.map(t=>`${t[1]==="H"?"High":"Low"} ${t[0]}`).join(" · ")+".":"";
  /* Each notice opens its own official page: the whole item is tappable, and its first link is that page. */
  const item=(id,k,ic,lvl,title,body,links,tg,ex)=>{links=links.filter(l=>l[1]);const go=links[0]?safeUrl(links[0][1]):"";
   return `<li id="${id}" style="--k:var(${k})"${go?` data-href="${go}" class="go"`:""}><div class="lvl">${esc(lvl)}${tg||""}</div><h3>${String(ic).startsWith("<svg")?ic:wIcon(ic)}${go?`<a href="${go}" target="_blank" rel="noopener">${esc(title)}</a>`:esc(title)}</h3>${body.map(t=>`<p>${esc(t)}</p>`).join("")}${ex||""}${links.map(([t,u],j)=>`<a class="src" href="${safeUrl(u)}" target="_blank" rel="noopener">${j?"":"Open "}${esc(t)}\u00a0▸</a>`).join("")}</li>`};
@@ -9376,11 +9420,11 @@ function bulletinsHtml(){
  if(C.water){const op=Array.isArray(C.water.open)?C.water.open:[];L.push(item("b-water",op.length?"--red":"--cyan","surf","Brown water",op.length?"Brown water advisory":"No brown water advisory found",[...op.map(x=>x&&x.t||String(x)),...(C.water.note?[C.water.note]:[]),...(oldH(C.water.checked,"water")?[`This copy of the list is ${hrsTxt(oldH(C.water.checked,"water"))}, so check the Health Dept. list for anything newer.`]:[])],[["Health Dept. water advisories",C.water.src]],oldTag(oldH(C.water.checked,"water"),"The brown water list")))}
  {const cl=Object.entries(C.status||{}).filter(([k,x])=>x&&stFor(k)&&(x.level==="closed"||x.level==="partial")&&(z=>!z||inRG(z))(SPOTS.find(q=>q.id===k)));if(cl.length)L.push(item("b-close","--org","alert","Closures",`${cl.length} spot${cl.length===1?"":"s"} closed or partly closed`,cl.map(([k,x])=>{const z=SPOTS.find(q=>q.id===k);return `${z?z.name:k}: ${stNote(x)}`}),[["Park alerts",SRC("national park")]]))}
  /* Dec 14: one forecast only. The island forecast shows when the Weather boxes use it; a part of the island with its own forecast shows that one instead. Surf has its own notice. */
- if(!rgWx(d).own)L.push(item("b-day",d.hsa?"--red":"--cyan","rain",`Forecast · ${d.date}`,`${d.rain}% chance of rain. ${d.sky}`,[`Temperatures: ${d.hi}.`,`Wind: ${d.wind}.`,...(C.weatherIssued?[`From the ${C.weatherIssued}.`]:[])],[["NWS forecast",SRC("nws forecast")]],oldTag(oldH(C.weatherIssued,"forecast"),"The NWS forecast")));
- L.push(item("b-surf",d.hsa?"--red":"--cyan","surf",`East-shore surf · ${d.date}`,d.surfNone?"No surf forecast yet":`East-shore surf: ${d.surf}`,[...(d.surfNote?[d.surfNote+"."]:[]),...(C.surfIssued?[`From the ${C.surfIssued}.`]:[])],[["Surf forecast",d.surfEst?SRC("southeast waters"):SRC("surf forecast")]],d.surfNone?"":oldTag(oldH(C.surfIssued,"forecast"),"The surf forecast"),tch?`<p>${esc(tline)}</p>${tch}<p class="chartkey">The bars show the water level through the day at Hilo Bay; yellow marks low tide, the brighter part is daylight, and on today a pink line marks now.</p>`:""));
+ if(!rgWx(d).own)L.push(item("b-day",d.hsa?"--red":"--cyan","rain",`Forecast · ${d.date}`,`${d.rain}% chance of some rain during the day. ${d.sky}`,[`Temperatures: ${d.hi}.`,`Wind: ${d.wind}.`,...(C.weatherIssued?[`From the ${C.weatherIssued}.`]:[])],[["NWS forecast",SRC("nws forecast")]],oldTag(oldH(C.weatherIssued,"forecast"),"The NWS forecast")));
+ L.push(item("b-surf",d.hsa?"--red":"--cyan","surf",`East-shore surf · ${d.date}`,d.surfNone?"No surf forecast yet":`East-shore surf: ${d.surf}`,[...(d.surfNote?[d.surfNote+"."]:[]),...(C.surfIssued?[`From the ${C.surfIssued}.`]:[])],[["Surf forecast",d.surfEst?SRC("southeast waters"):SRC("surf forecast")]],d.surfNone?"":oldTag(oldH(C.surfIssued,"forecast"),"The surf forecast"),(sch=>sch?`${sch}<p class="chartkey">Each bar is the east-shore surf forecast for that day, low to high. Red is 8 ft or more or a High Surf Advisory, orange is 6 ft or more. Striped days are estimated from the offshore seas, with no shore forecast yet.</p>`:"")(surfChart(C.days.indexOf(d)))));
  /* Dec 14: the area forecast and daylight get their own notices, so every Weather box opens one. */
  {const W=rgWx(d);if(W.own&&(W.rain!=null||W.hi)){const g=rgDay(),a=(C.areas||{})[g&&g[0]]||{};
-  L.push(item("b-area","--cyan","rain",`Forecast · ${W.at} · ${d.date}`,`${W.rain!=null?W.rain+"% chance of rain. ":""}${W.sky||""}`,[...(W.hi?[`Temperatures: ${W.hi}.`]:[]),W.wind||"No hour-by-hour wind forecast here for this day."],[["NWS point forecast",a.src]],oldTag(C.areaIssued?areaOldH((rgDay()||[])[0]):oldH(C.weatherIssued,"forecast"),"The area forecast")))}}
+  L.push(item("b-area","--cyan","rain",`Forecast · ${W.at} · ${d.date}`,`${W.rain!=null?W.rain+"% chance of some rain during the day. ":""}${W.sky||""}`,[...(W.hi?[`Temperatures: ${W.hi}.`]:[]),W.wind||"No hour-by-hour wind forecast here for this day."],[["NWS point forecast",a.src]],oldTag(C.areaIssued?areaOldH((rgDay()||[])[0]):oldH(C.weatherIssued,"forecast"),"The area forecast")))}}
  {const h=sunTimes(d.date),k=sunSideT(d.date,1);if(h&&h[0])L.push(item("b-sun","--cyan","sun",`Daylight · ${d.date}`,`Sunrise ${h[0]}, sunset ${h[1]} in Hilo`,[...(k&&k[0]?[`In Kona: sunrise ${k[0]}, sunset ${k[1]}.`]:[]),"Worked out by the app from the sun's position, not read from a website."],[]))}
  /* Dec 14: the sky boxes open notices too. */
  {const i=C.days.indexOf(d),rb=i>=0&&rainbowFor(i);if(rb)L.push(item("b-rainbow","--cyan","rainbow",`Rainbow chance · ${d.date}`,rb.word,[rb.txt,"My estimate from the hour-by-hour forecast near Hilo, looking for sun with passing showers at the low-sun times. Not an official forecast."],[]))}
@@ -9467,10 +9511,11 @@ function sunSideT(date,k){return k?sunTimes(date,19.64,-155.99):sunTimes(date)}
 /* Sunrise and sunset picks (Dec 13): spots in the region you're looking at (all of them on Whole island, the nearest elsewhere when the region has none), each with its own side's time.
    Cloud orders them only when every spot has an hourly figure, and drive time always counts, so one far spot with a figure can't jump the list. Punaluʻu and Honuʻapo face the sunrise on the Kaʻū coast. */
 const DAWN_X=new Set(["kumukahi","punaluu","whittington"]);
+/* Dec 14: spots reached only by a long walk (a moderate or hard trail in, like Shipman Beach) are left off, since the drive time alone undersells getting there for sunrise or sunset. */
 function sunPicks(all,set){
  const t=todayIdx();let di=day;if(!C.days[di])return null;
  const closed=new Set(all.filter(r=>r.closed).map(r=>r.s.id)),rgOn=REG_MULTI&&RG!=="all";
- const pool=d=>{const p=SPOTS.filter(s=>(set?SUNSET_SP.has(s.id)||(s.shore==="w"&&s.ocean):s.ocean&&(s.lon>-155.1||DAWN_X.has(s.id)))&&!closed.has(s.id)&&!HIDE.has(s.id)&&!(set&&shutOn(s,d))),r=rgOn?p.filter(inRG):p;return r.length||!rgOn?{p:r,away:false}:{p,away:true}};
+ const pool=d=>{const p=SPOTS.filter(s=>(set?SUNSET_SP.has(s.id)||(s.shore==="w"&&s.ocean):s.ocean&&(s.lon>-155.1||DAWN_X.has(s.id)))&&!closed.has(s.id)&&!HIDE.has(s.id)&&!(set&&shutOn(s,d))&&!(effortOf(s)>=3||effortOf(s)>=2&&s.cat.includes("hike"))),r=rgOn?p.filter(inRG):p;return r.length||!rgOn?{p:r,away:false}:{p,away:true}};
  const at=(d,k)=>{const sn=sunSideT(d.date,k);return sn&&sn[set]&&tmin(sn[set])>=0?sn[set]:""};
  let P=pool(C.days[di]);
  if(di===t&&P.p.length){const late=Math.max(...P.p.map(s=>tmin(at(C.days[di],sunSide(s)))));if(late>=0&&nowMin()>late+(set?15:30)){if(!C.days[di+1])return null;di++;P=pool(C.days[di])}}
@@ -9566,7 +9611,7 @@ function drawBest(all,d,isToday,bo){
  el.innerHTML=`<div class="win bestwin" data-open="${esc(b.s.id)}" style="--c:var(${col})"><div class="tt"><span class="px">Best bet · ${esc(whenWord())}</span><span class="px r">${esc(word)}</span></div>`+
  `<div class="in"><div class="bhead">${spriteSvg(spriteFor(b.s),64,"",sprTip(spriteFor(b.s)))}<div><h2>${FAV.has(b.s.id)?'<span class="star" role="img" aria-label="Starred" data-tip="Starred by you" tabindex="0">★</span>':""}${esc(b.s.name)}</h2>`+
  `<div class="mc-tags">${catLetters(b.s)}${meter(b.sc,word,col)}</div></div></div>`+
- `<div class="meta">${esc(b.s.area)}</div>`+(()=>{const bw=dryWin(b.s,d);return `<div class="bfacts"><span><i>Drive</i>${dv(b.s)} min</span><span><i>Effort</i>${effW(b.s)}</span><span><i>Rain</i>${esc(rainTxt(b.rain))}</span>${bw?`<span><i>Driest</i>${bw.flat?(bw.pop<=5?"Dry all day":`${bw.pop}% all day`):esc(rangeTxt(bw.from,bw.to))}</span>`:""}</div>`})()+(()=>{const hd=ok.find(r=>r.sc>b.sc&&effortOf(r.s)>=3),hi=ok.find(r=>r.sc>b.sc&&r.stepped),cl=ok.find(r=>r.sc>b.sc);return hd?`<p class="pnote"><button type="button" class="tstop" data-goto="${esc(hd.s.id)}">${esc(hd.s.name)}</button> scores higher, but it's a hard hike, so the best bet is an easier pick. It's in the list below.</p>`:hi?`<p class="pnote"><button type="button" class="tstop" data-goto="${esc(hi.s.id)}">${esc(hi.s.name)}</button> scores a little higher, but it was a recent best bet, so it's next in line.</p>`:cl?`<p class="pnote">A close call with <button type="button" class="tstop" data-goto="${esc(cl.s.id)}">${esc(cl.s.name)}</button>, so the two take turns.</p>`:""})()+tideLine(b.s,d)+(()=>{const LA=liveArt(b.s,d);return `<div class="bart">${LA.svg}${LA.words.length?`<small>${esc(LA.words.join(", "))}, from the forecast</small>`:""}</div>`})()+hourStrip(b.s,d,true)+
+ `<div class="meta">${esc(b.s.area)}</div>`+(()=>{const bw=dryWin(b.s,d);return `<div class="bfacts"><span><i>Drive</i>${dv(b.s)} min</span><span><i>Effort</i>${effW(b.s)}</span><span><i>Rain</i>${esc(rainTxt(b.rain))}</span>${bw?`<span><i>Driest</i>${bw.flat?(bw.pop<=5?"Dry all day":`${bw.pop}% an hour, all day`):esc(rangeTxt(bw.from,bw.to))}</span>`:""}</div>`})()+(()=>{const hd=ok.find(r=>r.sc>b.sc&&effortOf(r.s)>=3),hi=ok.find(r=>r.sc>b.sc&&r.stepped),cl=ok.find(r=>r.sc>b.sc);return hd?`<p class="pnote"><button type="button" class="tstop" data-goto="${esc(hd.s.id)}">${esc(hd.s.name)}</button> scores higher, but it's a hard hike, so the best bet is an easier pick. It's in the list below.</p>`:hi?`<p class="pnote"><button type="button" class="tstop" data-goto="${esc(hi.s.id)}">${esc(hi.s.name)}</button> scores a little higher, but it was a recent best bet, so it's next in line.</p>`:cl?`<p class="pnote">A close call with <button type="button" class="tstop" data-goto="${esc(cl.s.id)}">${esc(cl.s.name)}</button>, so the two take turns.</p>`:""})()+tideLine(b.s,d)+(()=>{const LA=liveArt(b.s,d);return `<div class="bart">${LA.svg}${LA.words.length?`<small>${esc(LA.words.join(", "))}, from the forecast</small>`:""}</div>`})()+hourStrip(b.s,d,true)+
  `<ul class="why">${whyLi(pros.concat(cons))}</ul>`+W.notes.map(([k,t])=>`<p class="pnote">${esc(t)}</p>`).join("")+
  `<p class="mc-links"><a href="${dirUrl(b.s)}" target="_blank" rel="noopener">Directions</a><button type="button" class="lnk" data-goto="${esc(b.s.id)}">Details, score and pack list ▸</button></p></div></div>`;
  const nx=[],seen=new Set([`${b.s.area}|${b.sc}`]);for(const r of ok.slice(1)){const k=`${r.s.area}|${r.sc}`;if(seen.has(k))continue;seen.add(k);nx.push(r);if(nx.length>=3)break}
@@ -9939,7 +9984,7 @@ document.getElementById("map").addEventListener("click",e=>{if(Date.now()-MZ_DRA
 /* Keys on the map or a pin (Dec 15): Enter or Space opens a pin; + and − zoom; arrow keys move the map once zoomed in. */
 document.getElementById("map").addEventListener("keydown",e=>{const g=e.target.closest&&e.target.closest(".pin");if(g&&(e.key==="Enter"||e.key===" ")){e.preventDefault();goSpot(g.dataset.id);return}
  if(e.ctrlKey||e.metaKey||e.altKey)return;const k=e.key,kz=MZ.z,A={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[k];
- if(k==="+"||k==="="){if(MZ.z>=ZMAX-.001)return;mzZoom(1.5)}else if(k==="-"||k==="_"||k==="−"){if(MZ.z<=1.001)return;mzZoom(1/1.5)}else if(A){if(MZ.z<=1.001)return;mzPan(A[0]*130,A[1]*130)}else return;
+ if(k==="+"||k==="="){if(MZ.z>=ZMAX-.001)return;mzZoom(1.5)}else if(k==="-"||k==="_"||k==="−"){if(MZW())return;mzZoom(1/1.5)}else if(A){if(MZW())return;mzPan(A[0]*130,A[1]*130)}else return;
  if(MZ_Z0==null)MZ_Z0=kz;e.preventDefault();if(e.stopPropagation)e.stopPropagation();mzDraw(true);mzFollowSoon()});
 /* Drag to move, pinch to zoom, wheel or trackpad to zoom at the pointer, double-tap or double-click to zoom in (Dec 15).
    A press that moves less than 8 px is a tap and goes on to the click handler; past that it is a drag, and its click is ignored. */
@@ -9956,7 +10001,7 @@ function mzInit(){const m=document.getElementById("map");if(!m||!m.addEventListe
  m.addEventListener("pointermove",e=>{const p=PT.get(e.pointerId);if(!p||!st)return;p.x=e.clientX;p.y=e.clientY;
   if(st.k===1){const dx=p.x-st.cx,dy=p.y-st.cy;if(!moved){if(Math.hypot(dx,dy)<8)return;moved=true;tap=null;last=null;cap(e.pointerId)}
    const u=fr(0,0)[2];MZ.x=st.x-dx*u/MZ.z;MZ.y=st.y-dy*u/MZ.z;mzClamp()}
-  else{const a=[...PT.values()],d=Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y)||1,[mx,my]=fr((a[0].x+a[1].x)/2,(a[0].y+a[1].y)/2);MZ.z=Math.max(1,Math.min(ZMAX,st.z*d/st.d));MZ.x=st.ix-mx/MZ.z;MZ.y=st.iy-my/MZ.z;mzClamp()}
+  else{const a=[...PT.values()],d=Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y)||1,[mx,my]=fr((a[0].x+a[1].x)/2,(a[0].y+a[1].y)/2);MZ.z=Math.max(mzMin(),Math.min(ZMAX,st.z*d/st.d));MZ.x=st.ix-mx/MZ.z;MZ.y=st.iy-my/MZ.z;mzClamp()}
   if(e.cancelable)e.preventDefault();mzSched()});
  const end=e=>{if(!PT.delete(e.pointerId))return;MZ_HELD=PT.size;if(moved)MZ_DRAG=Date.now();
   if(PT.size){begin();return}
@@ -9968,7 +10013,7 @@ function mzInit(){const m=document.getElementById("map");if(!m||!m.addEventListe
  m.addEventListener("pointerup",end);m.addEventListener("pointercancel",end);
  m.addEventListener("wheel",e=>{const dy=e.deltaY*(e.deltaMode===1?16:e.deltaMode===2?400:1);if(!dy)return;const f=Math.exp(-Math.max(-300,Math.min(300,dy))*(e.ctrlKey?.01:.002));
   /* at the end of the zoom range the wheel scrolls the page as usual */
-  if(f<1?MZ.z<=1.001:MZ.z>=ZMAX-.001)return;e.preventDefault();if(MZ_Z0==null)MZ_Z0=MZ.z;const[fx,fy]=fr(e.clientX,e.clientY);mzZoom(f,fx,fy);mzSched();clearTimeout(MZ_WT);MZ_WT=setTimeout(()=>{mzDraw(true);mzFollow()},250)},{passive:false});
+  if(f<1?MZW():MZ.z>=ZMAX-.001)return;e.preventDefault();if(MZ_Z0==null)MZ_Z0=MZ.z;const[fx,fy]=fr(e.clientX,e.clientY);mzZoom(f,fx,fy);mzSched();clearTimeout(MZ_WT);MZ_WT=setTimeout(()=>{mzDraw(true);mzFollow()},250)},{passive:false});
 }
 try{mzInit()}catch(e){}
 document.getElementById("showAll").addEventListener("click",()=>{showAll=!showAll;render();if(!showAll)document.getElementById("list").scrollIntoView({block:"start"})});
@@ -10053,7 +10098,7 @@ function showAge(){
  setTx(document.getElementById("age"),isNaN(t)?"Conditions time unknown":`Updated ${ago(ms)} · ${fmtTime(C.asOf)}`);
  {const dt=document.getElementById("dot"),cn="dot"+(h>=12?" red":h>=3?" amber":"");if(dt&&dt.className!==cn)dt.className=cn}
  const v=C.volcano||{};
- setTx(document.getElementById("srct"),[C.weatherIssued,C.surfIssued,v.asOf,notesTxt()].filter(Boolean).join(" · "));
+ setTx(document.getElementById("srct"),[C.weatherIssued,C.surfIssued,v.asOf?(/k[iī]lauea/i.test(v.asOf)?v.asOf:/^USGS update /.test(v.asOf)?v.asOf.replace(/^USGS update /,"USGS Kīlauea update "):`Kīlauea update ${v.asOf}`):"",notesTxt()].filter(Boolean).join(" · "));
  const msg=document.getElementById("rmsg"),b=document.getElementById("rbtn"),W=ghWait();
  /* The wait ended: the terminal no longer says it is waiting. */
  if(!busy&&!W&&TERM_WAIT){if(GH_END&&!GH_END.ok)term([["NO CARRIER","err"]]);else term(null)}
@@ -10397,7 +10442,7 @@ function tripUrl(P){const st=(P.steps||[]).filter(x=>x.r),h=`${HOME.lat},${HOME.
 let TRIP_ON="",TRIP_TAGS="";
 function tripRoute(){TRIP_ON="";TRIP_TAGS="";const st=tripRows();if(!st)return "";
  /* the route meets each stop where its pin's real spot is drawn, and home at its square */
- const Z=MZ.z>1.001,cc=s=>{const[c,rw]=cellAt(s.lat,s.lon);return[c*CELL+CELL/2,rw*CELL+CELL/2]},pt=s=>{if(!Z)return cc(s);const p=proj(s.lat,s.lon);return[Math.round(p[0]),Math.round(p[1])]};
+ const Z=!MZW(),cc=s=>{const[c,rw]=cellAt(s.lat,s.lon);return[c*CELL+CELL/2,rw*CELL+CELL/2]},pt=s=>{if(!Z)return cc(s);const p=proj(s.lat,s.lon);return[Math.round(p[0]),Math.round(p[1])]};
  const pts=[cc(HOME),...st.map(r=>pt(r.s)),cc(HOME)],d=pts.map(([x,y],i)=>(i?"L":"M")+x.toFixed(0)+" "+y.toFixed(0)).join("");
  const L="ABCDEFGH";TRIP_ON=st.length>1?`${L[0]} to ${L[st.length-1]}`:"A";
  return `<g class="trip" aria-hidden="true"><path d="${d}" fill="none" stroke="#000" stroke-width="6" stroke-linejoin="round"/><path class="tripline" d="${d}" fill="none" stroke="#ffff55" stroke-width="3" stroke-dasharray="7 6" stroke-linejoin="round"/></g>`}
