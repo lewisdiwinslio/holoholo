@@ -8700,7 +8700,7 @@ function ranked(){
 /* ---- One map you can move and zoom (Dec 15) ----
    The island is drawn once, in 520×744 island units, inside a group scaled to the view. Pins, names, arrows and the trip are drawn on top in frame units (the 520×744 viewBox), so they keep the same size on screen at any zoom.
    MZ is the view: x,y = the island point at the frame's top-left corner, z = zoom (1 = the whole island, up to ZMAX). proj() gives frame units for the view. */
-const ZMAX=6,MZ={x:0,y:0,z:1,key:null};let MZ_FIT=false,MZ_TRIP=false,TRIP_MAP=false,MZ_LAST=null,MZ_RAF=0,MZ_DRAG=0,MZ_DK="",MZ_N=[0,0],MZ_WT=0,MAP_B0="";
+const ZMAX=6,MZ={x:0,y:0,z:1,key:null};let MZ_FIT=false,MZ_TRIP=false,MZ_GO=null,MZ_HI=null,TRIP_MAP=false,MZ_LAST=null,MZ_RAF=0,MZ_DRAG=0,MZ_DK="",MZ_N=[0,0],MZ_WT=0,MAP_B0="";
 const islXY=(lat,lon)=>[(lon+156.09)*.942*420,(20.3-lat)*420+78];
 const iunproj=(x,y)=>[20.3-(y-78)/420,x/(.942*420)-156.09];
 /* The view never leaves the island's frame, so the island can't be lost. */
@@ -8906,7 +8906,9 @@ function mzPins(list){const T=tripRows();if(T)return T.map((r,i)=>({r,i,L:"ABCDE
 /* Grey pins (Dec 14): spots closed that day stay on the map as small grey squares with an ×, no number, under the ranked pins.
    Only what the list shows (part of the island, activity, filters); none on a plan's map. */
 function mzShut(list){if(tripRows())return [];return list.filter(r=>r.closed)}
-function mzPinIds(list){return new Set(mzPins(list).map(q=>q.r.s.id).concat(mzDots(list).map(r=>r.s.id),mzShut(list).map(r=>r.s.id)))}
+function mzPinIds(list){return new Set(mzPins(list).map(q=>q.r.s.id).concat(mzDots(list).map(r=>r.s.id),mzShut(list).map(r=>r.s.id),MZ_HI&&MZ_HI===selId?[MZ_HI]:[]))}
+/* The spot opened with See on map, when it has no pin of its own (outside the top 10, hidden, or off the plan): a white square with a ring, while it is picked. */
+function mzHiRow(list,PT,DT){if(!MZ_HI||MZ_HI!==selId)return null;const id=MZ_HI;if(PT.some(q=>q.r.s.id===id)||DT.some(r=>r.s.id===id)||mzShut(list).some(r=>r.s.id===id))return null;return ranked().find(r=>r.s.id===id)||null}
 function drawMap(list,bestId){
  MZ_LAST={list,bestId,pins:mzPins(list)};
  /* The view is kept across redraws; a new part of the island (or the first draw) opens fitted to that part. */
@@ -8917,6 +8919,8 @@ function drawMap(list,bestId){
  {const TR=tripRows(),tk=TR?TR.map(r=>r.s.id).join():"";if(TR&&tk!==TRIP_K)MZ_TRIP=true;TRIP_K=tk}
  const tf=MZ_TRIP&&TRIP_MAP?mzFitTrip():null;MZ_TRIP=false;
  if(tf){MZ.key=key;Object.assign(MZ,tf)}else if(MZ.key!==key||fit){MZ.key=key;if(key!=="view")Object.assign(MZ,key==="all"&&!fit?{x:0,y:0,z:1}:mzFitPicks())}mzClamp();
+ /* See on map (Dec 14): close in on the spot from its page, centred. */
+ if(MZ_GO){const s=SPOTS.find(q=>q.id===MZ_GO);MZ_GO=null;if(s){const[x,y]=islXY(s.lat,s.lon);MZ.z=Math.min(ZMAX,Math.max(MZ.z,4));MZ.x=x-260/MZ.z;MZ.y=y-372/MZ.z;mzClamp()}}
  /* Map view (Dec 16): a re-rank keeps the land as drawn and redraws what's on top, so the finer land isn't rebuilt after each pan. */
  if(key==="view"&&MAP_B0){const m=document.getElementById("map"),q=s=>m&&m.querySelector?m.querySelector(s):null,w=q("#mzw"),o=q("#mzo");if(w&&o&&w.setAttribute){const rr=q("#mzr");if(rr)rr.innerHTML=mapRain();mzDraw(true);mapFit();return}}
  if(!GRIDS[1])GRIDS[1]=buildGrid();
@@ -9008,7 +9012,9 @@ function mapOver(list,bestId){
   if(!inView(x,y))return "";const sel=r.s.id===selId;
   return `<g class="pin shut${sel?" sel":""}" data-id="${esc(r.s.id)}" role="button" tabindex="0" aria-label="${esc(r.s.name)}, closed"><rect class="hit" x="${x-9}" y="${y-9}" width="18" height="18" fill="transparent"/><rect x="${x-6}" y="${y-6}" width="12" height="12" fill="#000"/><rect x="${x-4}" y="${y-4}" width="8" height="8" fill="${sel?"#fff":"var(--closed)"}"/><path d="M${x-3} ${y-3}L${x+3} ${y+3}M${x+3} ${y-3}L${x-3} ${y+3}" stroke="#000" stroke-width="1.5"/></g>`}).join("");
  MZ_N=[placed.length,top.length,DT.length];MZ_X=[];
- return msk+sw+shut+dots+leaders+lbl+tripRoute()+(hin?home:homeEdge(placed,LB))+pins;
+ const HR=mzHiRow(list,PT,DT);let hi="";if(HR){let x,y;if(Z){const p=proj(HR.s.lat,HR.s.lon);x=Math.round(p[0]);y=Math.round(p[1])}else{const[c,rw]=cellAt(HR.s.lat,HR.s.lon);x=c*CELL+CELL/2;y=rw*CELL+CELL/2}
+  if(inView(x,y))hi=`<g class="pin hi sel" data-id="${esc(HR.s.id)}" role="button" tabindex="0" aria-label="${esc(HR.s.name)}, ${HR.closed?"closed":HR.nofc?"no forecast":esc(String(rate(HR.sc)[1]).toLowerCase())}"><rect class="ripple" x="${x-PH}" y="${y-PH}" width="${2*PH}" height="${2*PH}" fill="none" stroke="#fff" stroke-width="2"/><rect class="hit" x="${x-10}" y="${y-10}" width="20" height="20" fill="transparent"/><rect x="${x-7}" y="${y-7}" width="14" height="14" fill="#000"/><rect x="${x-5}" y="${y-5}" width="10" height="10" fill="#fff"/></g>`}
+ return msk+sw+shut+dots+leaders+lbl+tripRoute()+(hin?home:homeEdge(placed,LB))+pins+hi;
 }
 /* Redraw for a new view without rebuilding the island: move the land group, redraw what's on top; on settle (a gesture ended, a button or key) also the finer land, the hint and the label. */
 function mzDraw(settle){MZ_RAF=0;if(!MZ_LAST)return;const m=document.getElementById("map"),q=s=>m&&m.querySelector?m.querySelector(s):null,w=q("#mzw"),o=q("#mzo");
@@ -9086,11 +9092,11 @@ function shownList(){return tagSort(ranked().filter(r=>inCat(r.s,cat)&&passF(r.s
 function showMapCard(id){
  const L=shownList(), el=document.getElementById("mapcard");let i=L.findIndex(r=>r.s.id===id);
  /* a stop of the plan can be outside the filters; the card still shows it */
- let r=i>=0?L[i]:null;if(!r&&tripRows())r=ranked().find(q=>q.s.id===id)||null;
+ let r=i>=0?L[i]:null;if(!r&&(tripRows()||id===MZ_HI))r=ranked().find(q=>q.s.id===id)||null;
  if(!r){el.innerHTML="";el.hidden=true;return}
  /* the card's number is the pin's: its rank on Spots, or its letter on the plan's map */
  const pq=MZ_LAST&&MZ_LAST.pins?MZ_LAST.pins.find(q=>q.r.s.id===id):null,dq=pq?null:(MZ_LAST?mzDots(MZ_LAST.list).find(q=>q.s.id===id):null),
-  lab=r.closed?"×":pq?(pq.L||String(pq.r.rk||pq.i+1).padStart(2,"0")):dq&&dq.rk?String(dq.rk).padStart(2,"0"):String(i+1).padStart(2,"0");
+  lab=r.closed?"×":pq?(pq.L||String(pq.r.rk||pq.i+1).padStart(2,"0")):dq&&dq.rk?String(dq.rk).padStart(2,"0"):i<0?"•":String(i+1).padStart(2,"0");
  const [_,word,col]=r.closed?[0,"Closed","--closed"]:r.nofc?[0,"No forecast","--closed"]:rate(r.sc);
  el.hidden=false;
  el.style.setProperty("--c",`var(${col})`);
@@ -9572,7 +9578,7 @@ function sheetHTML(id){
  `<div class="meta">${esc(r.s.area)} · about ${dv(r.s)} min from ${esc(baseName())} · ${esc(effLong(r.s))} · ${esc(whenWord())}${BEEN[r.s.id]?'<span class="kidtag beentag" data-tip="Been here (Been-there passport)" tabindex="0">been ✓</span>':""}${myNote(r.s.id).trim()?'<span class="kidtag notetag" data-tip="You wrote a note on this spot" tabindex="0">note ✎</span>':""}</div>`+(r.closed?"":dryLine(r.s,d)+tideLine(r.s,d)+tagLines(r.s,d,true))+
  (LA.svg?`<div class="bart">${LA.svg}${LA.words.length?`<small>${esc(LA.words.join(", "))}, from the forecast</small>`:""}</div>`:"")+oldLine()+(r.closed?"":hourStrip(r.s,d,true))+(()=>{try{return weekStrip(r.s)}catch(e){return ""}})()+(()=>{const t=r.closed?"":uvLine(r.s,d);return t?`<p class="uvl">☀ ${esc(t)}</p>`:""})()+
  `<ul class="why">${whyLi([W.main,...W.rest].filter(Boolean))}</ul>`+W.notes.map(([k,t])=>`<p class="pnote">${esc(t)}</p>`).join("")+
- `${stSrcLine(stFor(r.s.id))}<div class="acts"><button type="button" data-padd="${esc(r.s.id)}" aria-pressed="${PLAN_ADD.includes(r.s.id)}">${PLAN_ADD.includes(r.s.id)?"✓ In your plan":"+ Add to plan"}</button>${r.closed?"":`<button type="button" data-planfrom="${esc(r.s.id)}">Plan a day here</button>`}<button type="button" data-fav="${esc(r.s.id)}" aria-pressed="${FAV.has(r.s.id)}">${FAV.has(r.s.id)?"★ Starred":"☆ Star"}</button><button type="button" data-cmpadd="${esc(r.s.id)}" aria-pressed="${CMP.includes(r.s.id)}">${CMP.includes(r.s.id)?"✓ Comparing":"Compare"}</button><button type="button" data-been="${esc(r.s.id)}" aria-pressed="${!!BEEN[r.s.id]}">${BEEN[r.s.id]?"✓ Been there":"Been there"}</button><button type="button" data-hide="${esc(r.s.id)}">${HIDE.has(r.s.id)?"Unhide":"Hide"}</button></div>`+
+ `${stSrcLine(stFor(r.s.id))}<div class="acts"><button type="button" data-padd="${esc(r.s.id)}" aria-pressed="${PLAN_ADD.includes(r.s.id)}">${PLAN_ADD.includes(r.s.id)?"✓ In your plan":"+ Add to plan"}</button>${r.closed?"":`<button type="button" data-planfrom="${esc(r.s.id)}">Plan a day here</button>`}<button type="button" data-seemap="${esc(r.s.id)}">See on map</button><button type="button" data-fav="${esc(r.s.id)}" aria-pressed="${FAV.has(r.s.id)}">${FAV.has(r.s.id)?"★ Starred":"☆ Star"}</button><button type="button" data-cmpadd="${esc(r.s.id)}" aria-pressed="${CMP.includes(r.s.id)}">${CMP.includes(r.s.id)?"✓ Comparing":"Compare"}</button><button type="button" data-been="${esc(r.s.id)}" aria-pressed="${!!BEEN[r.s.id]}">${BEEN[r.s.id]?"✓ Been there":"Been there"}</button><button type="button" data-hide="${esc(r.s.id)}">${HIDE.has(r.s.id)?"Unhide":"Hide"}</button></div>`+
  `<label class="bnote">${BEEN[r.s.id]?`Your note, been there ${esc(BEEN[r.s.id].at)}`:"Your note"} <small>(only on this phone)</small><textarea data-note="${esc(r.s.id)}" rows="2" maxlength="500" placeholder="${BEEN[r.s.id]?"What was it like?":"A parking tip, where the trail starts, what to bring next time"}">${esc(myNote(r.s.id))}</textarea></label>`+
  `<p class="mc-links"><a href="${dirUrl(r.s)}" target="_blank" rel="noopener">Directions</a>${r.s.link?` <a href="${safeUrl(r.s.link)}" target="_blank" rel="noopener">Notices and info</a>`:""}${(c=>c?` <a href="${c[1]}" target="_blank" rel="noopener">${esc(c[0])}</a>`:"")(camFor(r.s.id))}</p>`+
  `<div class="pack"><b>Pack list for ${esc(whenWord())}</b><ul>${packList(r.s,d).map(x=>`<li>${esc(x)}</li>`).join("")}</ul>${gasNotes([r.s]).map(t=>`<p class="gasn">⛽ ${esc(t)}</p>`).join("")}</div>`+
@@ -9609,7 +9615,7 @@ document.getElementById("shx").addEventListener("click",()=>closeSheet());
 document.getElementById("sheet").addEventListener("click",e=>{
  if(e.target.id==="sheet"){closeSheet();return}
  const di=e.target.closest&&e.target.closest("[data-di]");if(di){slideSheetDay(+di.dataset.di);return}
- const id=SHEET;if(!id)return;if(e.target.closest("[data-planfrom]")){planFrom(id);return}
+ const id=SHEET;if(!id)return;if(e.target.closest("[data-planfrom]")){planFrom(id);return}if(e.target.closest("[data-seemap]")){seeOnMap(id);return}
  if(e.target.closest("[data-padd]")){const on=planAddToggle(id);render();fillSheet(true);toast(on?"Added to your plan":"Taken out of your plan");return}
  const fb=e.target.closest("[data-fav]"),hb=e.target.closest("[data-hide]"),cb=e.target.closest("[data-cmpadd]"),bb=e.target.closest("[data-been]");
  if(fb){FAV.has(id)?FAV.delete(id):FAV.add(id);LSset("eo-fav",[...FAV]),prefSave();render();return}
@@ -9778,6 +9784,7 @@ function render(){
  if(VIEW==="map"||EAGER()){MAP_DIRTY=false;drawMap(shown,bestR&&bestR.s.id)}else MAP_DIRTY=true;
  document.getElementById("spotcount").textContent=`${listR.length} of ${Q?SPOTS.length:rgSpots().length}`;
  /* The map's title and hint are set in drawMap (mapText). */
+ if(MZ_HI&&selId!==MZ_HI)MZ_HI=null;
  if(selId&&!mzPinIds(shown).has(selId))selId=null;
  if(selId)showMapCard(selId);else{const mc=document.getElementById("mapcard");mc.hidden=true;mc.innerHTML=""}
  const isToday=day===todayIdx();
@@ -10314,6 +10321,13 @@ function planRemove(id){let P=null;try{P=planMode?planDay(planMode):null}catch(e
  if(!mine){PLAN_SKIP.add(id);PLAN_RMD.add(id)}
  if(planMode&&P&&P.steps)PLAN_CAP={k:planMode+"|"+day,ids:au.filter(x=>x!==id)};
  render();try{toast(mine?"Taken out of your plan":"Taken out of this plan")}catch(e){}}
+/* See on map (Dec 14): from a spot's page to the map, closed in on the spot with its card up. Back goes to Today, like any tab. */
+function seeOnMap(id){if(!SPOTS.some(q=>q.id===id))return;
+ const nBack=(SHEET&&SH_PUSH?1:0)+(TAB_PUSHED?1:0);SH_PUSH=false;TAB_PUSHED=false;
+ NAV_LOCK=Date.now()+700;closeSheetNow(true);selId=id;MZ_HI=id;setView("map");MZ_GO=id;
+ try{if(nBack){PEND_TAB="map";history.go(-nBack)}else if(history.pushState){history.pushState({eoTab:"map"},"");TAB_PUSHED=true}}catch(e){}
+ render();if(REG_MULTI&&!TRIP_MAP)mzFollowSoon();
+}
 function planFrom(id){
  PLAN_ANCHOR=id;PLAN_SKIP.clear();planMode="full";
  try{const P=planDay("full");if(P&&P.late)planMode="pm"}catch(e){}
