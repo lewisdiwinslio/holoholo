@@ -621,11 +621,13 @@ body.shopen{overflow:hidden}
 /* v30: calmer Today */
 /* Plan my day: the am · pm · full words in the title bar are the buttons */
 .planwin .tt{padding-top:0;padding-bottom:0}
+.tprow{display:flex;gap:6px;margin-top:8px}.tprow button{font:600 14px var(--mono);min-height:44px;padding:8px 14px;border:1px solid var(--line);background:#000;color:var(--ink);cursor:pointer}.tprow button[aria-pressed=true]{background:var(--yel);color:#000;border-color:var(--yel)}
 .keyswin{margin:14px 0}.keyswin>summary{list-style:none;cursor:pointer}.keyswin>summary::-webkit-details-marker{display:none}
 .mapctl{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;padding:6px 10px;border-bottom:1px solid var(--line)}
-.mapctl .mapwhere{padding:0;border:0;flex:1 1 auto;min-width:0}.mapctl .mapwhere:empty{display:none}.mapctl .mapwhere .mwnote{margin:4px 0 0}
+.mapctl .mapwhere{padding:0;border:0;flex:0 1 auto;min-width:0}.mapctl .mapwhere:empty{display:none}.mapctl .mapwhere .mwnote{margin:4px 0 0}
 .mplan{display:flex;align-items:center;gap:6px}.mplbl{font:400 10px var(--px);color:var(--yel)}.mplan .planrow{margin:0;flex-wrap:nowrap;gap:4px}.mplan .planrow i{display:none}
-.mapwrap .mapcard{position:absolute;left:6px;right:6px;bottom:6px;max-height:58%;overflow:auto;border:1px solid var(--line);border-left:4px solid var(--c,var(--line));box-shadow:0 0 0 3px #000;z-index:3}
+.mapwrap .mapcard{position:fixed;left:max(8px,calc(50% - 320px));right:max(8px,calc(50% - 320px));bottom:calc(var(--tabbot,0px) + 8px);max-height:46vh;overflow:auto;border:1px solid var(--line);border-left:4px solid var(--c,var(--line));box-shadow:0 0 0 3px #000,0 -6px 18px #000a;z-index:30}
+body:not([data-v=map]) .mapwrap .mapcard{display:none}
 body:has(.mapwrap .mapcard:not([hidden])) .maphint{display:none}
 .mapbox .mplanwin{margin:0;border-width:1px 0 0}
 .tplanwin #tplan{margin:0}
@@ -7794,13 +7796,14 @@ function planHtml(){
   `<p class="tacts"><a class="rbtn ghost" href="${tripUrl(P)}" target="_blank" rel="noopener">Directions, all stops</a><button type="button" class="rbtn ghost" data-planshare>Share this plan</button><span class="hmsg" id="planshmsg" role="status"></span>${PLAN_SKIP.size||planCapK(planMode)?`<button type="button" class="tlink" data-planreset>${rsW}</button>`:""}</p><p class="fnote">Each stop aims for its best hours by ${byF}, tides, light, heat and opening times. Drive times between stops are my estimate from distance and the main roads, not a real route. Directions open Google Maps with every stop in order.</p>`;
 }
 /* Today's one line about the plan (Dec 14: the planner lives on the map page). */
-function tplanTxt(){const W=({am:"morning",pm:"afternoon",full:"day"})[planMode];
+function tplanTxt(){return tplanTxt0()+`<span class="tprow">${[["am","Plan a morning"],["pm","Plan an afternoon"],["full","Plan a full day"]].map(([k,l])=>`<button type="button" data-tplan="${k}" aria-pressed="${planMode===k}" aria-label="${l} on the map">${k}</button>`).join("")}</span>`}
+function tplanTxt0(){const W=({am:"morning",pm:"afternoon",full:"day"})[planMode];
  if(planMode){let P=null;try{P=planDay(planMode)}catch(e){}const st=P&&P.steps?P.steps.filter(x=>x.r):[];
   if(st.length)return `Your ${W} plan for ${esc(whenWord())}: ${st.map((x,i)=>"ABCDEFGH"[i]+" "+esc(x.r.s.name)).join(", ")}.`;
   return `Your ${W} plan for ${esc(whenWord())} has no stops yet. The map page says why.`}
  const S=PLAN_ADD.map(id=>SPOTS.find(z=>z.id===id)).filter(Boolean);
- if(S.length)return `In your plan: ${S.map(s=>esc(s.name)).join(", ")}. Pick am, pm or full on the map page to plan ${S.length>1?"them":"it"} into a morning, an afternoon or a full day.`;
- return "Pick am, pm or full on the map page, and the stops, their best times and the drive are planned for you.";}
+ if(S.length)return `In your plan: ${S.map(s=>esc(s.name)).join(", ")}. Pick am, pm or full to plan ${S.length>1?"them":"it"} into a morning, an afternoon or a full day.`;
+ return "Pick am, pm or full, and the stops, their best times and the drive are planned for you on the map.";}
 /* With spots added and no part of the day picked yet: what's in your plan, each with a Remove. */
 function planMine(){const S=PLAN_ADD.map(id=>SPOTS.find(z=>z.id===id)).filter(Boolean);if(!S.length)return "";
  return `<p class="fnote">In your plan: ${S.map(s=>`<button type="button" class="lnk" data-open="${esc(s.id)}">${esc(s.name)}</button> <button type="button" class="tlink" data-planrm="${esc(s.id)}" aria-label="Remove ${esc(s.name)} from your plan">✕</button>`).join(", ")}. Pick am, pm or full above the map to plan ${S.length>1?"them":"it"} into a morning, an afternoon or a full day.</p>`}
@@ -8835,7 +8838,7 @@ const MAP_HINT1=30;
 function mapFit(){try{const mw=document.getElementById("mapwhere"),m=document.getElementById("mapwrap"),tb=document.getElementById("tabbar"),vh=window.innerHeight;
  if(!mw||!m||!m.style||!vh||!mw.offsetParent)return;let y=0,e=m;while(e){y+=e.offsetTop||0;e=e.offsetParent}
  const r=tb&&tb.getBoundingClientRect?tb.getBoundingClientRect():null,bot=r&&r.height&&r.top>vh/2?r.height:0;
- m.style.setProperty("--mapoff",Math.round(y+bot+10+MAP_HINT1)+"px")}catch(e){}}
+ m.style.setProperty("--mapoff",Math.round(y+bot+10+MAP_HINT1)+"px");document.documentElement.style.setProperty("--tabbot",bot+"px")}catch(e){}}
 try{window.addEventListener("resize",()=>{if(VIEW==="map"){mapFit();if(typeof mzSched==="function")mzSched()}})}catch(e){}
 /* The whole island in 8-unit cells, drawn once (island units). */
 function mapBase(){
@@ -9394,6 +9397,7 @@ function closeBulletins(){
 }
 document.getElementById("bulx").addEventListener("click",closeBulletins);
 document.addEventListener("click",e=>{
+ const tp=e.target.closest("[data-tplan]");if(tp){planMode=tp.dataset.tplan;PLAN_CAP=null;navView("map");return}
  const g=e.target.closest("[data-go]");if(g&&!e.target.closest(".bul")){navView(g.dataset.go);return}
  const t=e.target.closest("[data-goto]");if(t){e.preventDefault();goToSpot(t.dataset.goto);return}
  /* A tap anywhere on the best bet opens its card, except on its own links and buttons. */
