@@ -50,7 +50,7 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var
 .logo .l2{font-size:clamp(24px,8.6vw,76px);margin-top:.18em;background-size:300% 100%,100% 100%;background-position:130% 0,0 0;background-image:linear-gradient(100deg,transparent 46%,#ffffff 46% 54%,transparent 54%),linear-gradient(180deg,#fff 0 22%,#aaffff 22% 42%,#55ccff 42% 62%,#2a8aff 62% 82%,#1a5adf 82%)}
 .tag{position:relative;margin:16px auto 0;color:var(--hi);display:inline-block;padding:0 10px;text-shadow:1px 1px 0 #000,2px 2px 0 #000,-1px 0 0 #000,0 -1px 0 #000}
 .tag .px{color:var(--yel);font-size:12px}
-.tag small{display:block;color:#c8c8e0;font:400 18px/1.15 var(--vt);margin-top:4px}
+.tag small{display:block;color:#c8c8e0;font:400 13px/1.3 var(--mono);margin-top:4px}
 .tag small:first-child{margin-top:0}
 @media(prefers-reduced-motion:no-preference){
  .stars{animation:drift 40s steps(160) infinite}.stars.far{animation-duration:90s}
@@ -332,7 +332,7 @@ body.modal{overflow:hidden}
 .intro.sky-day .stars{display:none}
 .tag small,.skynow{padding:0 4px;width:fit-content;max-width:100%;box-sizing:border-box;margin-left:auto;margin-right:auto}
 .tag .px{padding:0 4px}
-.skynow{display:block;color:#c8c8e0;font:400 18px/1.15 var(--vt);margin-top:6px}
+.skynow{display:block;color:#c8c8e0;font:400 13px/1.3 var(--mono);margin-top:6px}
 .swp{color:var(--mut);font-size:12px}
 .hend{margin:.4em 0 0;font:13px/1.4 var(--mono,monospace);color:var(--mut)}
 .hstrip{margin:8px 0 4px;border:1px solid var(--line);background:#000;padding:6px 6px 4px;max-width:440px}
@@ -845,12 +845,12 @@ a.rbtn{display:inline-flex;align-items:center;text-decoration:none}
 .oldtag{display:inline-block;margin:4px 0 0 0;padding:3px 4px 2px;font:400 8px/1 var(--px);letter-spacing:.04em;color:#000;background:var(--yel);vertical-align:middle;white-space:nowrap}
 .bullist .lvl .oldtag{margin:0 0 0 8px}
 /* ʻokina in pixel type, and spot-card tags kept on one line (Dec 12) */
-.okn{font-family:var(--mono);font-weight:700;font-size:1.5em;line-height:0;vertical-align:-.1em;letter-spacing:0;margin:0 .02em}
-.hwsub .okn{font:inherit;line-height:inherit;vertical-align:baseline;margin:0}
+/* The ʻokina shows as each font's own apostrophe (Dec 13); lowercase VT323 lines that carry place names use Plex Mono instead. */
+.okn{font:inherit;line-height:inherit;vertical-align:baseline;letter-spacing:inherit;margin:0}
 .top .tags{flex-wrap:nowrap}
 .top .tags .mbtn{min-width:0;flex:0 1 auto}
 .top .tags:has(>.ic:nth-child(4)){flex-wrap:wrap}
-.iptip{position:fixed;left:8px;top:8px;z-index:70;max-width:calc(100vw - 16px);padding:5px 8px 4px;background:#000;color:var(--yel);border:2px solid var(--cyan);box-shadow:4px 4px 0 #14005a;font:400 20px/1 var(--vt);white-space:normal;overflow:hidden;pointer-events:none}
+.iptip{position:fixed;left:8px;top:8px;z-index:70;max-width:calc(100vw - 16px);padding:5px 8px 4px;background:#000;color:var(--yel);border:2px solid var(--cyan);box-shadow:4px 4px 0 #14005a;font:400 14px/1.3 var(--mono);white-space:normal;overflow:hidden;pointer-events:none}
 .iptip[hidden]{display:none}
 [data-tip]{cursor:help}
 [data-tip][tabindex]:focus-visible{outline:2px solid var(--yel);outline-offset:2px}
