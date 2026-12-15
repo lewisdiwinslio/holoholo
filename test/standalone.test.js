@@ -180,6 +180,8 @@ async function main() {
   ok(store["hh-doc-latest"] && store["hh-doc-h1"] && store["hh-doc-h2"] && store["hh-doc-merged"], "phone docs saved");
   ok(!("hh-notes" in store), "no notes saved when notes.json is missing (404)");
   ok(Object.keys((R.C.hourly || {}).areas || {}).length === 17, "hourly rows for 17 areas");
+  const cld = R.F('(()=>{const d0=day;day=0;CLD_K="";const n=(mapCloud().match(/url\\(#cld/g)||[]).length;day=d0;CLD_K="";return n})()');
+  ok(cld > 0, "map's daytime cloud haze drawn from the phone's hourly rows (" + cld + " runs)");
   ok(/Updated just now · Mon, Dec 14, 9:00 AM HST/.test(els.age.textContent), "age line: " + els.age.textContent);
   const rv = (R.C.rivers || [])[0];
   ok(rv && rv.cfs === 482 && rv.pct === null, "river reading kept, its 75 cfs estimate of normal dropped (pct " + (rv && rv.pct) + ")");
