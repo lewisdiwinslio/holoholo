@@ -352,15 +352,17 @@ body.modal{overflow:hidden}
 .term p.cur::after{content:"_";animation:blink 1s steps(1) infinite}
 @media(prefers-reduced-motion:reduce){.term p.cur::after{animation:none}}
 @media(prefers-reduced-motion:no-preference){
- /* Each line is revealed across its own drawn width, so no letter is cut off whatever width the phone gives the letters (Dec 15). */
- .term p.ty{width:max-content;max-width:100%;clip-path:inset(0 100% 0 0);animation:type .45s steps(var(--n)) forwards;animation-delay:var(--d)}
+ /* Typing (Dec 15): a black cover slides off each line letter by letter. It moves by transform, which the phone's compositor
+    runs even while the page is busy reading the forecasts, so a line can't freeze half typed (it did, at "HOLOHOL"). */
+ .term p.ty{position:relative;width:max-content;max-width:100%}
+ .term p.ty::before{content:"";position:absolute;top:0;bottom:0;left:0;right:-2px;background:#000;animation:type .45s steps(var(--n)) both;animation-delay:var(--d)}
  .drops{animation:drop .6s steps(3) infinite}
  .bob{animation:wbob 1.2s steps(2) infinite}
  .blink{animation:blink 1.2s steps(1) infinite}
  .ripple{transform-box:fill-box;transform-origin:center;animation:ripple 1.1s steps(6) infinite}
  .bestpin{animation:blink .9s steps(1) infinite}
 }
-@keyframes type{to{clip-path:inset(0 0 0 0)}}
+@keyframes type{from{transform:translateX(0)}to{transform:translateX(100%)}}
 @keyframes blink{50%{opacity:0}}
 @keyframes drop{to{transform:translateY(2px)}}
 @keyframes wbob{50%{transform:translateY(1px)}}
