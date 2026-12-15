@@ -1,0 +1,20 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet">
+<style>
+body{background:#113;color:#fff;font:14px sans-serif;margin:16px}
+.term{background:#000;border:1px solid #555;padding:8px 10px;font:400 20px/1.15 VT323,ui-monospace,monospace;color:#5f5;margin:8px 0;max-width:420px}
+.term p{margin:0;white-space:nowrap;overflow:hidden}
+.a p.ty{width:0;animation:typeA .45s steps(var(--n)) forwards;animation-delay:var(--d)}
+@keyframes typeA{to{width:calc(var(--n) * 1ch + 1ch)}}
+.b p.ty{width:max-content;max-width:100%;clip-path:inset(0 100% 0 0);animation:typeB .45s steps(var(--n)) forwards;animation-delay:var(--d)}
+@keyframes typeB{to{clip-path:inset(0 0 0 0)}}
+.term p.cur::after{content:"_"}
+</style></head><body>
+<p>old (ch width)</p><div class="term a" id="a"></div>
+<p>new (own width)</p><div class="term b" id="b"></div>
+<p id="m"></p>
+<script>
+const L=["ATDT HOLOHOLO-BBS","RING... RING...","CONNECT 14400 BPS","READING NWS, NOAA, USGS AND OPEN-METEO","REQUEST SENT. CLAUDE NOTES IN A FEW MINUTES","WAITING FOR CARRIER"];
+for(const id of ["a","b"]){let d=0;document.getElementById(id).innerHTML=L.map((t,i)=>{const h=`<p class="ty${i===L.length-1?" cur":""}" style="--n:${t.length};--d:${d.toFixed(2)}s">${t}</p>`;d+=.3;return h}).join("")}
+setTimeout(()=>{const p=document.querySelector("#a p"),r=document.createRange();r.selectNodeContents(p);document.getElementById("m").textContent=`font ${getComputedStyle(p).fontFamily}; line1 box ${p.getBoundingClientRect().width.toFixed(1)}px, text ${r.getBoundingClientRect().width.toFixed(1)}px; fonts ${[...document.fonts].map(f=>f.family+":"+f.status).join(",")}`},3000);
+</script></body></html>
