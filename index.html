@@ -9002,7 +9002,7 @@ function mapSky(){
 function mapTag(LB,L,x,y,col,mid){const w=Math.max(...L.map(t=>t.length))*11+6,x0=Math.max(4,Math.min(mid?x-w/2:x,516-w)),cx=x0+w/2;LB.push({box:[x0,y-19,x0+w,y+5+(L.length-1)*24]});
  return `<g pointer-events="none" aria-hidden="true"><rect x="${(x0-3)|0}" y="${(y-17)|0}" width="${w+6}" height="${22+(L.length-1)*24}" fill="#000"/>${L.map((t,i)=>`<text class="ml" x="${cx|0}" y="${(y+i*24)|0}" text-anchor="middle" fill="${col}">${esc(t)}</text>`).join("")}</g>`}
 const surfLab=w=>{const sv=String(w.surf||"").match(/\d+–\d+ ft/);return (w.surfEst?"SEAS ":"SURF ")+(sv?sv[0].toUpperCase().replace(" FT","FT"):`~${w.surfMax}FT`)}, surfCol=w=>w.hsa||w.surfMax>=8?"#ff5555":w.surfMax>=6?"#ffaa33":"#aaffff";
-/* Surf on the map follows the region (Dec 13): the east shore's for East and Whole island; elsewhere that region's own coast when its surf forecast is saved, otherwise nothing. */
+/* Surf on the map (Dec 14): a tag for every shore whose coast is in view and whose surf forecast is saved. */
 function swellArrows(LB){
  const d=C.days[day];if(!d)return "";
  /* surf for every shore whose coast is in view: east (with the swell arrows), north, west and south */
@@ -9019,9 +9019,17 @@ function swellArrows(LB){
   north:[[20.24,-155.8,0,-40],[20.17,-155.66,10,-40],[20.05,-155.45,20,-40]],
   west:[[19.64,-156.0,-60,0],[19.85,-156.0,-60,0],[20.02,-155.84,-60,0],[19.45,-155.92,-60,0],[19.2,-155.91,-60,0]],
   south:[[18.92,-155.68,0,40],[19.07,-155.56,10,40],[19.02,-155.8,-10,40],[19.2,-155.3,10,40]]};
+ /* A tag sits by its own coast (no farther than 1.6 times the nearest other coast), so a north tag never lands off Hilo (Dec 14). */
+ const own=(k,L,p)=>{const w=Math.max(...L.map(t=>t.length))*11+6,h=22+(L.length-1)*24,cx=p[0]+w/2,cy=p[1]-17+h/2;let mine=1e9,other=1e9;
+  for(const [kk,A] of Object.entries(COASTS))for(const [la,lo] of A){const [x,y]=proj(la,lo),q=Math.hypot(x-cx,y-cy);if(kk===k)mine=Math.min(mine,q);else other=Math.min(other,q)}return mine<=other*1.6};
  for(const k of ["east","north","west","south"]){const w=k==="east"?d:d[k];if(!ok(w))continue;const L=[k.toUpperCase()+" SHORE",surfLab(w)],col=surfCol(w);
   if(k==="east"&&whole){const [lx,ly]=proj(19.95,-154.95);out.push(mapTag(LB,L,lx,ly-24,col,true));continue}
-  let p=null;for(const [la,lo,ox,oy] of COASTS[k]){const [hx,hy]=proj(la,lo);if(!inView(hx,hy,-10))continue;p=seaXY(LB,L,hx+ox,hy+oy);if(p)break}
+  let p=null;for(const [la,lo,ox,oy] of COASTS[k]){const [hx,hy]=proj(la,lo);if(!inView(hx,hy,-10))continue;p=seaXY(LB,L,hx+ox,hy+oy);if(p&&own(k,L,p))break;p=null}
+  /* Whole island: the west sea is too narrow for a tag, so it may sit over the coast's edge, clear of names and pins. */
+  if(!p&&whole){const w=Math.max(...L.map(t=>t.length))*11+6,h=22+(L.length-1)*24,[la,lo]=COASTS[k][0],[tx,ty]=proj(la,lo);let bd=1e9;
+   for(let y=44;y<=FH-2-h+17;y+=8)for(const x of [4,516-w]){const x0=x-3,y0=y-17,x1=x+w+3,y1=y0+h;
+    if(LB.some(({box:[a,b,c,e]})=>!(x1+4<a||x0-4>c||y1+4<b||y0-4>e))||MAP_A.some(([ax,ay])=>ax+16>x0&&ax-16<x1&&ay+16>y0&&ay-16<y1)||!own(k,L,[x,y]))continue;
+    const q=Math.hypot((x0+x1)/2-tx,(y0+y1)/2-ty);if(q<bd){bd=q;p=[x,y]}}}
   if(p)out.push(mapTag(LB,L,p[0],p[1],col))}
  return (g?`<g pointer-events="none" aria-hidden="true">${g}</g>`:"")+out.join("");
 }
