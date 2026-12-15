@@ -276,7 +276,7 @@ html.big main,html.big #daybar,html.big #dstick,html.big .bulwin,html.big #shwin
 .kidtag{display:inline-block;margin-left:6px;padding:0 6px;border:1px solid var(--grn);color:var(--grn);font-size:13px}
 .kidtag.besttag{margin-left:0;border-color:var(--yel);color:var(--yel)}
 .dayall{margin:10px 0 0;padding:8px 10px;border:1px dashed var(--line);font-size:14px;color:var(--ink)}
-.dayall b{font:400 12px/1.6 var(--px);color:var(--yel);margin-right:6px}
+.dayall b{font:400 12px/1.6 var(--px);color:var(--yel);margin-right:2px}
 /* whole card opens */
 .spot{cursor:pointer;-webkit-tap-highlight-color:transparent}
 .spot:hover{border-color:#4a4a8a}
@@ -5362,14 +5362,14 @@ function areaWind(k,d){const H=C.hourly,rows=H&&H.areas&&H.areas[k];if(!Array.is
 function dayLineHtml(d,surfShort,hiM,hiTxt){
  const r=rgOf(),g=REG_MULTI&&rgDay(r);
  if(!g){const L=r==="east"&&{pahoa:["puna","Around Pāhoa"],volcano:["volcano","Around Volcano"],honokaa:["hamakua","Around Honokaʻa"]}[BASE],a=L&&(C.areas||{})[L[0]],x=a&&a.days&&a.days[String(d.date).replace(/,/g,"")],own=!!x&&typeof x.rain==="number";
-  return `<b>${esc(own?L[1]:"Around Hilo and Keaʻau")} ${esc(whenWord())}:</b>${esc(`${own?rainTxt(x.rain):d.rain+"%"} chance of some rain · ${surfShort}${d.hsa?" (High Surf Advisory)":""} · ${own?(x.hi?String(x.hi):"no high saved"):hiM&&/^at the coast$/.test(hiM[2])?`${hiM[1]} at the coast`:hiTxt}`)}`}
+  return `<b>${esc(own?L[1]:"Around Hilo and Keaʻau")} ${esc(whenWord())}:</b> ${esc(`${own?rainTxt(x.rain):d.rain+"%"} chance of some rain · ${surfShort}${d.hsa?" (High Surf Advisory)":""} · ${own?(x.hi?String(x.hi):"no high saved"):hiM&&/^at the coast$/.test(hiM[2])?`${hiM[1]} at the coast`:hiTxt}`)}`}
  const a=(C.areas||{})[g[0]],x=a&&a.days&&a.days[String(d.date).replace(/,/g,"")],w=d.west;
  const parts=[];
  if(x&&typeof x.rain==="number")parts.push(`${rainTxt(x.rain)} chance of some rain`);
  const sf=(w,p)=>w&&parts.push(w.surfNone?`no ${p}surf forecast yet`:`${p}surf ${String(w.surf||"").split(",")[0]}${w.hsa?" (High Surf Advisory)":""}`);
  if(r==="nkohala"){sf(w,"west-shore ");sf(d.north,"north-shore ")}else if(r==="south")sf(d.south,"south-shore ");else sf(w,"");
  if(x&&x.hi)parts.push(String(x.hi).replace(/^high /i,"high "));
- return `<b>${g[1]} ${esc(whenWord())}:</b>${esc(parts.length?parts.join(" · "):"no forecast saved for this side yet")}`;
+ return `<b>${g[1]} ${esc(whenWord())}:</b> ${esc(parts.length?parts.join(" · "):"no forecast saved for this side yet")}`;
 }
 /* Spots open only on some days of the week (Dec 12). Day keys are the first word of the day's date. */
 const OPEN_DAYS={laupahoehoetrain:"Mon Tue Wed Thu Fri Sat",hamakuaharvest:"Sun",konamarket:"Wed Thu Fri Sat Sun",keauhoumarket:"Sat",sadieseymour:"Mon Tue Wed Thu Fri",hawimarket:"Sat",macnut:"Mon Tue Wed Thu Fri Sat",uncleroberts:"Wed",kaimumarket:"Sat",purekona:"Sun",imiloa:"Tue Wed Thu Fri Sat Sun",lyman:"Mon Tue Wed Thu Fri",volcanomarket:"Sun",hilofriday:"Fri",akatsuka:"Mon Tue Wed",mokupapapa:"Tue Wed Thu Fri Sat",makuu:"Sun",hulihee:"Wed Thu Fri Sat",wildlifectr:"Tue Wed Thu Fri Sat",paniolo:"Mon Tue Wed Thu Fri Sat",isaacs:"Tue Wed Thu Fri Sat",coffeefarm:"Tue Fri",greenwellstore:"Thu",greenwellgarden:"Tue Wed Thu Fri Sat",halatree:"Mon Tue Wed Thu Fri",kahukuvisitor:"Thu Fri Sat Sun",lokuana:"Thu Fri Sat Sun",palmtrail:"Thu Fri Sat Sun",paliokaeo:"Thu Fri Sat Sun",glover:"Thu Fri Sat Sun",pitcrater:"Thu Fri Sat Sun",waimeamarkets:"Sat",seahorse:"Mon Tue Wed Thu Fri",annaranch:"Tue Thu",paleaku:"Tue Wed Thu Fri Sat"};
