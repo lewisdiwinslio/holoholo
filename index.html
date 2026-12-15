@@ -41,6 +41,31 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var
 .top-bar .wrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
 .top-bar .px{font-size:11px;color:var(--cyan)}
 .top-bar .px b{font-weight:400;color:var(--yel)}
+.nodebtn{background:none;border:0;color:inherit;font:inherit;cursor:pointer;width:100%;text-align:inherit;display:block;box-sizing:border-box}
+.nodebtn:focus-visible{outline:1px dashed var(--cyan);outline-offset:2px}
+/* Node 2 (Dec 14): the 16-bit look */
+.n16 .meter{border-color:#3a3a7a #16163a #16163a #3a3a7a}
+.n16 .meter i{background:linear-gradient(#141430 0 2px,#1c1c3a 2px 9px,#10102a 9px)}
+.n16 .meter i.on,.n16 .bk .bb i{background:linear-gradient(color-mix(in srgb,var(--c,var(--grn)),#fff 50%) 0 2px,var(--c,var(--grn)) 2px 8px,color-mix(in srgb,var(--c,var(--grn)),#000 38%) 8px)}
+.n16 .bk li.dn .bb i{--c:var(--red)}
+.n16 .tile.kf{border-color:#ff6a2a;box-shadow:inset 0 0 0 1px #ff6a2a,0 0 12px rgba(255,106,42,.45)}
+.n16 .map .f2{opacity:.75}
+@media(prefers-reduced-motion:no-preference){
+ .n16 .tile.kf{animation:kfg 1.8s steps(3) infinite}
+ .n16 .map .seaw2{animation:seaw2 9s steps(12) infinite}
+ .n16 .map .f2{animation:f2 1.6s steps(2) infinite;animation-delay:var(--d)}
+ .n16 .intro.plx .scene{animation:plx .42s steps(6) both}
+ .n16 .intro.plx .stars{--pm:.5;animation:plx .42s steps(6) both}
+ .n16 .intro.plx .stars.far{--pm:.25}
+ .n16 .intro.plx .sky{--pm:.12;animation:plx .42s steps(6) both}
+ .n16 .view.mos{position:relative}
+ .n16 .view.mos::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:6;animation:mos .3s steps(1) forwards}
+}
+@keyframes kfg{50%{box-shadow:inset 0 0 0 1px #ffd84a,0 0 22px rgba(255,170,51,.7)}}
+@keyframes seaw2{to{transform:translateX(56px)}}
+@keyframes f2{50%{opacity:.15}}
+@keyframes plx{from{transform:translateX(calc(var(--pd,1) * var(--pm,1) * 18px)) scale(1.08)}to{transform:none}}
+@keyframes mos{0%{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' shape-rendering='crispEdges'%3E%3Cpath fill='%23000' d='M0 0h4v4h-4zM4 0h4v4h-4zM8 0h4v4h-4zM12 0h4v4h-4zM0 4h4v4h-4zM4 4h4v4h-4zM8 4h4v4h-4zM12 4h4v4h-4zM0 8h4v4h-4zM4 8h4v4h-4zM8 8h4v4h-4zM12 8h4v4h-4zM0 12h4v4h-4zM4 12h4v4h-4zM8 12h4v4h-4zM12 12h4v4h-4z'/%3E%3C/svg%3E") 0 0/16px 16px}25%{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' shape-rendering='crispEdges'%3E%3Cpath fill='%23000' d='M4 0h4v4h-4zM12 0h4v4h-4zM0 4h4v4h-4zM4 4h4v4h-4zM8 4h4v4h-4zM12 4h4v4h-4zM4 8h4v4h-4zM12 8h4v4h-4zM0 12h4v4h-4zM4 12h4v4h-4zM8 12h4v4h-4zM12 12h4v4h-4z'/%3E%3C/svg%3E") 0 0/16px 16px}50%{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' shape-rendering='crispEdges'%3E%3Cpath fill='%23000' d='M4 0h4v4h-4zM12 0h4v4h-4zM0 4h4v4h-4zM8 4h4v4h-4zM4 8h4v4h-4zM12 8h4v4h-4zM0 12h4v4h-4zM8 12h4v4h-4z'/%3E%3C/svg%3E") 0 0/16px 16px}75%{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' shape-rendering='crispEdges'%3E%3Cpath fill='%23000' d='M0 4h4v4h-4zM8 4h4v4h-4zM0 12h4v4h-4zM8 12h4v4h-4z'/%3E%3C/svg%3E") 0 0/16px 16px}100%{background:none}}
 @media(max-width:699px){.top-bar .wrap{flex-wrap:nowrap;justify-content:center;gap:0;overflow:hidden}.top-bar .px{font-size:clamp(6px,1.8vw,10px);white-space:nowrap}.top-bar .px+.px::before{content:"\00a0·\00a0"}}
 
 /* intro screen */
@@ -949,7 +974,7 @@ html,body,.intro,button,[role=button]{touch-action:manipulation}
 </head>
 <body>
 <svg id="sprdefs" width="0" height="0" style="position:absolute;overflow:hidden" aria-hidden="true" focusable="false"></svg>
-<div class="top-bar"><div class="wrap"><span class="px">Holoholo <b>BBS</b> · node 1</span><span class="px">9600 bps · online</span></div></div>
+<div class="top-bar"><button type="button" class="wrap nodebtn" id="nodebtn" aria-label="Node 1, the 8-bit look. Switch to node 2, the 16-bit look"><span class="px">Holoholo <b>BBS</b> · <span id="nodeN">node 1</span></span><span class="px"><span id="nodeB">9600</span> bps · online</span></button></div>
 <nav class="tabbar" id="tabbar" aria-label="Screens"></nav>
 <div class="intro" tabindex="0" aria-label="Title picture. Press to see another">
  <canvas class="sky" id="sky" aria-hidden="true"></canvas>
@@ -4747,6 +4772,173 @@ const SPOTS = [
 ];
 
 /* Hand-drawn 16x16 pixel sprites. Each letter is a colour; "." is see-through. */
+/* Node 2 (Dec 14): tap "node 1" or "9600 bps" on the top bar for node 2 at 14400 bps, the 16-bit look: shaded icons and pictures,
+   hill shading, moving water and surf foam on the map, a layered title scroll when the day changes, a glow on the Kīlauea box while it
+   fountains, a pixel-mosaic tab change and shaded score bars. Tap again for node 1, the 8-bit look. Kept per phone in hh-node.
+   The title pictures are the same on both nodes. Every moving part stops when the phone asks for less motion. */
+let N16=(()=>{try{return localStorage.getItem("hh-node")==="2"}catch(e){return false}})();
+try{document.documentElement.classList.toggle("n16",N16)}catch(e){}
+/* The 16-bit spot icons: the same outlines as the 8-bit ones, shaded with light from the top left. */
+const SPR_PAL16={".":null,"x":"#1a1030","1":"#0e3b22","2":"#1b6a33","3":"#2c9a45","4":"#5ccb55","5":"#b4ec78","a":"#0c1f5c","b":"#1c46b0","c":"#3478f0","d":"#74b8ff","e":"#c4ecff","W":"#ffffff","k":"#26223a","K":"#332e4c","m":"#3a3752","M":"#56527a","n":"#7c78a6","R":"#7a0e14","r":"#d42a22","o":"#ff6a2a","O":"#ffa23a","y":"#ffd84a","Y":"#fff6b0","t":"#5a3416","T":"#8c5a2a","s":"#b0863e","S":"#e6c678","Z":"#fff0c0","v":"#dfe8ff","V":"#a8b8e0","h":"#ffd0a0","H":"#d8925a","q":"#ff9a7a","j":"#2e1626"};
+const SPR16={
+mountain:[
+"................",
+".......WV.......",
+"......WWvV......",
+".....WWnvVV.....",
+"....WvnnMVVK....",
+"...nWnnMmKKKk...",
+"...nnnMMmKKKk...",
+"..nnnMMMmKKKkk..",
+"..nnMMMmmKKKkk..",
+".nnMMMmmmKKKkkk.",
+".nMMMMmmmKKKKkk.",
+"nnMMMmmmmKKKKkkk",
+"nMMMmmmmKKKKkkkk",
+"4544454454445445",
+"3433343343433343",
+"2222222222222222"],
+waterfall:[
+"................",
+".4554......4554.",
+"354432....234453",
+"32331.WWed.13323",
+"2321..WeWd..1232",
+"221...WWed...122",
+"21....eWWd....12",
+"1.....eWed.....1",
+"......WeWd......",
+"......WWed......",
+".....eWWWWd.....",
+"....deWeWWed....",
+"...cdWeddWedc...",
+"..ccdcbccbcdcb..",
+".bbabbcbbbbabba.",
+"abaabaaabaabaaba"],
+beach:[
+"................",
+"..........Yyy...",
+".........YYyyy..",
+".........YyyyO..",
+"..........yyO...",
+"................",
+"....WWee........",
+"..Webbbbed......",
+".ebaccccabd.....",
+"ebccdcWeccad....",
+"bcccdeWaeccbWe..",
+"bcccd....dcccbbe",
+"bbcccdWWedccbbbb",
+"abbcbbbbbcbbbbba",
+"ZSSSZSSSSZSSSSZS",
+"sTssTsSsTssTsSsT"],
+swim:[
+"................",
+"..YY............",
+".YYyy...........",
+".YyyO...........",
+"..yO....TTtt....",
+".......thhhHt...",
+"......thhxhHt...",
+"..We..thhhhHt.h.",
+".Wcbd..thhHt.hH.",
+"WccbbWeWeeWedcbd",
+"ccccbcccccbccccb",
+"bbabbbbabbbbabbb",
+"bbbbbcbbbbbbcbbb",
+"babbbbbabbbbbabb",
+"aabaaabaaabaaaba",
+"aabaaaaabaaaaaba"],
+hike:[
+"................",
+".......o........",
+".......or.......",
+".......rrR......",
+".......T........",
+"......5t3.......",
+".....54443......",
+"....5443433.....",
+"...544433322..4.",
+"..54434333322432",
+".544443433322332",
+"4443S33333322232",
+"34333SZ333322222",
+"3323333SZ2222212",
+"232332333SSs2121",
+"222122222221Sss1"],
+volcano:[
+".....O....o.....",
+"...o..OY.O...o..",
+".....oYWYo......",
+"...O.YYOYY.O....",
+"......oyyo......",
+".....nMyrKk.....",
+"....nMMrrKKk....",
+"....nMmmrKKkk...",
+"...nMMmmrKKkkk..",
+"...nMMmmmrRKkk..",
+"..nnMMmmmrKKKkk.",
+"..nMMmMmmmrRKKkk",
+".nnMMmMmmmOrKKkk",
+".nMMmmMmmmmOrKKk",
+"nnMMmmMmmmmmOrKk",
+"nMMmmmMmmmKKKOrr"],
+park:[
+"....55...45.....",
+"..45543.45432...",
+".43...434...32..",
+"3.....4T32....2.",
+".....32.T.32....",
+"....2...t...2...",
+"........T.......",
+".........t......",
+".........T......",
+".........t......",
+"........T.......",
+"........t.......",
+"........T.......",
+".......Ttt......",
+"..554454445443..",
+"2323323323323232"],
+cave:[
+"................",
+"....nnnnMMMM....",
+"..nnMMMMmmmmKK..",
+".nMMMmmmmmmKKKk.",
+".nMMmxxxxxxKKKk.",
+"nMMmxxxxxxxxKKKk",
+"nMmxxxxjjxxxxKKk",
+"nMmxxxjOOjxxxKKk",
+"nMxxxjOYYojxxxKk",
+"nMxxxjOYyojxxxKk",
+"nMxxxxjoojxxxxKk",
+"nMxxxxxjjxxxxxKk",
+"nmxxxxxxxxxxxxKk",
+"nmxxxxxxxxxxxxKk",
+"nMMMmmmmmmmKKKKk",
+"mmmKKKKKKKkkkkkk"],
+pools:[
+"................",
+"..q..........r..",
+".qr..........rR.",
+".r.r........r.R.",
+"..rr..x..x..rR..",
+"...r..W..W..R...",
+"....qqqrrrrR....",
+"...qqorrrrRRR...",
+"..qoorrrrrrRRR..",
+".r.orrrrrrRRR.R.",
+"r...RRRRRRRR...R",
+"...R..R..R..R...",
+"..R..R....R..R..",
+"cccdccccccdccccc",
+"bbbabbbbbbabbbbb",
+"SZSSSSZSSSSSZSSS"]
+};
+/* The 16-bit weather icons (12 by 12): layers, each with the class that moves it on node 1 too. */
+const WI16={"rain":[[null,["............","....WWWW....","..WWWvvvvV..",".WWvvvvvvVV.","WvvvvvvvvVVV",".VVVVVVVVnn.","............","............","............","............","............","............"]],["drops",["............","............","............","............","............","............","............","..e.......e.","..c...e...c.","......c.....","....e...e...","....c...c..."]]],"temp":[[null,[".....VV.....",".....WV.....",".....WV.nM..",".....Wr.....",".....Wr.nM..",".....Wr.....",".....Wr.nM..",".....Wr.....","....qrrR....","....rqrR....","....RrrR....",".....RR....."]]],"surf":[["bob",["............","............","............","............",".WWee.......","Weccbed.....","ebcccbdd....","cddccccccdcc","bbbbcbbbbbcb","............","............","............"]],[null,["............","............","............","............","............","............","............","............","............","bbabbbbbabbb","abaaabaaabaa","aaaaaaaaaaaa"]]],"volcano":[["glow",[".....YO.....","....o..O....",".....yY.....","............","............","............","............","............","............","............","............","............"]],[null,["............","............","............",".....yO.....","....nOrk....","....nMOk....","...nMMrRk...","..nnMMrKKk..",".nnMMmmOKKk.","nnMMMmmrRKkk","nnMMMmmmOKkk","nnMMMmmmrRKk"]]],"alert":[["blink",[".....qR.....",".....qR.....","....qrrR....","....qxxR....","...qrxxrR...","...qrxxrR...","..qrrxxrrR..","..qrrrrrrR..",".qrrrxxrrrR.",".qrrrxxrrrR.","rRRRRRRRRRRR","............"]]],"air":[[null,["............","............","........VV..",".WWvvvVV....","............","..........V.","WWvvvvvvVV..","............",".........VV.","..WWvvvvVV..","............","............"]]],"tide":[[null,["............","............","............","............","...Wee......","WeedddWee...","ddd...dddWee",".........ddd","............","cbbbcbbbbcbb","bbabbbabbbab","aaaaaaaaaaaa"]]],"rainbow":[[null,["............","............","............","..rrrrRRRR..",".r.OOOooo.R.",".rO.yyYY.oR.",".rOy.43.YoR.",".rOy4..3YoR.",".rOy4..3YoR.",".rOy4..3YoR.","WvVy4..3YWvV","vVny4..3YvVn"]]],"sun":[["blink",[".....yO.....",".y........O.","............","............","............","y..........O","O..........O","............","............","............",".O........O.",".....OO....."]],[null,["............","............","............","....YYyy....","...YYyyyy...","...Yyyyyo...","...yyyyyo...","...yyyyOO...","....yOOO....","............","............","............"]]]};
+function wIcon16(kind){const g=WI16[kind].map(([cls,rows])=>{const o=[];rows.forEach((row,y)=>{let x=0;while(x<12){const ch=row[x];let e=x;while(e<12&&row[e]===ch)e++;const f=SPR_PAL16[ch];if(f)o.push(`<rect x="${x}" y="${y}" width="${e-x}" height="1" fill="${f}"/>`);x=e}});return cls?`<g class="${cls}">${o.join("")}</g>`:o.join("")}).join("");
+ return `<svg class="wi" viewBox="0 0 12 12" width="24" height="24" shape-rendering="crispEdges" aria-hidden="true">${g}</svg>`}
 const SPR_PAL={".":null,x:"#000",G:"#2fae4a",g:"#1c6b2e",W:"#ffffff",w:"#aaffff",b:"#2a6aff",B:"#1a3aaa",y:"#ffff55",S:"#e8c070",s:"#b08840",k:"#3a3a4a",K:"#24242e",r:"#ff5555",R:"#c02a2a",o:"#ffaa33",Y:"#ffff99",O:"#ff7a1a",t:"#8a5a2a",n:"#ffcc99",p:"#ff55ff"};
 const SPR={
 /* High spots (Dec 14): a snow-topped peak. */
@@ -4911,8 +5103,8 @@ function sprTip(name){return SPR_TIP[name]||SPR_TIP.park}
 function spriteSvg(name,px,cls,tip){
  if(!SPR[name])name="park";
  if(!SPR_CACHE[name]){
-  const rows=SPR[name],out=[];
-  rows.forEach((row,y)=>{let x=0;while(x<16){const ch=row[x];let e=x;while(e<16&&row[e]===ch)e++;const f=SPR_PAL[ch];if(f)out.push(`<rect x="${x}" y="${y}" width="${e-x}" height="1" fill="${f}"/>`);x=e}});
+  const rows=(N16?SPR16:SPR)[name],PAL=N16?SPR_PAL16:SPR_PAL,out=[];
+  rows.forEach((row,y)=>{let x=0;while(x<16){const ch=row[x];let e=x;while(e<16&&row[e]===ch)e++;const f=PAL[ch];if(f)out.push(`<rect x="${x}" y="${y}" width="${e-x}" height="1" fill="${f}"/>`);x=e}});
   SPR_CACHE[name]=out.join("");
  }
  return `<svg class="${cls||"spr"}" viewBox="0 0 16 16" width="${px}" height="${px}" shape-rendering="crispEdges"${tip?` role="img" aria-label="${esc(tip)}" data-tip="${esc(tip)}" tabindex="0"`:' aria-hidden="true"'}>${sprDefs()?`<use href="#spr-${name}"/>`:SPR_CACHE[name]}</svg>`;
@@ -7481,11 +7673,60 @@ function artMeta(s){spotArt(s);const P=ART_PIX[s.id];if(!P)return {};if(P.meta)r
  let fx0=99,fx1=-1,fy=-1;for(let y=0;y<64;y++)for(let x=0;x<96;x++){const q=P[y*96+x];if(q==="#d8f0ff"||q==="#b8d4ea"){fx0=Math.min(fx0,x);fx1=Math.max(fx1,x);fy=Math.max(fy,y)}}
  return P.meta={seaY,isSea:(x,y)=>SEA.has(P[y*96+x]),fall:fx1>=0?{x:(fx0+fx1)/2,w:fx1-fx0+1,y:fy}:null}}
 function spotArt(s){
- if(ART_CACHE[s.id])return ART_CACHE[s.id];
- const g=ART_KIT.mk(hash(s.id));try{(SPOT_ART[s.id]||(k=>artFallback(k,s)))(g)}catch(e){artFallback(ART_KIT.mk(hash(s.id)),s)}
- ART_PIX[s.id]=g.P;
- return ART_CACHE[s.id]=`<svg class="art" viewBox="0 0 96 64" shape-rendering="crispEdges" aria-hidden="true">${pixToSvg(g.P,96,64)}</svg>`;
+ const ck=N16?"16:"+s.id:s.id;if(ART_CACHE[ck])return ART_CACHE[ck];
+ if(!ART_PIX[s.id]){const g=ART_KIT.mk(hash(s.id));try{(SPOT_ART[s.id]||(k=>artFallback(k,s)))(g)}catch(e){artFallback(ART_KIT.mk(hash(s.id)),s)}
+  ART_PIX[s.id]=g.P}
+ const P=ART_PIX[s.id];let Q=P;if(N16){try{Q=art16For(s.id,P)}catch(e){Q=P}}
+ return ART_CACHE[ck]=`<svg class="art" viewBox="0 0 96 64" shape-rendering="crispEdges" aria-hidden="true">${pixToSvg(Q,96,64)}</svg>`;
 }
+/* 16-bit pass over a 96x64 spot picture (node 2). Same layout and colours family by family, with lighting from the top left,
+   a dithered sky, smoother leaves, sea depth and sparkles. Returns a new array; the original is left alone. */
+const ART16=(()=>{
+ const B4=[0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5];
+ const hx=c=>{const n=parseInt(c.slice(1),16);return [n>>16&255,n>>8&255,n&255]};
+ const toHex=(r,g,b)=>"#"+[r,g,b].map(v=>Math.max(0,Math.min(255,Math.round(v))).toString(16).padStart(2,"0")).join("");
+ const hsl=([r,g,b])=>{r/=255;g/=255;b/=255;const M=Math.max(r,g,b),m=Math.min(r,g,b),l=(M+m)/2;let h=0,s=0;if(M!==m){const d=M-m;s=l>.5?d/(2-M-m):d/(M+m);h=M===r?(g-b)/d+(g<b?6:0):M===g?(b-r)/d+2:(r-g)/d+4;h*=60}return [h,s,l]};
+ const rgb=(h,s,l)=>{h=((h%360)+360)%360;const c=(1-Math.abs(2*l-1))*s,x=c*(1-Math.abs((h/60)%2-1)),m=l-c/2;const [r,g,b]=h<60?[c,x,0]:h<120?[x,c,0]:h<180?[0,c,x]:h<240?[0,x,c]:h<300?[x,0,c]:[c,0,x];return toHex((r+m)*255,(g+m)*255,(b+m)*255)};
+ /* one step lighter (k>0) or darker (k<0): highlights lean warm, shadows lean cool, the way 16-bit art was shaded */
+ const MEMO={};
+ const step=(c,k)=>{if(!k)return c;const key=c+k;if(MEMO[key])return MEMO[key];let [h,s,l]=hsl(hx(c));
+  const warm=h<60||h>300?h:h<240?h-(h-60)*.1*k:h;
+  const nl=Math.max(.04,Math.min(.97,l+.075*k)),ns=Math.max(0,Math.min(1,s*(k>0?.95:1.04)));
+  const nh=s<.08?h:k>0?(h>=60&&h<=260?h-6*k:h+4*k):(h>=60&&h<=260?h-8*k:h-10*k);
+  return MEMO[key]=s<.06?rgb(250,Math.min(.25,.03-.02*k),nl):rgb(nh,ns,nl)};
+ const fam=c=>{if(!c)return "";const [h,s,l]=hsl(hx(c));if(l>.86)return "W";if(s<.18)return l<.42?"R":"N";
+  if(h>=70&&h<175)return "G";if(h>=180&&h<260)return "B";if(h>=15&&h<55&&l<.6)return "T";return "X"};
+ return function(P){
+  const W=96,H=64,N=P.length;if(N!==W*H)return P;
+  const F=P.map(fam),L=P.map(c=>c?hsl(hx(c))[2]:0),O=P.slice();
+  /* sky: blue reached from the top row without crossing anything else */
+  const HS=P.map(c=>c?hsl(hx(c)):null);
+  const near=(i,j)=>{const a=HS[i],b=HS[j];if(F[i]==="W"||F[j]==="W")return true;const dh=Math.abs(a[0]-b[0]);return Math.min(dh,360-dh)<22&&Math.abs(a[2]-b[2])<.1};
+  const sky=new Uint8Array(N),q=[];for(let x=0;x<W;x++)if(F[x]==="B"||F[x]==="W"){sky[x]=1;q.push(x)}
+  while(q.length){const i=q.pop(),x=i%W,y=(i-x)/W;for(const j of [x>0?i-1:-1,x<W-1?i+1:-1,y<H-1?i+W:-1,y>0?i-W:-1])if(j>=0&&!sky[j]&&(F[j]==="B"||(F[j]==="W"&&y<30))&&near(i,j)){sky[j]=1;q.push(j)}}
+  let sb=0;for(let y=0;y<H;y++){let n=0;for(let x=0;x<W;x++)if(sky[y*W+x])n++;if(n>W*.3)sb=y}
+  /* the sky's own colours, darkest at the top */
+  const sc=[];for(let i=0;i<N;i++)if(sky[i]&&F[i]==="B")sc.push(P[i]);
+  let base=null;if(sc.length){const cnt={};sc.forEach(c=>cnt[c]=(cnt[c]||0)+1);base=Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a])[0]}
+  for(let i=0;i<N;i++){const c=P[i];if(!c)continue;const x=i%W,y=(i-x)/W,f=F[i];
+   if(sky[i]){if(f==="W"){const up=y>0&&!(sky[i-W]&&F[i-W]==="W"),dn=y<H-1&&!(sky[i+W]&&F[i+W]==="W");O[i]=up?"#ffffff":dn?step(c,-2):c;continue}
+    if(sb>0){const t=Math.min(1,y/Math.max(6,sb*.8))*2,k=Math.floor(t),fr=t-k;O[i]=step(c,Math.min(0,(k+(fr*16>B4[(y%4)*4+x%4]?1:0))-2));continue}}
+   const tl=y>0&&x>0?P[i-W-1]:null,br=y<H-1&&x<W-1?P[i+W+1]:null,up=y>0?P[i-W]:null,dn=y<H-1?P[i+W]:null;
+   const lt=tl?L[i-W-1]:L[i],lb=br?L[i+W+1]:L[i],l=L[i];
+   let k=0;
+   if(f==="G"){let s=0,n=0;for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){const xx=x+dx,yy=y+dy;if(xx<0||yy<0||xx>=W||yy>=H)continue;const j=yy*W+xx;if(F[j]==="G"){s+=L[j];n++}}
+    k=0;if(up&&(sky[i-W]||F[i-W]!=="G"))k+=y<sb+4?2:1;else if(dn&&F[i+W]!=="G"&&F[i+W]!=="")k-=1}
+   else if(f==="R"||f==="T"||f==="N"||f==="X"){if(l>lb+.09&&l>=lt)k=1;else if(l<lt-.09&&l<=lb)k=-1;if(f==="R"&&up&&F[i-W]!=="R")k+=1}
+   else if(f==="B"){/* water: lighter at the top edge, deeper lower down, a few sparkles */
+    if(up&&F[i-W]!=="B")k=2;else k=y>52?-1:0;if((x*7+y*13)%41===0)O[i]=step(c,3);else O[i]=step(c,k);continue}
+   else if(f==="W"){if(x<W-1&&F[i+1]&&F[i+1]!=="W"&&F[i+1]!=="B")k=-1;else if(Math.sin(x*2.3)+.6*Math.sin(x*.9+1)>1.1)k=0;else k=(Math.sin(x*2.3)<-1.05?-1:0);O[i]=step(c,k);continue}
+   O[i]=step(c,k)}
+  return O}})();
+/* Rainbow Falls on node 2 was shaded by hand (the sample of Dec 14); every other spot gets ART16. */
+const ART16_HAND={wailuku:[["#0c0a16","#0f3a2c","#14286e","#16111f","#174e30","#185a66","#1c3a94","#1f1829","#1f6634","#227484","#264eb8","#2a160e","#2a2136","#2c7e38","#2e8e9c","#3264d6","#372c46","#3a3a4a","#3e2414","#3f983c","#4482ec","#483a5a","#4a6a9a","#4aaab4","#56341c","#5ca0f6","#5cb444","#5e4e72","#6a6a6a","#6c90c0","#6e4626","#7a6a8e","#7ccad0","#80bcfa","#86cc52","#8a5c32","#8a8a8a","#94b6dc","#9a5aff","#9cb0dc","#9cbcd8","#a8784a","#b4c4e8","#b8eaee","#bcd8f0","#c4dcf0","#c89a68","#e02a3a","#e2f2fc","#e4ecfc","#ff3a3a","#ff5555","#ffa02a","#ffd040","#ffd0e0","#ffff55","#ffffff"],"222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222262626262626262626262626262626262626262626262626262626262626262626262626262626262U26262626262626a6a6a6a6a6a6a6a6a6a6a6a6a6a6a6a6a6a6a6a6a6a6a6a6a6a6a6a6a6a6a6a6a6a6a6a6a6a6a6UUUNUUU6a6a6a6a6a66aaa6aaa6aaa6aaa6aaa6aaa6aaa6aaa6aaa6aaa6aaa6aaa6aaa6aaa6aaa6aaa6aaa6aaa6aaa6UNNNNNNNUaa6aaa6aaafffafffafffafffafffafffafffafffafffafffafffafffafffafffafffafffafffafffafffUUNNNNNNNNNfafffafffafffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffUUNNNNNNNNNNNUUUfffffffkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkdkkkkkkkkkkkkkkkkkkkkkkkkkkUGGGGGGGGGGGGGGGGUkkkkkkkkkpkkkpkkkpkkkpkkkpkkkpkkkpkkkpkkkpkkkpjjjjjjjjjjjpkkkpkkkpkkkpkkkpkkkpkDDDDDDDDkDDDDDDDkkpkkkpxpppxpppxpppxpppxpppxpppxpppxpppxpppxpjj48888884888jjpppxjppxpppxpppxpppxpppGpppxpppxNppxpjpxppppxpxpxpxpxpxpxpxpxpxpxpxpxpxpxpxpxpxpd8djd8d8d8q8d8d8dqjq48jqjpxpxpxpxpxpxpxpxpxpxpxpdjdjd8djd8d8d8d8d8d8d8d8d8d8d8d8d8d8d8d8d8d8d88d8d8d8d8d8d8d8d8d8ddjjddjdjd8d8d8d8d8d8d8d8d8d8jd8d8d8d8d1d8j8484848484848484848484848484848484jdd8d4djd848d8d8d4ddd8d1q8ddj4848484848184848488d8d8d8d8d4d8d88888844444414444444444444444844444ddd88j8881d888888jd8488d8888d1444444114d411488811888888811188888888881114d444114444144881888184ddd48dd888d884488dd88j88888888d444441ddjdjjj8888dd8888888ddd888188888djjjjdjjjjd1444j8888d881d888ddjd4ddddd8djjdddd48814888888444444d4ddddddd888418818488884881d8888dddddd4dddddj14888888888d8888ddddjddddddddd1dddj88dj8884188444448jddddddd888jd18d8j8881j88d8888dd4ddddjdd4dddj488888888888888888ddddddd18d8d88dd1888848jd8444444dddddddd488888jddddd8djdd88148dddjdddddd848dddj88184188888888444448d888d48888488d8888j888844444ddddd1dddj88884ddd1ddddddd44jj84ddddddddd84dddd848j8jd8811414844444844888j8848j184448djd84444884884ddd18d88888qd81j8848884jjdd8j84dddddddd1ddd4444488888ddjdq4444488qq888848j88d8jjj88j88j414444844dd8dddd4448j84j8qj444418888jd848dddddddjdd8411473877803cqjq441488jj4448j8848448d488884dl173c48jjddd88d84448d8444884448j8j444444848888884dl3cjjc0qy3c18rgqdc08j848djqj48d84444448j8488q87d884cr88gc714l4411844444484448d844144144j8844c8qd73gc780qq7cd83cq870ljMMIMUMMMMMMMUMMMMMMI77qj478l3q0r483ccj410vqq81818qq444444444441j484d4738dj877qqcq7qq7c803gcqcclIBBtBUBBBBBBBUBBBtBBt7cyqqMM73q0cq83gcj7c0gjj7j3jdjqqq444444448j848jrq87880yl7dq7q7qd7c877gr8707MUIMBUBBUMUBMUMMUMUIB7g7q7IUt7q0rqy3gc87r0djdl8cj7jdqqq84441414j73cj88y3880j70d77y0qy7cq7rgcyl37gIIMMUUIIMIBUUMUUBIIt7c0qtUUIjd7vyy3gcy7g08d8rq38gq7dqj8444j8jjj77gr7yq388787787jg07y7c80rcccc0jjBBBIUUBBMBUBUMUMtBUt7gqvIUUm348v7r3gjj7c0g8qr83q7y783j8444d848j77gcvcy7yy0y77y7c407g7cy77cccc07MIUMUUUUUBIUIUUIIBMUt7c0r7UUB8qd77v3gj77c7vy78q387cgq3j8884444487lgrv7c3700c7qy7cg07gccg7cgvc88lIBMIBUBUUtBIUUUUBtUB7gc7gMUUt3c0rrc3gr7cr7g77qq3y7jcddj884441474l8c88787lcccc7c7cg078clc0r7v7g0UUMUUUUUUUBBMIUIUUIUUtc414IUUt0gjj777gc7cc0vcqjq3g7c783jr4448j80y73ccrl83l0cgc7gcrc0787c841lvcg0jItMMIUIUUtBIUUUUBtUMUUjjvIUUt7lcr7c7gcccc417cr73vcccc3yr4448d80c77grvl73g03c37g8ccc7g7cg43c8770UUBUBUBBUUMBMMUMUUMUUUUd3rgMIt3c0v7cqqcccg4j7lv77v7rc87g74444440cc7gcv777gj3cc7447g07gjjr0jgc8837IBUMIUIIUBBUIUUUIIUUB74gvMBUB3v3v7cqclccc0d7cv77g7l7c0gc4444417l17grj747gj0gc7177g07gj7c0qcc8l0lItIIBUBBUtUBUUUMBBUIUMc0c7MB11l78lv7cc7cg7v7rv77vcclvqqr44444j0cd8grjjq3gjdc37vlcr07gc7g0rcvc77UIUUMUUUUIBUIIUIIIMUUUM77vlIUB3g0c773gcccg0v7c77717ccv3c74444jddddddd8dg3rd87c1137g07gjjr011vgccUBMItUUBUBBIUUUUBBMMUUMllqBUUB110vcg7grlcg0gjjcc717clc3gv444jdddddddd44444444c7c7cg07gj7c077v78clIUUMUUUUUUIBMUUIUMMUUB73cBBUUtg0r7c0gcc110grq7c7v4ccvgrc744d4dd4ddd8d441444417gccc07grlc0rgc780UBMMBUUIUBtIUUUMBBBMUUt7lgcIUUtc0v8djqcc370gl7rc7v77lc311l44djddjdd84444d4444d8dccc11gc7c1rcvcr0UUIUtUUBUUMUMMUUUUMIUB777cBUUtBlcv7rgr7c117g1lv37glcjr71v714dddd4dd44444444444447cc1gcrcc03lv7r0UIUMBUUUUIMUIUUUIIBUUM7c7vMUUBBdjr7c377c170gc7v77vc3dddj77q4ddddjddd4444444444417rc11cc7g41gv7g0UBIItUUBUBMBUMUMUBMUUUMcEvIUUtIUjjqq7gcrgc7gcjjc7v7cc7jcrcjq4848848844144444414d4cc1gcccg0jdc7l0UIUUUUUUUIBUIIUUUUIUUUUUdEIUUt3lMl773grc770vccl70g7cjjj8v7j84444444444d444444d447lg03c11c0cc7cEUUBIIBUBBUBMIUUUUUSMSUSUSUSBSUUtv11Mc7gc7cr0v7c887vcrc73cr7c814144444444414444441lc70cv1ccc77rdUUUUMUUUMUUIMUUUSUUOOOOOUOOOOOSUSg0U7l78cc8d0v7cc73v7c7c7gcqj8d4d444444444d444144j7713g77730rgU8JUUMIUIUMUUMIUMUOOUUQTTTTTQQMQOOOj08McU8714c0v7cvr7vlccvlgvcr4z444444444444444413c7rc011cccjjccJUUUUMUUMUMUUSBMQQTTJJJUxxJxJyJTQQO0r771c71770ddcc73v77ccgcv7r1Fjj4444444444114ujFgcgcclc7cgj3cEqUUUIUMBUUIUSOOQTTJJxCCCCCCCCCxUyTT0OOdjccc7g7dd7vc7v7clc7cvgr48co0F7oKo4uuFjj0F7ucqc707cccg03grq7UUUUMMUUUMOQQTMUxCCCUUUUMUUCCCMyTTQOO0gcccg0vl7v7787jcv7gv7r4zcu0F7zKzuuuzc00u7Fjc7l37gccg0ljEqEUUJJUMUUUUQQUJxxUUUMUUUJIUUUUUCCxyTTQOg3ccg0v77v3jqqj8c3gc7c4u8u0F7zKzouuFqF3F7lc7cc17gccc0nnnnnnnHHnHHUHOQTExHCnHHnHHHUHnUnnnnCCnyTQOljccg0g7887jr77777gvcccu3z0u7zKzouuo700F7zclccnnnHnneeeeeHHewwewwHHwQTyxCwewwewwHHUUeeeeeHCCxTHnnHnnn0vcc77grLc8v7gc3cjo3F0F7uKzouuFcz1o7onnneeeeeeHHeeeeeeHwwewHeHHHHHHHHHwHHwwewweeeHeeeeeeeeeHeeeeennnnc7LL7cl3gcccdoqo4u1oKzouuz4znonoeeeeeeHeeeeHeHeeeeHweweeeweweHeHeHeeeHeHeeeHeHeeeeeeeeeeeeeeeeeennn8L88888444Fjz4F1oKzouuznzeeeueeeeeeeeeeeeeeee555eHe5H5eHeH55e5e555e5e5555555eeeeeeeeeeHeReedeee88888888444o8o4F4zKzouuzeieueieeeeeeeeebb555bb555555555555555555H55555555555555555eeeeeeRReqe8ddyqd88888844F4F4o4oKzouuoeieueueeeeeeee5KKH55KK55555555555555555555555555555555H555555eeeeRRdqyedjddyy848888F4F4o4oKiouuzeieueieeeeeee55PP555xx55555555555555555555555555555555555555d5eeeqqdqqqydddjqyq4848o4o4o4zKzuuuFnieeeueeeeeeee5PP555xx55555555555FFFFK555555555555555555555q58ddeqqdqqe8e8dddddyyq8o4F4o4uKoouuFcceoco999999999PP555xx55555555555FFFFK555555555555555555559qqy98qqjqcqqy88888dddddyo4F4o4FKouuuo4o4ocFgeec99999hh999hh55555555555FKFFF5555555555555559999999qqqy9qejddqqy48888dd88d44444444444444444444sAAAAsAAAAsAAAAsAAAAsAAAAsAAoAsAAA9999999999999gggcceee7dcdgd88jq8y88884444444444444444444444444s4444s7c47sg7ecseeeesgelesecigseeeeeeccgeeeee73eg77g4gc888888448jyqy4884444444444444444444444444s4444s4444s4444s3cccsc3c7s74o4sccc7c7cg43c7774444444444488888448jqq8y884444444444444444444444444ssssssssssssssssssssssssssssssssss444444444444444444444444444448jqqyqy844444"]};
+const ART16_DONE={};
+function art16For(id,P){if(ART16_DONE[id])return ART16_DONE[id];const h=ART16_HAND[id],CH="0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ";
+ return ART16_DONE[id]=h&&h[1].length===P.length?Array.from(h[1],c=>h[0][CH.indexOf(c)]):ART16(P)}
 /* Weather drawn over a spot's picture, from the forecast for the day you picked. Rain falls in two layers of slanted streaks that loop without a jump, with splashes on the ground; more rain means more drops, darker clouds and a dimmer scene. */
 function rainClouds(R,rain,dark){
  const W=96,H=24,G=new Array(W*H).fill(null),deck=rain>=60;
@@ -8642,6 +8883,17 @@ function followDay(){const dz=document.getElementById("days");if(!dz||!dz.queryS
  const r1=dz.getBoundingClientRect(),r2=bt.getBoundingClientRect(),to=Math.max(0,Math.min(dz.scrollWidth-dz.clientWidth,dz.scrollLeft+(r2.left-r1.left)-(dz.clientWidth-r2.width)/2)),smooth=FOLLOWED>=0&&FOLLOWED!==day;FOLLOWED=day;
  if(Math.abs(dz.scrollLeft-to)<2)return;try{dz.scrollTo({left:to,behavior:smooth&&!matchMedia("(prefers-reduced-motion: reduce)").matches?"smooth":"auto"})}catch(e){dz.scrollLeft=to}}
 let toastT=null;
+/* The top bar (Dec 14): switch between node 1 (8-bit) and node 2 (16-bit). */
+function nodeBar(){const n=document.getElementById("nodeN"),b=document.getElementById("nodeB"),k=document.getElementById("nodebtn");
+ if(n)n.textContent=N16?"node 2":"node 1";if(b)b.textContent=N16?"14400":"9600";
+ if(k)k.setAttribute("aria-label",N16?"Node 2, the 16-bit look. Switch to node 1, the 8-bit look":"Node 1, the 8-bit look. Switch to node 2, the 16-bit look")}
+function setNode(on){N16=!!on;try{localStorage.setItem("hh-node",N16?"2":"1")}catch(e){}
+ try{document.documentElement.classList.toggle("n16",N16)}catch(e){}
+ for(const k in SPR_CACHE)delete SPR_CACHE[k];SPR_DEFS=null;sprDefs();
+ MAP_B0=null;for(const k in DET)delete DET[k];MZ_DK=null;FOAM_K="";
+ nodeBar();try{render()}catch(e){}try{if(SHEET)fillSheet(true)}catch(e){}
+ toast(N16?"CONNECT 14400 · node 2, 16-bit":"CONNECT 9600 · node 1, 8-bit")}
+try{nodeBar();document.getElementById("nodebtn").addEventListener("click",()=>setNode(!N16))}catch(e){}
 function toast(t){const el=document.getElementById("toast");if(!el)return;el.textContent=t;el.classList.add("on");clearTimeout(toastT);toastT=setTimeout(()=>el.classList.remove("on"),1400)}
 /* Which forecast day is today in Hawaiʻi time, so "Today" follows the real date. */
 function hstDate(){return new Date().toLocaleDateString("en-US",{timeZone:"Pacific/Honolulu",weekday:"short",month:"short",day:"numeric"}).replace(/,/g,"")}
@@ -8932,6 +9184,10 @@ function mapBase(){
  for(let r=1;r<GH;r++)for(let c=0;c<GW;c++){const k=EV[r][c],u=EV[r-1][c];if(k>=0&&u>=0&&u!==k&&(c+r)%2)out.push(`<rect x="${c*CELL}" y="${r*CELL}" width="${CELL}" height="${CELL/2}" fill="${ELEV[u][1]}"/>`)}
  // light from the northwest: a lighter edge on slopes that face it
  for(let r=1;r<GH;r++)for(let c=1;c<GW;c++){const k=EV[r][c];if(k>0&&EV[r-1][c-1]>=0&&EV[r-1][c-1]<k)out.push(`<rect x="${c*CELL}" y="${r*CELL}" width="${CELL}" height="2" fill="#fff" opacity=".18"/>`)}
+ /* node 2: hill shading, a shadow on slopes that face away from the northwest light and a second, softer highlight */
+ if(N16)for(let r=1;r<GH-1;r++)for(let c=1;c<GW-1;c++){const k=EV[r][c];if(k<0)continue;const ul=EV[r-1][c-1],dr=EV[r+1][c+1];
+  if(ul>k)out.push(`<rect x="${c*CELL}" y="${r*CELL}" width="${CELL}" height="${CELL}" fill="#000" opacity="${ul-k>1?.3:.2}"/>`);
+  else if(dr>=0&&dr<k&&ul>=0&&ul<k)out.push(`<rect x="${c*CELL}" y="${r*CELL+2}" width="${CELL}" height="2" fill="#fff" opacity=".08"/>`)}
  // coastline cells
  for(let r=0;r<GH;r++)for(let c=0;c<GW;c++){
   if(!g[r][c])continue;
@@ -8962,7 +9218,8 @@ function detTile(L,tx,ty){const key=L+":"+tx+":"+ty;if(DET[key]!=null)return DET
  for(let r=0;r<nr;r++)for(let c=0;c<nc;c++){const k=ev(r,c);if(k<0)continue;G[r*n+c]=1;const x=X0+c*s,y=Y0+r*s,gc=X0/s+c,gr=Y0/s+r,u=ev(r-1,c),ul=ev(r-1,c-1);
   if(ev(r-1,c)<0||ev(r+1,c)<0||ev(r,c-1)<0||ev(r,c+1)<0){o.push(`<rect x="${x}" y="${y}" width="${s}" height="${s}" fill="#55ffff"${(gr*3+gc)%4===0?` class="foam" style="--d:${((gr+gc)%5)*.3}s"`:""}/>`);continue}
   if(u>=0&&u!==k&&(gc+gr)%2)o.push(`<rect x="${x}" y="${y}" width="${s}" height="${s/2}" fill="${ELEV[u][1]}"/>`);
-  if(k>0&&ul>=0&&ul<k)o.push(`<rect x="${x}" y="${y}" width="${s}" height="${s/4}" fill="#fff" opacity=".18"/>`)}
+  if(k>0&&ul>=0&&ul<k)o.push(`<rect x="${x}" y="${y}" width="${s}" height="${s/4}" fill="#fff" opacity=".18"/>`);
+  else if(N16&&ul>k)o.push(`<rect x="${x}" y="${y}" width="${s}" height="${s}" fill="#000" opacity="${ul-k>1?.3:.2}"/>`)}
  DETG[key]=G;return DET[key]=o.join("")}
 /* Summits: snow caps, and Kīlauea's crater glowing, in cells of the current detail. */
 function mzBlobs(L){const s=CELL>>L,b=(lat,lon,cells)=>{const[ix,iy]=islXY(lat,lon),c0=Math.floor(ix/s),r0=Math.floor(iy/s);return cells.map(([dc,dr,f])=>`<rect x="${(c0+dc)*s}" y="${(r0+dr)*s}" width="${s}" height="${s}" fill="${f}"/>`).join("")};
@@ -9028,14 +9285,14 @@ function drawMap(list,bestId){
  /* See on map (Dec 14): close in on the spot from its page, centred. */
  if(MZ_GO){const s=SPOTS.find(q=>q.id===MZ_GO);MZ_GO=null;if(s){const[x,y]=islXY(s.lat,s.lon);MZ.z=Math.min(ZMAX,Math.max(MZ.z,4));MZ.x=x-260/MZ.z;MZ.y=y-FH/2/MZ.z;mzClamp()}}
  /* Map view (Dec 16): a re-rank keeps the land as drawn and redraws what's on top, so the finer land isn't rebuilt after each pan. */
- if(key==="view"&&MAP_B0){const m=document.getElementById("map"),q=s=>m&&m.querySelector?m.querySelector(s):null,w=q("#mzw"),o=q("#mzo");if(w&&o&&w.setAttribute){const rr=q("#mzr");if(rr)rr.innerHTML=mapRain();mzDraw(true);mapFit();return}}
+ if(key==="view"&&MAP_B0){const m=document.getElementById("map"),q=s=>m&&m.querySelector?m.querySelector(s):null,w=q("#mzw"),o=q("#mzo");if(w&&o&&w.setAttribute){const rr=q("#mzr");if(rr)rr.innerHTML=mapRain();const rf=q("#mzf");if(rf)rf.innerHTML=mapFoam();mzDraw(true);mapFit();return}}
  if(!GRIDS[1])GRIDS[1]=buildGrid();
  if(!MAP_B0)MAP_B0=mapBase();
  const D=mzDetail();MZ_DK=D.k;
  const m=document.getElementById("map");
  try{m.setAttribute("aria-label",mzAria())}catch(e){}
  try{m.classList.toggle("mz1",MZW())}catch(e){}
- m.innerHTML=`<g id="mzw" transform="${mzTf()}">${MAP_B0}<g id="mzd">${D.s()}</g><g id="mzr" pointer-events="none" aria-hidden="true">${mapRain()}</g></g><g id="mzo">${mapOver(list,bestId)}</g>`;
+ m.innerHTML=`<g id="mzw" transform="${mzTf()}">${MAP_B0}<g id="mzd">${D.s()}</g><g id="mzf" pointer-events="none" aria-hidden="true">${mapFoam()}</g><g id="mzr" pointer-events="none" aria-hidden="true">${mapRain()}</g></g><g id="mzo">${mapOver(list,bestId)}</g>`;
  try{mapText(MZ_N[0],MZ_N[1])}catch(e){}
  /* Dec 14: the frame height can settle only once the map shows; a view fitted in this draw is fitted again to the new height. */
  if(mapFit()&&!MAP_FH2){MAP_FH2=true;try{if(fitWhy===1)MZ_TRIP=true;else if(fitWhy===3)MZ_FIT=true;else if(fitWhy===2)MZ.key=null;if(goId)MZ_GO=goId;mzClamp();drawMap(list,bestId)}finally{MAP_FH2=false}}
@@ -9046,6 +9303,20 @@ let MAP_FH2=false;
 let RAIN_K="",RAIN_S="";
 function rainAt(d){const A=HD()&&HD().AREAS;if(!A||!d)return null;const pts=[];for(const k in A){const r=k==="hilo"?numR(d.rain):(()=>{const a=(C.areas||{})[k],x=a&&a.days&&a.days[String(d.date).replace(/,/g,"")];return x?numR(x.rain):null})();
   pts.push([A[k].lat,A[k].lon,r])}return pts}
+/* Node 2 on the map: a second, brighter layer of water drifting the other way, and white surf along each shore, more of it
+   where that shore's forecast for the day you picked is higher (east from the main forecast, north, west and south from theirs). */
+let FOAM_K="",FOAM_S="",SEA2="";
+function mapFoam(){if(!N16)return "";const g=GRIDS[1];if(!g)return "";
+ if(!SEA2){const o=[];for(let r=1;r<GH;r+=4)for(let c=(r*3)%7;c<GW+6;c+=7)o.push(`<rect x="${c*CELL+1}" y="${r*CELL+5}" width="4" height="1" fill="${r%3?"#3a5ad0":"#2a44b0"}"/>`);SEA2=`<g class="seaw2">${o.join("")}</g>`}
+ const d=C.days[day]||{},hi=x=>Math.max(0,+(x&&x.surfMax)||0),S={east:hi(d),north:hi(d.north),west:hi(d.west),south:hi(d.south)},k=JSON.stringify(S);
+ if(k===FOAM_K)return SEA2+FOAM_S;FOAM_K=k;
+ let n=0,sx=0,sy=0;for(let r=0;r<GH;r++)for(let c=0;c<GW;c++)if(g[r][c]){n++;sx+=c;sy+=r}const cx=sx/n,cy=sy/n,o=[];
+ const sea=(r,c)=>r>=0&&r<GH&&c>=0&&c<GW&&!g[r][c];
+ for(let r=0;r<GH;r++)for(let c=0;c<GW;c++){if(!g[r][c])continue;const nb=[[r-1,c],[r+1,c],[r,c-1],[r,c+1]].filter(([a,b])=>sea(a,b));if(!nb.length)continue;
+  const ang=(Math.atan2(c-cx,cy-r)*180/Math.PI+360)%360,side=ang<45||ang>=315?"north":ang<135?"east":ang<225?"south":"west",h=S[side];
+  if(h<4||((r*5+c*3)%(h>=8?1:h>=6?2:3)))continue;
+  for(const[a,b]of nb)o.push(`<rect x="${b*CELL+(b<c?4:0)}" y="${a*CELL+(a<r?4:0)}" width="${b===c?CELL:4}" height="${a===r?CELL:4}" fill="#ffffff" class="f2" style="--d:${((r+c)%4)*.35}s"/>`)}
+ FOAM_S=o.join("");return SEA2+FOAM_S}
 function mapRain(){const d=C.days[day];if(!d||!GRIDS[1])return "";const k=[d.date,C.asOf,Object.keys(C.areas||{}).length].join("|");if(k===RAIN_K)return RAIN_S;
  const P=rainAt(d);if(!P){RAIN_K=k;RAIN_S="";return ""}const g=GRIDS[1],out=[];
  for(let r=0;r<GH;r++){let run=null;const flush=c=>{if(run&&run.lv)out.push(`<rect x="${run.c*CELL}" y="${r*CELL}" width="${(c-run.c)*CELL}" height="${CELL}" fill="url(#rain${run.lv})"/>`);run=null};
@@ -9279,6 +9550,7 @@ function meter(sc,word,col){
 /* Small animated weather icons for the tiles, drawn as pixels. */
 function px(cells,f){return cells.map(([x,y,w,h])=>`<rect x="${x}" y="${y}" width="${w||1}" height="${h||1}" fill="${f}"/>`).join("")}
 function wIcon(kind){
+ if(N16&&WI16[kind])return wIcon16(kind);
  let g="";
  if(kind==="rain") g=px([[4,1,4],[2,2,8],[1,3,10],[0,4,12],[1,5,10]],"#d8d8ff")+px([[3,2,2],[2,3,2]],"#fff")+
   `<g class="drops">`+px([[2,7],[6,8],[10,7],[4,10],[8,11]],"#55aaff")+`</g>`;
@@ -9645,7 +9917,7 @@ function setView(v,keepScroll){
  VIEW=v;document.body.dataset.v=v;
  /* Skip the switch-on effect when jumping to a spot: it squashes the screen while it plays, which threw the jump off. */
  const dir=VIEW_ORDER.indexOf(v)>=VIEW_ORDER.indexOf(PREV_VIEW)?1:-1,first=!TV_DONE;TV_DONE=true;if(v==="map"&&PREV_VIEW!=="map"){MAP_OPEN_RG=RG==="view"&&MV?MV.prev:RG;if(RG!=="view")MZ_FIT=true;if(TRIP_MAP)MZ_TRIP=true}PREV_VIEW=v;
- document.querySelectorAll(".view").forEach(x=>{x.hidden=x.id!=="v-"+v;if(!x.hidden&&x.classList){x.classList.remove("tvon","tsl","tsr");if(!keepScroll){void x.offsetWidth;x.classList.add(first?"tvon":dir>0?"tsl":"tsr")}}});
+ document.querySelectorAll(".view").forEach(x=>{x.hidden=x.id!=="v-"+v;if(!x.hidden&&x.classList){x.classList.remove("tvon","tsl","tsr");if(!keepScroll){void x.offsetWidth;x.classList.remove("mos");x.classList.add(first?"tvon":N16?"mos":dir>0?"tsl":"tsr")}}});
  drawTabs();
  if(v==="today"&&SKY_STALE)skyLabel();
  if((v==="map"&&MAP_DIRTY)||(v==="spots"&&LIST_DIRTY))render();
@@ -9823,7 +10095,7 @@ function render(){
  const tideSmall=tides.length?(nextT?"Today: ":(low?"Daytime low. All: ":""))+tides.map(t=>`${t[1]==="H"?"High":"Low"} ${t[0]}`).join(" · "):"No tides loaded";
  const hiTxt=d.hi.split(/,\s+/)[0], hiM=hiTxt.match(/^\s*([\d–-]+°F)\s*(.*)$/);
  const code=v.code?String(v.code).toLowerCase():"";
- const tile=(k,b,sm,w,raw,ic,ex,bid,tg)=>`<div class="tile${w?" warn":""}"${bid?` data-b="${bid}" role="button" tabindex="0" aria-label="${esc(k)}: ${esc(b)}${(m=>m?`, ${esc(m[1].split(" ").pop().toLowerCase())} ${hrsTxt(+m[2])}`:"")(String(tg||"").match(/title="([^"]*) is (\d+) hours old"/))}. Open the full notice"`:""}><div class="th"><small>${esc(k)}</small>${ic?wTip(ic,!bid):""}</div><strong>${esc(b)}</strong>${tg||""}${ex||""}${raw?sm:`<span>${esc(sm)}</span>`}</div>`;
+ const tile=(k,b,sm,w,raw,ic,ex,bid,tg)=>`<div class="tile${w?" warn":""}${/ · fountaining$/.test(k)?" kf":""}"${bid?` data-b="${bid}" role="button" tabindex="0" aria-label="${esc(k)}: ${esc(b)}${(m=>m?`, ${esc(m[1].split(" ").pop().toLowerCase())} ${hrsTxt(+m[2])}`:"")(String(tg||"").match(/title="([^"]*) is (\d+) hours old"/))}. Open the full notice"`:""}><div class="th"><small>${esc(k)}</small>${ic?wTip(ic,!bid):""}</div><strong>${esc(b)}</strong>${tg||""}${ex||""}${raw?sm:`<span>${esc(sm)}</span>`}</div>`;
  const op=C.water&&Array.isArray(C.water.open)?C.water.open:[];
  const cl=Object.entries(C.status||{}).filter(([k,x])=>x&&stFor(k)&&(x.level==="closed"||x.level==="partial")&&(z=>!z||inRG(z))(SPOTS.find(q=>q.id===k)));
  const S=starsFor(d);
@@ -10200,7 +10472,7 @@ document.getElementById("bigbtn").addEventListener("click",()=>{setBig(!BIG);ren
 function keysOpen(){try{const k=document.getElementById("keyswin");if(k)k.open=true}catch(e){}}
 async function ghStart(){const msg=document.getElementById("rmsg"),key=ghKey();if(!key){LAST_MSG=NOKEY_MSG;keysOpen();showAge();return}
  busy=true;confirmEarly=false;rbtnSet("Starting…",true);
- term([["ATDT EAST-SIDE-BBS"],["CONNECT 9600 BPS"],["SENDING REFRESH REQUEST"]],true);
+ term([["ATDT EAST-SIDE-BBS"],[`CONNECT ${N16?14400:9600} BPS`],["SENDING REFRESH REQUEST"]],true);
  try{
   const L=await gh(key,"GET",`/repos/${GH_REPO}/releases?per_page=100`);
   for(const x of Array.isArray(L)?L:[]){const tag=String(x&&x.tag_name||"");if(!tag.startsWith("refresh-"))continue;
@@ -10210,7 +10482,7 @@ async function ghStart(){const msg=document.getElementById("rmsg"),key=ghKey();i
   await gh(key,"POST",`/repos/${GH_REPO}/releases`,{tag_name:tag,target_commitish:"main",name:"Refresh",body:"Started from the Holoholo app",draft:false,prerelease:false});
   const n=NOTES?notesAsOf(NOTES):NaN;
   setWait({start:Date.now(),before:isNaN(n)?0:n,tag});GH_END=null;
-  term([["CONNECT 9600 BPS"],["REQUEST SENT. NEW CONDITIONS IN A FEW MINUTES"],["WAITING FOR CARRIER"]],true);
+  term([[`CONNECT ${N16?14400:9600} BPS`],["REQUEST SENT. NEW CONDITIONS IN A FEW MINUTES"],["WAITING FOR CARRIER"]],true);
   busy=false;showAge();ghPollSoon();
  }catch(e){busy=false;GH_END={ok:false};term([["NO CARRIER","err"]]);LAST_MSG=[LAST_MSG,ghErrText(e)].filter(Boolean).join(" ");rbtnSet("Refresh conditions",false);showAge()}}
 function ghPollSoon(ms){clearTimeout(POLL_T);POLL_T=setTimeout(ghPoll,ms==null?POLL_MS:ms)}
@@ -10234,12 +10506,12 @@ async function ghPoll(){const W=ghWait();if(!W||POLLING)return;const key=ghKey()
 async function doRefresh(){
  const msg=document.getElementById("rmsg");
  busy=true;confirmEarly=false;GH_END=null;LAST_MSG="";rbtnSet("Refreshing…",true);msg.textContent="Reading NWS, NOAA, USGS and Open-Meteo…";
- term([["ATDT EAST-SIDE-BBS"],["RING... RING..."],["CONNECT 9600 BPS"],["READING NWS, NOAA AND USGS"]],true);
+ term([["ATDT EAST-SIDE-BBS"],["RING... RING..."],[`CONNECT ${N16?14400:9600} BPS`],["READING NWS, NOAA AND USGS"]],true);
  const r=await phoneLoad();LAST_MSG=phoneMsg(r);busy=false;
- if(!ghKey()){LAST_MSG+=" "+NOKEY_MSG;term(r.ok?[["CONNECT 9600 BPS"],["FORECASTS UPDATED "+docT(new Date(Date.now()).toISOString()).toUpperCase()],["DOWNLOAD COMPLETE"]]:[["NO CARRIER","err"]]);rbtnSet("Refresh conditions",false);showAge();return}
+ if(!ghKey()){LAST_MSG+=" "+NOKEY_MSG;term(r.ok?[[`CONNECT ${N16?14400:9600} BPS`],["FORECASTS UPDATED "+docT(new Date(Date.now()).toISOString()).toUpperCase()],["DOWNLOAD COMPLETE"]]:[["NO CARRIER","err"]]);rbtnSet("Refresh conditions",false);showAge();return}
  /* A Claude run costs usage: when its notes are under an hour old, ask first (the forecasts are read again either way). */
  const nA=C.notesAsOf?Date.now()-new Date(C.notesAsOf):NaN;
- if(nA>=0&&nA<36e5){confirmEarly=true;term(r.ok?[["CONNECT 9600 BPS"],["FORECASTS UPDATED"]]:[["NO CARRIER","err"]]);
+ if(nA>=0&&nA<36e5){confirmEarly=true;term(r.ok?[[`CONNECT ${N16?14400:9600} BPS`],["FORECASTS UPDATED"]]:[["NO CARRIER","err"]]);
   rowButtons('<button type="button" class="rbtn" id="ryes">Refresh anyway</button><button type="button" class="rbtn ghost" id="rno">Keep this</button>');try{document.getElementById("ryes").focus({preventScroll:true})}catch(x){}
   msg.textContent=`${LAST_MSG} Claude's notes were updated ${ago(nA)}, so a new Claude run will probably show the same thing.`;return}
  await ghStart();
@@ -10327,13 +10599,15 @@ function closeSheet(fromPop){
  if(noMotion()||!sh.classList){closeSheetNow(fromPop);return}
  SH_CLOSING=true;sh.classList.add("closing");SH_CT=setTimeout(()=>closeSheetNow(fromPop),180);
 }
+/* Node 2: when the day changes, the title's layers slide in at different speeds, the scene most and the sky least. */
+function plx(dir){if(!N16||noMotion())return;try{const el=document.querySelector(".intro");if(!el||!el.classList)return;el.style.setProperty("--pd",String(-dir));el.classList.remove("plx");void el.offsetWidth;el.classList.add("plx")}catch(e){}}
 /* A day change slides the screen the same way, whether it came from a swipe or a tap. */
 let SLIDE_T=null;
 function resetV(v){if(!v||!v.style)return;v.style.transition="transform .18s ease-out,opacity .18s";v.style.transform="";v.style.opacity=""}
 function slideDay(n,v){
  v=v||document.querySelector("main .view:not([hidden])");
  if(n===day||n<firstIdx()||n>=C.days.length){resetV(v);return}
- const dir=n>day?-1:1;day=n;autoNext=false;
+ const dir=n>day?-1:1;day=n;autoNext=false;plx(dir);
  if(SLIDE_T){clearTimeout(SLIDE_T);SLIDE_T=null;if(v&&v.style){v.style.transition="none";v.style.transform="";v.style.opacity=""}}
  if(!v||!v.style||noMotion()){resetV(v);render();return}
  /* On Spots the cards themselves glide to their new places, so the screen just settles back. */
