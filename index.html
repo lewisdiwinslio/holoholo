@@ -139,6 +139,12 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var
 .afr{opacity:0}
 @keyframes afr{0%{opacity:1}25%,100%{opacity:0}}
 @media(prefers-reduced-motion:no-preference){.afr{animation:afr .8s steps(1,end) infinite}.afr.k1{animation-delay:-.6s}.afr.k2{animation-delay:-.4s}.afr.k3{animation-delay:-.2s}}
+.adrift,.abird,.aspout,.aturtle{visibility:hidden}
+@keyframes adrift{from{transform:translateX(-20px)}to{transform:translateX(100px)}}
+@keyframes abird{0%{transform:translate(-6px,0)}50%{transform:translate(48px,-3px)}100%{transform:translate(102px,0)}}
+@keyframes aspout{0%,82%{opacity:0;transform:scaleY(.3)}86%{opacity:1;transform:scaleY(1)}94%{opacity:.9;transform:scaleY(1)}100%{opacity:0;transform:scaleY(1)}}
+@keyframes aturtle{0%,60%{opacity:0;transform:translateY(2px)}66%,84%{opacity:1;transform:translateY(0)}90%,100%{opacity:0;transform:translateY(2px)}}
+@media(prefers-reduced-motion:no-preference){.adrift,.abird,.aspout,.aturtle{visibility:visible}.adrift{animation:adrift 60s linear infinite}.abird{animation:abird 20s linear infinite}.aspout{animation:aspout 7s linear infinite;transform-box:fill-box;transform-origin:50% 100%}.aturtle{animation:aturtle 9s steps(4,end) infinite}}
 @keyframes glow{50%{opacity:.55}}
 .mapwhere{padding:8px 10px;border-bottom:1px solid var(--line)}
 .mwrow{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px}
@@ -7922,17 +7928,21 @@ function rainLayer(R,n,len,col,cls){
 }
 /* Dec 15: node 2 only. Water and lava move: streaks run down waterfalls, sparkles drift across the sea and pools, and lava shimmers.
    Four frame images are shown one after another; with reduced motion none of them shows, so the picture stays still. */
-const ART_MOT={};
+const ART_MOT={},ART_TAGS={};
+/* The picture drawn again with a note of which drawing call made each pixel (node 1 colours P, node 2 colours Q). */
+function artTags(s){const id=s.id;if(ART_TAGS[id]!==undefined)return ART_TAGS[id];
+ try{spotArt(s);const P=ART_PIX[id];if(!P)return ART_TAGS[id]=null;let g=ART_KIT.mk(hash(id),true);try{(SPOT_ART[id]||(k=>artFallback(k,s)))(g)}catch(e){g=ART_KIT.mk(hash(id),true);artFallback(g,s)}
+  if(g.P.length!==P.length)return ART_TAGS[id]=null;let Q=P;try{Q=art16For(id,P,s)}catch(e){}
+  return ART_TAGS[id]={P:g.P,T:g.T,TN:g.TN,Q:Q&&Q.length===P.length?Q:P}}catch(e){return ART_TAGS[id]=null}}
 function artMotion(s){
  if(!N16)return "";const id=s.id;if(ART_MOT[id]!=null)return ART_MOT[id];
  try{spotArt(s);const P=ART_PIX[id];if(!P)return ART_MOT[id]="";
-  let g=ART_KIT.mk(hash(id),true);try{(SPOT_ART[id]||(k=>artFallback(k,s)))(g)}catch(e){g=ART_KIT.mk(hash(id),true);artFallback(g,s)}
-  if(g.P.length!==P.length)return ART_MOT[id]="";
+  const g=artTags(s);if(!g)return ART_MOT[id]="";
   /* lava: the glow kit, and the glowing dots in a crater pit at the volcano spots (not flowers, signs or sand that share the colours) */
   const FALL=new Set(["falls","fallsV","plunge"]),POOL=new Set(["pool","poolBig"]),PIT=new Set(["#ff6a2a","#ff9a3a","#ff3a1a"]),volc=!!s.view||/volcano/i.test(String(s.cat||""));
   const cat=new Uint8Array(96*64);let any=0;
   for(let i=0;i<cat.length;i++){const t=g.TN[g.T[i]],n=t?t.n:"bg",c=g.P[i];
-   if(FALL.has(n)||c==="#d8f0ff"||c==="#b8d4ea")cat[i]=1;else if(n==="sea"||n==="foam")cat[i]=2;else if(POOL.has(n))cat[i]=3;else if(n==="glow"||(volc&&n==="set"&&PIT.has(c)))cat[i]=4;
+   if(FALL.has(n)||c==="#d8f0ff"||c==="#b8d4ea")cat[i]=1;else if(n==="sea"||n==="foam")cat[i]=2;else if(POOL.has(n))cat[i]=3;else if(n==="glow"||(volc&&n==="set"&&PIT.has(c)))cat[i]=4;else if(n==="steam"||n==="mist"||n==="mistDither")cat[i]=5;
    if(cat[i])any++}
   if(!any)return ART_MOT[id]="";
   const fr=[];
@@ -7941,6 +7951,7 @@ function artMotion(s){
     if(k===1){const m=((y-3*f+(x*7)%12)%12+12)%12;if(m<2)pts.push([x,y,"#ffffff",m?.35:.6])}
     else if(k===2){if(y%4===(x>>4)%4&&((x+y*5-2*f)%8+8)%8<2)pts.push([x,y,"#ffffff",.38])}
     else if(k===3){if(y%2===0&&((x+y*3+2*f)%8+8)%8<1)pts.push([x,y,"#e0f4ff",.45])}
+    else if(k===5){const m=((y+2*f+(x*5)%8)%8+8)%8;if(m<2)pts.push([x,y,"#ffffff",m?.25:.42])}
 }
    /* lava breathes: a warm halo around each glowing pixel brightens and fades over the four frames */
    const a=[.12,.3,.5,.3][f],H=new Map();
@@ -7949,10 +7960,57 @@ function artMotion(s){
    for(const[j,al]of H)pts.push([j%96,(j/96)|0,cat[j]===4?"#ffee88":"#ff8a2a",+al.toFixed(2)]);
    const img=pts.length?pixLayer(pts,96,64,0,0):null;if(!img)return ART_MOT[id]="";fr.push(`<g class="afr k${f}">${img}</g>`)}
   return ART_MOT[id]=fr.join("")}catch(e){return ART_MOT[id]=""}}
+/* Dec 15: node 2 only, and only with motion allowed. Layers that follow the day's forecast:
+   trees sway with the wind, extra clouds drift when the sky has clouds, surf rolls in at the forecast size,
+   whale spouts in whale season (Nov to Apr) at whale-watching spots, a turtle comes up at turtle beaches, birds glide at birding spots. */
+function artLife(s,d,ad,D){
+ if(!N16||!d)return "";const g=artTags(s);if(!g)return "";
+ const H=hash(s.id),R=rng(H+31),o=[],W=96,id=s.id;
+ const fr=(sets,dur)=>{const out=[];for(let f=0;f<sets.length;f++){if(!sets[f].length)continue;const img=pixLayer(sets[f],W,64,0,0);if(!img)return "";out.push(`<g class="afr" style="animation-duration:${dur}s;animation-delay:-${(dur*(sets.length-f)/sets.length%dur).toFixed(2)}s">${img}</g>`)}return out.join("")};
+ const nm=i=>{const t=g.TN[g.T[i]];return t?t.n:"bg"};
+ const SKYN=new Set(["sky","bg","cloud","sun","moon","birds"]);
+ let skyB=0;for(let y=0;y<64;y++){let n=0;for(let x=0;x<W;x++)if(SKYN.has(nm(y*W+x)))n++;if(n<W*.5)break;skyB=y+1}
+ /* trees: canopy (green) pixels lean with the wind, the tops most; windier days sway further and faster */
+ const wd=windFor(s,d,ad),mph=wd&&typeof wd.mph==="number"?wd.mph:null,amp=mph!=null&&mph>=20?2:1,tdur=mph==null?1.8:mph>=20?.7:mph>=10?1.1:1.8;
+ {const TREE=new Set(["palm","ohia","koa","ironwood","banyan","banyanBig","hapuu","shrub","leaf","vines","ginger"]),box={};
+  const grn=c=>{const n=parseInt(c.slice(1),16),r=n>>16&255,gg=n>>8&255,b=n&255;return gg>=r&&gg>=b&&gg>40};
+  for(let i=0;i<W*64;i++){if(!TREE.has(nm(i))||!grn(g.P[i]))continue;const t=g.T[i],y=(i/W)|0;const b=box[t]||(box[t]={t:y,b:y});b.t=Math.min(b.t,y);b.b=Math.max(b.b,y)}
+  if(Object.keys(box).length){const sway=[0,1,0,-1].map(v=>v*amp),sets=[];
+   for(let f=0;f<4;f++){const pts=[];if(sway[f]){for(let i=0;i<W*64;i++){const t=g.T[i];if(!box[t]||!TREE.has(nm(i))||!grn(g.P[i]))continue;const x=i%W,y=(i/W)|0,bb=box[t],h=Math.max(1,bb.b-bb.t),k=(bb.b-y)/h,dx=Math.round(sway[f]*k*1.2);if(!dx)continue;const X=x+dx;if(X<0||X>=W)continue;pts.push([X,y,g.Q[i]])}}sets.push(pts)}
+   o.push(fr(sets,tdur))}}
+ /* clouds drift across the sky only when the day has clouds; more cloud, more of them */
+ const cc=dayCloud(s,d),nc=cc==null?0:cc>=75?3:cc>=50?2:cc>=25?1:0;
+ if(nc&&skyB>=10){const cid="skc"+(H>>>0).toString(36);const spr=[];const w=18,h=6;
+  for(let y=0;y<h;y++)for(let x=0;x<w;x++){const dx=(x-w/2+.5)/(w/2),dy=(y-h/2+.5)/(h/2);const v=dx*dx+dy*dy*1.4-(y<2?.15*Math.sin(x*.9):0);if(v<=1)spr.push([x,y,y<2?"#ffffff":y<4?"#e4e8f4":"#b8c0d8",.92])}
+  const img=pixLayer(spr,w,h,0,0);
+  if(img){const cl=[];for(let k=0;k<nc;k++){const y=2+((R()*Math.max(1,skyB-h-3))|0),dur=Math.round(48+R()*30),dl=(R()*dur).toFixed(1);cl.push(`<g class="adrift" style="animation-duration:${dur}s;animation-delay:-${dl}s"><g transform="translate(0 ${y})">${img}</g></g>`)}
+   o.push(`<clipPath id="${cid}"><rect width="96" height="${skyB}"/></clipPath><g clip-path="url(#${cid})">${cl.join("")}</g>`)}}
+ /* the sea: rolling surf at the forecast size, whale spouts and turtles */
+ const M=artMeta(s);
+ if(s.ocean&&M.seaY!=null&&M.isSea){
+  const sm=D&&typeof D.surfMax==="number"?D.surfMax:null;
+  if(sm!=null){const big=sm>=6,mid=sm>=3,len0=big?8:mid?5:3,len1=big?14:mid?9:5,al=big?.9:mid?.7:.5,sets=[];
+   const runs=[];for(let row=M.seaY+3;row<64;row++)if(((row-M.seaY)%8)===0||((row-M.seaY)%8)===4){let x=(H+row*7)%11;while(x<W){const L=len0+((x*3+row)%(len1-len0+1));runs.push([x,row,L]);x+=L+(big?6:mid?10:14)}}
+   for(let f=0;f<4;f++){const pts=[];for(const[x0,r0,L]of runs){const y=r0+f;if(y>=64)continue;let ok=true;for(let k=0;k<L;k++)if(x0+k>=W||!M.isSea(x0+k,y)){ok=false;break}if(!ok)continue;for(let k=0;k<L;k++){pts.push([x0+k,y,"#ffffff",al]);if(big&&k>0&&k<L-1&&y+1<64&&M.isSea(x0+k,y+1))pts.push([x0+k,y+1,"#cfe8ff",+(al*.6).toFixed(2)])}}sets.push(pts)}
+   o.push(fr(sets,big?1.2:mid?1.6:2.2))}
+  const seaPts=[];for(let y=M.seaY;y<64;y++)for(let x=2;x<W-6;x++)if(M.isSea(x,y)&&M.isSea(x+4,y))seaPts.push([x,y]);
+  const ds=String(d.date||""),mm=ds.match(/\b(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)/),mo=mm?"JanFebMarAprMayJunJulAugSepOctNovDec".indexOf(mm[1])/3+1:/^\d{4}-\d\d/.test(ds)?Number(ds.slice(5,7)):new Date().getMonth()+1;
+  if(TAGS.whales.includes(id)&&[11,12,1,2,3,4].includes(mo)&&seaPts.length){const far=seaPts.filter(p=>p[1]<=M.seaY+5),L=far.length?far:seaPts,p=L[(R()*L.length)|0];
+   const sp=[[2,0,"#ffffff"],[1,1,"#ffffff"],[3,1,"#ffffff"],[2,1,"#e8f4ff"],[0,2,"#e8f4ff"],[2,2,"#ffffff"],[4,2,"#e8f4ff"],[2,3,"#d0e8ff"],[2,4,"#d0e8ff"],[1,5,"#2a3a52"],[2,5,"#2a3a52"],[3,5,"#2a3a52"]];
+   const img=pixLayer(sp,5,6,0,0);if(img)o.push(`<g class="aspout" style="animation-delay:-${(R()*7).toFixed(1)}s"><g transform="translate(${p[0]-2} ${p[1]-5})">${img}</g></g>`)}
+  if(/turtle|\bhonu\b/i.test((s.about||"")+" "+s.name)&&seaPts.length){const near=seaPts.filter(p=>p[1]>=Math.max(M.seaY+4,50)),L=near.length?near:seaPts,p=L[(R()*L.length)|0];
+   const tp=[[0,2,"#3a6a3a"],[1,2,"#4a7a44"],[2,2,"#4a7a44"],[3,2,"#3a6a3a"],[3,1,"#5a8a50"],[4,0,"#5a8a50"],[4,1,"#3a6a3a"],[5,0,"#1a2a1a"]];
+   const img=pixLayer(tp,6,3,0,0);if(img)o.push(`<g class="aturtle" style="animation-delay:-${(R()*9).toFixed(1)}s"><g transform="translate(${Math.min(p[0],W-7)} ${p[1]-2})">${img}</g></g>`)}}
+ /* birds glide across the sky at birding spots and where the picture already has birds */
+ if(skyB>=8&&(TAGS.birds.includes(id)||g.TN.some(t=>t.n==="birds"))){const bp=[[0,0,"#1a1a2a"],[1,1,"#1a1a2a"],[2,1,"#1a1a2a"],[3,0,"#1a1a2a"]],img=pixLayer(bp,4,2,0,0);
+  if(img){const n=TAGS.birds.includes(id)?2:1;for(let k=0;k<n;k++){const y=2+((R()*Math.max(1,skyB-6))|0),dur=Math.round(16+R()*10);o.push(`<g class="abird" style="animation-duration:${dur}s;animation-delay:-${(R()*dur).toFixed(1)}s"><g transform="translate(0 ${y})">${img}</g></g>`)}}}
+ return o.join("");
+}
 function liveArt(s,d){
  const base0=spotArt(s),mot=artMotion(s),base=mot?base0.replace("</svg>",mot+"</svg>"):base0;if(!d)return {svg:base,words:[]};
  const ad=areaDay(s,d),D=sDay(s,d),rn=rainOf(s,d,ad),rain=rn??0,o=[],W=[],r=(x,y,w,h,f,c,op)=>o.push(`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}"${c?` class="${c}"`:""}${op!=null?` opacity="${op}"`:""}/>`);
  const today=isTodayDay(d),st=today?skyState():null,dark=!!st&&st.ph==="night",R=rng(hash(s.id)+7);
+ if(N16)try{const lf=artLife(s,d,ad,D);if(lf)o.push(lf)}catch(e){}
  if(dark){r(0,0,96,64,"#000018","",.55);for(let i=0;i<16;i++)r((R()*95)|0,(R()*18)|0,1,1,"#fff","tw");W.push("night")}
  if(rain>=40){const a=Math.min(.42,(rain-30)/140);r(0,0,96,64,dark?"#000010":"#2a3048","",a.toFixed(2));r(0,0,96,22,dark?"#000010":"#3a4058","",(a*.8).toFixed(2))}
  /* Dec 15: when the score takes points off for rain (from about a 24% chance at rain-sensitive spots), the picture shows light showers too, so the words and the picture agree. */
