@@ -1,9 +1,0 @@
-<!doctype html><meta charset="utf-8"><title>night check</title><body>
-<script>
-/* Temporary check page: loads the app with the clock set to a night hour in Hawaiʻi. Not linked from the app. */
-(async()=>{const q=new URLSearchParams(location.search),T=Date.parse(q.get("t")||"2026-12-16T08:00:00Z");
-const RD=Date;class FD extends RD{constructor(...a){a.length?super(...a):super(T+(RD.now()-S))}static now(){return T+(RD.now()-S)}}const S=RD.now();
-let h=await (await fetch("index.html?"+RD.now())).text();
-h=h.replace("<head>",'<head><base href="./"><script>(()=>{const RD=Date,T='+T+',S=RD.now();class FD extends RD{constructor(...a){a.length?super(...a):super(T+(RD.now()-S))}static now(){return T+(RD.now()-S)}}window.Date=FD})()<\/script>');
-document.open();document.write(h);document.close()})();
-</script>
