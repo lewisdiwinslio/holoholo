@@ -9813,14 +9813,19 @@ function wIcon(kind){
  return `<svg class="wi" viewBox="0 0 12 12" width="24" height="24" shape-rendering="crispEdges" aria-hidden="true">${g}</svg>`;
 }
 /* Tide chart: the water level through the day as pixel columns, with lows marked and a "now" line. */
+/* Dec 15, lewis: the Conditions page follows the part of the island picked (or the base, on the whole island), not only Hilo.
+   Its shore is the one most of that part's ocean spots face; surf and tides come from that side (Kawaihae tides on the west and north). */
+function condSide(){if(!REG_MULTI)return "e";const r=rgOf();if(r==="east")return "e";const n={};SPOTS.forEach(z=>{if(z.ocean&&regionOf(z)===r&&isW(z))n[z.shore]=(n[z.shore]||0)+1});const k=Object.keys(n).sort((a,b)=>n[b]-n[a])[0];return k||"e"}
+function sideDay(d,sd){if(!d||!sd||sd==="e")return d;const x=sDay({shore:sd},d);return {...d,surf:x.surf,surfMax:x.surfMax,hsa:x.hsa,surfNone:x.surfNone,surfEst:x.surfEst,surfNote:x.surfNote,tides:x.tides}}
+const sideWord=sd=>({w:"West",n:"North",s:"South"})[sd]||"East", tideStn=sd=>sd==="w"||sd==="n"?"Kawaihae":"Hilo", sunK=sd=>sd==="w"||sd==="n"?1:0;
 /* Surf by day (Dec 14): the forecast range for each saved day; estimated days (offshore seas only) are striped. */
-function surfChart(di){const t0=Math.max(0,todayIdx());const D=C.days.map((d,i)=>{if(i<t0&&i!==di)return null;if(!d||d.surfNone&&!d.surfMax)return {i,none:true};const m=String(d.surf||"").match(/(\d+)\s*[–-]\s*(\d+)\s*ft/),hi=m?+m[2]:+d.surfMax||0,lo=m?+m[1]:Math.max(0,hi-2);
+function surfChart(di,sd){const t0=Math.max(0,todayIdx());const D=C.days.map((d0,i)=>{const d=sideDay(d0,sd);if(i<t0&&i!==di)return null;if(!d||d.surfNone&&!d.surfMax)return {i,none:true};const m=String(d.surf||"").match(/(\d+)\s*[–-]\s*(\d+)\s*ft/),hi=m?+m[2]:+d.surfMax||0,lo=m?+m[1]:Math.max(0,hi-2);
  return {i,lo,hi,est:!!d.surfEst||/offshore/i.test(String(d.surf||"")),c:surfCol(d)}}).filter(Boolean);
  const top=Math.max(10,...D.filter(x=>!x.none).map(x=>x.hi+2));if(!D.some(x=>!x.none))return "";
  return `<div class="schart" aria-hidden="true">${D.map(x=>`<div class="${x.i===di?"on":""}${x.est?" est":""}"><div class="sb">${x.none?"":`<i style="--c:${x.c};bottom:${(x.lo/top*100).toFixed(1)}%;height:${((x.hi-x.lo)/top*100).toFixed(1)}%"></i>`}</div><b>${esc(dayLabel(x.i))}</b>${x.none?"none yet":`${x.lo}–${x.hi} ft`}</div>`).join("")}</div>`}
-function tideChart(i){
- const d=C.days[i], pts=[];
- const add=(day,off)=>(day&&day.tides||[]).forEach(t=>{const m=tmin(t[0]);if(m>=0&&typeof t[2]==="number")pts.push([m+off,t[2],t[1]])});
+function tideChart(i,sd){
+ const d=sideDay(C.days[i],sd), pts=[];
+ const add=(day,off)=>(sideDay(day,sd)&&sideDay(day,sd).tides||[]).forEach(t=>{const m=tmin(t[0]);if(m>=0&&typeof t[2]==="number")pts.push([m+off,t[2],t[1]])});
  add(C.days[i-1],-1440);add(d,0);add(C.days[i+1],1440);
  pts.sort((a,b)=>a[0]-b[0]);
  // with no neighbouring day, mirror the nearest tide cycle so the ends aren't flat
@@ -9829,7 +9834,7 @@ function tideChart(i){
  if(pts.filter(p=>p[0]>=0&&p[0]<1440).length<2)return "";
  const lvl=m=>{let j=pts.findIndex(p=>p[0]>m);if(j<=0)return pts[j<0?pts.length-1:0][1];const[a,b]=[pts[j-1],pts[j]];const f=(m-a[0])/(b[0]-a[0]);return a[1]+(b[1]-a[1])*(1-Math.cos(Math.PI*f))/2};
  const hs=pts.map(p=>p[1]),lo=Math.min(...hs),hi=Math.max(...hs),W=150,H=44,cols=50,cw=3;
- const sun=sunTimes(d.date),sr=sun&&sun[0]?tmin(sun[0]):360,ss=sun&&sun[1]?tmin(sun[1]):1080;
+ const sun=sunSideT(d.date,sunK(sd)),sr=sun&&sun[0]?tmin(sun[0]):360,ss=sun&&sun[1]?tmin(sun[1]):1080;
  const today=isTodayDay(d),nm=today?nowMin():-1;
  let g="";
  for(let c=0;c<cols;c++){
@@ -9841,8 +9846,8 @@ function tideChart(i){
  return `<svg class="chart" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" shape-rendering="crispEdges" aria-hidden="true">${g}</svg>`;
 }
 /* Sun arc: a pixel sun moving from sunrise to sunset. */
-function sunArc(i){
- const d=C.days[i],sun=sunTimes(d.date);if(!sun||!sun[0])return "";
+function sunArc(i,sd){
+ const d=C.days[i],sun=sunSideT(d.date,sunK(sd));if(!sun||!sun[0])return "";
  const sr=tmin(sun[0]),ss=tmin(sun[1]),today=isTodayDay(d),nm=today?nowMin():(sr+ss)/2;
  const f=(nm-sr)/(ss-sr),W=150,H=44,pt=t=>[Math.round(10+t*(W-20)),Math.round(H-6-Math.sin(Math.PI*t)*(H-14))];
  let g=`<rect x="0" y="${H-5}" width="${W}" height="2" fill="#2a2a5a"/>`;
@@ -9931,7 +9936,7 @@ function bulletinsHtml(){
  if(!BUL)return "";
  const {d,v,AL,tides,SRC,sun}=BUL, L=[];
  /* Dec 14: the Hilo tide chart sits in the tide notice; the surf notice has its own chart by day. */
- let tch="";try{const di=C.days.indexOf(d);tch=tides.length&&di>=0?tideChart(di):""}catch(e){tch=""}
+ const BDI=BUL.di!=null?BUL.di:C.days.indexOf(d),CS=BUL.cs||"e";let tch="";try{tch=tides.length&&BDI>=0?tideChart(BDI,CS):""}catch(e){tch=""}
  /* Each notice opens its own official page: the whole item is tappable, and its first link is that page. */
  const item=(id,k,ic,lvl,title,body,links,tg,ex)=>{links=links.filter(l=>l[1]);const go=links[0]?safeUrl(links[0][1]):"";
   return `<li id="${id}" style="--k:var(${k})"${go?` data-href="${go}" class="go"`:""}><div class="lvl">${esc(lvl)}${tg||""}</div><h3>${String(ic).startsWith("<svg")?ic:wIcon(ic)}${go?`<a href="${go}" target="_blank" rel="noopener">${esc(title)}</a>`:esc(title)}</h3>${body.map(t=>`<p>${esc(t)}</p>`).join("")}${ex||""}${links.map(([t,u],j)=>`<a class="src" href="${safeUrl(u)}" target="_blank" rel="noopener">${j?"":"Open "}${esc(t)}\u00a0▸</a>`).join("")}</li>`};
@@ -9943,15 +9948,15 @@ function bulletinsHtml(){
  {const cl=Object.entries(C.status||{}).filter(([k,x])=>x&&stFor(k)&&(x.level==="closed"||x.level==="partial")&&(z=>!z||inRG(z))(SPOTS.find(q=>q.id===k)));if(cl.length)L.push(item("b-close","--org","alert","Closures",`${cl.length} spot${cl.length===1?"":"s"} closed or partly closed`,cl.map(([k,x])=>{const z=SPOTS.find(q=>q.id===k);return `${z?z.name:k}: ${stNote(x)}`}),[["Park alerts",SRC("national park")]]))}
  /* Dec 14: one forecast only. The island forecast shows when the Weather boxes use it; a part of the island with its own forecast shows that one instead. Surf has its own notice. */
  if(!rgWx(d).own)L.push(item("b-day",d.hsa?"--red":"--cyan","rain",`Forecast · ${d.date}`,`${d.rain}% chance of some rain during the day. ${d.sky}`,[`Temperatures: ${d.hi}.`,`Wind: ${d.wind}.`,...(C.weatherIssued?[`From the ${C.weatherIssued}.`]:[])],[["NWS forecast",SRC("nws forecast")]],oldTag(oldH(C.weatherIssued,"forecast"),"The NWS forecast")));
- L.push(item("b-surf",d.hsa?"--red":"--cyan","surf",`East-shore surf · ${d.date}`,d.surfNone?"No surf forecast yet":`East-shore surf: ${d.surf}`,[...(d.surfNote?[/[.!?]$/.test(d.surfNote)?d.surfNote:d.surfNote+"."]:[]),...(C.surfIssued?[`From the ${C.surfIssued}.`]:[])],[["Surf forecast",d.surfEst?SRC("southeast waters"):SRC("surf forecast")]],d.surfNone?"":oldTag(oldH(C.surfIssued,"forecast"),"The surf forecast"),(sch=>sch?`${sch}<p class="chartkey">Each bar is the east-shore surf forecast for that day, low to high. Red is 8 ft or more or a High Surf Advisory, orange is 6 ft or more. Striped days are estimated from the offshore seas, with no shore forecast yet.</p>`:"")(surfChart(C.days.indexOf(d)))));
+ L.push(item("b-surf",d.hsa?"--red":"--cyan","surf",`${sideWord(CS)}-shore surf · ${d.date}`,d.surfNone?"No surf forecast yet":`${sideWord(CS)}-shore surf: ${d.surf}`,[...(d.surfNote?[/[.!?]$/.test(d.surfNote)?d.surfNote:d.surfNote+"."]:[]),...(C.surfIssued?[`From the ${C.surfIssued}.`]:[])],[["Surf forecast",d.surfEst?SRC("southeast waters"):SRC("surf forecast")]],d.surfNone?"":oldTag(oldH(C.surfIssued,"forecast"),"The surf forecast"),(sch=>sch?`${sch}<p class="chartkey">Each bar is the ${sideWord(CS).toLowerCase()}-shore surf forecast for that day, low to high. Red is 8 ft or more or a High Surf Advisory, orange is 6 ft or more. Striped days are estimated from the offshore seas, with no shore forecast yet.</p>`:"")(surfChart(BDI,CS))));
  /* Dec 14: the area forecast and daylight get their own notices, so every Weather box opens one. */
  {const W=rgWx(d);if(W.own&&(W.rain!=null||W.hi)){const g=rgDay(),a=(C.areas||{})[g&&g[0]]||{};
   L.push(item("b-area","--cyan","rain",`Forecast · ${W.at} · ${d.date}`,`${W.rain!=null?W.rain+"% chance of some rain during the day. ":""}${W.sky||""}`,[...(W.hi?[`Temperatures: ${W.hi}.`]:[]),W.wind||"No hour-by-hour wind forecast here for this day."],[["NWS point forecast",a.src]],oldTag(C.areaIssued?areaOldH((rgDay()||[])[0]):oldH(C.weatherIssued,"forecast"),"The area forecast")))}}
  {const h=sunTimes(d.date),k=sunSideT(d.date,1);if(h&&h[0])L.push(item("b-sun","--cyan","sun",`Daylight · ${d.date}`,`Sunrise ${h[0]}, sunset ${h[1]} in Hilo`,[...(k&&k[0]?[`In Kona: sunrise ${k[0]}, sunset ${k[1]}.`]:[]),"Worked out by the app from the sun's position, not read from a website."],[]))}
  /* Dec 14: the sky boxes open notices too. */
- {const i=C.days.indexOf(d),rb=i>=0&&rainbowFor(i);if(rb)L.push(item("b-rainbow","--cyan","rainbow",`Rainbow chance · ${d.date}`,rb.word,[rb.txt,"My estimate from the hour-by-hour forecast near Hilo, looking for sun with passing showers at the low-sun times. Not an official forecast."],[]))}
+ {const i=BDI,rb=i>=0&&rainbowFor(i);if(rb)L.push(item("b-rainbow","--cyan","rainbow",`Rainbow chance · ${d.date}`,rb.word,[rb.txt,"My estimate from the hour-by-hour forecast near Hilo, looking for sun with passing showers at the low-sun times. Not an official forecast."],[]))}
  {const T=starsFor(d);L.push(item("b-moon","--cyan",moonSvg(T.m),`Moon and stars · ${d.date}`,`Moon ${Math.round(T.m.ill*100)}% lit, ${T.m.name.toLowerCase()}`,[T.cl!=null?`Stargazing near Maunakea that night: ${T.word}, about ${T.cl}% cloud from 7 PM to 4 AM.`:T.end?`No mountain cloud forecast for that night yet. The hourly forecast ends ${T.end}.`:"No mountain cloud forecast for that night yet.","The moon's phase is worked out by the app. The cloud comes from the hour-by-hour forecast for the mountain area. The stargazing word is my estimate, not an official forecast."],[]))}
- if(tides.length)L.push(item("b-tide","--cyan","tide",`Tides · ${d.date}`,"Hilo Bay tides",[tides.map(t=>`${t[1]==="H"?"High":"Low"} ${t[0]}${typeof t[2]==="number"?` (${t[2]} ft)`:""}`).join(" · "),...(sun&&sun[0]?[`Sunrise ${sun[0]}, sunset ${sun[1]}.`]:[])],[["NOAA tides, Hilo",SRC("tides")]],"",tch?`${tch}<p class="chartkey">Yellow marks low tide, the brighter part is daylight, and on today a pink line marks now.</p>`:""));
+ if(tides.length)L.push(item("b-tide","--cyan","tide",`Tides · ${d.date}`,tideStn(CS)==="Hilo"?"Hilo Bay tides":"Kawaihae tides",[tides.map(t=>`${t[1]==="H"?"High":"Low"} ${t[0]}${typeof t[2]==="number"?` (${t[2]} ft)`:""}`).join(" · "),...(sun&&sun[0]?[`Sunrise ${sun[0]}, sunset ${sun[1]}.`]:[])],[[`NOAA tides, ${tideStn(CS)}`,tideStn(CS)==="Hilo"?SRC("tides"):SRC("tides, kawaihae")||SRC("tides")]],"",tch?`${tch}<p class="chartkey">Yellow marks low tide, the brighter part is daylight, and on today a pink line marks now.</p>`:""));
  /* Dec 14: same order as the boxes on the Conditions page; notices with no box (alerts) stay on top. */
  {const O=TILE_ORD,rk=x=>{const m=String(x).match(/^<li id="([^"]+)"/),i=m?O.indexOf(m[1]):-1;return i<0?-1:i};
   L.forEach((x,i)=>L[i]=[rk(x),i,x]);L.sort((a,b)=>a[0]-b[0]||a[1]-b[1]);L.forEach((x,i)=>L[i]=x[2])}
@@ -10331,8 +10336,8 @@ function render(){
   return `<button type="button" data-i="${i}" aria-pressed="${i===day}" aria-label="${esc(dayLabel(i))}, ${esc(dt)}: ${W.rain==null?`no rain forecast saved for ${esc(W.at)}`:`${W.rain}% rain${lab?` in ${esc(W.at)}`:""}`}${b?`, best bet ${esc(b.s.name)}`:""}"><span class="dl hw">${(w=>i===todayIdx()?`<span lang="haw">I kēia lā</span> <small>${esc(w)} ${esc(dt)}</small>`:HAW_DAY[w]?`<span lang="haw">${esc(HAW_DAY[w])}</span> <small>${esc(w)} ${esc(dt)}</small>`:`${esc(dayLabel(i))} <small>${esc(dt)}</small>`)(String(x.date).split(" ")[0])}</span><span class="dw">${W.rain==null?"":wIcon(W.rain>=40?"rain":"sun")}<small>${W.rain==null?"–":W.rain+"%"}${lab?" "+esc(W.at):""}</small>${b?spriteSvg(spriteFor(b.s),22):""}</span>${b?`<small class="db">${esc(shortName(b.s))}</small>`:""}</button>`}).join("");
  followDay();
  {const st=document.getElementById("dstick");st.innerHTML=dayPills();if(!st.hidden)centerIn(st)}
- const v=C.volcano||{}, AL=dayAlerts(d), sun=sunTimes(d.date), low=daytimeLow(d);
- const tides=(d.tides||[]);
+ const CS=condSide(), cd=sideDay(d,CS), v=C.volcano||{}, AL=dayAlerts(d), sun=sunSideT(d.date,sunK(CS)), low=daytimeLow(cd);
+ const tides=(cd.tides||[]);
  const today=isTodayDay(d), nm=nowMin();
  const nextT=today?tides.find(t=>tmin(t[0])>=nm):null;
  const tideBig=nextT?`${nextT[1]==="H"?"High":"Low"} ${shortT(nextT[0])}`:(low?`Low ${shortT(low[0])}`:(tides.length?"See times":"No data"));
@@ -10352,10 +10357,10 @@ function render(){
     const hm=W.hi.match(/\d+(?:–\d+)?°F/);return [
    tile("Rain"+L,W.rain==null?"No forecast":`${W.rain}%`,W.rain==null?`None saved for ${W.at} yet.`:W.sky,W.rain>=70,false,W.rain==null?"":W.rain>=30?"rain":"sun","",W.rain==null?"":"b-area",W.rain==null?"":oldTag(C.areaIssued?areaOldH((rgDay()||[])[0]):fH,"The area forecast")),
    tile("Temps"+L,hm?hm[0]:"No forecast",W.hi?W.hi[0].toUpperCase()+W.hi.slice(1)+"."+(W.wind?" "+W.wind:" No wind forecast here for this day."):`None saved for ${W.at} yet.`,false,false,"temp","",W.hi?"b-area":"",W.hi?oldTag(C.areaIssued?areaOldH((rgDay()||[])[0]):fH,"The area forecast"):"")]})(rgWx(d)),
-   tile("Daylight",sun&&sun[0]?`${shortT(sun[0])}–${shortT(sun[1])}`:"?",sun&&sun[0]?`Sunrise ${sun[0]}, sunset ${sun[1]} in Hilo`:"",false,false,"sun",sunArc(day),sun&&sun[0]?"b-sun":"")]],
+   tile("Daylight",sun&&sun[0]?`${shortT(sun[0])}–${shortT(sun[1])}`:"?",sun&&sun[0]?`Sunrise ${sun[0]}, sunset ${sun[1]} in ${sunK(CS)?"Kona":"Hilo"}`:"",false,false,"sun",sunArc(day,CS),sun&&sun[0]?"b-sun":"")]],
   ["Nalu|Surf and ocean",[
-   tile("East-shore surf",d.surfNone?"No forecast yet":d.surfEst?"Rough":d.surf.split(",")[0].replace(/ this morning/,""),d.surfNote,d.hsa||d.surfMax>=7,false,"surf","","b-surf",d.surfNone?"":oldTag(sH,"The surf forecast")),
-   tile(nextT?"Next tide, Hilo":"Hilo tides",tideBig,tideSmall,false,false,"tide",tideChart(day),tides.length?"b-tide":""),
+   tile(sideWord(CS)+"-shore surf",cd.surfNone?"No forecast yet":cd.surfEst?"Rough":String(cd.surf||"").split(",")[0].replace(/ this morning/,""),cd.surfNote,cd.hsa||cd.surfMax>=7,false,"surf","","b-surf",cd.surfNone?"":oldTag(sH,"The surf forecast")),
+   tile(nextT?"Next tide, "+tideStn(CS):tideStn(CS)+" tides",tideBig,tideSmall,false,false,"tide",tideChart(day,CS),tides.length?"b-tide":""),
    ...(C.water?[tile("Brown water",op.length?"Advisory":"None found",op.length?op.map(x=>x&&x.t||String(x)).join(" · "):(C.water.checked||"Health Dept. list"),op.length>0,false,"surf","","b-water",oldTag(oldH(C.water.checked,"water"),"The brown water list"))]:[])]],
   ["ʻĀina|Land",[
    tile(eruptOn()?"Kīlauea · fountaining":"Kīlauea",v.level||"?",(code?`Aviation code ${code}. `:"")+(v.now?`${v.now}${v.ep?" "+v.ep+".":""}`:(d.volcanoWindow&&v.text?String(v.text).split(". ")[0].replace(/\.$/,""):"Check USGS for the latest")),false,false,eruptOn()?"":"volcano",eruptOn()?`<div class="fbig">${fountainSvg()}</div>`:"","b-vol",oldTag(vH,"The USGS update")),
@@ -10382,7 +10387,7 @@ function render(){
  const bb=document.getElementById("bulbtn");bb.style.setProperty("--k",TA.length?"var(--red)":"var(--cyan)");
  bb.innerHTML=`${wIcon(TA.length?"alert":"tide")}<span>Bulletins: ${TA.length?`${TA.length} alert${TA.length>1?"s":""}, plus`:C.alerts==null?"alerts unread;":"no alerts;"} volcano, air, river, forecast and tide notes</span>`;
  const SRC=k=>{const f=(C.sources||[]).find(x=>x[0].toLowerCase().includes(k));return f?f[1]:""};
- BUL={d,v,AL,tides,SRC,sun};
+ BUL={d:cd,v,AL,tides,SRC,sun,di:day,cs:CS};
  const surfShort=d.surfNone?"no surf forecast yet":d.surfEst?"rough seas":`surf ${d.surf.split(",")[0].replace(/ this morning/,"")}`;
  document.getElementById("dayall").innerHTML=`<span>${dayLineHtml(d,surfShort,hiM,hiTxt)}</span><span class="dayacts"><button type="button" class="lnk" data-go="cond">All conditions ▸</button></span>`;
  /*tabs drawn after alerts*/
