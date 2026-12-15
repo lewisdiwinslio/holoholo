@@ -9520,10 +9520,14 @@ function mapRain(){const d=C.days[day];if(!d||!GRIDS[1])return "";const k=[d.dat
     const rn=b&&b[2];lv=rn==null?0:rn>=70?2:rn>=40?1:0}
    if(!run||run.lv!==lv){flush(c);if(c<GW)run={c,lv}}}}
  RAIN_K=k;RAIN_S=out.length?`<defs><pattern id="rain1" width="8" height="8" patternUnits="userSpaceOnUse"><rect x="2" y="2" width="3" height="3" fill="#55ffff"/></pattern><pattern id="rain2" width="4" height="4" patternUnits="userSpaceOnUse"><rect x="1" y="1" width="2" height="2" fill="#55ffff"/></pattern></defs><g opacity=".7">${out.join("")}</g>`:"";return RAIN_S}
+/* Highs on the map (Dec 14, lewis asked): a place name on the land that has its own NWS area forecast gets that day's high, as "HILO 79°".
+   Hilo's comes from the island-wide day ("79°F near Hilo, …") only when that day was read from Hilo's own forecast. No number where the forecast gives only tonight's low or none is saved. Mauna Loa has no area of its own, so it stays a name. */
+const LB_AREA={"HILO":"hilo","KONA":"kona","KAILUA-KONA":"kona","KOHALA":"kohala","WAIKOLOA":"kohala","WAIMEA":"waimea","PUNA":"puna","PĀHOA":"puna","KĪLAUEA":"volcano","VOLCANO":"volcano","KAʻŪ":"kau","MAUNAKEA":"mountain","HĀWĪ":"nkohala","HONOKAʻA":"hamakua","HŌNAUNAU":"skona","OCEAN VIEW":"kahuku","KA LAE":"kalae"};
+function lbHi(t){const k=LB_AREA[t],d=C.days[day];if(!k||!d)return t;const ds=String(d.date).replace(/,/g,"");let h=k==="hilo"?d.hi:(((C.areas||{})[k]||{}).days||{})[ds];if(h&&typeof h==="object")h=h.hi;const m=k==="hilo"?String(h||"").match(/^(-?\d+)°F near Hilo\b/):String(h||"").match(/^high (-?\d+)/i);return m?`${t} ${m[1]}°`:t}
 /* Everything drawn over the land, in frame units for the current view: names, surf, HOME, the trip, leader lines and pins. */
 function mapOver(list,bestId){
  const Z=!MZW();
- const LB=(MZ.z<1.4?ISL_LB:mzAllLb()).map(([t,la,lo,a,f])=>{const[x,y]=proj(la,lo),w=t.length*11+6,x0=a==="start"?x-3:a==="end"?x-w+3:x-w/2;return {t,x,y,a,f,box:[x0,y-19,x0+w,y+5]}});
+ const LB=(MZ.z<1.4?ISL_LB:mzAllLb()).map(([t,la,lo,a,f])=>{t=lbHi(t);const[x,y]=proj(la,lo),w=t.length*11+6,x0=a==="start"?x-3:a==="end"?x-w+3:x-w/2;return {t,x,y,a,f,box:[x0,y-19,x0+w,y+5]}});
  const hp=proj(HOME.lat,HOME.lon),hin=inView(hp[0],hp[1],8);
  /* The top 10, as on Spots; zoomed in, only those whose real spot is in view get a pin, keeping their rank numbers. */
  const PT=MZ_LAST&&MZ_LAST.list===list&&MZ_LAST.pins?MZ_LAST.pins:mzPins(list),top=PT.map(q=>q.r),vis=[];
