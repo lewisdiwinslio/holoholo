@@ -5474,10 +5474,12 @@ const ART_CACHE={};
 /* Spot pictures: 96x64 pixel art, one hand-made scene per spot, drawn from what each place is known for. */
 function ART_ENGINE(){
 const W=96,H=64;
-function mk(seed){
+function mk(seed,tagged){
  let a=seed>>>0||1;const R=()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
  const P=new Array(W*H).fill("#000000");
- const set=(x,y,c)=>{x|=0;y|=0;if(x>=0&&x<W&&y>=0&&y<H&&c)P[y*W+x]=c};
+ /* For node 2: which drawing call put each pixel there (T), and what that call was (TN), so the 16-bit redraw can shade each object. */
+ const T=tagged?new Int32Array(W*H):null,TN=[{n:"bg",c:""}];let TG=0;
+ const set=(x,y,c)=>{x|=0;y|=0;if(x>=0&&x<W&&y>=0&&y<H&&c){P[y*W+x]=c;if(T)T[y*W+x]=TG}};
  const get=(x,y)=>P[(y|0)*W+(x|0)];
  const rect=(x,y,w,h,c)=>{for(let j=0;j<h;j++)for(let i=0;i<w;i++)set(x+i,y+j,c)};
  const dith=(x,y,w,h,c,k=0)=>{for(let j=0;j<h;j++)for(let i=0;i<w;i++)if(((x+i)+(y+j)+k)%2===0)set(x+i,y+j,c)};
@@ -5560,7 +5562,10 @@ function mk(seed){
  function banyanBig(x,b,w=16){rect(x-3,b-14,6,14,"#5a4030");rect(x-2,b-14,1,14,"#7a5a40");for(let i=-w+2;i<w-1;i+=2)if(R()<.7){const t=b-16+ri(0,3);for(let y=t;y<b;y++)if(R()<.9)set(x+i,y,R()<.5?"#6a4a34":"#5a3e2a")}
   ell(x,b-19,w,6,"#1c5a2a");ell(x-w*.4,b-22,w*.6,4,"#2a7a34");ell(x+w*.4,b-21,w*.5,4,"#1a4e24");speck(x-w,b-26,w*2,12,["#3a8a3a","#14421e"],w*4)}
  function ginger(x,b,h=10,fl="#e02a3a"){for(let k=-1;k<=1;k++){rect(x+k*2,b-h+Math.abs(k)*2,1,h-Math.abs(k)*2,"#2a7a2a");leaf(x+k*2,b-h+4,5,k<0?3.6:k>0?-.5:-1.57+.3,"#2fae4a","#1c6b2e")}rect(x,b-h-2,1,3,fl);set(x-1,b-h-1,fl);set(x+1,b-h,fl)}
- return {basalt,moss,vines,fallsV,plunge,mistDither,poolBig,leaf,banyanBig,ginger,speckOn,shade,R,P,set,get,rect,dith,ri,poly,ell,below,edge,speck,sky,cloud,sun,moon,maunakea,maunaloa,hills,sea,foam,sand,blacksand,lavarock,pahoehoe,green,grass,palm,ohia,hapuu,koa,ironwood,banyan,shrub,flowers,falls,pool,mist,rainbow,steam,glow,cone,boardwalk,trail,person,birds,W,H};
+ const K={basalt,moss,vines,fallsV,plunge,mistDither,poolBig,leaf,banyanBig,ginger,speckOn,shade,R,P,set,get,rect,dith,ri,poly,ell,below,edge,speck,sky,cloud,sun,moon,maunakea,maunaloa,hills,sea,foam,sand,blacksand,lavarock,pahoehoe,green,grass,palm,ohia,hapuu,koa,ironwood,banyan,shrub,flowers,falls,pool,mist,rainbow,steam,glow,cone,boardwalk,trail,person,birds,W,H};
+ if(T){let dep=0,last="";K.T=T;K.TN=TN;for(const k of Object.keys(K)){const f=K[k];if(typeof f!=="function"||k==="get"||k==="ri"||k==="R"||k==="shade")continue;
+  K[k]=(...a)=>{if(dep++===0){const c=a.find(v=>typeof v==="string"&&v[0]==="#")||"",key=k+c;if(!(k==="set"&&key===last)){TN.push({n:k,c,a:a.filter(v=>typeof v==="number").slice(0,4)});TG=TN.length-1}last=key}try{return f(...a)}finally{dep--}}}}
+ return K;
 }
 return {mk,W,H};
 }
@@ -7676,7 +7681,7 @@ function spotArt(s){
  const ck=N16?"16:"+s.id:s.id;if(ART_CACHE[ck])return ART_CACHE[ck];
  if(!ART_PIX[s.id]){const g=ART_KIT.mk(hash(s.id));try{(SPOT_ART[s.id]||(k=>artFallback(k,s)))(g)}catch(e){artFallback(ART_KIT.mk(hash(s.id)),s)}
   ART_PIX[s.id]=g.P}
- const P=ART_PIX[s.id];let Q=P;if(N16){try{Q=art16For(s.id,P)}catch(e){Q=P}}
+ const P=ART_PIX[s.id];let Q=P;if(N16){try{Q=art16For(s.id,P,s)}catch(e){Q=P}}
  return ART_CACHE[ck]=`<svg class="art" viewBox="0 0 96 64" shape-rendering="crispEdges" aria-hidden="true">${pixToSvg(Q,96,64)}</svg>`;
 }
 /* 16-bit pass over a 96x64 spot picture (node 2). Same layout and colours family by family, with lighting from the top left,
@@ -7725,8 +7730,90 @@ const ART16=(()=>{
 /* Rainbow Falls on node 2 was shaded by hand (the sample of Dec 14); every other spot gets ART16. */
 const ART16_HAND={wailuku:[["#0c0a16","#0f3a2c","#14286e","#16111f","#174e30","#185a66","#1c3a94","#1f1829","#1f6634","#227484","#264eb8","#2a160e","#2a2136","#2c7e38","#2e8e9c","#3264d6","#372c46","#3a3a4a","#3e2414","#3f983c","#4482ec","#483a5a","#4a6a9a","#4aaab4","#56341c","#5ca0f6","#5cb444","#5e4e72","#6a6a6a","#6c90c0","#6e4626","#7a6a8e","#7ccad0","#80bcfa","#86cc52","#8a5c32","#8a8a8a","#94b6dc","#9a5aff","#9cb0dc","#9cbcd8","#a8784a","#b4c4e8","#b8eaee","#bcd8f0","#c4dcf0","#c89a68","#e02a3a","#e2f2fc","#e4ecfc","#ff3a3a","#ff5555","#ffa02a","#ffd040","#ffd0e0","#ffff55","#ffffff"],"222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222262626262626262626262626262626262626262626262626262626262626262626262626262626262U26262626262626a6a6a6a6a6a6a6a6a6a6a6a6a6a6a6a6a6a6a6a6a6a6a6a6a6a6a6a6a6a6a6a6a6a6a6a6a6a6a6UUUNUUU6a6a6a6a6a66aaa6aaa6aaa6aaa6aaa6aaa6aaa6aaa6aaa6aaa6aaa6aaa6aaa6aaa6aaa6aaa6aaa6aaa6aaa6UNNNNNNNUaa6aaa6aaafffafffafffafffafffafffafffafffafffafffafffafffafffafffafffafffafffafffafffUUNNNNNNNNNfafffafffafffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffUUNNNNNNNNNNNUUUfffffffkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkdkkkkkkkkkkkkkkkkkkkkkkkkkkUGGGGGGGGGGGGGGGGUkkkkkkkkkpkkkpkkkpkkkpkkkpkkkpkkkpkkkpkkkpkkkpjjjjjjjjjjjpkkkpkkkpkkkpkkkpkkkpkDDDDDDDDkDDDDDDDkkpkkkpxpppxpppxpppxpppxpppxpppxpppxpppxpppxpjj48888884888jjpppxjppxpppxpppxpppxpppGpppxpppxNppxpjpxppppxpxpxpxpxpxpxpxpxpxpxpxpxpxpxpxpxpxpd8djd8d8d8q8d8d8dqjq48jqjpxpxpxpxpxpxpxpxpxpxpxpdjdjd8djd8d8d8d8d8d8d8d8d8d8d8d8d8d8d8d8d8d8d88d8d8d8d8d8d8d8d8d8ddjjddjdjd8d8d8d8d8d8d8d8d8d8jd8d8d8d8d1d8j8484848484848484848484848484848484jdd8d4djd848d8d8d4ddd8d1q8ddj4848484848184848488d8d8d8d8d4d8d88888844444414444444444444444844444ddd88j8881d888888jd8488d8888d1444444114d411488811888888811188888888881114d444114444144881888184ddd48dd888d884488dd88j88888888d444441ddjdjjj8888dd8888888ddd888188888djjjjdjjjjd1444j8888d881d888ddjd4ddddd8djjdddd48814888888444444d4ddddddd888418818488884881d8888dddddd4dddddj14888888888d8888ddddjddddddddd1dddj88dj8884188444448jddddddd888jd18d8j8881j88d8888dd4ddddjdd4dddj488888888888888888ddddddd18d8d88dd1888848jd8444444dddddddd488888jddddd8djdd88148dddjdddddd848dddj88184188888888444448d888d48888488d8888j888844444ddddd1dddj88884ddd1ddddddd44jj84ddddddddd84dddd848j8jd8811414844444844888j8848j184448djd84444884884ddd18d88888qd81j8848884jjdd8j84dddddddd1ddd4444488888ddjdq4444488qq888848j88d8jjj88j88j414444844dd8dddd4448j84j8qj444418888jd848dddddddjdd8411473877803cqjq441488jj4448j8848448d488884dl173c48jjddd88d84448d8444884448j8j444444848888884dl3cjjc0qy3c18rgqdc08j848djqj48d84444448j8488q87d884cr88gc714l4411844444484448d844144144j8844c8qd73gc780qq7cd83cq870ljMMIMUMMMMMMMUMMMMMMI77qj478l3q0r483ccj410vqq81818qq444444444441j484d4738dj877qqcq7qq7c803gcqcclIBBtBUBBBBBBBUBBBtBBt7cyqqMM73q0cq83gcj7c0gjj7j3jdjqqq444444448j848jrq87880yl7dq7q7qd7c877gr8707MUIMBUBBUMUBMUMMUMUIB7g7q7IUt7q0rqy3gc87r0djdl8cj7jdqqq84441414j73cj88y3880j70d77y0qy7cq7rgcyl37gIIMMUUIIMIBUUMUUBIIt7c0qtUUIjd7vyy3gcy7g08d8rq38gq7dqj8444j8jjj77gr7yq388787787jg07y7c80rcccc0jjBBBIUUBBMBUBUMUMtBUt7gqvIUUm348v7r3gjj7c0g8qr83q7y783j8444d848j77gcvcy7yy0y77y7c407g7cy77cccc07MIUMUUUUUBIUIUUIIBMUt7c0r7UUB8qd77v3gj77c7vy78q387cgq3j8884444487lgrv7c3700c7qy7cg07gccg7cgvc88lIBMIBUBUUtBIUUUUBtUB7gc7gMUUt3c0rrc3gr7cr7g77qq3y7jcddj884441474l8c88787lcccc7c7cg078clc0r7v7g0UUMUUUUUUUBBMIUIUUIUUtc414IUUt0gjj777gc7cc0vcqjq3g7c783jr4448j80y73ccrl83l0cgc7gcrc0787c841lvcg0jItMMIUIUUtBIUUUUBtUMUUjjvIUUt7lcr7c7gcccc417cr73vcccc3yr4448d80c77grvl73g03c37g8ccc7g7cg43c8770UUBUBUBBUUMBMMUMUUMUUUUd3rgMIt3c0v7cqqcccg4j7lv77v7rc87g74444440cc7gcv777gj3cc7447g07gjjr0jgc8837IBUMIUIIUBBUIUUUIIUUB74gvMBUB3v3v7cqclccc0d7cv77g7l7c0gc4444417l17grj747gj0gc7177g07gj7c0qcc8l0lItIIBUBBUtUBUUUMBBUIUMc0c7MB11l78lv7cc7cg7v7rv77vcclvqqr44444j0cd8grjjq3gjdc37vlcr07gc7g0rcvc77UIUUMUUUUIBUIIUIIIMUUUM77vlIUB3g0c773gcccg0v7c77717ccv3c74444jddddddd8dg3rd87c1137g07gjjr011vgccUBMItUUBUBBIUUUUBBMMUUMllqBUUB110vcg7grlcg0gjjcc717clc3gv444jdddddddd44444444c7c7cg07gj7c077v78clIUUMUUUUUUIBMUUIUMMUUB73cBBUUtg0r7c0gcc110grq7c7v4ccvgrc744d4dd4ddd8d441444417gccc07grlc0rgc780UBMMBUUIUBtIUUUMBBBMUUt7lgcIUUtc0v8djqcc370gl7rc7v77lc311l44djddjdd84444d4444d8dccc11gc7c1rcvcr0UUIUtUUBUUMUMMUUUUMIUB777cBUUtBlcv7rgr7c117g1lv37glcjr71v714dddd4dd44444444444447cc1gcrcc03lv7r0UIUMBUUUUIMUIUUUIIBUUM7c7vMUUBBdjr7c377c170gc7v77vc3dddj77q4ddddjddd4444444444417rc11cc7g41gv7g0UBIItUUBUBMBUMUMUBMUUUMcEvIUUtIUjjqq7gcrgc7gcjjc7v7cc7jcrcjq4848848844144444414d4cc1gcccg0jdc7l0UIUUUUUUUIBUIIUUUUIUUUUUdEIUUt3lMl773grc770vccl70g7cjjj8v7j84444444444d444444d447lg03c11c0cc7cEUUBIIBUBBUBMIUUUUUSMSUSUSUSBSUUtv11Mc7gc7cr0v7c887vcrc73cr7c814144444444414444441lc70cv1ccc77rdUUUUMUUUMUUIMUUUSUUOOOOOUOOOOOSUSg0U7l78cc8d0v7cc73v7c7c7gcqj8d4d444444444d444144j7713g77730rgU8JUUMIUIUMUUMIUMUOOUUQTTTTTQQMQOOOj08McU8714c0v7cvr7vlccvlgvcr4z444444444444444413c7rc011cccjjccJUUUUMUUMUMUUSBMQQTTJJJUxxJxJyJTQQO0r771c71770ddcc73v77ccgcv7r1Fjj4444444444114ujFgcgcclc7cgj3cEqUUUIUMBUUIUSOOQTTJJxCCCCCCCCCxUyTT0OOdjccc7g7dd7vc7v7clc7cvgr48co0F7oKo4uuFjj0F7ucqc707cccg03grq7UUUUMMUUUMOQQTMUxCCCUUUUMUUCCCMyTTQOO0gcccg0vl7v7787jcv7gv7r4zcu0F7zKzuuuzc00u7Fjc7l37gccg0ljEqEUUJJUMUUUUQQUJxxUUUMUUUJIUUUUUCCxyTTQOg3ccg0v77v3jqqj8c3gc7c4u8u0F7zKzouuFqF3F7lc7cc17gccc0nnnnnnnHHnHHUHOQTExHCnHHnHHHUHnUnnnnCCnyTQOljccg0g7887jr77777gvcccu3z0u7zKzouuo700F7zclccnnnHnneeeeeHHewwewwHHwQTyxCwewwewwHHUUeeeeeHCCxTHnnHnnn0vcc77grLc8v7gc3cjo3F0F7uKzouuFcz1o7onnneeeeeeHHeeeeeeHwwewHeHHHHHHHHHwHHwwewweeeHeeeeeeeeeHeeeeennnnc7LL7cl3gcccdoqo4u1oKzouuz4znonoeeeeeeHeeeeHeHeeeeHweweeeweweHeHeHeeeHeHeeeHeHeeeeeeeeeeeeeeeeeennn8L88888444Fjz4F1oKzouuznzeeeueeeeeeeeeeeeeeee555eHe5H5eHeH55e5e555e5e5555555eeeeeeeeeeHeReedeee88888888444o8o4F4zKzouuzeieueieeeeeeeeebb555bb555555555555555555H55555555555555555eeeeeeRReqe8ddyqd88888844F4F4o4oKzouuoeieueueeeeeeee5KKH55KK55555555555555555555555555555555H555555eeeeRRdqyedjddyy848888F4F4o4oKiouuzeieueieeeeeee55PP555xx55555555555555555555555555555555555555d5eeeqqdqqqydddjqyq4848o4o4o4zKzuuuFnieeeueeeeeeee5PP555xx55555555555FFFFK555555555555555555555q58ddeqqdqqe8e8dddddyyq8o4F4o4uKoouuFcceoco999999999PP555xx55555555555FFFFK555555555555555555559qqy98qqjqcqqy88888dddddyo4F4o4FKouuuo4o4ocFgeec99999hh999hh55555555555FKFFF5555555555555559999999qqqy9qejddqqy48888dd88d44444444444444444444sAAAAsAAAAsAAAAsAAAAsAAAAsAAoAsAAA9999999999999gggcceee7dcdgd88jq8y88884444444444444444444444444s4444s7c47sg7ecseeeesgelesecigseeeeeeccgeeeee73eg77g4gc888888448jyqy4884444444444444444444444444s4444s4444s4444s3cccsc3c7s74o4sccc7c7cg43c7774444444444488888448jqq8y884444444444444444444444444ssssssssssssssssssssssssssssssssss444444444444444444444444444448jqqyqy844444"]};
 const ART16_DONE={};
-function art16For(id,P){if(ART16_DONE[id])return ART16_DONE[id];const h=ART16_HAND[id],CH="0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ";
- return ART16_DONE[id]=h&&h[1].length===P.length?Array.from(h[1],c=>h[0][CH.indexOf(c)]):ART16(P)}
+function art16For(id,P,s){if(ART16_DONE[id])return ART16_DONE[id];const h=ART16_HAND[id],CH="0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ";
+ if(h&&h[1].length===P.length)return ART16_DONE[id]=Array.from(h[1],c=>h[0][CH.indexOf(c)]);
+ /* draw the picture again, noting which drawing call made each pixel, then redraw it object by object */
+ let Q=null;try{let g=ART_KIT.mk(hash(id),true);try{(SPOT_ART[id]||(k=>artFallback(k,s)))(g)}catch(e){g=ART_KIT.mk(hash(id),true);artFallback(g,s)}
+  if(g.P.length===P.length&&g.P.every((c,i)=>c===P[i]))Q=HAND16(g.P,g.T,g.TN)}catch(e){Q=null}
+ return ART16_DONE[id]=Q||ART16(P)}
+/* 16-bit redraw of a 96x64 spot picture, object by object.
+   P: colours, T: which drawing call made each pixel, TN: what each call was (name, colour, numbers). */
+function HAND16(P,T,TN){
+ const W=96,H=64,N=W*H,B4=[0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5];
+ const hx=c=>{const n=parseInt(c.slice(1),16);return [n>>16&255,n>>8&255,n&255]};
+ const toHex=(r,g,b)=>"#"+[r,g,b].map(v=>Math.max(0,Math.min(255,Math.round(v))).toString(16).padStart(2,"0")).join("");
+ const hsl=([r,g,b])=>{r/=255;g/=255;b/=255;const M=Math.max(r,g,b),m=Math.min(r,g,b),l=(M+m)/2;let h=0,s=0;if(M!==m){const d=M-m;s=l>.5?d/(2-M-m):d/(M+m);h=M===r?(g-b)/d+(g<b?6:0):M===g?(b-r)/d+2:(r-g)/d+4;h*=60}return [h,s,l]};
+ const rgb=(h,s,l)=>{h=((h%360)+360)%360;const c=(1-Math.abs(2*l-1))*s,x=c*(1-Math.abs((h/60)%2-1)),m=l-c/2;const [r,g,b]=h<60?[c,x,0]:h<120?[x,c,0]:h<180?[0,c,x]:h<240?[0,x,c]:h<300?[x,0,c]:[c,0,x];return toHex((r+m)*255,(g+m)*255,(b+m)*255)};
+ const MEMO=HAND16.M||(HAND16.M={});
+ /* one shade step lighter (k>0) or darker (k<0); light leans warm, shadow leans cool */
+ const step=(c,k)=>{if(!k)return c;const key=c+k;if(MEMO[key])return MEMO[key];let [h,s,l]=hsl(hx(c));
+  const nl=Math.max(.03,Math.min(.97,l+.07*k)),ns=Math.max(0,Math.min(1,s*(k>0?.96:1.05)));
+  const nh=s<.08?h:k>0?(h>=60&&h<=260?h-6*k:h+4*k):(h>=60&&h<=260?h-7*k:h-9*k);
+  return MEMO[key]=s<.06?rgb(250,Math.min(.22,.03-.02*k),nl):rgb(nh,ns,nl)};
+ const mix=(a,b,t)=>{const A=hx(a),B=hx(b);return toHex(A[0]+(B[0]-A[0])*t,A[1]+(B[1]-A[1])*t,A[2]+(B[2]-A[2])*t)};
+ const fam=c=>{const [h,s,l]=hsl(hx(c));if(l>.86)return "W";if(s<.18)return l<.42?"R":"N";if(h>=70&&h<175)return "G";if(h>=180&&h<260)return "B";if(h>=15&&h<55&&l<.6)return "T";return "X"};
+ const dz=(v,x,y)=>{const f=Math.floor(v),r=v-f;return f+(r*16>B4[(y&3)*4+(x&3)]?1:0)};
+ let maxT=0;for(let i=0;i<T.length;i++)if(T[i]>maxT)maxT=T[i];
+ const Q=P.slice(),nm=i=>TN[T[i]]?TN[T[i]].n:"bg";
+ const SKYN=new Set(["sky","bg","cloud","sun","moon","birds"]);
+ const TEX=new Set(["speck","speckOn","flowers","moss","dith","mist","mistDither","edge","foam","plunge","birds"]);
+ const FG=new Set(["palm","ohia","koa","ironwood","banyan","banyanBig","person","cone","hapuu","shrub","ginger","leaf","steam","boardwalk"]);
+ const LEAFY=new Set(["green","ohia","koa","banyan","banyanBig","hapuu","shrub","ginger","leaf","vines","ironwood","grass","hills"]);
+ /* base object of each pixel: texture strokes take the object under them, so they don't make false edges */
+ const Bo=new Int32Array(N);for(let i=0;i<N;i++)Bo[i]=T[i];
+ for(let i=0;i<N;i++){if(!TEX.has(nm(i))&&!(nm(i)==="set"))continue;const x=i%W,y=(i/W)|0,cnt={};let best=-1,bn=0;
+  for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){if(!dx&&!dy)continue;const X=x+dx,Y=y+dy;if(X<0||Y<0||X>=W||Y>=H)continue;const j=Y*W+X,n=nm(j);if(TEX.has(n)||n==="set")continue;const t=T[j];cnt[t]=(cnt[t]||0)+1;if(cnt[t]>bn){bn=cnt[t];best=t}}
+  if(best>=0&&bn>=4)Bo[i]=best}
+ /* area and box of each object */
+ const area={},box={};for(let i=0;i<N;i++){const t=Bo[i],x=i%W,y=(i/W)|0;area[t]=(area[t]||0)+1;const b=box[t]||(box[t]=[x,y,x,y]);if(x<b[0])b[0]=x;if(y<b[1])b[1]=y;if(x>b[2])b[2]=x;if(y>b[3])b[3]=y}
+ const isSky=i=>SKYN.has(TN[Bo[i]]?TN[Bo[i]].n:"bg");
+ const at=(x,y)=>x<0||y<0||x>=W||y>=H?-1:Bo[y*W+x];
+ /* leaf clumps: round bunches lit on the upper left, with dark gaps between them; grass: short blades */
+ const hs=(a,b)=>{let h=(a*374761393+b*668265263)|0;h=Math.imul(h^(h>>>13),1274126177);return ((h^(h>>>16))>>>0)/4294967296};
+ const clumpAt=(x,y,t)=>{const cw=6,ch=5,gx=Math.floor(x/cw),gy=Math.floor(y/ch);let d1=1e9,d2=1e9,bx=0,by=0;
+  for(let j=-1;j<=1;j++)for(let i=-1;i<=1;i++){const X=gx+i,Y=gy+j,cx=X*cw+hs(X,Y+t*7)*cw,cy=Y*ch+hs(X+91,Y)*ch,dd=(x-cx)**2+((y-cy)*1.25)**2;if(dd<d1){d2=d1;d1=dd;bx=cx;by=cy}else if(dd<d2)d2=dd}
+  const gap=Math.sqrt(d2)-Math.sqrt(d1);if(gap<.8)return -.8;const ox=x-bx,oy=y-by;return (ox+oy<-1.5?1:ox+oy>2?-.6:0)+(d1<1.5?.3:0)};
+ const grassAt=(x,y)=>{const h=hs(x,Math.floor((y+(x%3))/3));return h<.22&&(y+(x%3))%3===0?.9:h<.22&&(y+(x%3))%3===2?-.7:0};
+ const GROUND=t=>{const b=box[t];return b&&b[3]>=H-2&&b[2]-b[0]>55&&b[1]>H*.45};
+ /* 1. skies: smooth the bands into a dithered gradient with in-between colours */
+ const skyCols=[];{const seen=new Set();for(let y=0;y<H;y++){const i=y*W+48;if(nm(i)==="sky"&&!seen.has(P[i])){let n=0;for(let x=0;x<W;x+=3)if(P[y*W+x]===P[i])n++;if(n>20){seen.add(P[i]);skyCols.push([y,P[i]])}}}}
+ if(skyCols.length>=2){const ys=[];for(let k=0;k<skyCols.length;k++)ys.push(skyCols[k][0]);
+  /* centre of each band */
+  const cen=[];for(let k=0;k<skyCols.length;k++){const y0=ys[k],y1=k+1<ys.length?ys[k+1]:y0+(k?ys[k]-ys[k-1]:6);cen.push((y0+y1)/2)}
+  const lv=[];for(let k=0;k<skyCols.length;k++){lv.push(skyCols[k][1]);if(k+1<skyCols.length)lv.push(mix(skyCols[k][1],skyCols[k+1][1],.5))}
+  for(let i=0;i<N;i++){if(nm(i)!=="sky")continue;const x=i%W,y=(i/W)|0;if(P[i]!==P[y*W+((x+48)%W)]&&!skyCols.some(s=>s[1]===P[i]))continue;
+   let k=0;while(k+1<cen.length&&y>cen[k+1])k++;const t=k+1<cen.length?Math.max(0,Math.min(1,(y-cen[k])/(cen[k+1]-cen[k]))):0;
+   const v=Math.max(0,Math.min(lv.length-1,(k+t)*2));Q[i]=lv[Math.min(lv.length-1,dz(v,x,y))]}}
+ /* 2. clouds: lit top, soft middle, shaded underside */
+ for(let i=0;i<N;i++){if(nm(i)!=="cloud")continue;const x=i%W,y=(i/W)|0,b=box[T[i]]||[x,y,x,y],h=Math.max(1,b[3]-b[1]);const up=at(x,y-1)!==T[i]&&nm((y-1)*W+x)!=="cloud";
+  const t=(y-b[1])/h;let k=up?1:t>.75?-2:t>.45?-1:0;if(!up&&(x-b[0])/(b[2]-b[0]+1)>.7)k-=1;Q[i]=k?step(P[i],k):P[i];if(k===-1&&((x+y)&1))Q[i]=step(P[i],0)}
+ /* 3. objects: light from the top left, an edge bevel and a soft top-to-bottom gradient, dithered */
+ for(let i=0;i<N;i++){const n=nm(i);if(SKYN.has(n)||n==="sea"||n==="falls"||n==="fallsV"||n==="glow"||n==="foam"||n==="plunge"||n==="mistDither"||n==="mist"||n==="person"||n==="rainbow")continue;
+  const t=Bo[i],a=area[t]||0;if(a<5)continue;const x=i%W,y=(i/W)|0,b=box[t],hh=Math.max(1,b[3]-b[1]),f=fam(P[i]);if(f==="W")continue;
+  const ul=at(x-1,y-1)!==t,u=at(x,y-1)!==t,l=at(x-1,y)!==t,dr=at(x+1,y+1)!==t,d=at(x,y+1)!==t,r=at(x+1,y)!==t;
+  let v=0;if(u&&y>0)v+=1.25;else if(ul||l)v+=.6;if(d&&y<H-1)v-=1.1;else if(dr||r)v-=.55;
+  /* big fills (hills, ground) get a gentle gradient; objects get rounder shading */
+  const tY=(y-b[1])/hh;v+=a>900?(.3-tY)*.9-(T[i]<maxT*.5&&f==="G"?.35:0):(.45-tY)*1.6;
+  if(n==="grass"||(f==="G"&&GROUND(t))){v+=grassAt(x,y)}
+  else if(LEAFY.has(n)||(f==="G"&&a>12)){v+=clumpAt(x,y,t)*(a>1500?.4:1)}
+  if(f==="R"||n==="basalt"||n==="lavarock"||n==="pahoehoe"){const sh=hsl(hx(P[i]))[2];if(sh>.3)v+=.4}
+  if(FG.has(n)&&(d||r)&&at(x+1,y)!==t&&at(x,y+1)!==t)v-=.8;
+  const k=Math.max(-3,Math.min(3,dz(v,x,y)));if(k)Q[i]=step(P[i],k)}
+ /* 4. sea: smooth depth, wave lines that catch the light, keep the sparkles */
+ for(let i=0;i<N;i++){if(nm(i)!=="sea")continue;const x=i%W,y=(i/W)|0;if(P[i]==="#88c4ff"||P[i]==="#aaddff"){Q[i]=P[i];continue}
+  const w=Math.sin(x*.55+y*1.7)+Math.sin(x*.21-y*.6)*.8;let k=w>1.35?1:w<-1.45?-1:0;const up=y>0&&nm(i-W)!=="sea";if(up)k=2;Q[i]=k?step(P[i],k):P[i];
+  if(k===0&&y>0&&P[i-W]!==P[i]&&nm(i-W)==="sea"&&((x+y)&1))Q[i]=P[i-W]}
+ /* 5. waterfalls: streaks down the water, darker sides */
+ for(let i=0;i<N;i++){const n=nm(i);if(n!=="falls"&&n!=="fallsV")continue;const x=i%W,y=(i/W)|0,t=T[i],l=at(x-1,y)!==t,r=at(x+1,y)!==t;
+  const s=Math.sin(x*2.1)+.6*Math.sin(x*.8+1)+.35*Math.sin(y*.45+x*1.7);let k=s>1.05?1:s<-1.05?-1:0;if(r)k-=1;if(l)k+=0;Q[i]=k?step(P[i],k):P[i]}
+ /* 6. warm light from lava and the sun spills onto what's around it */
+ const glowAt=[];for(let i=0;i<N;i++){const n=nm(i);if(n==="glow"||(n==="sun"&&hsl(hx(P[i]))[2]>.6))glowAt.push(i)}
+ if(glowAt.length&&glowAt.length<900){const G=new Float32Array(N);for(const i of glowAt){const x=i%W,y=(i/W)|0,hot=nm(i)==="glow";for(let dy=-3;dy<=3;dy++)for(let dx=-3;dx<=3;dx++){const X=x+dx,Y=y+dy;if(X<0||Y<0||X>=W||Y>=H)continue;const d=Math.hypot(dx,dy);if(d>3.2)continue;G[Y*W+X]=Math.max(G[Y*W+X],(hot?1:.6)*(1-d/3.6))}}
+  for(let i=0;i<N;i++){if(!G[i]||glowAt.includes(i))continue;const n=nm(i);if(n==="glow"||n==="sun")continue;const x=i%W,y=(i/W)|0;if(G[i]*16>B4[(y&3)*4+(x&3)])Q[i]=mix(Q[i],nm(glowAt[0])==="glow"?"#ff7a2a":"#fff0b0",.35)}}
+ /* 7. contact shadows under trees, people and cones */
+ for(let i=W;i<N;i++){const up=nm(i-W);if(!FG.has(up)||up==="steam"||up==="leaf")continue;const n=nm(i);if(FG.has(n)||SKYN.has(n)||n==="sea")continue;
+  const x=i%W,y=(i/W)|0;Q[i]=step(Q[i],-2);if(y+1<H&&!FG.has(nm(i+W))&&((x+y)&1))Q[i+W]=step(Q[i+W],-1)}
+ return Q}
 /* Weather drawn over a spot's picture, from the forecast for the day you picked. Rain falls in two layers of slanted streaks that loop without a jump, with splashes on the ground; more rain means more drops, darker clouds and a dimmer scene. */
 function rainClouds(R,rain,dark){
  const W=96,H=24,G=new Array(W*H).fill(null),deck=rain>=60;
