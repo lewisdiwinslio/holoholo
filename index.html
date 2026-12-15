@@ -880,6 +880,18 @@ a.rbtn{display:inline-flex;align-items:center;text-decoration:none}
 .n16 .intro[data-sc=waimea] .logo h1 i{background-image:linear-gradient(180deg,#ffffff 0 13.6%,#aaffaa 13.6% 18.4%,#55ff55 18.4% 49%,#2ad42a 49% 55%,#00aa00 55% 100%)}
 .n16 .intro[data-sc=kealakekua] .logo h1 i{background-image:linear-gradient(180deg,#ffffff 0 27%,#d4d4d4 27% 33%,#aaaaaa 33% 61%,#8080d4 61% 67%,#5555ff 67% 100%)}
 .n16 .intro[data-sc=kalae] .logo h1 i{background-image:linear-gradient(180deg,#ffffff 0 31%,#ffffaa 31% 37%,#ffff55 37% 57%,#aaff55 57% 63%,#55ff55 63% 100%)}
+/* Node 2 title letters as 16-bit pixel art (title16 draws them; node 1 is untouched) */
+.n16 .logo h1.t16 span{background:none!important}
+.n16 .logo h1.t16 i{display:inline-block;position:relative;width:var(--bw16);height:var(--gh16);line-height:var(--gh16);vertical-align:middle;overflow:visible;-webkit-text-fill-color:transparent!important;background:var(--bi16) 0 0/var(--bs16) no-repeat!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;image-rendering:pixelated}
+.n16 .logo h1.t16:not(.t16m) i{color:transparent!important}
+.n16 .logo h1.t16m i{background:var(--bi16) 0 0/var(--bs16) no-repeat,currentColor!important;-webkit-mask:var(--bm16) 0 0/var(--bs16) no-repeat;mask:var(--bm16) 0 0/var(--bs16) no-repeat}
+@keyframes t16f{to{background-position:var(--fe16) 0}}
+@keyframes spk16{0%,100%{opacity:0}2%{opacity:.7}4%,7%{opacity:1}9%{opacity:0}}
+@media(prefers-reduced-motion:no-preference){
+ .n16 .logo h1.t16.mv i{animation:t16f var(--fd16) steps(var(--fn16)) infinite var(--fa16)}
+ .n16 .logo h1.t16:not(.t16m) i::after{content:"";position:absolute;left:-.1em;top:-.14em;width:.3em;height:.3em;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 5 5' shape-rendering='crispEdges'%3E%3Cpath d='M2 0h1v5H2zM0 2h5v1H0z' fill='%2399ccff'/%3E%3Cpath d='M2 1h1v3H2zM1 2h3v1H1z' fill='%23fff'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat;opacity:0;animation:spk16 7.2s steps(1) infinite;animation-delay:calc(var(--i) * -2.7s);pointer-events:none}
+ .n16 .logo h1.t16:not(.t16m) i:nth-child(even)::after{left:auto;right:-.02em;top:auto;bottom:-.04em}
+}
 @media(prefers-reduced-motion:no-preference){
  body .intro.rs1 .logo h1 span{animation-name:shine2}
  body .scene .surf{animation:shim 1.8s steps(3) infinite}
@@ -9300,11 +9312,96 @@ let toastT=null;
 function nodeBar(){const n=document.getElementById("nodeN"),b=document.getElementById("nodeB"),k=document.getElementById("nodebtn");
  if(n)n.textContent=N16?"node 2":"node 1";if(b)b.textContent=N16?"14400":"9600";
  if(k)k.setAttribute("aria-label",N16?"Node 2, the 16-bit look. Switch to node 1, the 8-bit look":"Node 1, the 8-bit look. Switch to node 2, the 16-bit look")}
+/* Dec 15: node 2 title lettering drawn as 16-bit pixel art. Each letter of HOLOHOLO is a hand-drawn bitmap (so it looks the same on
+   every phone, whatever fonts it has), filled with the title picture's own colours in many shades with dithered steps, a bright bevel on the
+   top and left, a shaded bottom and right, and sparkles that glint now and then. The scene's outline and 3D extrusion still come from its
+   drop shadows. Moving colour bands (lava, surf, falls, mist, ripples) are drawn as frames. Node 1 lettering is untouched. */
+const T16={};
+function g16(ch,tall){
+ const W=tall?12:16,H=tall?18:14,gw=tall?10:14,st=tall?3:4,m=new Uint8Array(W*H);
+ const rr=(x,y,x0,y0,w,h,r)=>{const px=x+.5,py=y+.5;if(px<x0||py<y0||px>x0+w||py>y0+h)return false;const dx=Math.max(x0+r-px,0,px-(x0+w-r)),dy=Math.max(y0+r-py,0,py-(y0+h-r));return dx*dx+dy*dy<=r*r+.01};
+ for(let y=0;y<H;y++)for(let x=0;x<gw;x++){let on=false;
+  if(ch==="O")on=rr(x,y,0,0,gw,H,tall?3.2:4.4)&&!rr(x,y,st,st,gw-2*st,H-2*st,tall?1.2:1.6);
+  else if(ch==="H")on=(x<st||x>=gw-st||(tall?(y>=7&&y<=9):(y>=5&&y<=8)))&&rr(x,y,0,0,gw,H,1.2);
+  else if(ch==="L")on=(x<st||y>=H-st)&&rr(x,y,0,0,gw,H,1.2)&&!(y<st&&x>=st);
+  else on=rr(x,y,0,0,gw,H,2);
+  m[y*W+x]=on?1:0}
+ return {W,H,m}}
+function t16Layers(cs,GH){
+ /* the scene's colour layers, as the browser worked them out, for looking up a colour at a point of the letter */
+ const split=v=>{const o=[];let d=0,c="";for(const ch of String(v||"")){if(ch==="(")d++;if(ch===")")d--;if(ch===","&&d===0){o.push(c.trim());c=""}else c+=ch}if(c.trim())o.push(c.trim());return o};
+ const imgs=split(cs.backgroundImage),sz=split(cs.backgroundSize),ps=split(cs.backgroundPosition),rp=split(cs.backgroundRepeat),L=[];
+ imgs.forEach((g,k)=>{const m=/^(repeating-)?linear-gradient\((.*)\)$/.exec(g);if(!m)return;let parts=split(m[2]),dir="v";
+  if(/^(-?[\d.]+deg|to )/.test(parts[0])){const a=parts.shift();if(a==="180deg"||a==="to bottom")dir="v";else if(a==="90deg"||a==="to right")dir="h";else return}
+  const stops=[];for(const p of parts){const q=/^(rgba?\([^)]*\)|transparent)\s*(.*)$/.exec(p);if(!q)return;const nums=(q[1].match(/[\d.]+/g)||[0,0,0,0]).map(Number),c=q[1]==="transparent"?[0,0,0,0]:[nums[0],nums[1],nums[2],nums.length>3?nums[3]:1];
+   const pos=q[2].trim().split(/\s+/).filter(Boolean);if(!pos.length)stops.push({c,p:null});for(const s of pos)stops.push({c,p:s})}
+  if(dir==="h"&&stops.some(s=>s.c[3]<.5))return;
+  const S=(sz[k]||sz[sz.length-1]||"auto").split(/\s+/),P=(ps[k]||ps[ps.length-1]||"0% 0%").split(/\s+/),R=rp[k]||rp[rp.length-1]||"repeat";
+  L.push({k,dir,rep:!!m[1],stops,sizeW:S[0],sizeH:S[1]||"auto",posX:P[0],posY:P[1]||"0%",norep:/no-repeat/.test(R)})});
+ return L}
+function t16Col(L,x,y,GH,AW,fy0,lk){
+ /* colour at (x,y) px on the letter: the first opaque layer from the top, like the browser draws it */
+ for(const l of L){const box=l.dir==="v"?GH:AW,sp=l.dir==="v"?l.sizeH:l.sizeW,pp=l.dir==="v"?l.posY:l.posX;
+  const tile=sp==="auto"?box:/%$/.test(sp)?parseFloat(sp)/100*box:parseFloat(sp)||box;
+  let pos=/%$/.test(pp)?parseFloat(pp)/100*(box-tile):parseFloat(pp)||0;if(lk&&l.k===lk.k)pos+=lk.dy;
+  let t=(l.dir==="v"?y:x)-pos;if(l.norep&&(t<0||t>=tile))continue;t=((t%tile)+tile)%tile;
+  const st=l.stops.map((s,i)=>({c:s.c,p:s.p==null?(i===0?0:i===l.stops.length-1?tile:null):/%$/.test(s.p)?parseFloat(s.p)/100*tile:parseFloat(s.p)}));
+  for(let i=0;i<st.length;i++)if(st[i].p==null){let j=i;while(st[j].p==null)j++;const a=st[i-1].p,b=st[j].p;for(let k=i;k<j;k++)st[k].p=a+(b-a)*(k-i+1)/(j-i+1);}
+  for(let i=1;i<st.length;i++)if(st[i].p<st[i-1].p)st[i].p=st[i-1].p;
+  if(l.rep){const a=st[0].p,b=st[st.length-1].p,per=b-a;if(per>0)t=a+(((t-a)%per)+per)%per}
+  let c=st[st.length-1].c;if(t<=st[0].p)c=st[0].c;else for(let i=1;i<st.length;i++)if(t<st[i].p||(i===st.length-1)){const A=st[i-1],B=st[i];const u=B.p>A.p?Math.max(0,Math.min(1,(t-A.p)/(B.p-A.p))):1;c=t>=B.p?B.c:A.c.map((v,j)=>v+(B.c[j]-v)*u);break}
+  if(c[3]>=.5)return c}
+ return null}
+function t16Paint(gl,colAt,shadeOnly){
+ /* fill, bevel and dither one letter: colAt(x,y) gives the scene colour for a pixel */
+ const {W,H,m}=gl,o=new Uint8ClampedArray(W*H*4),on=(x,y)=>x>=0&&y>=0&&x<W&&y<H&&m[y*W+x],B4=[0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5];
+ const rowc=[];for(let y=0;y<H;y++){const a=colAt(y-.35),b=colAt(y),c=colAt(y+.35);rowc.push(b?[0,1,2].map(j=>Math.round(((a||b)[j]+2*b[j]+(c||b)[j])/4)):[255,255,255])}
+ for(let y=0;y<H;y++)for(let x=0;x<W;x++){if(!m[y*W+x])continue;const i=(y*W+x)*4;
+  let c=rowc[y];if(y>0&&rowc[y-1].join()!==c.join()&&(x+y)%2)c=rowc[y-1];
+  /* light from the top left: a bright bevel, a soft fall-off down the letter, a darker bottom and right edge */
+  const bay=B4[(y&3)*4+(x&3)]/16,v=(y+.5)/H,top=!on(x,y-1),lft=!on(x-1,y),bot=!on(x,y+1),rgt=!on(x+1,y),top2=!top&&!on(x,y-2);
+  let wk=0,bk=0;if(top)wk=.62;else if(lft)wk=.34;else if(top2)wk=.2;if(bot)bk=.42;else if(rgt)bk=.26;
+  if(!wk&&!bk){if(v<.3&&bay<.5-v)wk=.14;else if(v>.72&&bay<v-.6)bk=.16}
+  if(shadeOnly){o[i]=wk?255:0;o[i+1]=wk?255:0;o[i+2]=wk?255:0;o[i+3]=Math.round(255*(wk||bk));continue}
+  const f=wk?c.map(v=>v+(255-v)*wk):c.map(v=>v*(1-bk));o[i]=f[0];o[i+1]=f[1];o[i+2]=f[2];o[i+3]=255}
+ return o}
+function t16Png(frames,W,H){const cv=document.createElement("canvas");cv.width=W*frames.length;cv.height=H;const cx=cv.getContext("2d");if(!cx)return null;
+ frames.forEach((d,f)=>{const im=cx.createImageData(W,H);im.data.set(d);cx.putImageData(im,f*W,0)});const u=cv.toDataURL("image/png");return /^data:image\/png/.test(u)?u:null}
+const T16_MOVE={kilauea:{k:1,F:12,d:"3s",a:"alternate",dy:g=>-g},holei:{k:1,F:10,d:"2.6s",a:"alternate",dy:g=>-g},akaka:{k:1,F:10,d:"3.5s",a:"alternate",dy:g=>-g},falls:{k:1,F:14,d:".9s",a:"normal",dy:()=>14},kona:{k:2,F:2,d:".8s",a:"normal",dy:()=>4}};
+function title16(){try{
+ const intro=document.querySelector(".intro"),h1=intro&&intro.querySelector(".logo h1");if(!h1)return;
+ const sc=intro.dataset.sc||"",I=[...h1.querySelectorAll("i")],sp=h1.querySelector("span");
+ const off=()=>{h1.classList.remove("t16","t16m","mv");h1.dataset.t16="";I.forEach(i=>{for(const p of ["--bi16","--bm16","--bs16","--bw16","--gh16","--fn16","--fd16","--fa16","--fe16"])i.style.removeProperty(p)})};
+ if(!N16||!I.length||!sp||typeof document.createElement!=="function"){off();return}
+ if(h1.dataset.t16===sc&&h1.classList.contains("t16"))return;
+ off();
+ const cs=getComputedStyle(sp),tall=/VT323/i.test(cs.fontFamily),fs=parseFloat(cs.fontSize)||40,G=tall?.64:.875,Bw=tall?12/18*G:1,GH=fs*G,AW=fs*Bw+(parseFloat(cs.letterSpacing)||0);
+ const ics=getComputedStyle(I[0]),own=ics.backgroundImage&&ics.backgroundImage!=="none",spanBg=cs.backgroundImage&&cs.backgroundImage!=="none";
+ const mode=own?"i":spanBg?"span":"color";
+ const L=mode==="i"?t16Layers(ics,GH):mode==="span"?t16Layers(cs,GH):[];
+ const mv=mode==="span"&&T16_MOVE[sc]&&L.some(l=>l.k===T16_MOVE[sc].k)?T16_MOVE[sc]:null,F=mv?mv.F:1;
+ const out=[];
+ I.forEach((el,n)=>{const ch=(el.textContent||"O").trim().toUpperCase()[0]||"O",gl=g16(ch,tall),key=[sc,tall,ch,n,mode,F,cs.backgroundImage,ics.backgroundImage,cs.backgroundSize].join("|");
+  let u=T16[key];
+  if(!u){const fr=[];
+   if(mode==="color")fr.push(t16Paint(gl,()=>[255,255,255],true));
+   else for(let f=0;f<F;f++){const lk=mv?{k:mv.k,dy:mv.dy(GH)*f/F}:null;
+    fr.push(t16Paint(gl,yy=>{const y=Math.max(0,Math.min(gl.H-.01,yy+.5))/gl.H*GH;return t16Col(L,n*AW+fs*Bw/2,y,GH,AW*I.length,0,lk)}))}
+   const mk=mode==="color"?t16Png([t16Paint(gl,()=>[255,255,255])],gl.W,gl.H):null;
+   u=T16[key]={img:t16Png(fr,gl.W,gl.H),mk}}
+  out.push([el,u])});
+ if(out.some(([,u])=>!u.img))return;
+ for(const[el,u]of out){const s=el.style;s.setProperty("--bi16",`url(${u.img})`);if(u.mk)s.setProperty("--bm16",`url(${u.mk})`);
+  s.setProperty("--bw16",Bw.toFixed(4)+"em");s.setProperty("--gh16",G+"em");s.setProperty("--bs16",`${(F*Bw).toFixed(4)}em ${G}em`);
+  if(mv){s.setProperty("--fn16",F);s.setProperty("--fd16",mv.d);s.setProperty("--fa16",mv.a);s.setProperty("--fe16",(-F*Bw).toFixed(4)+"em")}}
+ h1.classList.add("t16");if(mode==="color")h1.classList.add("t16m");if(mv)h1.classList.add("mv");h1.dataset.t16=sc;
+}catch(e){try{document.querySelector(".logo h1").classList.remove("t16","t16m","mv")}catch(_){}}}
+try{const it=document.querySelector(".intro");if(it&&typeof MutationObserver==="function")new MutationObserver(()=>title16()).observe(it,{attributes:true,attributeFilter:["data-sc"]});title16()}catch(e){}
 function setNode(on){N16=!!on;try{localStorage.setItem("hh-node",N16?"2":"1")}catch(e){}
  try{document.documentElement.classList.toggle("n16",N16)}catch(e){}
  for(const k in SPR_CACHE)delete SPR_CACHE[k];SPR_DEFS=null;sprDefs();
  MAP_B0=null;RIVS={};for(const k in DET)delete DET[k];MZ_DK=null;FOAM_K="";try{if(SKY.ctx)skyDraw(0)}catch(e){}
- nodeBar();try{render()}catch(e){}try{if(SHEET)fillSheet(true)}catch(e){}
+ nodeBar();try{render()}catch(e){}try{if(SHEET)fillSheet(true)}catch(e){}try{title16()}catch(e){}
  toast(N16?"CONNECT 14400 · node 2, 16-bit":"CONNECT 9600 · node 1, 8-bit")}
 try{nodeBar();document.getElementById("nodebtn").addEventListener("click",()=>setNode(!N16))}catch(e){}
 function toast(t){const el=document.getElementById("toast");if(!el)return;el.textContent=t;el.classList.add("on");clearTimeout(toastT);toastT=setTimeout(()=>el.classList.remove("on"),1400)}
