@@ -9132,7 +9132,7 @@ function nodeBar(){const n=document.getElementById("nodeN"),b=document.getElemen
 function setNode(on){N16=!!on;try{localStorage.setItem("hh-node",N16?"2":"1")}catch(e){}
  try{document.documentElement.classList.toggle("n16",N16)}catch(e){}
  for(const k in SPR_CACHE)delete SPR_CACHE[k];SPR_DEFS=null;sprDefs();
- MAP_B0=null;for(const k in DET)delete DET[k];MZ_DK=null;FOAM_K="";try{if(SKY.ctx)skyDraw(0)}catch(e){}
+ MAP_B0=null;RIVS={};for(const k in DET)delete DET[k];MZ_DK=null;FOAM_K="";try{if(SKY.ctx)skyDraw(0)}catch(e){}
  nodeBar();try{render()}catch(e){}try{if(SHEET)fillSheet(true)}catch(e){}
  toast(N16?"CONNECT 14400 · node 2, 16-bit":"CONNECT 9600 · node 1, 8-bit")}
 try{nodeBar();document.getElementById("nodebtn").addEventListener("click",()=>setNode(!N16))}catch(e){}
@@ -9407,6 +9407,20 @@ function mapFit(){try{const mw=document.getElementById("mapwhere"),m=document.ge
  if(fh!==FH){FH=fh;SEAM=null;const sv=document.getElementById("map");if(sv&&sv.setAttribute)sv.setAttribute("viewBox",`0 0 520 ${FH}`);return true}
  }catch(e){}return false}
 try{window.addEventListener("resize",()=>{if(VIEW==="map"){if(mapFit()){mzClamp();if(MZ_LAST)drawMap(MZ_LAST.list,MZ_LAST.bestId)}else if(typeof mzSched==="function")mzSched()}})}catch(e){}
+/* Forests and rivers (Dec 15, lewis asked for natural features, not roads): forest from the USGS land cover in Hawaiʻi Statewide GIS, in 4-unit cells,
+   and the main named streams from the USGS National Hydrography Dataset, in 2-unit cells. Each row is runs of (gap, length), one character each, or $ and two characters past 62. */
+const GEO_F="|||||||||||||||||||||||||q1|w1|r1|p422|o12511|s521|s631|t532|u434|u427|v328|w22811|w22633|w32533|x9322314|y741331251|z551241332|A66724|A68137|B721a215|C9a224|F3f1143213|G1g728|X4112128|X3a232|X37712|W28811|W11124322252|V12151421512|o1w1ea|n1N9|$19b|$1bb21|$1bc11|$1ae|$1118f|Z2bf|$1ag|$19j|$19j|$19j|$1ai|f111x1p817|P1pg|M2qi|K5pi|M312la17|N5la17|N213jb35|J273hk11|U3fj|W1ek|X2cl|f12451r114bk|c245z2bkd4|b32125Oh4194|c312Ui3194|d113k1yj11a5|f4O21jd213|c216O31gc232|baM14d1413c1|b125I19md1|e31223Mkf2|f12122a1D11a173661|f12311a2z15a1e63|h122a2Fp74|f132a2A323121h82|f1334131Kk1172|e4633112Dn74|f35345Bp62|g16515Dn736121|g2353213Cm522391|m22216Dk532111|h19116Ej51111311a3|r8Cm311512423121|p1143111Al112622431313|u412Ak1322111351111311|j285Eg171221328121|t5Ff1a447211|l2421323Ce382664|kc32x15e231e4352|l6132112y234273d14361121|l93113w12131122s16|la42y1163m1h|mcD64w51|mcv1924v|m911Nh2515|lcOf8811|lbOf6812|mbNe931212|m9s1lec141|maq411k43212c211|m9q824d2556161|laqde345|m8rcg244|m7rci152|m811n81112o1|m7pa21|m8oa|m8n81211|m9l923|m7md|m5na13|q3kb13|n6jc|k127f11b|m9e11b|l9fd|l11612cd11|o8af|n9ae11|l127ag|m99c22|p5ab23|q57c2112|q56e32|p66d|p67c21|o68b31|n68c32|p3a11931|p3e4|H351|K1|||H1||H1||J1|I2|||||||||||||||||||||||||||||",GEO_R="|||||||||||||||||||||||||||||||||||||||||||||||||||||||||||$161|$152|$152|$152|$152|$152|$152|$151|$142|$141|$132|$132|$132k1|$122k2|$121l2|$1o1|$1o1|$1o19191|$1o27291|$1o26292|$1o25392|$1o242b1|$1b2b242b1|$1d3152142c1|$1f32452b2|$1f34341c1|$1e46222c1|$1g42422c1|$1i6h2|$1F1|$1E2|$1D2|$1D2|$1h2k2|$1i2j1|$1i2j1|$1j1j1|$1932312j2|$17dj2|$117x1|$1F2|$1F2||||||$2I1|$2H2|$2G2|$2F2|$2F2|$2D361|$2C272|$2B282|$2A263|$2z272|$2x362|$2x263|$2w262|$2v2|$2v1|$2V4|$2T331|$2S323|$2Q332|$2O441|$2N26241|$2L26342|$2K34443|$2K15352|$2O353|$2N263|$2L352|$2K253|$2J252|$2G362|$2E453|$2r71618|$2p35444e6|$2j878f436|$2f6f222f1|$2g1nd2365|$242C526a2|$256e2|$2a2d6|$2b2h5|$2c2k3|$2d2j5|$2d2n2|$2e2n6|$2e3pb|$2g1u24f|$2g2D462|$2h2|$2h2|$2i2|$2j2|$2j2|$2k2L1|$2l2I3|$2l3a4o6|$2nc23h6|$2p511695115|$2Eh|$2L2|||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||";
+let GEOF=null,RIVS={};
+function geoRuns(str){const A="0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ_$",out=[];str.split("|").forEach((row,r)=>{let i=0,c=0;const v=()=>{const ch=row[i++];if(ch==="$"){const x=A.indexOf(row[i])*64+A.indexOf(row[i+1]);i+=2;return x}return A.indexOf(ch)};while(i<row.length){c+=v();const n=v();out.push([r,c,n]);c+=n}});return out}
+function forest4(ix,iy){if(!GEOF){GEOF=new Uint8Array(130*186);for(const[r,c,n]of geoRuns(GEO_F))for(let k=0;k<n;k++)GEOF[r*130+c+k]=1}const c=Math.floor(ix/4),r=Math.floor(iy/4);return c>=0&&c<130&&r>=0&&r<186&&!!GEOF[r*130+c]}
+function forest8(c,r){let n=0;for(let dr=0;dr<2;dr++)for(let dc=0;dc<2;dc++)if(forest4(c*CELL+dc*4+2,r*CELL+dr*4+2))n++;return n>=2}
+/* The forest texture: node 1 a dark checker of 2-unit pixels, node 2 small trees with a lit top. */
+function geoDefs(){return `<defs><pattern id="frs" width="${N16?6:4}" height="${N16?6:4}" patternUnits="userSpaceOnUse">`+(N16?`<rect y="1" width="2" height="2" fill="#002a0c" opacity=".42"/><rect y="1" width="1" height="1" fill="#b8f0a0" opacity=".2"/><rect x="3" y="4" width="2" height="2" fill="#002a0c" opacity=".42"/><rect x="3" y="4" width="1" height="1" fill="#b8f0a0" opacity=".2"/>`:`<rect width="2" height="2" fill="#001a08" opacity=".28"/><rect x="2" y="2" width="2" height="2" fill="#001a08" opacity=".28"/>`)+`</pattern></defs>`}
+/* Rivers in 2-unit pixels at every zoom, only where the coast outline says land (and, zoomed out, where the big cells are land too). */
+function mapRivers(L){const k=(L?1:0)+(N16?"n":"o");if(RIVS[k]!=null)return RIVS[k];if(!COASTI)COASTI=COAST.map(p=>islXY(p[1],p[0]));
+ const on=(c,r)=>{const ix=c*2+1,iy=r*2+1;return inPoly(ix,iy,COASTI)&&(L||landC(ix,iy))},o=[];
+ for(const[r,c,n]of geoRuns(GEO_R)){let a=c;while(a<c+n){if(!on(a,r)){a++;continue}let e=a;while(e<c+n&&on(e,r))e++;o.push(`<rect x="${a*2}" y="${r*2}" width="${(e-a)*2}" height="2"/>`);a=e}}
+ return RIVS[k]=`<g class="riv" fill="${N16?"#4a90e2":"#5555ff"}">${o.join("")}</g>`}
 /* The whole island in 8-unit cells, drawn once (island units). */
 function mapBase(){
  const g=GRIDS[1], out=[];
@@ -9431,6 +9445,9 @@ function mapBase(){
  if(N16)for(let r=1;r<GH-1;r++)for(let c=1;c<GW-1;c++){const k=EV[r][c];if(k<0)continue;const ul=EV[r-1][c-1],dr=EV[r+1][c+1];
   if(ul>k)out.push(`<rect x="${c*CELL}" y="${r*CELL}" width="${CELL}" height="${CELL}" fill="#000" opacity="${ul-k>1?.3:.2}"/>`);
   else if(dr>=0&&dr<k&&ul>=0&&ul<k)out.push(`<rect x="${c*CELL}" y="${r*CELL+2}" width="${CELL}" height="2" fill="#fff" opacity=".08"/>`)}
+ // forest, faint (Dec 15): a cell where half or more of its 4-unit parts are forest
+ out.push(geoDefs());
+ for(let r=0;r<GH;r++){let c=0;while(c<GW){if(!(g[r][c]&&forest8(c,r))){c++;continue}let e=c;while(e<GW&&g[r][e]&&forest8(e,r))e++;out.push(`<rect x="${c*CELL}" y="${r*CELL}" width="${(e-c)*CELL}" height="${CELL}" fill="url(#frs)"/>`);c=e}}
  // coastline cells
  for(let r=0;r<GH;r++)for(let c=0;c<GW;c++){
   if(!g[r][c])continue;
@@ -9458,21 +9475,31 @@ function detTile(L,tx,ty){const key=L+":"+tx+":"+ty;if(DET[key]!=null)return DET
  const val=(r,c)=>{const k=ev(r,c);return k>=0?k:landC(X0+c*s+s/2,Y0+r*s+s/2)?-2:-1};
  for(let r=0;r<nr;r++){let c=0;const y=Y0+r*s;while(c<nc){const v=val(r,c);let e=c+1;while(e<nc&&val(r,e)===v)e++;
   if(v!==-1)o.push(`<rect x="${X0+c*s}" y="${y}" width="${(e-c)*s}" height="${s}" fill="${v===-2?"#02021a":ELEV[v][1]}"/>`);c=e}}
+ {const fo=(r,c)=>ev(r,c)>=0&&forest4(X0+c*s+s/2,Y0+r*s+s/2);for(let r=0;r<nr;r++){let c=0;while(c<nc){if(!fo(r,c)){c++;continue}let e=c;while(e<nc&&fo(r,e))e++;o.push(`<rect x="${X0+c*s}" y="${Y0+r*s}" width="${(e-c)*s}" height="${s}" fill="url(#frs)"/>`);c=e}}}
  for(let r=0;r<nr;r++)for(let c=0;c<nc;c++){const k=ev(r,c);if(k<0)continue;G[r*n+c]=1;const x=X0+c*s,y=Y0+r*s,gc=X0/s+c,gr=Y0/s+r,u=ev(r-1,c),ul=ev(r-1,c-1);
   if(ev(r-1,c)<0||ev(r+1,c)<0||ev(r,c-1)<0||ev(r,c+1)<0){o.push(`<rect x="${x}" y="${y}" width="${s}" height="${s}" fill="#55ffff"${(gr*3+gc)%4===0?` class="foam" style="--d:${((gr+gc)%5)*.3}s"`:""}/>`);continue}
   if(u>=0&&u!==k&&(gc+gr)%2)o.push(`<rect x="${x}" y="${y}" width="${s}" height="${s/2}" fill="${ELEV[u][1]}"/>`);
   if(k>0&&ul>=0&&ul<k)o.push(`<rect x="${x}" y="${y}" width="${s}" height="${s/4}" fill="#fff" opacity=".18"/>`);
   else if(N16&&ul>k)o.push(`<rect x="${x}" y="${y}" width="${s}" height="${s}" fill="#000" opacity="${ul-k>1?.3:.2}"/>`)}
  DETG[key]=G;return DET[key]=o.join("")}
-/* Summits: snow caps, and Kīlauea's crater glowing, in cells of the current detail. */
+/* Summits: a snow cap on Maunakea, and Kīlauea's crater glowing, in cells of the current detail. */
 function mzBlobs(L){const s=CELL>>L,b=(lat,lon,cells)=>{const[ix,iy]=islXY(lat,lon),c0=Math.floor(ix/s),r0=Math.floor(iy/s);return cells.map(([dc,dr,f])=>`<rect x="${(c0+dc)*s}" y="${(r0+dr)*s}" width="${s}" height="${s}" fill="${f}"/>`).join("")};
- return b(19.821,-155.468,[[0,0,"#fff"],[-1,0,"#d8d8ff"],[1,0,"#d8d8ff"],[0,1,"#aaaaff"],[0,-1,"#d8d8ff"]])+
-  b(19.406,-155.281,[[-2,0,"#3a1020"],[2,0,"#3a1020"],[0,-2,"#3a1020"],[0,2,"#3a1020"],[-1,1,"#5a1a1a"],[1,-1,"#5a1a1a"],[-2,-1,"#2a0a1a"],[2,1,"#2a0a1a"],[-1,-2,"#2a0a1a"],[1,2,"#2a0a1a"]])+
-  `<g class="glow">`+b(19.406,-155.281,[[0,0,"#ffff55"],[1,0,"#ffaa33"],[-1,0,"#ff5555"],[0,1,"#ff5555"],[0,-1,"#ffaa33"],[1,1,"#aa0000"],[-1,-1,"#aa0000"]])+`</g>`}
+ return b(19.821,-155.468,[[0,0,"#fff"],[-1,0,"#d8d8ff"],[1,0,"#d8d8ff"],[0,1,"#aaaaff"],[0,-1,"#d8d8ff"]])+mzCrater(s)}
+/* Kīlauea to scale (Dec 15, lewis asked): the caldera, about 3.4 km east to west and 5 km north to south, with Halemaʻumaʻu, the crater inside it
+   that holds the lava lake, about 1.5 km across, glowing. Cells whose centre falls inside; zoomed out, at least one glowing cell. */
+function mzCrater(s){const cal=[19.407,-155.279,.0165,.0225],pit=[19.4055,-155.2815,.0072,.0068],inE=(e,la,lo)=>{const a=(lo-e[1])/e[2],b=(la-e[0])/e[3];return a*a+b*b};
+ const[x0,y0]=islXY(cal[0]+cal[3],cal[1]-cal[2]),[x1,y1]=islXY(cal[0]-cal[3],cal[1]+cal[2]);
+ const c0=Math.floor(Math.min(x0,x1)/s)-1,c1=Math.floor(Math.max(x0,x1)/s)+1,r0=Math.floor(Math.min(y0,y1)/s)-1,r1=Math.floor(Math.max(y0,y1)/s)+1;
+ const fl=[],gl=[];let best=null,bd=1e9;
+ for(let r=r0;r<=r1;r++)for(let c=c0;c<=c1;c++){const[la,lo]=iunproj(c*s+s/2,r*s+s/2),p=inE(pit,la,lo),q=inE(cal,la,lo);if(p<bd){bd=p;best=[c,r]}
+  if(p<=1)gl.push([c,r,p]);else if(q<=1)fl.push([c,r,q])}
+ if(!gl.length&&best){gl.push([best[0],best[1],0]);const i=fl.findIndex(([c,r])=>c===best[0]&&r===best[1]);if(i>=0)fl.splice(i,1)}
+ const R=(c,r,f)=>`<rect x="${c*s}" y="${r*s}" width="${s}" height="${s}" fill="${f}"/>`;
+ return fl.map(([c,r,q])=>R(c,r,q>.72?"#5a1a1a":(c+r)%2?"#3a1020":"#2a0a1a")).join("")+`<g class="glow">`+gl.map(([c,r,p])=>R(c,r,p<.3?"#ffff55":p<.65?"#ffaa33":"#ff5555")).join("")+`</g>`}
 /* The tiles in view at the current detail; s() makes them, so an unchanged set costs nothing. */
 function mzDetail(){const L=mzLod(),v=[MZ.x,MZ.y,MZ.x+520/MZ.z,MZ.y+FH/MZ.z],ks=[];
  if(L)for(let ty=Math.floor(v[1]/128);ty<=Math.floor((v[3]-.01)/128);ty++)for(let tx=Math.floor(v[0]/128);tx<=Math.floor((v[2]-.01)/128);tx++)ks.push([tx,ty]);
- return {k:L+"|"+ks.join(";"),need:()=>ks.filter(([tx,ty])=>DET[L+":"+tx+":"+ty]==null).map(([tx,ty])=>()=>detTile(L,tx,ty)),s:()=>ks.map(([tx,ty])=>detTile(L,tx,ty)).join("")+mzBlobs(L)}}
+ return {k:L+"|"+ks.join(";"),need:()=>ks.filter(([tx,ty])=>DET[L+":"+tx+":"+ty]==null).map(([tx,ty])=>()=>detTile(L,tx,ty)),s:()=>ks.map(([tx,ty])=>detTile(L,tx,ty)).join("")+mapRivers(L)+mzBlobs(L)}}
 /* After a gesture: new tiles are made two at a time between frames, so a fresh area doesn't freeze the page; the finer land shows when all are made. */
 let MZ_DT=0;
 function mzDetailUpd(){clearTimeout(MZ_DT);const m=document.getElementById("map"),d=m&&m.querySelector?m.querySelector("#mzd"):null;if(!d)return;const D=mzDetail();if(D.k===MZ_DK)return;
