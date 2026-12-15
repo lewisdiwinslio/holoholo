@@ -136,6 +136,9 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var
 .pin{cursor:pointer;-webkit-tap-highlight-color:transparent}.pin:focus{outline:none}
 .pin.sel rect:nth-of-type(2){fill:#000;stroke:#fff}
 @media(prefers-reduced-motion:no-preference){.glow{animation:glow 1.6s steps(2) infinite}}
+.afr{opacity:0}
+@keyframes afr{0%{opacity:1}25%,100%{opacity:0}}
+@media(prefers-reduced-motion:no-preference){.afr{animation:afr .8s steps(1,end) infinite}.afr.k1{animation-delay:-.6s}.afr.k2{animation-delay:-.4s}.afr.k3{animation-delay:-.2s}}
 @keyframes glow{50%{opacity:.55}}
 .mapwhere{padding:8px 10px;border-bottom:1px solid var(--line)}
 .mwrow{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px}
@@ -7917,8 +7920,37 @@ function rainLayer(R,n,len,col,cls){
  const img=pixLayer(pts,136,140,-4,-64);if(img)return `<g class="${cls}">${img}</g>`;
  const set=one.join("");return `<g class="${cls}"><g>${set}</g><g transform="translate(16 -64)">${set}</g></g>`;
 }
+/* Dec 15: node 2 only. Water and lava move: streaks run down waterfalls, sparkles drift across the sea and pools, and lava shimmers.
+   Four frame images are shown one after another; with reduced motion none of them shows, so the picture stays still. */
+const ART_MOT={};
+function artMotion(s){
+ if(!N16)return "";const id=s.id;if(ART_MOT[id]!=null)return ART_MOT[id];
+ try{spotArt(s);const P=ART_PIX[id];if(!P)return ART_MOT[id]="";
+  let g=ART_KIT.mk(hash(id),true);try{(SPOT_ART[id]||(k=>artFallback(k,s)))(g)}catch(e){g=ART_KIT.mk(hash(id),true);artFallback(g,s)}
+  if(g.P.length!==P.length)return ART_MOT[id]="";
+  /* lava: the glow kit, and the glowing dots in a crater pit at the volcano spots (not flowers, signs or sand that share the colours) */
+  const FALL=new Set(["falls","fallsV","plunge"]),POOL=new Set(["pool","poolBig"]),PIT=new Set(["#ff6a2a","#ff9a3a","#ff3a1a"]),volc=!!s.view||/volcano/i.test(String(s.cat||""));
+  const cat=new Uint8Array(96*64);let any=0;
+  for(let i=0;i<cat.length;i++){const t=g.TN[g.T[i]],n=t?t.n:"bg",c=g.P[i];
+   if(FALL.has(n)||c==="#d8f0ff"||c==="#b8d4ea")cat[i]=1;else if(n==="sea"||n==="foam")cat[i]=2;else if(POOL.has(n))cat[i]=3;else if(n==="glow"||(volc&&n==="set"&&PIT.has(c)))cat[i]=4;
+   if(cat[i])any++}
+  if(!any)return ART_MOT[id]="";
+  const fr=[];
+  for(let f=0;f<4;f++){const pts=[];
+   for(let y=0;y<64;y++)for(let x=0;x<96;x++){const i=y*96+x,k=cat[i];if(!k)continue;
+    if(k===1){const m=((y-3*f+(x*7)%12)%12+12)%12;if(m<2)pts.push([x,y,"#ffffff",m?.35:.6])}
+    else if(k===2){if(y%4===(x>>4)%4&&((x+y*5-2*f)%8+8)%8<2)pts.push([x,y,"#ffffff",.38])}
+    else if(k===3){if(y%2===0&&((x+y*3+2*f)%8+8)%8<1)pts.push([x,y,"#e0f4ff",.45])}
+}
+   /* lava breathes: a warm halo around each glowing pixel brightens and fades over the four frames */
+   const a=[.12,.3,.5,.3][f],H=new Map();
+   for(let i=0;i<cat.length;i++){if(cat[i]!==4)continue;const x=i%96,y=(i/96)|0;H.set(i,Math.max(H.get(i)||0,a+.2));
+    for(let dy=-2;dy<=2;dy++)for(let dx=-2;dx<=2;dx++){const dd=Math.abs(dx)+Math.abs(dy);if(!dd||dd>2)continue;const X=x+dx,Y=y+dy;if(X<0||X>95||Y<0||Y>63)continue;const j=Y*96+X;if(cat[j]===4)continue;H.set(j,Math.max(H.get(j)||0,dd===1?a:a*.5))}}
+   for(const[j,al]of H)pts.push([j%96,(j/96)|0,cat[j]===4?"#ffee88":"#ff8a2a",+al.toFixed(2)]);
+   const img=pts.length?pixLayer(pts,96,64,0,0):null;if(!img)return ART_MOT[id]="";fr.push(`<g class="afr k${f}">${img}</g>`)}
+  return ART_MOT[id]=fr.join("")}catch(e){return ART_MOT[id]=""}}
 function liveArt(s,d){
- const base=spotArt(s);if(!d)return {svg:base,words:[]};
+ const base0=spotArt(s),mot=artMotion(s),base=mot?base0.replace("</svg>",mot+"</svg>"):base0;if(!d)return {svg:base,words:[]};
  const ad=areaDay(s,d),D=sDay(s,d),rn=rainOf(s,d,ad),rain=rn??0,o=[],W=[],r=(x,y,w,h,f,c,op)=>o.push(`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}"${c?` class="${c}"`:""}${op!=null?` opacity="${op}"`:""}/>`);
  const today=isTodayDay(d),st=today?skyState():null,dark=!!st&&st.ph==="night",R=rng(hash(s.id)+7);
  if(dark){r(0,0,96,64,"#000018","",.55);for(let i=0;i<16;i++)r((R()*95)|0,(R()*18)|0,1,1,"#fff","tw");W.push("night")}
