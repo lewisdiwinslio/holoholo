@@ -56,6 +56,10 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var
 .n16 .pbar i.on{background:linear-gradient(#fff6b0 0 2px,var(--yel) 2px 10px,#c8a01a 10px)}
 .n16 .schart>div:not(.est) .sb i{background:linear-gradient(90deg,color-mix(in srgb,var(--c),#fff 45%) 0 2px,var(--c) 2px calc(100% - 2px),color-mix(in srgb,var(--c),#000 38%) calc(100% - 2px))}
 .n16 .tcard{border-color:#fff6b0 #b89010 #b89010 #fff6b0}
+/* Dec 15 (lewis okayed): node 2 cards get a lit top edge and a shaded foot, and buttons get a raised edge, like the meters. Borders keep their own colours. */
+.n16 .win,.n16 .tile,.n16 .spot,.n16 .mapcard,.n16 .shwin{background-image:linear-gradient(180deg,rgba(120,120,255,.07),rgba(0,0,0,0) 38%,rgba(0,0,0,0) 70%,rgba(0,0,0,.28));box-shadow:inset 1px 1px 0 rgba(255,255,255,.08),inset -1px -2px 0 rgba(0,0,0,.55)}
+.n16 .days button,.n16 .chips button,.n16 .spot .acts button,.n16 .shin .acts button,.n16 .planrow button,.n16 .cmpbar button,.n16 .tprow button,.n16 .dstick button,.n16 .shdays button,.n16 .wkg button,.n16 .talerts button,.n16 .filt button{background-image:linear-gradient(180deg,rgba(255,255,255,.1),rgba(255,255,255,0) 45%,rgba(0,0,0,0) 60%,rgba(0,0,0,.35));box-shadow:inset 1px 1px 0 rgba(255,255,255,.16),inset -1px -2px 0 rgba(0,0,0,.6)}
+.n16 .rbtn,.n16 .bulx,.n16 .ikq{background-image:linear-gradient(180deg,#fff6b0 0 3px,rgba(255,255,255,0) 3px 60%,rgba(160,120,0,.45))}
 @media(prefers-reduced-motion:no-preference){
  .n16 .tile.kf{animation:kfg 1.8s steps(3) infinite}
  .n16 .map .seaw2{animation:seaw2 9s steps(12) infinite}
@@ -5543,7 +5547,7 @@ function hoursEnd(s,d){const H=C.hourly;if(!H||!H.areas||!d)return "";const k=ar
  const di=C.days.indexOf(d),li=C.days.findIndex(x=>String(x.date).replace(/,/g,"")===hstParts(last).date);const p=hstParts(last);if(di<0||li<0||di<li||(di===li&&p.h>=17))return "";
 return `<p class="hend">Hour by hour forecast runs through ${esc(p.date.split(" ")[0])} ${esc(hTxt(p.h))}.</p>`}
 /* Node 2 (Dec 15): a light top edge and a dark bottom edge on a flat bar or square, so charts and map marks get the 16-bit shading. Nothing in node 1. */
-function bev16(x,y,w,h,t=1,a=.42,b=.32){if(!N16||w<2*t||h<2*t)return "";return `<rect x="${x}" y="${y}" width="${w}" height="${t}" fill="#fff" opacity="${a}"/><rect x="${x}" y="${y+t}" width="${t}" height="${h-2*t}" fill="#fff" opacity="${(a/2).toFixed(2)}"/><rect x="${x}" y="${y+h-t}" width="${w}" height="${t}" fill="#000" opacity="${b}"/><rect x="${x+w-t}" y="${y+t}" width="${t}" height="${h-2*t}" fill="#000" opacity="${(b*.7).toFixed(2)}"/>`}
+function bev16(x,y,w,h,t=1,a=.42,b=.32){if(t>=2){a=Math.max(a,.62);b=Math.max(b,.5)}if(!N16||w<2*t||h<2*t)return "";return `<rect x="${x}" y="${y}" width="${w}" height="${t}" fill="#fff" opacity="${a}"/><rect x="${x}" y="${y+t}" width="${t}" height="${h-2*t}" fill="#fff" opacity="${(a/2).toFixed(2)}"/><rect x="${x}" y="${y+h-t}" width="${w}" height="${t}" fill="#000" opacity="${b}"/><rect x="${x+w-t}" y="${y+t}" width="${t}" height="${h-2*t}" fill="#000" opacity="${(b*.7).toFixed(2)}"/>`}
 function hourStrip(s,d,quiet){
  const H=hoursFor(s,d,true);if(!H)return hoursEnd(s,d);const hrs=H.out, now=Date.now(), bw=bestWin(hrs), W=18, n=hrs.length;
  let g="";hrs.forEach((x,i)=>{const X=i*W, past=x.t+36e5<=now, bh=Math.max(1,Math.round(x.pop/100*18)), inW=bw&&!bw.flat&&x.h>=bw.from&&x.h<bw.to;
@@ -10196,9 +10200,9 @@ function tideChart(i,sd){
 function sunArc(i,sd){
  const d=C.days[i],sun=sunSideT(d.date,sunK(sd));if(!sun||!sun[0])return "";
  const sr=tmin(sun[0]),ss=tmin(sun[1]),today=isTodayDay(d),nm=today?nowMin():(sr+ss)/2;
- const f=(nm-sr)/(ss-sr),W=150,H=44,pt=t=>[Math.round(10+t*(W-20)),Math.round(H-6-Math.sin(Math.PI*t)*(H-14))];
+ const f=(nm-sr)/(ss-sr),W=400,H=44,pt=t=>[Math.round(10+t*(W-20)),Math.round(H-6-Math.sin(Math.PI*t)*(H-14))];
  let g=`<rect x="0" y="${H-5}" width="${W}" height="2" fill="#2a2a5a"/>`;
- for(let k=0;k<=24;k++){const t=k/24,[x,y]=pt(t);g+=`<rect x="${x-1}" y="${y-1}" width="2" height="2" fill="${today&&t<=f?"#ffaa33":today?"#4a4a7a":"#aa7a33"}"/>`}
+ for(let k=0;k<=48;k++){const t=k/48,[x,y]=pt(t);g+=`<rect x="${x-1}" y="${y-1}" width="2" height="2" fill="${today&&t<=f?"#ffaa33":today?"#4a4a7a":"#aa7a33"}"/>`}
  if(f>=0&&f<=1){const[x,y]=pt(f);g+=`<g class="blink">`+[[x-1,y-7,2,2],[x-1,y+5,2,2],[x-7,y-1,2,2],[x+5,y-1,2,2]].map(([a,b,w,h])=>`<rect x="${a}" y="${b}" width="${w}" height="${h}" fill="#ffaa33"/>`).join("")+`</g><rect x="${x-4}" y="${y-3}" width="8" height="6" fill="#ffff55"/><rect x="${x-3}" y="${y-4}" width="6" height="8" fill="#ffff55"/>`+(N16?`<rect x="${x-3}" y="${y-3}" width="3" height="2" fill="#fff6b0"/><rect x="${x-4}" y="${y-1}" width="1" height="2" fill="#fff6b0"/><rect x="${x+1}" y="${y+2}" width="3" height="1" fill="#ffa23a"/><rect x="${x-2}" y="${y+3}" width="4" height="1" fill="#ffa23a"/><rect x="${x+3}" y="${y}" width="1" height="2" fill="#ffa23a"/>`:"")}
  else{g+=`<rect x="${W/2-3}" y="8" width="6" height="8" fill="#d8d8ff"/><rect x="${W/2-1}" y="8" width="5" height="6" fill="#07071a"/>`}
  return `<svg class="chart" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" shape-rendering="crispEdges" aria-hidden="true">${g}</svg>`;
