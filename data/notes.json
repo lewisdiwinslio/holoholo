@@ -1,555 +1,216 @@
 {
- "asOf": "2026-12-15T09:25:06-10:00",
+ "asOf": "2026-12-15T10:24:40-10:00",
  "days": [
   {
-   "key": "tue",
-   "label": "Today",
    "date": "Tue Dec 15",
-   "rain": 50,
-   "sky": "Breezy; morning showers, then mostly sunny",
-   "hi": "In the 70s at the coast, low 60s at 4,000 ft",
-   "wind": "N up to 20 mph",
+   "volcanoWindow": false,
    "surf": "5–7 ft",
    "surfMax": 7,
-   "hsa": false,
    "surfNote": "Rough, choppy trade-wind surf on east shores, below advisory level.",
-   "volcanoWindow": false,
-   "tides": [
-    [
-     "7:15 AM",
-     "H",
-     2.2
-    ],
-    [
-     "2:33 PM",
-     "L",
-     0.6
-    ],
-    [
-     "7:52 PM",
-     "H",
-     1.1
-    ]
-   ],
    "west": {
     "surf": "1–3 ft",
     "surfMax": 3,
-    "hsa": false,
-    "surfNote": "A moderate northwest swell peaks this morning and eases through the day, below advisory level. An extra-large northwest to north-northwest swell arrives tonight; NWS expects warning-level surf on exposed north and west shores Wednesday morning (it names Kauaʻi, Oʻahu and nearby islands, and no Big Island advisory is out), easing to about advisory level by Thursday. Another large northwest swell peaks Friday, possibly warning level again but likely smaller.",
-    "tides": [
-     [
-      "12:41 AM",
-      "L",
-      0.5
-     ],
-     [
-      "7:54 AM",
-      "H",
-      1.9
-     ],
-     [
-      "3:21 PM",
-      "L",
-      0.2
-     ],
-     [
-      "9:41 PM",
-      "H",
-      1.0
-     ]
-    ]
+    "surfNote": "A moderate northwest swell peaks this morning and eases through the day, below advisory level. An extra-large northwest to north-northwest swell arrives tonight; NWS expects warning-level surf on exposed north and west shores Wednesday morning (it names Kauaʻi, Oʻahu and nearby islands, and no Big Island advisory is out), easing to about advisory level by Thursday. Another large northwest swell peaks Friday, possibly warning level again but likely smaller."
    },
    "north": {
     "surf": "2–4 ft",
     "surfMax": 4,
-    "hsa": false,
     "surfNote": "A moderate northwest swell peaks this morning and eases through the day, below advisory level. An extra-large northwest to north-northwest swell arrives tonight; NWS expects warning-level surf on exposed north and west shores Wednesday morning (it names Kauaʻi, Oʻahu and nearby islands, and no Big Island advisory is out), easing to about advisory level by Thursday. Another large northwest swell peaks Friday, possibly warning level again but likely smaller."
    },
    "south": {
     "surf": "2–4 ft",
     "surfMax": 4,
-    "hsa": false,
     "surfNote": "Small south-shore surf, staying tiny to small."
    }
   },
   {
-   "key": "wed",
-   "label": "Wed",
    "date": "Wed Dec 16",
-   "rain": 40,
-   "sky": "Mostly sunny; isolated morning showers, scattered afternoon showers",
-   "hi": "In the 70s to 80s at the coast, low 60s at 4,000 ft",
-   "wind": "NE up to 15 mph",
+   "volcanoWindow": false,
    "surf": "5–7 ft",
    "surfMax": 7,
-   "hsa": false,
    "surfNote": "Rough, choppy trade-wind surf on east shores, below advisory level.",
-   "volcanoWindow": false,
-   "tides": [
-    [
-     "12:37 AM",
-     "L",
-     0.8
-    ],
-    [
-     "7:54 AM",
-     "H",
-     2.1
-    ],
-    [
-     "3:18 PM",
-     "L",
-     0.5
-    ],
-    [
-     "9:44 PM",
-     "H",
-     1.3
-    ]
-   ],
    "west": {
     "surf": "2–5 ft",
     "surfMax": 5,
-    "hsa": false,
-    "surfNote": "A moderate northwest swell peaks this morning and eases through the day, below advisory level. An extra-large northwest to north-northwest swell arrives tonight; NWS expects warning-level surf on exposed north and west shores Wednesday morning (it names Kauaʻi, Oʻahu and nearby islands, and no Big Island advisory is out), easing to about advisory level by Thursday. Another large northwest swell peaks Friday, possibly warning level again but likely smaller.",
-    "tides": [
-     [
-      "1:54 AM",
-      "L",
-      0.7
-     ],
-     [
-      "8:35 AM",
-      "H",
-      1.7
-     ],
-     [
-      "3:57 PM",
-      "L",
-      0.1
-     ],
-     [
-      "10:57 PM",
-      "H",
-      1.2
-     ]
-    ]
+    "surfNote": "A moderate northwest swell peaks this morning and eases through the day, below advisory level. An extra-large northwest to north-northwest swell arrives tonight; NWS expects warning-level surf on exposed north and west shores Wednesday morning (it names Kauaʻi, Oʻahu and nearby islands, and no Big Island advisory is out), easing to about advisory level by Thursday. Another large northwest swell peaks Friday, possibly warning level again but likely smaller."
    },
    "north": {
     "surf": "4–8 ft",
     "surfMax": 8,
-    "hsa": false,
     "surfNote": "A moderate northwest swell peaks this morning and eases through the day, below advisory level. An extra-large northwest to north-northwest swell arrives tonight; NWS expects warning-level surf on exposed north and west shores Wednesday morning (it names Kauaʻi, Oʻahu and nearby islands, and no Big Island advisory is out), easing to about advisory level by Thursday. Another large northwest swell peaks Friday, possibly warning level again but likely smaller."
    },
    "south": {
     "surf": "2–4 ft",
     "surfMax": 4,
-    "hsa": false,
     "surfNote": "Small south-shore surf, staying tiny to small."
    }
   },
   {
-   "key": "thu",
-   "label": "Thu",
    "date": "Thu Dec 17",
-   "rain": 40,
-   "sky": "Mostly sunny; scattered morning showers, isolated afternoon showers",
-   "hi": "highs 64–83°F, coast to 4,000 ft",
-   "wind": "E up to 15 mph",
+   "volcanoWindow": false,
    "surf": "5–7 ft",
    "surfMax": 7,
-   "hsa": false,
-   "surfEst": true,
    "surfNote": "Estimated from the southeast waters forecast: seas 6–9 ft easing to 5–7 ft, east-northeast swell 7 ft at 6 seconds.",
-   "volcanoWindow": false,
-   "tides": [
-    [
-     "2:13 AM",
-     "L",
-     1.1
-    ],
-    [
-     "8:41 AM",
-     "H",
-     1.9
-    ],
-    [
-     "3:58 PM",
-     "L",
-     0.3
-    ],
-    [
-     "11:01 PM",
-     "H",
-     1.7
-    ]
-   ],
+   "surfEst": true,
    "west": {
     "surf": "No surf forecast this far out",
     "surfMax": null,
-    "hsa": false,
-    "surfNone": true,
     "surfNote": "The surf forecast only runs through Wednesday. A moderate northwest swell peaks this morning and eases through the day, below advisory level. An extra-large northwest to north-northwest swell arrives tonight; NWS expects warning-level surf on exposed north and west shores Wednesday morning (it names Kauaʻi, Oʻahu and nearby islands, and no Big Island advisory is out), easing to about advisory level by Thursday. Another large northwest swell peaks Friday, possibly warning level again but likely smaller.",
-    "tides": [
-     [
-      "3:41 AM",
-      "L",
-      0.9
-     ],
-     [
-      "9:23 AM",
-      "H",
-      1.5
-     ],
-     [
-      "4:33 PM",
-      "L",
-      0.1
-     ],
-     [
-      "11:54 PM",
-      "H",
-      1.6
-     ]
-    ]
+    "surfNone": true
    },
    "north": {
     "surf": "No surf forecast this far out",
     "surfMax": null,
-    "hsa": false,
-    "surfNone": true,
-    "surfNote": "The surf forecast only runs through Wednesday. A moderate northwest swell peaks this morning and eases through the day, below advisory level. An extra-large northwest to north-northwest swell arrives tonight; NWS expects warning-level surf on exposed north and west shores Wednesday morning (it names Kauaʻi, Oʻahu and nearby islands, and no Big Island advisory is out), easing to about advisory level by Thursday. Another large northwest swell peaks Friday, possibly warning level again but likely smaller."
+    "surfNote": "The surf forecast only runs through Wednesday. A moderate northwest swell peaks this morning and eases through the day, below advisory level. An extra-large northwest to north-northwest swell arrives tonight; NWS expects warning-level surf on exposed north and west shores Wednesday morning (it names Kauaʻi, Oʻahu and nearby islands, and no Big Island advisory is out), easing to about advisory level by Thursday. Another large northwest swell peaks Friday, possibly warning level again but likely smaller.",
+    "surfNone": true
    },
    "south": {
     "surf": "No surf forecast this far out",
     "surfMax": null,
-    "hsa": false,
-    "surfNone": true,
-    "surfNote": "The surf forecast only runs through Wednesday; NWS expects south-shore surf to stay tiny to small."
+    "surfNote": "The surf forecast only runs through Wednesday; NWS expects south-shore surf to stay tiny to small.",
+    "surfNone": true
    }
   },
   {
-   "key": "fri",
-   "label": "Fri",
    "date": "Fri Dec 18",
-   "rain": 50,
-   "sky": "Partly sunny, becoming mostly sunny, with scattered showers",
-   "hi": "highs 63–82°F, coast to 4,000 ft",
-   "wind": "SE up to 15 mph",
+   "volcanoWindow": false,
    "surf": "4–6 ft",
    "surfMax": 6,
-   "hsa": false,
-   "surfEst": true,
    "surfNote": "Estimated from the southeast waters forecast: seas 5–7 ft, east swell 6 ft at 5 seconds; trades ease.",
-   "volcanoWindow": false,
-   "tides": [
-    [
-     "4:18 AM",
-     "L",
-     1.2
-    ],
-    [
-     "9:33 AM",
-     "H",
-     1.7
-    ],
-    [
-     "4:37 PM",
-     "L",
-     0.1
-    ]
-   ],
+   "surfEst": true,
    "west": {
     "surf": "No surf forecast this far out",
     "surfMax": null,
-    "hsa": false,
-    "surfNone": true,
     "surfNote": "The surf forecast only runs through Wednesday. A moderate northwest swell peaks this morning and eases through the day, below advisory level. An extra-large northwest to north-northwest swell arrives tonight; NWS expects warning-level surf on exposed north and west shores Wednesday morning (it names Kauaʻi, Oʻahu and nearby islands, and no Big Island advisory is out), easing to about advisory level by Thursday. Another large northwest swell peaks Friday, possibly warning level again but likely smaller.",
-    "tides": [
-     [
-      "5:45 AM",
-      "L",
-      0.9
-     ],
-     [
-      "10:21 AM",
-      "H",
-      1.2
-     ],
-     [
-      "5:12 PM",
-      "L",
-      0.0
-     ]
-    ]
+    "surfNone": true
    },
    "north": {
     "surf": "No surf forecast this far out",
     "surfMax": null,
-    "hsa": false,
-    "surfNone": true,
-    "surfNote": "The surf forecast only runs through Wednesday. A moderate northwest swell peaks this morning and eases through the day, below advisory level. An extra-large northwest to north-northwest swell arrives tonight; NWS expects warning-level surf on exposed north and west shores Wednesday morning (it names Kauaʻi, Oʻahu and nearby islands, and no Big Island advisory is out), easing to about advisory level by Thursday. Another large northwest swell peaks Friday, possibly warning level again but likely smaller."
+    "surfNote": "The surf forecast only runs through Wednesday. A moderate northwest swell peaks this morning and eases through the day, below advisory level. An extra-large northwest to north-northwest swell arrives tonight; NWS expects warning-level surf on exposed north and west shores Wednesday morning (it names Kauaʻi, Oʻahu and nearby islands, and no Big Island advisory is out), easing to about advisory level by Thursday. Another large northwest swell peaks Friday, possibly warning level again but likely smaller.",
+    "surfNone": true
    },
    "south": {
     "surf": "No surf forecast this far out",
     "surfMax": null,
-    "hsa": false,
-    "surfNone": true,
-    "surfNote": "The surf forecast only runs through Wednesday; NWS expects south-shore surf to stay tiny to small."
+    "surfNote": "The surf forecast only runs through Wednesday; NWS expects south-shore surf to stay tiny to small.",
+    "surfNone": true
    }
   },
   {
-   "key": "sat",
-   "label": "Sat",
    "date": "Sat Dec 19",
-   "rain": 50,
-   "sky": "Mostly sunny; scattered morning showers, isolated afternoon showers",
-   "hi": "highs 60–80°F, coast to 4,000 ft",
-   "wind": "E up to 10 mph",
+   "volcanoWindow": false,
    "surf": "4–6 ft",
    "surfMax": 6,
-   "hsa": false,
-   "surfEst": true,
    "surfNote": "Estimated from the southeast waters forecast: seas 5–8 ft, east-northeast swell 6 ft at 5 seconds.",
-   "volcanoWindow": false,
-   "tides": [
-    [
-     "12:00 AM",
-     "H",
-     2.1
-    ],
-    [
-     "5:56 AM",
-     "L",
-     1.1
-    ],
-    [
-     "10:26 AM",
-     "H",
-     1.6
-    ],
-    [
-     "5:17 PM",
-     "L",
-     -0.1
-    ]
-   ],
+   "surfEst": true,
    "west": {
     "surf": "No surf forecast this far out",
     "surfMax": null,
-    "hsa": false,
-    "surfNone": true,
     "surfNote": "The surf forecast only runs through Wednesday. A moderate northwest swell peaks this morning and eases through the day, below advisory level. An extra-large northwest to north-northwest swell arrives tonight; NWS expects warning-level surf on exposed north and west shores Wednesday morning (it names Kauaʻi, Oʻahu and nearby islands, and no Big Island advisory is out), easing to about advisory level by Thursday. Another large northwest swell peaks Friday, possibly warning level again but likely smaller.",
-    "tides": [
-     [
-      "12:42 AM",
-      "H",
-      1.9
-     ],
-     [
-      "7:23 AM",
-      "L",
-      0.7
-     ],
-     [
-      "11:28 AM",
-      "H",
-      1.0
-     ],
-     [
-      "5:53 PM",
-      "L",
-      -0.1
-     ]
-    ]
+    "surfNone": true
    },
    "north": {
     "surf": "No surf forecast this far out",
     "surfMax": null,
-    "hsa": false,
-    "surfNone": true,
-    "surfNote": "The surf forecast only runs through Wednesday. A moderate northwest swell peaks this morning and eases through the day, below advisory level. An extra-large northwest to north-northwest swell arrives tonight; NWS expects warning-level surf on exposed north and west shores Wednesday morning (it names Kauaʻi, Oʻahu and nearby islands, and no Big Island advisory is out), easing to about advisory level by Thursday. Another large northwest swell peaks Friday, possibly warning level again but likely smaller."
+    "surfNote": "The surf forecast only runs through Wednesday. A moderate northwest swell peaks this morning and eases through the day, below advisory level. An extra-large northwest to north-northwest swell arrives tonight; NWS expects warning-level surf on exposed north and west shores Wednesday morning (it names Kauaʻi, Oʻahu and nearby islands, and no Big Island advisory is out), easing to about advisory level by Thursday. Another large northwest swell peaks Friday, possibly warning level again but likely smaller.",
+    "surfNone": true
    },
    "south": {
     "surf": "No surf forecast this far out",
     "surfMax": null,
-    "hsa": false,
-    "surfNone": true,
-    "surfNote": "The surf forecast only runs through Wednesday; NWS expects south-shore surf to stay tiny to small."
+    "surfNote": "The surf forecast only runs through Wednesday; NWS expects south-shore surf to stay tiny to small.",
+    "surfNone": true
    }
   },
   {
-   "key": "sun",
-   "label": "Sun",
    "date": "Sun Dec 20",
-   "rain": 50,
-   "sky": "Partly sunny with scattered showers",
-   "hi": "highs 58–78°F, coast to 4,000 ft",
-   "wind": "NE up to 10 mph",
+   "volcanoWindow": false,
    "surf": "No surf forecast this far out",
    "surfMax": null,
-   "hsa": false,
-   "surfNone": true,
    "surfNote": "Neither the surf forecast nor the southeast waters forecast goes this far out.",
-   "volcanoWindow": false,
-   "tides": [
-    [
-     "12:50 AM",
-     "H",
-     2.4
-    ],
-    [
-     "7:14 AM",
-     "L",
-     1.0
-    ],
-    [
-     "11:23 AM",
-     "H",
-     1.4
-    ],
-    [
-     "6:00 PM",
-     "L",
-     -0.3
-    ]
-   ],
+   "surfNone": true,
    "west": {
     "surf": "No surf forecast this far out",
     "surfMax": null,
-    "hsa": false,
-    "surfNone": true,
     "surfNote": "The surf forecast only runs through Wednesday. A moderate northwest swell peaks this morning and eases through the day, below advisory level. An extra-large northwest to north-northwest swell arrives tonight; NWS expects warning-level surf on exposed north and west shores Wednesday morning (it names Kauaʻi, Oʻahu and nearby islands, and no Big Island advisory is out), easing to about advisory level by Thursday. Another large northwest swell peaks Friday, possibly warning level again but likely smaller.",
-    "tides": [
-     [
-      "1:28 AM",
-      "H",
-      2.2
-     ],
-     [
-      "8:32 AM",
-      "L",
-      0.5
-     ],
-     [
-      "12:37 PM",
-      "H",
-      0.9
-     ],
-     [
-      "6:36 PM",
-      "L",
-      -0.3
-     ]
-    ]
+    "surfNone": true
    },
    "north": {
     "surf": "No surf forecast this far out",
     "surfMax": null,
-    "hsa": false,
-    "surfNone": true,
-    "surfNote": "The surf forecast only runs through Wednesday. A moderate northwest swell peaks this morning and eases through the day, below advisory level. An extra-large northwest to north-northwest swell arrives tonight; NWS expects warning-level surf on exposed north and west shores Wednesday morning (it names Kauaʻi, Oʻahu and nearby islands, and no Big Island advisory is out), easing to about advisory level by Thursday. Another large northwest swell peaks Friday, possibly warning level again but likely smaller."
+    "surfNote": "The surf forecast only runs through Wednesday. A moderate northwest swell peaks this morning and eases through the day, below advisory level. An extra-large northwest to north-northwest swell arrives tonight; NWS expects warning-level surf on exposed north and west shores Wednesday morning (it names Kauaʻi, Oʻahu and nearby islands, and no Big Island advisory is out), easing to about advisory level by Thursday. Another large northwest swell peaks Friday, possibly warning level again but likely smaller.",
+    "surfNone": true
    },
    "south": {
     "surf": "No surf forecast this far out",
     "surfMax": null,
-    "hsa": false,
-    "surfNone": true,
-    "surfNote": "The surf forecast only runs through Wednesday; NWS expects south-shore surf to stay tiny to small."
+    "surfNote": "The surf forecast only runs through Wednesday; NWS expects south-shore surf to stay tiny to small.",
+    "surfNone": true
    }
   },
   {
-   "key": "mon",
-   "label": "Mon",
    "date": "Mon Dec 21",
-   "rain": 70,
-   "sky": "Mostly cloudy; numerous morning showers, then scattered afternoon showers",
-   "hi": "highs 59–79°F, coast to 4,000 ft",
-   "wind": "NE up to 10 mph",
+   "volcanoWindow": false,
    "surf": "No surf forecast this far out",
    "surfMax": null,
-   "hsa": false,
-   "surfNone": true,
    "surfNote": "Neither the surf forecast nor the southeast waters forecast goes this far out.",
-   "volcanoWindow": false,
-   "tides": [
-    [
-     "1:35 AM",
-     "H",
-     2.8
-    ],
-    [
-     "8:12 AM",
-     "L",
-     0.9
-    ],
-    [
-     "12:23 PM",
-     "H",
-     1.3
-    ],
-    [
-     "6:46 PM",
-     "L",
-     -0.5
-    ]
-   ],
+   "surfNone": true,
    "west": {
     "surf": "No surf forecast this far out",
     "surfMax": null,
-    "hsa": false,
-    "surfNone": true,
     "surfNote": "The surf forecast only runs through Wednesday. A moderate northwest swell peaks this morning and eases through the day, below advisory level. An extra-large northwest to north-northwest swell arrives tonight; NWS expects warning-level surf on exposed north and west shores Wednesday morning (it names Kauaʻi, Oʻahu and nearby islands, and no Big Island advisory is out), easing to about advisory level by Thursday. Another large northwest swell peaks Friday, possibly warning level again but likely smaller.",
-    "tides": [
-     [
-      "2:12 AM",
-      "H",
-      2.5
-     ],
-     [
-      "9:27 AM",
-      "L",
-      0.3
-     ],
-     [
-      "1:42 PM",
-      "H",
-      0.8
-     ],
-     [
-      "7:22 PM",
-      "L",
-      -0.4
-     ]
-    ]
+    "surfNone": true
    },
    "north": {
     "surf": "No surf forecast this far out",
     "surfMax": null,
-    "hsa": false,
-    "surfNone": true,
-    "surfNote": "The surf forecast only runs through Wednesday. A moderate northwest swell peaks this morning and eases through the day, below advisory level. An extra-large northwest to north-northwest swell arrives tonight; NWS expects warning-level surf on exposed north and west shores Wednesday morning (it names Kauaʻi, Oʻahu and nearby islands, and no Big Island advisory is out), easing to about advisory level by Thursday. Another large northwest swell peaks Friday, possibly warning level again but likely smaller."
+    "surfNote": "The surf forecast only runs through Wednesday. A moderate northwest swell peaks this morning and eases through the day, below advisory level. An extra-large northwest to north-northwest swell arrives tonight; NWS expects warning-level surf on exposed north and west shores Wednesday morning (it names Kauaʻi, Oʻahu and nearby islands, and no Big Island advisory is out), easing to about advisory level by Thursday. Another large northwest swell peaks Friday, possibly warning level again but likely smaller.",
+    "surfNone": true
    },
    "south": {
     "surf": "No surf forecast this far out",
     "surfMax": null,
-    "hsa": false,
-    "surfNone": true,
-    "surfNote": "The surf forecast only runs through Wednesday; NWS expects south-shore surf to stay tiny to small."
+    "surfNote": "The surf forecast only runs through Wednesday; NWS expects south-shore surf to stay tiny to small.",
+    "surfNone": true
    }
   }
  ],
- "weatherIssued": "NWS zone forecast, issued 3:18 AM HST Tue Dec 15, 2026",
- "surfIssued": "NWS surf forecast, issued 8:44 AM HST Tue Dec 15, 2026",
  "volcano": {
   "level": "ADVISORY",
   "code": "YELLOW",
-  "asOf": "Mon Dec 14, 12:39 PM",
-  "text": "Episode 58 fountained and ended at 4:23 AM Monday, and the summit eruption is paused; USGS now has Kīlauea at Advisory/Yellow and says episode 59 is expected in the coming weeks, too early to forecast.",
-  "gas": "SO2 wasn't measured overnight; USGS expects 2,000–5,000 tonnes a day during the pause. During episode 58 the gas plume reached about 80 miles southwest and tephra fell mainly to the southwest.",
-  "now": "Not fountaining as of 12:39 PM Monday; the eruption is paused after episode 58 ended at 4:23 AM.",
+  "asOf": "Tue Dec 15, 9:48 AM",
+  "text": "Kīlauea's summit eruption is paused after episode 58 fountaining ended on Dec 14. USGS keeps the volcano at Advisory/Yellow and expects episode 59 in the coming weeks, too early to give a window.",
+  "gas": "SO2 averaged about 4,900 tonnes a day on Dec 14. Tephra from episode 58 fell mostly to the southwest, inside closed parts of the park.",
+  "now": "Not fountaining as of 9:48 AM Tuesday; the eruption is paused.",
   "ep": "Episode 59 expected in the coming weeks; no forecast window yet",
   "fountaining": false
+ },
+ "air": {
+  "plume": "USGS says northeast winds are carrying the gas plume southwest toward Kaʻū this morning (Dec 15).",
+  "so2t": "4,900 tonnes a day on Dec 14"
+ },
+ "rivers": [
+  {
+   "id": "wailuku",
+   "name": "Wailuku River at Piʻihonua",
+   "spots": [
+    "wailuku",
+    "boilingpots"
+   ],
+   "cfs": 411,
+   "ft": 5.04,
+   "pct": 674,
+   "below": 13.0,
+   "at": "Tue Dec 15, 9:50 AM",
+   "src": "https://waterdata.usgs.gov/monitoring-location/USGS-16704000/"
+  }
+ ],
+ "water": {
+  "open": [],
+  "note": "No brown water advisory is open on Hawaiʻi Island; the last one (Hilo Bay and the Hāmākua coast, posted Nov 5) closed Dec 2. The list was current, with a Dec 11 Kauaʻi row as its newest.",
+  "checked": "Tue Dec 15, 10:24 AM",
+  "src": "https://eha-cloud.doh.hawaii.gov/cwb/#!/landing"
  },
  "status": {
   "beach69": {
@@ -762,64 +423,33 @@
    "note": "Kahuku is open Thursday to Sunday, 8 AM to 4 PM. Kahuku Road above the cross fence is open to 4WD, and hikers clean their shoes at the ROD quarantine gate first.",
    "src": "Kahuku page, read Dec 15, 2026",
    "url": "https://www.nps.gov/havo/planyourvisit/kahuku.htm"
+  },
+  "spencer": {
+   "level": "closed",
+   "note": "The county closes Spencer Park at ʻŌhaiʻula Beach Mon Dec 14 through Fri Dec 18 to pave its parking areas, including the beach, campsites, pavilions and restrooms; it's expected to reopen Sat Dec 19.",
+   "src": "Hawaii News Now, Dec 9, 2026",
+   "url": "https://www.hawaiinewsnow.com/2026/12/09/spencer-park-ohaiula-beach-close-paving/",
+   "checked": "2026-12-15",
+   "from": "2026-12-14",
+   "ends": "2026-12-18"
+  },
+  "kiholo": {
+   "level": "caution",
+   "note": "Day use is open, but camping at Kīholo stays closed after the fall storms.",
+   "src": "State Parks notice, Oct 30, 2026",
+   "url": "https://dlnr.hawaii.gov/dsp/important-park-notices/",
+   "checked": "2026-12-15"
   }
- },
- "alerts": [
-  {
-   "t": "Small Craft Advisory, Big Island southeast waters",
-   "d": "Northeast to east-northeast winds 25–30 kt and seas 8–12 ft off the southeast coast through early Wednesday morning.",
-   "ends": "2026-12-16T06:00:00-10:00"
-  }
- ],
- "tidesIssued": "NOAA tide predictions for Hilo and Kawaihae, read Tue Dec 15, 9:23 AM HST",
- "air": {
-  "aqi": 9,
-  "word": "Good",
-  "main": "PM2.5",
-  "so2": 0,
-  "at": "Tue Dec 15, 4 AM",
-  "where": "Hilo",
-  "plume": "USGS says the gas plume, which reached about 80 miles southwest during episode 58, was back to its normal size near the vents by Monday morning.",
-  "so2t": "2,700 tonnes a day on Dec 12",
-  "src": "https://aqicn.org/city/@5270/hk/"
- },
- "rivers": [
-  {
-   "id": "wailuku",
-   "name": "Wailuku River at Piʻihonua",
-   "spots": [
-    "wailuku",
-    "boilingpots"
-   ],
-   "cfs": 439,
-   "ft": 5.16,
-   "pct": 720,
-   "below": 12.8,
-   "at": "Tue Dec 15, 8:50 AM",
-   "src": "https://waterdata.usgs.gov/monitoring-location/USGS-16704000/"
-  }
- ],
- "water": {
-  "open": [],
-  "note": "No brown water advisory is open on Hawaiʻi Island; the last one (Hilo Bay and the Hāmākua coast, posted Nov 5) closed Dec 2. The list was current, with a Dec 11 Kauaʻi row as its newest.",
-  "checked": "Tue Dec 15, 9:23 AM",
-  "src": "https://eha-cloud.doh.hawaii.gov/cwb/#!/landing"
  },
  "gaps": [
-  "The USGS Kīlauea update is still the Mon Dec 14, 12:39 PM one (no newer update yet); the volcano block is carried over with that time.",
-  "Volcanoes NP alerts page, news feed, Kahuku page and Puʻuhonua conditions page all answered this run. The alerts page lists no road or trail closures but names no reopening, and the feed has no release on Hilina Pali Road or Mauna Loa Road, so both closures stay on their Sep 27 sources.",
-  "Hilo air reading is from 4 AM Tue Dec 15, already past the 3-hour limit; it's the newest the station offers. Its SO2 shows no value (listed as 0). USGS hasn't measured SO2 since the pause began, so so2t keeps the Dec 12 figure.",
-  "Surf forecast runs only through Wednesday; Thu–Sat east-shore heights are estimated from the southeast waters forecast, and Sun–Mon have no surf or seas forecast. West, north and south shores have no heights after Wednesday. NWS expects warning-level surf on exposed north and west shores Wednesday morning but names Kauaʻi, Oʻahu and nearby islands; no Big Island advisory is out.",
-  "Small Craft Advisory end time is taken as 6 AM Wednesday from 'through early Wednesday morning'.",
-  "County pages refuse live reads, so county closures (Kumukahi, Red Road, Mokuola) rest on their last dated reports; a news search found nothing newer on them. Punaluʻu rests on the Dec 14 West Hawaii Today report; a search found nothing newer.",
-  "Brown water CSV is very long and only its first part was read; it holds the newest rows.",
-  "Zone forecast gives today's and Wednesday's highs only as rough ranges (70s, 70s–80s at the coast, low 60s at 4,000 ft), and one coast-to-4,000 ft range from Thursday on."
+  "Puʻuhonua o Hōnaunau conditions page timed out (504); a search for its news releases found none from the last 60 days, so no Puʻuhonua entry was added or changed.",
+  "Volcanoes NP alerts page, news feed and Kahuku page answered. The alerts page lists no road or trail closures but names no reopening, so the Oct 7 and Sep 27 closures stay on their own sources.",
+  "Surf forecast (8:44 AM Tue) runs only through Wednesday; Thu–Sat east-shore heights are estimated from the southeast waters forecast, and Sun–Mon have no surf or seas forecast. West, north and south shores have no heights after Wednesday. NWS expects warning-level surf on exposed north and west shores Wednesday morning, but no Big Island advisory is out.",
+  "County pages refuse live reads, so Kumukahi, Red Road and Mokuola rest on their last dated reports; a news search found nothing newer. Punaluʻu rests on the Dec 14 West Hawaii Today report. Nothing was found on South Point Road.",
+  "Brown water CSV is very long and only its first part (the newest rows) was read.",
+  "USGS gives no SO2 measurement newer than Dec 14."
  ],
  "sources": [
-  [
-   "NWS zone forecast, Big Island East",
-   "https://tgftp.nws.noaa.gov/data/forecasts/zone/hi/hiz053.txt"
-  ],
   [
    "NWS surf forecast",
    "https://tgftp.nws.noaa.gov/data/raw/fz/fzhw52.phfo.srf.hfo.txt"
@@ -833,40 +463,36 @@
    "https://www.usgs.gov/volcanoes/kilauea/volcano-updates"
   ],
   [
-   "State Parks notices",
-   "https://dlnr.hawaii.gov/dsp/important-park-notices/"
+   "Volcanoes NP conditions",
+   "https://www.nps.gov/havo/planyourvisit/conditions.htm"
   ],
   [
-   "NOAA tides, Hilo",
-   "https://tidesandcurrents.noaa.gov/stationhome.html?id=1617760"
-  ],
-  [
-   "NOAA tides, Kawaihae",
-   "https://tidesandcurrents.noaa.gov/stationhome.html?id=1617433"
-  ],
-  [
-   "USGS Wailuku River gauge",
-   "https://waterdata.usgs.gov/monitoring-location/USGS-16704000/"
-  ],
-  [
-   "Hilo air quality",
-   "https://aqicn.org/city/@5270/hk/"
-  ],
-  [
-   "Health Dept. brown water list",
-   "https://eha-cloud.doh.hawaii.gov/cwb/#!/landing"
-  ],
-  [
-   "Hawaiʻi Tribune-Herald, Punaluʻu, Oct 14, 2026",
-   "https://www.hawaiitribune-herald.com/2026/10/14/hawaii-news/county-landowner-reach-tentative-agreement-for-punalu%ca%bbu-black-sand-beach-park-2/"
+   "Volcanoes NP news",
+   "https://www.nps.gov/feeds/getNewsRSS.htm?id=havo"
   ],
   [
    "Volcanoes NP, Kahuku Unit",
    "https://www.nps.gov/havo/planyourvisit/kahuku.htm"
   ],
   [
-   "Puʻuhonua o Hōnaunau conditions",
-   "https://www.nps.gov/puho/planyourvisit/conditions.htm"
+   "State Parks notices",
+   "https://dlnr.hawaii.gov/dsp/important-park-notices/"
+  ],
+  [
+   "Health Dept. brown water list",
+   "https://eha-cloud.doh.hawaii.gov/cwb/#!/landing"
+  ],
+  [
+   "USGS Wailuku River gauge",
+   "https://waterdata.usgs.gov/monitoring-location/USGS-16704000/"
+  ],
+  [
+   "Hawaii News Now, Spencer Park paving, Dec 9, 2026",
+   "https://www.hawaiinewsnow.com/2026/12/09/spencer-park-ohaiula-beach-close-paving/"
+  ],
+  [
+   "West Hawaii Today, Punaluʻu lease, Dec 14, 2026",
+   "https://www.westhawaiitoday.com/2026/12/14/hawaii-news/county-obtains-new-lease-for-punaluu-beach-park/"
   ]
  ]
 }
