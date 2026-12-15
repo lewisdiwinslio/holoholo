@@ -347,7 +347,7 @@ body.modal{overflow:hidden}
 .hstrip text{fill:#c8c8e0;font:600 8.5px var(--mono)}.hstrip .tp{fill:#ffffff}
 .hk{display:flex;gap:6px;align-items:center;font-size:13px;color:var(--mut);margin-top:2px;flex-wrap:wrap}
 .hk i{display:inline-block;width:10px;height:10px}.hk .k1{background:#55aaff}.hk .k2{background:linear-gradient(90deg,#ffff55 50%,#aaaaaa 50%);height:5px}.hk .k4{background:#ffff55;height:5px}.hk .k5{background:#aaaaaa;height:5px}.hk .k3{background:#26265a;outline:1px solid #55aaff}
-.tcslot{display:flow-root}.tcard{float:right;width:min(46%,210px);margin:4px 0 8px 12px;border:2px solid var(--yel);background:#000;padding:4px;box-shadow:3px 3px 0 #14005a}
+.tcslot{display:flow-root}#keyswin[open] .ka{display:inline-block;transform:rotate(180deg)}.tcard{float:right;width:min(46%,210px);margin:4px 0 8px 12px;border:2px solid var(--yel);background:#000;padding:4px;box-shadow:3px 3px 0 #14005a}
 @media(max-width:480px){.tcard{float:none;width:auto;max-width:280px;margin:6px 0}}
 .tc-h{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 8px;font:400 12px/1.8 var(--px);color:var(--yel)}
 .tc-h span:last-child{margin-left:auto;text-align:right}
@@ -1046,7 +1046,7 @@ html,body,.intro,button,[role=button]{touch-action:manipulation}
    </div>
  <button type="button" class="bulbtn" id="bulbtn" aria-haspopup="dialog"></button>
  <div class="cgroups" id="tiles"></div>
- <details class="win keyswin" id="keyswin"><summary class="tt"><span class="px">Settings and keys</span><span class="px r" id="keysum">this phone ▾</span></summary><div class="in">
+ <details class="win keyswin" id="keyswin"><summary class="tt"><span class="px">Settings and keys</span><span class="px r" id="keysum">this phone <span class="ka" aria-hidden="true">▾</span></span></summary><div class="in">
      <div class="filt"><button type="button" id="bigbtn" aria-pressed="false">Large text</button></div>
      <div class="filt ghbox" id="ghbox" role="group" aria-label="GitHub key for Claude's notes"><label for="ghkey">GitHub key <small id="ghstate">No key saved</small></label><input type="password" id="ghkey" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Paste a key to save it" aria-describedby="ghnote"><button type="button" id="ghsave">Save</button><button type="button" id="ghdel">Remove</button><p class="fnote" id="ghnote">Lets Refresh start Claude's notes run (closures, Kīlauea and brown water). Kept only on this phone and sent only to api.github.com.</p></div>
      <div class="filt ghbox" id="aqbox" role="group" aria-label="Air quality key for the island's air monitors"><label for="aqkey">Air quality key <small id="aqstate">No key saved</small></label><input type="password" id="aqkey" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Paste a key to save it" aria-describedby="aqnote"><button type="button" id="aqsave">Save</button><button type="button" id="aqdel">Remove</button><p class="fnote" id="aqnote">A free key from aqicn.org lets Refresh read the island's air monitors instead of a model estimate, and shows the one nearest the part of the island you picked. Kept only on this phone and sent only to api.waqi.info.</p></div>
@@ -1056,12 +1056,12 @@ html,body,.intro,button,[role=button]{touch-action:manipulation}
 <section class="view wrap" id="v-about" aria-label="About" hidden>
  <button type="button" class="back" data-go="cond">◂ Back to conditions</button>
  <p class="lede">What's good outside? Hikes, beaches, parks, volcano spots and more all over Hawaiʻi Island, ranked by weather, surf, advisories and closures, with drive times from <b>Keaʻau</b> or the base you pick. Each pick says why.</p>
- <button type="button" class="bulbtn ikbtn" data-ikey="act">? What the icons, colours and map marks mean ▸</button>
+ <button type="button" class="bulbtn ikbtn" data-ikey="act">? What the icons, colours and map marks mean</button>
  <section class="more">
   <div class="cols">
    <div class="win"><div class="tt"><span class="px">sysop.txt</span><span class="px r">1/3</span></div><div class="in">
     <h2>How the ranking works</h2>
-    <p class="note">Every spot starts at 75. Rain takes off up to 35 points, depending on how much rain hurts that spot (muddy trails a lot, a lava tube little). Waterfalls gain a few points after heavy rain, for viewing only. Ocean spots lose up to 40 points as the surf on their own shore (east, west, north or south) rises past 4, 6 and 8 feet, or under a High Surf Advisory; sheltered ponds lose less. Volcano viewing spots gain 12 points while USGS expects a fountaining episode. Whale-watching spots gain 4 points in whale season (November to April) and 8 at its peak (January to March). Long drives from your home base cost a little. Trails, views and coast spots gain up to 12 points on a clear, dry day, and strong wind (20 mph or more) takes 3 to 12 off exposed spots. After dark, spots that face the sunrise gain 4 for tomorrow morning. When the saved conditions are 6 hours old, every score drops 10, and 20 once they're a day old. Drive times start from Keaʻau town unless you set a home or pick another base in Filters. From Keaʻau town they're checked against published trip times; from a home you set and from other bases they're my estimate from the main highways and routing data. Closed spots drop to the bottom, partial closures lose 10. For today and tomorrow, a brown water advisory costs ocean spots 10 and poor air costs volcano spots 10, since those readings change fast. A river running twice its normal flow or more costs the spots on it 10 for today and tomorrow, and 20 at five times normal, when the reading is less than a day old. Each card's hour-by-hour strip marks the driest three hours.</p>
+    <p class="note">Every spot starts at 75. Rain takes off up to 35 points, depending on how much rain hurts that spot (muddy trails a lot, a lava tube little). Waterfalls gain a few points after heavy rain, for viewing only. Ocean spots lose up to 40 points as the surf on their own shore (east, west, north or south) rises past 4, 6 and 8 feet, or under a High Surf Advisory; sheltered ponds lose less. Volcano viewing spots gain 12 points while USGS expects a fountaining episode. Whale-watching spots gain 4 points in whale season (November to April) and 8 at its peak (January to March). Long drives from your home base cost a little. Trails, views and coast spots gain up to 12 points on a clear, dry day, and strong wind (20 mph or more) takes 3 to 12 off exposed spots. After dark, spots that face the sunrise gain 4 for tomorrow morning. When the saved conditions are 6 hours old, every score drops 10, and 20 once they're a day old. Drive times start from Keaʻau town unless you set a home or pick another base in Filters. From Keaʻau town they're checked against published trip times; from a home you set and from other bases they're my estimate from the main highways and routing data. Closed spots drop to the bottom, partial closures lose 10. For today and tomorrow, a brown water advisory costs ocean spots 10 and poor air costs volcano spots 10, since those readings change fast. A river running twice its normal flow or more costs the spots on it 10 for today and tomorrow, and 20 at five times normal, when the reading is less than a day old. The Rainbow Falls lookout is view only, so a high river doesn't mark it down. Each card's hour-by-hour strip marks the driest three hours.</p>
     <p class="note">Activity tags (Snorkel, Whales, Tide pools, Sunrise/sunset, Stargazing, Birds, Food &amp; markets) are more ways to look for a spot. Each lists only places that fit from the spot's own description, the app's own sunrise and sunset lists, or an official page (NOAA's humpback whale sanctuary, the Sanctuary Ocean Count sites, DLNR, the park service, Maunakea's visitor station). A tag never changes a score. With Sunrise/sunset picked, spots whose hourly forecast shows a clear sky at that time move up the list (only when every listed spot has a figure, so one spot can't jump the rest), and a sunrise or sunset that has already passed today moves down. Snorkel spots are ranked by the usual surf and rain scoring, which already favors calm water. Humpbacks are generally here November through April, peaking January to March (NOAA); the Whales list is where to look from shore, never a live sighting. Kids shows the kid-friendly spots within any activity.</p>
    </div></div>
    <div class="win"><div class="tt"><span class="px">caveats.txt</span><span class="px r">2/3</span></div><div class="in">
@@ -7538,6 +7538,7 @@ function liveArt(s,d){
  if(!W.length&&rn!=null&&rain<30&&!dark)W.push("fair weather");
  return {svg:base.replace("</svg>",o.join("")+"</svg>"),words:W};
 }
+function kilAsOf(a){return a?(/k[iī]lauea/i.test(a)?a:/^USGS update /.test(a)?a.replace(/^USGS update /,"USGS Kīlauea update "):`Kīlauea update ${a}`):""}
 function tradingCard(s,d){
  const n=SPOTS.indexOf(s)+1, rw=s.rain>=.6?"high":s.rain>=.35?"some":"low";
  const LA=liveArt(s,d);
@@ -9950,7 +9951,7 @@ function render(){
  }).join("")||`<li class="note">${Q?"No spot by that name or activity. Try part of it, like “falls”, “Puna” or “snorkel”.":emptyTxt(false)||"Nothing here matches your filters."}</li>`;
  } else LIST_DIRTY=true;
  cmpBar();skyLabel();drawTabs();if(SHEET)fillSheet(true);stickUpd();oknSweep();
- document.getElementById("gaps").innerHTML=(C.gaps||[]).map(g=>`<li>${esc(g)}</li>`).join("")+`<li>${esc([C.weatherIssued,C.surfIssued,C.tidesIssued,v.asOf,v.gas].filter(x=>x&&String(x).trim()).map(x=>String(x).trim().replace(/\.$/,"")).join(". "))}.</li>`+hrNotesLi()+keptLi();
+ document.getElementById("gaps").innerHTML=(C.gaps||[]).map(g=>`<li>${esc(g)}</li>`).join("")+`<li>${esc([C.weatherIssued,C.surfIssued,C.tidesIssued,kilAsOf(v.asOf),v.gas].filter(x=>x&&String(x).trim()).map(x=>String(x).trim().replace(/\.$/,"")).join(". "))}.</li>`+hrNotesLi()+keptLi();
  document.getElementById("srcs").innerHTML=(C.sources||[]).map(([t,u])=>`<li><a href="${safeUrl(u)}" target="_blank" rel="noopener">${esc(t)}</a></li>`).join("");
 }
 
@@ -10101,7 +10102,7 @@ function showAge(){
  setTx(document.getElementById("age"),isNaN(t)?"Conditions time unknown":`Updated ${ago(ms)} · ${fmtTime(C.asOf)}`);
  {const dt=document.getElementById("dot"),cn="dot"+(h>=12?" red":h>=3?" amber":"");if(dt&&dt.className!==cn)dt.className=cn}
  const v=C.volcano||{};
- setTx(document.getElementById("srct"),[C.weatherIssued,C.surfIssued,v.asOf?(/k[iī]lauea/i.test(v.asOf)?v.asOf:/^USGS update /.test(v.asOf)?v.asOf.replace(/^USGS update /,"USGS Kīlauea update "):`Kīlauea update ${v.asOf}`):"",notesTxt()].filter(Boolean).join(" · "));
+ setTx(document.getElementById("srct"),[C.weatherIssued,C.surfIssued,kilAsOf(v.asOf),notesTxt()].filter(Boolean).join(" · "));
  const msg=document.getElementById("rmsg"),b=document.getElementById("rbtn"),W=ghWait();
  /* The wait ended: the terminal no longer says it is waiting. */
  if(!busy&&!W&&TERM_WAIT){if(GH_END&&!GH_END.ok)term([["NO CARRIER","err"]]);else term(null)}
