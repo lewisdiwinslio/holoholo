@@ -9310,13 +9310,14 @@ function mapFoam(){if(!N16)return "";const g=GRIDS[1];if(!g)return "";
  if(!SEA2){const o=[];for(let r=1;r<GH;r+=4)for(let c=(r*3)%7;c<GW+6;c+=7)o.push(`<rect x="${c*CELL+1}" y="${r*CELL+5}" width="4" height="1" fill="${r%3?"#3a5ad0":"#2a44b0"}"/>`);SEA2=`<g class="seaw2">${o.join("")}</g>`}
  const d=C.days[day]||{},hi=x=>Math.max(0,+(x&&x.surfMax)||0),S={east:hi(d),north:hi(d.north),west:hi(d.west),south:hi(d.south)},k=JSON.stringify(S);
  if(k===FOAM_K)return SEA2+FOAM_S;FOAM_K=k;
- let n=0,sx=0,sy=0;for(let r=0;r<GH;r++)for(let c=0;c<GW;c++)if(g[r][c]){n++;sx+=c;sy+=r}const cx=sx/n,cy=sy/n,o=[];
- const sea=(r,c)=>r>=0&&r<GH&&c>=0&&c<GW&&!g[r][c];
- for(let r=0;r<GH;r++)for(let c=0;c<GW;c++){if(!g[r][c])continue;const nb=[[r-1,c],[r+1,c],[r,c-1],[r,c+1]].filter(([a,b])=>sea(a,b));if(!nb.length)continue;
-  const ang=(Math.atan2(c-cx,cy-r)*180/Math.PI+360)%360,side=ang<45||ang>=315?"north":ang<135?"east":ang<225?"south":"west",h=S[side];
-  if(h<4||((r*5+c*3)%(h>=8?1:h>=6?2:3)))continue;
-  for(const[a,b]of nb)o.push(`<rect x="${b*CELL+(b<c?4:0)}" y="${a*CELL+(a<r?4:0)}" width="${b===c?CELL:4}" height="${a===r?CELL:4}" fill="#ffffff" class="f2" style="--d:${((r+c)%4)*.35}s"/>`)}
- FOAM_S=o.join("");return SEA2+FOAM_S}
+ /* Foam follows the real coastline, a little out to sea, so it lines up with the coast at every zoom; one path per flicker group keeps it light. */
+ if(!COASTI)COASTI=COAST.map(p=>islXY(p[1],p[0]));const P=COASTI;let cx=0,cy=0;for(const[x,y]of P){cx+=x;cy+=y}cx/=P.length;cy/=P.length;const o=["","","",""];
+ for(let i=0;i<P.length;i++){const[x0,y0]=P[i],[x1,y1]=P[(i+1)%P.length],dx=x1-x0,dy=y1-y0,L=Math.hypot(dx,dy);if(!L)continue;
+  const mx=(x0+x1)/2,my=(y0+y1)/2,ang=(Math.atan2(mx-cx,cy-my)*180/Math.PI+360)%360,side=ang<45||ang>=315?"north":ang<135?"east":ang<225?"south":"west",h=S[side];if(h<4)continue;
+  let nx=dy/L,ny=-dx/L;if(inPoly(mx+nx*2,my+ny*2,P)){nx=-nx;ny=-ny}
+  const rows=h>=8?3:h>=6?2:1,gap=h>=8?1:h>=6?2:3;
+  for(let k=0,t=0;t<L;k++,t+=1.5){for(let w=0;w<rows;w++){if((i*7+k*3+w*5)%(gap+w)!==0)continue;const d=2+w*1.6,x=x0+dx*t/L+nx*d,y=y0+dy*t/L+ny*d;o[(i+k+w)%4]+=`M${x.toFixed(1)} ${y.toFixed(1)}h1v1h-1z`}}}
+ FOAM_S=o.map((d,j)=>d?`<path d="${d}" fill="#ffffff" class="f2" style="--d:${(j*.35).toFixed(2)}s"/>`:"").join("");return SEA2+FOAM_S}
 function mapRain(){const d=C.days[day];if(!d||!GRIDS[1])return "";const k=[d.date,C.asOf,Object.keys(C.areas||{}).length].join("|");if(k===RAIN_K)return RAIN_S;
  const P=rainAt(d);if(!P){RAIN_K=k;RAIN_S="";return ""}const g=GRIDS[1],out=[];
  for(let r=0;r<GH;r++){let run=null;const flush=c=>{if(run&&run.lv)out.push(`<rect x="${run.c*CELL}" y="${r*CELL}" width="${(c-run.c)*CELL}" height="${CELL}" fill="url(#rain${run.lv})"/>`);run=null};
