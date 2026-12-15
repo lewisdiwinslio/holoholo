@@ -347,7 +347,7 @@ body.modal{overflow:hidden}
 .hstrip text{fill:#c8c8e0;font:600 8.5px var(--mono)}.hstrip .tp{fill:#ffffff}
 .hk{display:flex;gap:6px;align-items:center;font-size:13px;color:var(--mut);margin-top:2px;flex-wrap:wrap}
 .hk i{display:inline-block;width:10px;height:10px}.hk .k1{background:#55aaff}.hk .k2{background:linear-gradient(90deg,#ffff55 50%,#aaaaaa 50%);height:5px}.hk .k4{background:#ffff55;height:5px}.hk .k5{background:#aaaaaa;height:5px}.hk .k3{background:#26265a;outline:1px solid #55aaff}
-.tcard{float:right;width:min(46%,210px);margin:4px 0 8px 12px;border:2px solid var(--yel);background:#000;padding:4px;box-shadow:3px 3px 0 #14005a}
+.tcslot{display:flow-root}.tcard{float:right;width:min(46%,210px);margin:4px 0 8px 12px;border:2px solid var(--yel);background:#000;padding:4px;box-shadow:3px 3px 0 #14005a}
 @media(max-width:480px){.tcard{float:none;width:auto;max-width:280px;margin:6px 0}}
 .tc-h{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 8px;font:400 12px/1.8 var(--px);color:var(--yel)}
 .tc-h span:last-child{margin-left:auto;text-align:right}
@@ -4292,7 +4292,7 @@ const SPOTS = [
   about:"Eruption viewing on the south side of the caldera, about a mile from parking.",link:"https://www.nps.gov/havo/learn/news/20261007-nr-trail-closures.htm"},
  {id:"akaka",name:"ʻAkaka Falls",area:"Honomū",cat:["waterfall","hike","park"],drive:35,lat:19.854,lon:-155.152,rain:.35,fall:1,
   about:"Short paved loop, with some steps, through rainforest to a 442-ft waterfall. Open daily 8:30 AM to 5 PM. Free for Hawaiʻi residents with ID; visitors pay $5 a person and $10 to park.",link:"https://dlnr.hawaii.gov/dsp/parks/hawaii/akaka-falls-state-park/"},
- {id:"wailuku",name:"Rainbow Falls (Waiānuenue)",area:"Hilo",cat:["waterfall","park"],drive:20,lat:19.719,lon:-155.108,rain:.25,fall:1,
+ {id:"wailuku",name:"Rainbow Falls (Waiānuenue)",area:"Hilo",cat:["waterfall","park"],drive:20,lat:19.719,lon:-155.108,rain:.25,fall:1,look:1,
   about:"Roadside lookout over an 80 ft falls on the Wailuku River; morning sun makes the rainbows. Open 7 AM to 5:30 PM. Free for Hawaiʻi residents with ID; visitors pay entry and parking.",link:"https://dlnr.hawaii.gov/dsp/parks/hawaii/wailuku-river-state-park/"},
  {id:"boilingpots",name:"Boiling Pots (Peʻepeʻe Falls)",area:"Hilo",cat:["waterfall","park"],drive:22,lat:19.7153,lon:-155.1306,rain:.25,fall:1,river:"wailuku",
   about:"Lookout about a mile above Rainbow Falls, over a chain of round lava pools that churn like boiling water after rain, with Peʻepeʻe Falls behind. No swimming from the lookout; stay behind the rails. Open 7 AM to 5:30 PM.",link:"https://dlnr.hawaii.gov/dsp/parks/hawaii/wailuku-river-state-park/"},
@@ -8757,7 +8757,7 @@ function score(s,d){
  }else if(C.days.indexOf(d)===todayIdx()+1&&afterDark(todayIdx())&&sn&&sn[0]&&SUNK[s.id]==="r"){sc+=4;pts.push(["Sunrise view",4]);why.push(["p",`Faces the sunrise, ${sn[0]}`])}
  const rv=(C.rivers||[]).find(x=>(x.spots||[]).includes(s.id)||x.id===s.river);
  const soon=soonDay(d);
- if(rv&&rv.pct>=200){const rA=readAge(rv.at),hp=soon&&rA!=null&&rA<=24?(rv.pct>=500?20:10):0;if(hp){sc-=hp;pts.push(["High river",-hp])}why.push(["m",`${rv.name} was running about ${Math.round(rv.pct/100)} times normal (${rv.at}${oldH(rv.at,"river")?`, ${hrsTxt(oldH(rv.at,"river"))}`:""}). Stay out of the water`])}
+ if(rv&&rv.pct>=200){const rA=readAge(rv.at),hp=soon&&!s.look&&rA!=null&&rA<=24?(rv.pct>=500?20:10):0;if(hp){sc-=hp;pts.push(["High river",-hp])}why.push(["m",`${rv.name} was running about ${Math.round(rv.pct/100)} times normal (${rv.at}${oldH(rv.at,"river")?`, ${hrsTxt(oldH(rv.at,"river"))}`:""}). Stay out of the water`])}
  const wo=C.water&&Array.isArray(C.water.open)?C.water.open:[];
  if(s.ocean&&wo.length&&!isW(s)){if(soon){sc-=10;pts.push(["Brown water advisory",-10])}why.push(["m",`Brown water advisory: ${wo.map(x=>x&&x.t||x).join("; ")}`])}
  const aq=AIR()&&AIR().aqi;
@@ -9021,7 +9021,9 @@ function drawMap(list,bestId){
  /* From a plan: frame the trip, whatever part of the island or Map view is on. */
  {const TR=tripRows(),tk=TR?TR.map(r=>r.s.id).join():"";if(TR&&tk!==TRIP_K)MZ_TRIP=true;TRIP_K=tk}
  const tf=MZ_TRIP&&TRIP_MAP?mzFitTrip():null;MZ_TRIP=false;
- if(tf){MZ.key=key;Object.assign(MZ,tf)}else if(MZ.key!==key||fit){MZ.key=key;if(key!=="view")Object.assign(MZ,key==="all"&&!fit?mzWhole():mzFitPicks())}mzClamp();
+ let fitWhy=0;
+ if(tf){MZ.key=key;Object.assign(MZ,tf);fitWhy=1}else if(MZ.key!==key||fit){MZ.key=key;if(key!=="view"){Object.assign(MZ,key==="all"&&!fit?mzWhole():mzFitPicks());fitWhy=fit?3:2}}mzClamp();
+ const goId=MZ_GO;
  /* See on map (Dec 14): close in on the spot from its page, centred. */
  if(MZ_GO){const s=SPOTS.find(q=>q.id===MZ_GO);MZ_GO=null;if(s){const[x,y]=islXY(s.lat,s.lon);MZ.z=Math.min(ZMAX,Math.max(MZ.z,4));MZ.x=x-260/MZ.z;MZ.y=y-FH/2/MZ.z;mzClamp()}}
  /* Map view (Dec 16): a re-rank keeps the land as drawn and redraws what's on top, so the finer land isn't rebuilt after each pan. */
@@ -9034,7 +9036,8 @@ function drawMap(list,bestId){
  try{m.classList.toggle("mz1",MZW())}catch(e){}
  m.innerHTML=`<g id="mzw" transform="${mzTf()}">${MAP_B0}<g id="mzd">${D.s()}</g><g id="mzr" pointer-events="none" aria-hidden="true">${mapRain()}</g></g><g id="mzo">${mapOver(list,bestId)}</g>`;
  try{mapText(MZ_N[0],MZ_N[1])}catch(e){}
- if(mapFit()&&!MAP_FH2){MAP_FH2=true;try{mzClamp();drawMap(list,bestId)}finally{MAP_FH2=false}}
+ /* Dec 14: the frame height can settle only once the map shows; a view fitted in this draw is fitted again to the new height. */
+ if(mapFit()&&!MAP_FH2){MAP_FH2=true;try{if(fitWhy===1)MZ_TRIP=true;else if(fitWhy===3)MZ_FIT=true;else if(fitWhy===2)MZ.key=null;if(goId)MZ_GO=goId;mzClamp();drawMap(list,bestId)}finally{MAP_FH2=false}}
 }
 let MAP_FH2=false;
 /* Rain shading (Dec 14): each land cell takes the rain chance of the nearest NWS area forecast for the day picked (Hilo's from the day itself).
