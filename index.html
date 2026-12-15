@@ -8076,11 +8076,13 @@ function artNight(s){
  const words=[];
  /* moonlight on the water, under the moon, wider further out; brighter the fuller the moon */
  const M=artMeta(s);
+ const g0=o.length;
  if(mx!=null&&M.seaY!=null&&M.isSea){const R2=rng(hash(id)+211),dim=cc!=null&&cc>=60?.6:1;let any=0;
   for(let y=M.seaY+1;y<64;y++){if(!N16&&(y-M.seaY)%2)continue;if(R2()>.25+m.ill*.75)continue;const sp=1+(y-M.seaY)*.35,n=N16?2:1;
    for(let k=0;k<n;k++){const L=1+((R2()*3)|0),x0=Math.round(mx+(R2()*2-1)*sp)-(L>>1);for(let j=0;j<L;j++){const X=x0+j;if(X<0||X>=W||!M.isSea(X,y))continue;any++;
     if(N16)rc(X,y,k?"#c8d8ff":"#fff6c8",(k?.5:.85)*dim*(.5+m.ill*.5));else rc(X,y,"#ffffcc")}}}
   if(any)words.push("moonlight")}
+ const glade=o.splice(g0).join("");
  /* lava keeps its glow in the dark */
  const PIT=new Set(["#ff6a2a","#ff9a3a","#ff3a1a"]),volc=!!s.view||/volcano/i.test(String(s.cat||"")),hot=new Uint8Array(W*64);let nh=0;
  for(let i=0;i<W*64;i++){const n=nm(i);if(n==="glow"||(volc&&n==="set"&&PIT.has(g.P[i]))){hot[i]=1;nh++}}
@@ -8089,15 +8091,18 @@ function artNight(s){
    for(let dy=-2;dy<=2;dy++)for(let dx=-2;dx<=2;dx++){const dd=Math.abs(dx)+Math.abs(dy);if(!dd||dd>2)continue;const X=x+dx,Y=y+dy;if(X<0||X>=W||Y<0||Y>=64)continue;const j=Y*W+X;if(hot[j])continue;halo.set(j,Math.min(halo.get(j)||9,dd))}}
   for(const[j,dd]of halo){const x=j%W,y=(j/W)|0;if(N16)rc(x,y,"#ff5a1a",dd===1?.38:.16);else if(dd===1&&(x+y)%2===0)rc(x,y,"#aa3300",.85)}
 }
- return {svg:o.join(""),words}}
+ return {svg:o.join(""),glade,words}}
 function liveArt(s,d){
  const base0=spotArt(s),mot=artMotion(s),base=mot?base0.replace("</svg>",mot+"</svg>"):base0;if(!d)return {svg:base,words:[]};
  const ad=areaDay(s,d),D=sDay(s,d),rn=rainOf(s,d,ad),rain=rn??0,o=[],W=[],r=(x,y,w,h,f,c,op)=>o.push(`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}"${c?` class="${c}"`:""}${op!=null?` opacity="${op}"`:""}/>`);
  const today=isTodayDay(d),st=today?skyState():null,dark=!!st&&st.ph==="night",R=rng(hash(s.id)+7);
- if(dark){r(0,0,96,64,"#000018","",.55);let nt=null;try{nt=artNight(s)}catch(e){}
+ let nt=null;
+ if(dark){r(0,0,96,64,"#000018","",.55);try{nt=artNight(s)}catch(e){}
    if(nt){o.push(nt.svg);W.push("night",...nt.words)}else{for(let i=0;i<16;i++)r((R()*95)|0,(R()*18)|0,1,1,"#fff","tw");W.push("night")}}
  /* node 2 moving parts; at night they pass in front of the stars and moon, dimmed like the rest of the picture */
  if(N16)try{const lf=artLife(s,d,ad,D);if(lf)o.push(dark?`<g style="filter:brightness(.45)">${lf}</g>`:lf)}catch(e){}
+ /* moonlight sits on top of the moving waves, so the swell carries it instead of hiding it */
+ if(nt&&nt.glade)o.push(nt.glade);
  if(rain>=40){const a=Math.min(.42,(rain-30)/140);r(0,0,96,64,dark?"#000010":"#2a3048","",a.toFixed(2));r(0,0,96,22,dark?"#000010":"#3a4058","",(a*.8).toFixed(2))}
  /* Dec 15: when the score takes points off for rain (from about a 24% chance at rain-sensitive spots), the picture shows light showers too, so the words and the picture agree. */
  const lite=rain<40&&rn!=null&&Math.round(rain*(s.rain||0)*.35)>=5;
