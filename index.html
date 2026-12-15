@@ -9004,25 +9004,26 @@ function mapTag(LB,L,x,y,col,mid){const w=Math.max(...L.map(t=>t.length))*11+6,x
 const surfLab=w=>{const sv=String(w.surf||"").match(/\d+–\d+ ft/);return (w.surfEst?"SEAS ":"SURF ")+(sv?sv[0].toUpperCase().replace(" FT","FT"):`~${w.surfMax}FT`)}, surfCol=w=>w.hsa||w.surfMax>=8?"#ff5555":w.surfMax>=6?"#ffaa33":"#aaffff";
 /* Surf on the map follows the region (Dec 13): the east shore's for East and Whole island; elsewhere that region's own coast when its surf forecast is saved, otherwise nothing. */
 function swellArrows(LB){
- const d=C.days[day];let rg=REG_MULTI?RG:"east";if(!d)return "";
- /* audit: in Map view, label the shore of the part the view mostly covers */
- if(rg==="view")rg=MV&&MV.rg||"east";
- if(rg!=="east"&&rg!=="all"){const A=MAP_A.length?MAP_A:[[260,372]],cx=A.reduce((a,p)=>a+p[0],0)/A.length,cy=A.reduce((a,p)=>a+p[1],0)/A.length;
-  return (rg==="nkohala"?[["west",8,60],["north",170,60]]:rg==="south"?[["south",200,690]]:rg==="skona"?[["west",8,690]]:[["west",8,60]]).map(([k,x,y])=>{const w=d[k];
-  if(!(w&&typeof w==="object"&&typeof w.surfMax==="number"&&!w.surfNone))return "";const L=[k.toUpperCase()+" SHORE",surfLab(w)];
-  {const p=seaXY(LB,L,k==="west"?0:k==="north"?cx:cx,k==="west"?cy:k==="north"?0:FH);if(p){x=p[0];y=p[1]}}
-  return mapTag(LB,L,x,y,surfCol(w))}).join("")}
- if(d.surfNone)return "";const m=String(d.wind||"").match(/^(N|NNE|NE|ENE|E|ESE|SE|SSE|S)\b/);if(!m)return "";
+ const d=C.days[day];if(!d)return "";
+ /* surf for every shore whose coast is in view: east (with the swell arrows), north, west and south */
+ let g="";const m=!d.surfNone&&String(d.wind||"").match(/^(N|NNE|NE|ENE|E|ESE|SE|SSE|S)\b/);if(m){
  const th=DIRS[m[1]]*Math.PI/180, vx=-Math.sin(th), vy=Math.cos(th), len=Math.min(56,18+(d.surfMax||4)*3.5);
  const col=d.hsa||d.surfMax>=8?"#ff5555":d.surfMax>=6?"#ffaa33":"#aaffff";
  const pts=[[20.0,-155.14],[19.79,-154.97],[19.58,-154.86],[19.38,-154.9]];
- let g="";for(const [la,lo] of pts){const [hx,hy]=proj(la,lo);if(!inView(hx,hy,8))continue;let ln=len;if(vx<0)ln=Math.min(ln,(hx-514)/vx);if(vx>0)ln=Math.min(ln,(hx-6)/vx);if(vy>0)ln=Math.min(ln,(hy-4)/vy);if(vy<0)ln=Math.min(ln,(hy-FH+4)/vy);if(ln<14)continue;const tx=hx-vx*ln,ty=hy-vy*ln;
+ for(const [la,lo] of pts){const [hx,hy]=proj(la,lo);if(!inView(hx,hy,8))continue;let ln=len;if(vx<0)ln=Math.min(ln,(hx-514)/vx);if(vx>0)ln=Math.min(ln,(hx-6)/vx);if(vy>0)ln=Math.min(ln,(hy-4)/vy);if(vy<0)ln=Math.min(ln,(hy-FH+4)/vy);if(ln<14)continue;const tx=hx-vx*ln,ty=hy-vy*ln;
   const nx=-vy,ny=vx,a=[hx,hy],b=[hx-vx*10+nx*6,hy-vy*10+ny*6],c2=[hx-vx*10-nx*6,hy-vy*10-ny*6];
-  g+=`<g class="swell" style="--dx:${(vx*5).toFixed(1)}px;--dy:${(vy*5).toFixed(1)}px"><path d="M${tx.toFixed(0)} ${ty.toFixed(0)}L${(hx-vx*8).toFixed(0)} ${(hy-vy*8).toFixed(0)}" stroke="#000" stroke-width="6"/><path d="M${tx.toFixed(0)} ${ty.toFixed(0)}L${(hx-vx*8).toFixed(0)} ${(hy-vy*8).toFixed(0)}" stroke="${col}" stroke-width="3" stroke-dasharray="6 4"/><path d="M${a.join(" ")}L${b.map(v=>v.toFixed(0)).join(" ")}L${c2.map(v=>v.toFixed(0)).join(" ")}Z" fill="${col}" stroke="#000" stroke-width="1.5"/></g>`}
- const [lx,ly]=proj(19.95,-154.95),EL=["EAST SHORE",surfLab(d)];
- /* zoomed in: the tag goes in clear sea near the east shore, and only while that shore is about in view */
- if(!MZW()){const p=inView(lx,ly,-60)?seaXY(LB,EL,lx,ly-24):null;return `<g pointer-events="none" aria-hidden="true">${g}</g>`+(p?mapTag(LB,EL,p[0],p[1],col):"")}
- return `<g pointer-events="none" aria-hidden="true">${g}</g>`+mapTag(LB,EL,lx,ly-24,col,true);
+  g+=`<g class="swell" style="--dx:${(vx*5).toFixed(1)}px;--dy:${(vy*5).toFixed(1)}px"><path d="M${tx.toFixed(0)} ${ty.toFixed(0)}L${(hx-vx*8).toFixed(0)} ${(hy-vy*8).toFixed(0)}" stroke="#000" stroke-width="6"/><path d="M${tx.toFixed(0)} ${ty.toFixed(0)}L${(hx-vx*8).toFixed(0)} ${(hy-vy*8).toFixed(0)}" stroke="${col}" stroke-width="3" stroke-dasharray="6 4"/><path d="M${a.join(" ")}L${b.map(v=>v.toFixed(0)).join(" ")}L${c2.map(v=>v.toFixed(0)).join(" ")}Z" fill="${col}" stroke="#000" stroke-width="1.5"/></g>`}}
+ const ok=w=>w&&typeof w==="object"&&typeof w.surfMax==="number"&&!w.surfNone,whole=MZW(),out=[];
+ /* points along each coast, and which way the open sea is from them; a shore gets its tag when any of its coast is in view */
+ const COASTS={east:[[19.95,-155.02,30,-10],[19.73,-155.04,40,0],[19.5,-154.83,40,0],[19.33,-154.98,30,30]],
+  north:[[20.24,-155.8,0,-40],[20.17,-155.66,10,-40],[20.05,-155.45,20,-40]],
+  west:[[19.64,-156.0,-60,0],[19.85,-156.0,-60,0],[20.02,-155.84,-60,0],[19.45,-155.92,-60,0],[19.2,-155.91,-60,0]],
+  south:[[18.92,-155.68,0,40],[19.07,-155.56,10,40],[19.02,-155.8,-10,40],[19.2,-155.3,10,40]]};
+ for(const k of ["east","north","west","south"]){const w=k==="east"?d:d[k];if(!ok(w))continue;const L=[k.toUpperCase()+" SHORE",surfLab(w)],col=surfCol(w);
+  if(k==="east"&&whole){const [lx,ly]=proj(19.95,-154.95);out.push(mapTag(LB,L,lx,ly-24,col,true));continue}
+  let p=null;for(const [la,lo,ox,oy] of COASTS[k]){const [hx,hy]=proj(la,lo);if(!inView(hx,hy,-10))continue;p=seaXY(LB,L,hx+ox,hy+oy);if(p)break}
+  if(p)out.push(mapTag(LB,L,p[0],p[1],col))}
+ return (g?`<g pointer-events="none" aria-hidden="true">${g}</g>`:"")+out.join("");
 }
 /* Swipe left or right to change the day. */
 function swipeInit(){
