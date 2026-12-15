@@ -235,7 +235,7 @@ async function main() {
   ok(phoneCalls().length > 20 && n0 > 20, `phone sources read again (${phoneCalls().length} calls)`);
   ok(/^2026-12-14T10:00:0\d-10:00$/.test(R.C.asOf), "new phone doc shown (" + R.C.asOf + ")");
   ok(!ghCalls().length, "no GitHub calls");
-  ok(/need the GitHub key: the GitHub key in Settings and keys, at the bottom of this page/.test(msg()), "key-needed line: " + msg());
+  ok(/need the GitHub key\. You can add it in Settings and keys, at the bottom of this page/.test(msg()), "key-needed line: " + msg());
   ok(/9600 BPS/.test(term()) && /DOWNLOAD COMPLETE/.test(term()), "terminal: " + term());
   ok(els.rbtn.textContent === "Refresh conditions" && els.rbtn.attrs["aria-disabled"] === "false", "button back to Refresh conditions");
 

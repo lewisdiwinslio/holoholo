@@ -10929,7 +10929,7 @@ function aqBoxSync(note){const k=!!aqKey();setTx(document.getElementById("aqstat
 function ghWait(){const w=LS(GH_WAIT,null);return w&&typeof w==="object"&&+w.start>0?w:null}
 function setWait(w){try{if(w)localStorage.setItem(GH_WAIT,JSON.stringify(w));else localStorage.removeItem(GH_WAIT)}catch(e){}}
 function reqAt(){const w=ghWait();return w?+w.start:0}
-const NOKEY_MSG="Claude's notes (closures, Kīlauea and brown water) need the GitHub key: the GitHub key in Settings and keys, at the bottom of this page.";
+const NOKEY_MSG="Claude's notes (closures, Kīlauea and brown water) need the GitHub key. You can add it in Settings and keys, at the bottom of this page.";
 function notesAsOf(n){const p=n&&typeof n==="object"?(n.payload&&typeof n.payload==="object"?n.payload:n):null;const t=p&&typeof p.asOf==="string"?+new Date(p.asOf):NaN;return t}
 function notesOk(n){return !!n&&typeof n==="object"&&!Array.isArray(n)&&!isNaN(notesAsOf(n))}
 let TERM_WAIT=false;
@@ -11044,7 +11044,7 @@ document.getElementById("bigbtn").addEventListener("click",()=>{setBig(!BIG);ren
 function keysOpen(){try{const k=document.getElementById("keyswin");if(k)k.open=true}catch(e){}}
 async function ghStart(){const msg=document.getElementById("rmsg"),key=ghKey();if(!key){LAST_MSG=NOKEY_MSG;keysOpen();showAge();return}
  busy=true;confirmEarly=false;rbtnSet("Starting…",true);
- term([["ATDT EAST-SIDE-BBS"],[`CONNECT ${N16?14400:9600} BPS`],["SENDING REFRESH REQUEST"]],true);
+ term([["ATDT HOLOHOLO-BBS"],[`CONNECT ${N16?14400:9600} BPS`],["SENDING REFRESH REQUEST"]],true);
  try{
   const L=await gh(key,"GET",`/repos/${GH_REPO}/releases?per_page=100`);
   for(const x of Array.isArray(L)?L:[]){const tag=String(x&&x.tag_name||"");if(!tag.startsWith("refresh-"))continue;
@@ -11054,7 +11054,7 @@ async function ghStart(){const msg=document.getElementById("rmsg"),key=ghKey();i
   await gh(key,"POST",`/repos/${GH_REPO}/releases`,{tag_name:tag,target_commitish:"main",name:"Refresh",body:"Started from the Holoholo app",draft:false,prerelease:false});
   const n=NOTES?notesAsOf(NOTES):NaN;
   setWait({start:Date.now(),before:isNaN(n)?0:n,tag});GH_END=null;
-  term([[`CONNECT ${N16?14400:9600} BPS`],["REQUEST SENT. NEW CONDITIONS IN A FEW MINUTES"],["WAITING FOR CARRIER"]],true);
+  term([[`CONNECT ${N16?14400:9600} BPS`],["REQUEST SENT. CLAUDE NOTES IN A FEW MINUTES"],["WAITING FOR CARRIER"]],true);
   busy=false;showAge();ghPollSoon();
  }catch(e){busy=false;GH_END={ok:false};term([["NO CARRIER","err"]]);LAST_MSG=[LAST_MSG,ghErrText(e)].filter(Boolean).join(" ");rbtnSet("Refresh conditions",false);showAge()}}
 function ghPollSoon(ms){clearTimeout(POLL_T);POLL_T=setTimeout(ghPoll,ms==null?POLL_MS:ms)}
@@ -11078,7 +11078,7 @@ async function ghPoll(){const W=ghWait();if(!W||POLLING)return;const key=ghKey()
 async function doRefresh(){
  const msg=document.getElementById("rmsg");
  busy=true;confirmEarly=false;GH_END=null;LAST_MSG="";rbtnSet("Refreshing…",true);msg.textContent="Reading NWS, NOAA, USGS and Open-Meteo…";
- term([["ATDT EAST-SIDE-BBS"],["RING... RING..."],[`CONNECT ${N16?14400:9600} BPS`],["READING NWS, NOAA AND USGS"]],true);
+ term([["ATDT HOLOHOLO-BBS"],["RING... RING..."],[`CONNECT ${N16?14400:9600} BPS`],["READING NWS, NOAA, USGS AND OPEN-METEO"]],true);
  const r=await phoneLoad();LAST_MSG=phoneMsg(r);busy=false;
  if(!ghKey()){LAST_MSG+=" "+NOKEY_MSG;term(r.ok?[[`CONNECT ${N16?14400:9600} BPS`],["FORECASTS UPDATED "+docT(new Date(Date.now()).toISOString()).toUpperCase()],["DOWNLOAD COMPLETE"]]:[["NO CARRIER","err"]]);rbtnSet("Refresh conditions",false);showAge();return}
  /* A Claude run costs usage: when its notes are under an hour old, ask first (the forecasts are read again either way). */
