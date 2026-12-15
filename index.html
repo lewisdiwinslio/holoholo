@@ -5268,12 +5268,12 @@ const regionsUsed=()=>REGIONS.filter(r=>r[0]!=="all"&&SPOTS.some(s=>regionOf(s)=
 /* Spots in the region picked in Filters (all of them while only one region has spots). */
 const inRG=s=>RG==="view"?!!MV&&MV.ids.has(s.id):!REG_MULTI||RG==="all"||regionOf(s)===RG, rgSpots=()=>SPOTS.filter(inRG);
 const RG_BASE={east:"hilo",kona:"kona",skona:"captaincook",kohala:"waikoloa",nkohala:"waimea",south:"naalehu"};
-/* When the part of the island you're looking at is an hour or more from your base, offer the base with the shortest typical drive to its spots (Dec 14, lewis: "exactly what I wanted"):
+/* When the part of the island you're looking at is an hour or more from your base, or a base cuts the drive at least in half, offer the base with the shortest typical drive to its spots (Dec 14, lewis: "exactly what I wanted"):
    home when it's within 15 minutes of the best, and only when the offer saves 20 minutes or more. */
 let FAR_K="",FAR_B=null;
-function farNote(){const vw=REG_MULTI&&RG==="view",rg=vw?rgOf():REG_MULTI?RG:"east";if(rg==="all")return null;const S=rgSpots(),med=b=>{const m=S.map(s=>b===BASE?dv(s):dvAt(b,s)).sort((a,c)=>a-c);return m[m.length>>1]};if(!S.length)return null;const md=med(BASE);if(md<60)return null;
+function farNote(){const vw=REG_MULTI&&RG==="view",rg=vw?rgOf():REG_MULTI?RG:"east";if(rg==="all")return null;const S=rgSpots(),med=b=>{const m=S.map(s=>b===BASE?dv(s):dvAt(b,s)).sort((a,c)=>a-c);return m[m.length>>1]};if(!S.length)return null;const md=med(BASE);if(md<25)return null;
  const fk=[RG,vw&&MV?MV.k:"",BASE,HOMEB,BASES.length].join("|");if(fk!==FAR_K){FAR_K=fk;let best=null,bv=1e9;for(const b of BASES){if(b[0]==="here")continue;const v=med(b[0]);if(v<bv){bv=v;best=b[0]}}
-  const hv=HOMEB!=="here"&&BASES.some(b=>b[0]===HOMEB)?med(HOMEB):1e9;FAR_B=hv<=bv+15?HOMEB:best;if(FAR_B&&md-med(FAR_B)<20)FAR_B=null}
+  const hv=HOMEB!=="here"&&BASES.some(b=>b[0]===HOMEB)?med(HOMEB):1e9;FAR_B=hv<=bv+15?HOMEB:best;if(FAR_B){const fv=med(FAR_B);/* Dec 14, lewis: also under an hour, when a town cuts the drive at least in half */if(md-fv<20||(md<60&&fv>md/2))FAR_B=null}}
  const sb=FAR_B;if(!sb||sb===BASE)return null;
  const rn=vw?"This part of the map":(REGIONS.find(r=>r[0]===rg)||[0,""])[1],t=md<75?Math.round(md/5)*5+" min":Math.round(md/30)/2+" h";
  return {text:`${rn} is about ${t} from ${baseName()}.`,base:sb,btn:sb===HOMEB?`Drive times from home`:`Drive times from ${bName(sb)}`}}
