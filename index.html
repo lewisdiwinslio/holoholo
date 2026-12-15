@@ -8245,14 +8245,17 @@ function skyDraw(now){
  if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H}
  const st=skyState(), w=nowWx()||{pop:0,sky:30,wind:8}, gray=w.sky>=80&&st.ph!=="night", T=now/1000;
  const pal={night:["#000008","#03031a","#06062a","#0c0c3c","#14145a"],dawn:["#14084a","#3a1a8a","#a03ab0","#ff6a5a","#ffb040"],dusk:["#14084a","#3a1a8a","#c03ad6","#ff5a5a","#ffaa33"],day:gray?["#3a4a7a","#4a5a8a","#5a6a9a","#6a7aaa","#7a8aba"]:["#1a4aff","#2a6aff","#3a7aff","#55aaff","#88ccff"]}[st.ph];
- const bh=Math.ceil(H/pal.length);pal.forEach((col,i)=>{c.fillStyle=col;c.fillRect(0,i*bh,W,bh+1);if(i){c.fillStyle=pal[i-1];for(let x=(i%2);x<W;x+=2)c.fillRect(x,i*bh,1,1)}});
+ let g16=false;if(N16){try{const k=pal.join()+W+"x"+H;if(!SKY.g16||SKY.g16.k!==k){const cv2=document.createElement("canvas");cv2.width=W;cv2.height=H;const x2=cv2.getContext("2d"),im=x2.createImageData(W,H),Gs=SKY16(pal,W,H);
+   for(let i=0;i<W*H;i++){const n=parseInt(Gs[i].slice(1),16);im.data[i*4]=n>>16&255;im.data[i*4+1]=n>>8&255;im.data[i*4+2]=n&255;im.data[i*4+3]=255}x2.putImageData(im,0,0);SKY.g16={k,cv:cv2}}
+  c.drawImage(SKY.g16.cv,0,0);g16=true}catch(e){g16=false}}
+ if(!g16){const bh=Math.ceil(H/pal.length);pal.forEach((col,i)=>{c.fillStyle=col;c.fillRect(0,i*bh,W,bh+1);if(i){c.fillStyle=pal[i-1];for(let x=(i%2);x<W;x+=2)c.fillRect(x,i*bh,1,1)}})}
  const clear=1-w.sky/100;
  if(st.ph==="night"){c.fillStyle="#fff";SKY.stars.forEach(([x,y,k],i)=>{if(k>clear+.15)return;if(!SKY.still&&((T*2+i)|0)%7===0)return;c.fillRect((x*W)|0,(y*H)|0,1,1)});
   const m=moonAt(Date.now()),mx=(W*(.12+.76*st.f))|0,my=(H*.18+Math.sin(Math.PI*st.f)*-H*.08+H*.08)|0;
   for(let y=0;y<7;y++)for(let x=0;x<7;x++){const dx=x-3,dy=y-3;if(dx*dx+dy*dy>10)continue;const half=Math.sqrt(Math.max(.1,10-dy*dy)),xn=dx/half,cut=1-2*m.ill,lit=m.wax?xn>cut:xn<-cut;c.fillStyle=lit?"#ffffcc":"#1a1a3a";c.fillRect(mx+x,my+y,1,1)}}
- else{const sx=(W*(.08+.84*st.f))|0,sy=(H*.75-Math.sin(Math.PI*Math.max(0,Math.min(1,st.f)))*H*.6)|0;c.fillStyle=st.ph==="day"?"#ffff55":"#ffaa33";if(!gray||st.ph!=="day"){c.fillRect(sx-2,sy-1,5,3);c.fillRect(sx-1,sy-2,3,5)}}
- const nc=Math.round(w.sky/100*SKY.clouds.length), cc=st.ph==="night"?(w.pop>=50?"#22223a":"#2a2a4a"):w.pop>=50?"#9a9ab4":st.ph==="day"?"#ffffff":"#ffc0a0";
- for(let i=0;i<nc;i++){const [x0,y0,len,sp]=SKY.clouds[i];const x=((((x0*W+(SKY.still?0:T*sp*(1+w.wind/10)))%(W+len*3))+W+len*3)%(W+len*3))-len*2,y=(y0*H)|0;c.fillStyle=cc;c.fillRect(x|0,y,len*2,2);c.fillRect((x+2)|0,y-1,len,1);c.fillRect((x+len*.6)|0,y-2,len*.6|0,1)}
+ else{const sx=(W*(.08+.84*st.f))|0,sy=(H*.75-Math.sin(Math.PI*Math.max(0,Math.min(1,st.f)))*H*.6)|0;c.fillStyle=st.ph==="day"?"#ffff55":"#ffaa33";if(!gray||st.ph!=="day"){if(N16){const f=c.fillStyle;c.fillStyle=st.ph==="day"?"#fff6b0":"#ffcc66";for(let dy=-4;dy<=4;dy++)for(let dx=-4;dx<=4;dx++){const r=dx*dx+dy*dy;if(r>=8&&r<=17&&((dx+dy)&1)===0)c.fillRect(sx+dx,sy+dy,1,1)}c.fillStyle=f}c.fillRect(sx-2,sy-1,5,3);c.fillRect(sx-1,sy-2,3,5);if(N16){c.fillStyle="#ffffff";c.fillRect(sx-1,sy-1,1,1)}}}
+ const cs=st.ph==="night"?"#1a1a30":w.pop>=50?"#7a7a94":st.ph==="day"?"#c8d4ee":"#c87a8a";const nc=Math.round(w.sky/100*SKY.clouds.length), cc=st.ph==="night"?(w.pop>=50?"#22223a":"#2a2a4a"):w.pop>=50?"#9a9ab4":st.ph==="day"?"#ffffff":"#ffc0a0";
+ for(let i=0;i<nc;i++){const [x0,y0,len,sp]=SKY.clouds[i];const x=((((x0*W+(SKY.still?0:T*sp*(1+w.wind/10)))%(W+len*3))+W+len*3)%(W+len*3))-len*2,y=(y0*H)|0;c.fillStyle=cc;c.fillRect(x|0,y,len*2,2);c.fillRect((x+2)|0,y-1,len,1);c.fillRect((x+len*.6)|0,y-2,len*.6|0,1);if(N16){c.fillStyle=cs;c.fillRect((x+1)|0,y+1,len*2-2,1)}}
  if(w.pop>=40){const n=Math.round(w.pop/100*SKY.drops.length);c.fillStyle=st.ph==="night"?"#3a6aff":"#aaddff";for(let i=0;i<n;i++){const [x0,y0,sp]=SKY.drops[i];const y=((y0*H+(SKY.still?0:T*40*sp))%H),x=((x0*W-(SKY.still?0:T*8*sp))%W+W)%W;c.fillRect(x|0,y|0,1,2)}}
  const intro=cv.parentElement;intro.classList.toggle("sky-day",st.ph==="day"||st.ph==="dawn"||st.ph==="dusk");
 }
@@ -8311,12 +8314,87 @@ function pngURL(G,W,H){
  const A="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";let s="";
  for(let i=0;i<F.length;i+=3){const n=F[i]<<16|(F[i+1]||0)<<8|(F[i+2]||0);s+=A[n>>18]+A[n>>12&63]+(i+1<F.length?A[n>>6&63]:"=")+(i+2<F.length?A[n&63]:"=")}
  return "data:image/png;base64,"+s}
+/* Node 2: 16-bit redraw of a 200x50 title picture layer. L: colours (null = see-through), P: the scene's palette by role.
+   Splits the picture into shapes by what they are (mountain, forest, sea, cloud...), then shades each shape on its own. */
+function SCENE16(L,P,W,H){
+ const N=W*H,B4=[0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5];
+ const hx=c=>{const n=parseInt(c.slice(1),16);return [n>>16&255,n>>8&255,n&255]};
+ const toHex=(r,g,b)=>"#"+[r,g,b].map(v=>Math.max(0,Math.min(255,Math.round(v))).toString(16).padStart(2,"0")).join("");
+ const hsl=([r,g,b])=>{r/=255;g/=255;b/=255;const M=Math.max(r,g,b),m=Math.min(r,g,b),l=(M+m)/2;let h=0,s=0;if(M!==m){const d=M-m;s=l>.5?d/(2-M-m):d/(M+m);h=M===r?(g-b)/d+(g<b?6:0):M===g?(b-r)/d+2:(r-g)/d+4;h*=60}return [h,s,l]};
+ const rgb=(h,s,l)=>{h=((h%360)+360)%360;const c=(1-Math.abs(2*l-1))*s,x=c*(1-Math.abs((h/60)%2-1)),m=l-c/2;const [r,g,b]=h<60?[c,x,0]:h<120?[x,c,0]:h<180?[0,c,x]:h<240?[0,x,c]:h<300?[x,0,c]:[c,0,x];return toHex((r+m)*255,(g+m)*255,(b+m)*255)};
+ const MEMO=SCENE16.M||(SCENE16.M={});
+ const step=(c,k)=>{if(!k||!c)return c;c=c.toLowerCase();if(c.length===4)c="#"+c[1]+c[1]+c[2]+c[2]+c[3]+c[3];const key=c+k;if(MEMO[key])return MEMO[key];let [h,s,l]=hsl(hx(c));
+  const nl=Math.max(.03,Math.min(.97,l+(l<.15?.045:.065)*k)),ns=Math.max(0,Math.min(1,s*(k>0?.96:1.05)));
+  const nh=s<.08?h:k>0?(h>=60&&h<=260?h-6*k:h+4*k):(h>=60&&h<=260?h-7*k:h-9*k);
+  return MEMO[key]=s<.06?rgb(250,Math.min(.22,.03-.02*k),nl):rgb(nh,ns,nl)};
+ const dz=(v,x,y)=>{const f=Math.floor(v),r=v-f;return f+(r*16>B4[(y&3)*4+(x&3)]?1:0)};
+ const hs=(a,b)=>{let h=(a*374761393+b*668265263)|0;h=Math.imul(h^(h>>>13),1274126177);return ((h^(h>>>16))>>>0)/4294967296};
+ /* what each palette colour is */
+ const ROLE={},put=(ks,r)=>{for(const k of ks){const c=P[k];if(c&&!ROLE[String(c).toLowerCase()])ROLE[String(c).toLowerCase()]=r}};
+ put(["cl","clS"],"cloud");put(["sea","sh","hl"],"sea");put(["for","forL"],"forest");put(["grass"],"grass");
+ put(["ml","mlD","mk","mkD","lit","flow","fog"],"mtn");put(["rock","rockL"],"rock");put(["cliff","cliffL"],"cliff");
+ put(["sand"],"sand");put(["foam","steam","hl","win"],"bright");put(["water","pool"],"water");put(["town"],"town");
+ const lc=i=>L[i]?String(L[i]).toLowerCase():null;
+ const key=new Array(N);for(let i=0;i<N;i++){const c=lc(i);key[i]=c?(ROLE[c]||c):null}
+ /* shapes: joined pixels of the same kind; specks smaller than 10 pixels join the shape around them */
+ const C=new Int32Array(N).fill(-1),area=[],box=[],kind=[];let nc=0;
+ for(let i=0;i<N;i++){if(C[i]>=0||!key[i])continue;const k=key[i],st=[i];C[i]=nc;let a=0;const b=[W,H,0,0];
+  while(st.length){const j=st.pop(),x=j%W,y=(j/W)|0;a++;if(x<b[0])b[0]=x;if(y<b[1])b[1]=y;if(x>b[2])b[2]=x;if(y>b[3])b[3]=y;
+   for(const n of [x>0?j-1:-1,x<W-1?j+1:-1,y>0?j-W:-1,y<H-1?j+W:-1])if(n>=0&&C[n]<0&&key[n]===k){C[n]=nc;st.push(n)}}
+  area.push(a);box.push(b);kind.push(k);nc++}
+ const own=new Int32Array(nc);for(let c=0;c<nc;c++)own[c]=c;
+ for(let pass=0;pass<2;pass++)for(let i=0;i<N;i++){const c=C[i];if(c<0||area[own[c]]>=10||own[c]!==c)continue;
+  const cnt={};let best=-1,bn=0;const x=i%W,y=(i/W)|0;
+  for(let dy=-2;dy<=2;dy++)for(let dx=-2;dx<=2;dx++){const X=x+dx,Y=y+dy;if(X<0||Y<0||X>=W||Y>=H)continue;const d=C[Y*W+X];if(d<0)continue;const o=own[d];if(o===c||area[o]<10)continue;cnt[o]=(cnt[o]||0)+1;if(cnt[o]>bn){bn=cnt[o];best=o}}
+  if(best>=0){own[c]=best;area[best]+=area[c]}}
+ const S=new Int32Array(N).fill(-1);for(let i=0;i<N;i++)if(C[i]>=0)S[i]=own[C[i]];
+ const at=(x,y)=>x<0||y<0||x>=W||y>=H?-2:S[y*W+x];
+ /* how much of each shape is edge: stripy, patterned shapes get only a lit top and a dark base */
+ const edg=new Float32Array(nc);for(let i=0;i<N;i++){const t=S[i];if(t<0)continue;const x=i%W,y=(i/W)|0;if(at(x,y-1)!==t||at(x,y+1)!==t)edg[t]++}
+ const clumpAt=(x,y,t)=>{const cw=6,ch=5,gx=Math.floor(x/cw),gy=Math.floor(y/ch);let d1=1e9,d2=1e9,bx=0,by=0;
+  for(let j=-1;j<=1;j++)for(let i=-1;i<=1;i++){const X=gx+i,Y=gy+j,cx=X*cw+hs(X,Y+t*7)*cw,cy=Y*ch+hs(X+91,Y)*ch,dd=(x-cx)**2+((y-cy)*1.25)**2;if(dd<d1){d2=d1;d1=dd;bx=cx;by=cy}else if(dd<d2)d2=dd}
+  const gap=Math.sqrt(d2)-Math.sqrt(d1);if(gap<.8)return -.8;const ox=x-bx,oy=y-by;return (ox+oy<-1.5?1:ox+oy>2?-.6:0)+(d1<1.5?.3:0)};
+ const grassAt=(x,y)=>{const h=hs(x,Math.floor((y+(x%3))/3));return h<.22&&(y+(x%3))%3===0?.9:h<.22&&(y+(x%3))%3===2?-.7:0};
+ const build=lim=>{const Q=L.slice();
+  for(let i=0;i<N;i++){const t=S[i];if(t<0)continue;const c=L[i],k=kind[t],x=i%W,y=(i/W)|0,b=box[t],hh=Math.max(1,b[3]-b[1]),tY=(y-b[1])/hh,a=area[t];
+   const l0=hsl(hx(lc(i)))[2];if(l0>.86&&k!=="cloud")continue;
+   const u=at(x,y-1)!==t,d=at(x,y+1)!==t,l=at(x-1,y)!==t,r=at(x+1,y)!==t,ul=at(x-1,y-1)!==t,dr=at(x+1,y+1)!==t;
+   let v=0;
+   if(k==="cloud"){v=u?1:tY>.6?-1.4:tY>.35?-.5:0;if(!u&&r&&!l)v-=.6}
+   else if(k==="sea"||k==="water"){if(lc(i)!==String(P.sea).toLowerCase()&&lc(i)!==String(P.water||"").toLowerCase()&&lc(i)!==String(P.pool||"").toLowerCase())continue;
+    /* sea: lighter toward the horizon in soft bands, a bright line at the horizon, and short wave streaks */
+    const g=(.55-tY)*(a>400?2:1),row=Math.floor(g*2+((y*7+(x>>3))%4===0?.5:0))/2;let kk=Math.round(row);if(u&&y>0&&at(x,y-1)<0)kk=2;
+    const w=Math.sin(x*.31+y*2.3+Math.sin(y*.9)*2)+Math.sin(x*.13-y*.5)*.7;if(w>1.5&&!u)kk+=1;
+    kk=Math.max(-2,Math.min(2,kk));if(kk)Q[i]=step(c,kk);continue}
+   else if(hh<=3&&b[2]-b[0]>12)continue;
+   else if(edg[t]>a*.55&&a>=40)continue;
+   else if(a<40||(hh<=7&&b[2]-b[0]>hh*4)||(!ROLE[lc(i)]&&a>=(b[2]-b[0]+1)*(hh+1)*.6&&b[2]-b[0]<70)){const kk=u&&y>0&&!d?1:d&&!u&&y<H-1?-1:0;if(kk)Q[i]=step(c,kk);continue}
+   else{if(u&&y>0)v+=1.25;else if(ul||l)v+=.55;if(d&&y<H-1)v-=1;else if(dr||r)v-=.5;
+    v+=a>1500?(.35-tY)*.9:(.45-tY)*1.4;
+    if(k==="forest")v+=clumpAt(x,y,t)*(a>1500?.55:1);
+    else if(k==="grass")v+=grassAt(x,y);
+    else if(k==="mtn"){if(u&&at(x,y-1)<0)v+=.4;v+=((x*3+y*5)%11===0?-.35:0)}
+    else if(k==="rock"||k==="cliff"){v+=hs(x>>1,y)>.86?.8:hs(x,y>>1)<.1?-.7:0}}
+   const kk=Math.max(-lim,Math.min(lim,dz(v,x,y)));if(kk)Q[i]=step(c,kk)}
+  /* soft shadow along the base of every shape that sits on another one */
+  for(let i=W;i<N;i++){const t=S[i],up=S[i-W];if(t<0||up<0||t===up)continue;if(kind[up]==="cloud"||kind[t]==="cloud"||kind[t]==="sea"||edg[t]>area[t]*.55||edg[up]>area[up]*.55)continue;const b=box[up];if(!b||b[3]-b[1]<3)continue;
+   const x=i%W,y=(i/W)|0;if(((x+y)&1)===0)Q[i]=step(Q[i],-1)}
+  return Q};
+ for(const lim of [3,2,1]){const Q=build(lim),pal=new Set();for(const c of Q)if(c)pal.add(c);if(pal.size<=250)return Q}
+ return L.slice()}
+/* Node 2 sky: the five bands become a smooth dithered gradient with in-between colours. */
+function SKY16(pal,W,H){
+ const hx=c=>{const n=parseInt(c.slice(1),16);return [n>>16&255,n>>8&255,n&255]},mix=(a,b,t)=>{const A=hx(a),B=hx(b);return "#"+[0,1,2].map(i=>Math.round(A[i]+(B[i]-A[i])*t).toString(16).padStart(2,"0")).join("")};
+ const lv=[];pal.forEach((c,i)=>{lv.push(c);if(i+1<pal.length){lv.push(mix(c,pal[i+1],1/3));lv.push(mix(c,pal[i+1],2/3))}});
+ const B4=[0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5],o=new Array(W*H);
+ for(let y=0;y<H;y++){const v=(y+.5)/H*(lv.length-1);for(let x=0;x<W;x++){const f=Math.floor(v),r=v-f;o[y*W+x]=lv[Math.min(lv.length-1,f+(r*16>B4[(y&3)*4+(x&3)]?1:0))]}}
+ return o}
 function drawScene(){
  const el=document.getElementById("scene");if(!el)return;
  const st=skyState(),w=nowWx()||{sky:30,pop:0},ph=st.ph,er=eruptOn(),snow=snowUp(),sc=curScene();SC_CUR=sc;
  const dd=C.days[day]||{},surf=Math.max(0,+dd.surfMax||0);
  const intro=el.parentElement;if(intro&&intro.dataset&&intro.dataset.sc!==sc)intro.dataset.sc=sc;
- const key=[sc,ph,Math.round(st.f*20),Math.round((w.sky||0)/20),snow,er,/^(puna|waipio|holei|punaluu|laupahoehoe)$/.test(sc)?Math.min(5,Math.round(surf/2)):0,SC_PICK&&SC_PICK.id].join("|");if(key===SCENE_KEY&&el.innerHTML)return;SCENE_KEY=key;
+ const key=[N16?16:8,sc,ph,Math.round(st.f*20),Math.round((w.sky||0)/20),snow,er,/^(puna|waipio|holei|punaluu|laupahoehoe)$/.test(sc)?Math.min(5,Math.round(surf/2)):0,SC_PICK&&SC_PICK.id].join("|");if(key===SCENE_KEY&&el.innerHTML)return;SCENE_KEY=key;
  const P=Object.assign({night:{ml:"#1a1846",mk:"#12123a",mlD:"#100e30",mkD:"#0a0a26",lit:"#2a2a60",flow:"#0c0a28",fog:"#24244e",for:"#04140c",forL:"#0a2414",sea:"#04041e",sh:"#3a3a8a",hl:"#d8d8ff",cl:"#2a2a50",clS:"#1a1a3a"},
   dawn:{ml:"#6a3a7a",mk:"#4a2a5a",mlD:"#4a2458",mkD:"#341a44",lit:"#c87a7a",flow:"#3a1a4a",fog:"#8a5a8a",for:"#14281e",forL:"#2a4a2a",sea:"#2a1a5a",sh:"#ff8a5a",hl:"#ffd0a0",cl:"#ffb0a0",clS:"#c87a8a"},
   dusk:{ml:"#5a2a6a",mk:"#3a1a4a",mlD:"#3a1a4a",mkD:"#28102e",lit:"#c86a5a",flow:"#2a1238",fog:"#7a4a7a",for:"#10201a",forL:"#24402a",sea:"#2a1a5a",sh:"#ffaa33",hl:"#ffe0a0",cl:"#ffb080",clS:"#b86a7a"},
@@ -8896,8 +8974,9 @@ function drawScene(){
  }
  /* turn the pixels into rows of rectangles, then the sea shimmer where there's open water */
  const lay=L=>{const u=pngURL(L,W,H);if(u)o.push(`<image href="${u}" x="0" y="0" width="${W}" height="${H}"/>`);else rows(L)};
- if(GA){lay(GA);if(GA.glow)o.push(GA.glow)}
- lay(G);
+ const s16=L=>{if(!N16)return L;try{return SCENE16(L,P,W,H)}catch(e){return L}};
+ if(GA){lay(s16(GA));if(GA.glow)o.push(GA.glow)}
+ lay(s16(G));
  const sx=ph==="night"?null:Math.round(8+184*Math.max(0,Math.min(1,st.f)));
  const sh=[];for(let y=1;y<H;y+=2)for(let x=(y*13)%9;x<W;x+=9){if(G[y*W+x]!==P.sea||G[y*W+x+1]!==P.sea)continue;const near=sx!=null&&Math.abs(x-sx)<14;sh.push(rect(x,y,near?4:2,1,near?P.hl:P.sh))}
  o.push(`<g class="shim">${sh.join("")}</g>`);
@@ -8977,7 +9056,7 @@ function nodeBar(){const n=document.getElementById("nodeN"),b=document.getElemen
 function setNode(on){N16=!!on;try{localStorage.setItem("hh-node",N16?"2":"1")}catch(e){}
  try{document.documentElement.classList.toggle("n16",N16)}catch(e){}
  for(const k in SPR_CACHE)delete SPR_CACHE[k];SPR_DEFS=null;sprDefs();
- MAP_B0=null;for(const k in DET)delete DET[k];MZ_DK=null;FOAM_K="";
+ MAP_B0=null;for(const k in DET)delete DET[k];MZ_DK=null;FOAM_K="";try{if(SKY.ctx)skyDraw(0)}catch(e){}
  nodeBar();try{render()}catch(e){}try{if(SHEET)fillSheet(true)}catch(e){}
  toast(N16?"CONNECT 14400 · node 2, 16-bit":"CONNECT 9600 · node 1, 8-bit")}
 try{nodeBar();document.getElementById("nodebtn").addEventListener("click",()=>setNode(!N16))}catch(e){}
