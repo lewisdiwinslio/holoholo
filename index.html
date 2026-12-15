@@ -8081,9 +8081,10 @@ function liveArt(s,d){
  const base0=spotArt(s),mot=artMotion(s),base=mot?base0.replace("</svg>",mot+"</svg>"):base0;if(!d)return {svg:base,words:[]};
  const ad=areaDay(s,d),D=sDay(s,d),rn=rainOf(s,d,ad),rain=rn??0,o=[],W=[],r=(x,y,w,h,f,c,op)=>o.push(`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}"${c?` class="${c}"`:""}${op!=null?` opacity="${op}"`:""}/>`);
  const today=isTodayDay(d),st=today?skyState():null,dark=!!st&&st.ph==="night",R=rng(hash(s.id)+7);
- if(N16)try{const lf=artLife(s,d,ad,D);if(lf)o.push(lf)}catch(e){}
  if(dark){r(0,0,96,64,"#000018","",.55);let nt=null;try{nt=artNight(s)}catch(e){}
    if(nt){o.push(nt.svg);W.push("night",...nt.words)}else{for(let i=0;i<16;i++)r((R()*95)|0,(R()*18)|0,1,1,"#fff","tw");W.push("night")}}
+ /* node 2 moving parts; at night they pass in front of the stars and moon, dimmed like the rest of the picture */
+ if(N16)try{const lf=artLife(s,d,ad,D);if(lf)o.push(dark?`<g style="filter:brightness(.45)">${lf}</g>`:lf)}catch(e){}
  if(rain>=40){const a=Math.min(.42,(rain-30)/140);r(0,0,96,64,dark?"#000010":"#2a3048","",a.toFixed(2));r(0,0,96,22,dark?"#000010":"#3a4058","",(a*.8).toFixed(2))}
  /* Dec 15: when the score takes points off for rain (from about a 24% chance at rain-sensitive spots), the picture shows light showers too, so the words and the picture agree. */
  const lite=rain<40&&rn!=null&&Math.round(rain*(s.rain||0)*.35)>=5;
