@@ -10170,7 +10170,6 @@ function weekStrip(sp){const f=firstIdx(),W=[];C.days.forEach((x,i)=>{if(i<f)ret
 function sheetHTML(id){
  const d=C.days[day], r=ranked().find(x=>x.s.id===id);if(!r)return "";
  const [_,word,col]=r.closed?[0,"Closed","--closed"]:r.nofc?[0,"No forecast","--closed"]:rate(r.sc), W=splitWhy(r);
- let LA={svg:"",words:[]};try{LA=liveArt(r.s,d)}catch(e){}
  return `<div class="bhead">${spriteSvg(spriteFor(r.s),64,"",sprTip(spriteFor(r.s)))}<div><h2 id="shName">${FAV.has(r.s.id)?'<span class="star" role="img" aria-label="Starred" data-tip="Starred by you" tabindex="0">★</span>':""}${esc(r.s.name)}</h2><div class="mc-tags">${catLetters(r.s)}${r.closed?`<span class="badge" style="--c:var(--closed)" data-tip="Closed that day. The card says why" tabindex="0">CLOSED</span>`:meter(r.sc,word,col)}</div></div></div>`+
  `<div class="meta">${esc(r.s.area)} · about ${dv(r.s)} min from ${esc(baseName())} · ${esc(effLong(r.s))} · ${esc(whenWord())}${BEEN[r.s.id]?'<span class="kidtag beentag" data-tip="Been here (Been-there passport)" tabindex="0">been ✓</span>':""}${myNote(r.s.id).trim()?'<span class="kidtag notetag" data-tip="You wrote a note on this spot" tabindex="0">note ✎</span>':""}</div>`+
  `<p class="mc-links"><a href="${dirUrl(r.s)}" target="_blank" rel="noopener">Directions</a>${r.s.link?` <a href="${safeUrl(r.s.link)}" target="_blank" rel="noopener">Notices and info</a>`:""}${(c=>c?` <a href="${c[1]}" target="_blank" rel="noopener">${esc(c[0])}</a>`:"")(camFor(r.s.id))}</p>`+
@@ -10180,11 +10179,10 @@ function sheetHTML(id){
 (()=>{const t=r.closed?"":uvLine(r.s,d);return t?`<p class="uvl">☀ ${esc(t)}</p>`:""})()+
  `<ul class="why">${whyLi([W.main,...W.rest].filter(Boolean).filter(w=>r.closed||!tagsOf(r.s).includes("whales")||!/^(Peak whale season|Whale season):/.test(w[1])))}</ul>`+W.notes.map(([k,t])=>`<p class="pnote">${esc(t)}</p>`).join("")+
  `<p class="sabout">${esc(r.s.about)}</p>`+
- (LA.svg?`<div class="bart">${LA.svg}${LA.words.length?`<small>${esc(LA.words.join(", "))}, from the forecast</small>`:""}</div>`:"")+oldLine()+(r.closed?"":hourStrip(r.s,d,true))+
+ `<div class="tcslot">${(()=>{try{return tradingCard(r.s,d)}catch(e){return ""}})()}</div>`+oldLine()+(r.closed?"":hourStrip(r.s,d,true))+
  `<label class="bnote">${BEEN[r.s.id]?`Your note, been there ${esc(BEEN[r.s.id].at)}`:"Your note"} <small>(only on this phone)</small><textarea data-note="${esc(r.s.id)}" rows="2" maxlength="500" placeholder="${BEEN[r.s.id]?"What was it like?":"A parking tip, where the trail starts, what to bring next time"}">${esc(myNote(r.s.id))}</textarea></label>`+
  `<div class="pack"><b>Pack list for ${esc(whenWord())}</b><ul>${packList(r.s,d).map(x=>`<li>${esc(x)}</li>`).join("")}</ul>${gasNotes([r.s]).map(t=>`<p class="gasn">⛽ ${esc(t)}</p>`).join("")}</div>`+
- (r.closed?"":breakdown(r))+
-`<div class="tcslot">${(()=>{try{return tradingCard(r.s,d)}catch(e){return ""}})()}</div>`;
+ (r.closed?"":breakdown(r));
 }
 function fillSheet(keep){
  if(!SHEET)return;const FK=focusKey();try{fillSheet0(keep)}finally{focusBack(FK)}}
