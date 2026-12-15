@@ -374,6 +374,8 @@ body.modal{overflow:hidden}
 .hk i{display:inline-block;width:10px;height:10px}.hk .k1{background:#55aaff}.hk .k2{background:linear-gradient(90deg,#ffff55 50%,#aaaaaa 50%);height:5px}.hk .k4{background:#ffff55;height:5px}.hk .k5{background:#aaaaaa;height:5px}.hk .k3{background:#26265a;outline:1px solid #55aaff}
 .tcslot{display:flow-root}#keyswin[open] .ka{display:inline-block;transform:rotate(180deg)}.tcard{float:right;width:min(46%,210px);margin:4px 0 8px 12px;border:2px solid var(--yel);background:#000;padding:4px;box-shadow:3px 3px 0 #14005a}
 @media(max-width:480px){.tcard{float:none;width:auto;max-width:280px;margin:6px 0}}
+/* Dec 15, lewis: on a spot page the card is as wide as the page, like the old picture */
+.shtc .tcard{float:none;width:auto;max-width:none;margin:6px 0}
 .tc-h{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 8px;font:400 12px/1.8 var(--px);color:var(--yel)}
 .tc-h span:last-child{margin-left:auto;text-align:right}
 .art{display:block;width:100%;height:auto;image-rendering:pixelated}
@@ -10179,7 +10181,7 @@ function sheetHTML(id){
 (()=>{const t=r.closed?"":uvLine(r.s,d);return t?`<p class="uvl">☀ ${esc(t)}</p>`:""})()+
  `<ul class="why">${whyLi([W.main,...W.rest].filter(Boolean).filter(w=>r.closed||!tagsOf(r.s).includes("whales")||!/^(Peak whale season|Whale season):/.test(w[1])))}</ul>`+W.notes.map(([k,t])=>`<p class="pnote">${esc(t)}</p>`).join("")+
  `<p class="sabout">${esc(r.s.about)}</p>`+
- `<div class="tcslot">${(()=>{try{return tradingCard(r.s,d)}catch(e){return ""}})()}</div>`+oldLine()+(r.closed?"":hourStrip(r.s,d,true))+
+ `<div class="tcslot shtc">${(()=>{try{return tradingCard(r.s,d)}catch(e){return ""}})()}</div>`+oldLine()+(r.closed?"":hourStrip(r.s,d,true))+
  `<label class="bnote">${BEEN[r.s.id]?`Your note, been there ${esc(BEEN[r.s.id].at)}`:"Your note"} <small>(only on this phone)</small><textarea data-note="${esc(r.s.id)}" rows="2" maxlength="500" placeholder="${BEEN[r.s.id]?"What was it like?":"A parking tip, where the trail starts, what to bring next time"}">${esc(myNote(r.s.id))}</textarea></label>`+
  `<div class="pack"><b>Pack list for ${esc(whenWord())}</b><ul>${packList(r.s,d).map(x=>`<li>${esc(x)}</li>`).join("")}</ul>${gasNotes([r.s]).map(t=>`<p class="gasn">⛽ ${esc(t)}</p>`).join("")}</div>`+
  (r.closed?"":breakdown(r));
