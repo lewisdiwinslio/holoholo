@@ -10200,10 +10200,10 @@ function tideChart(i,sd){
 function sunArc(i,sd){
  const d=C.days[i],sun=sunSideT(d.date,sunK(sd));if(!sun||!sun[0])return "";
  const sr=tmin(sun[0]),ss=tmin(sun[1]),today=isTodayDay(d),nm=today?nowMin():(sr+ss)/2;
- const f=(nm-sr)/(ss-sr),W=400,H=44,pt=t=>[Math.round(10+t*(W-20)),Math.round(H-6-Math.sin(Math.PI*t)*(H-14))];
+ const f=(nm-sr)/(ss-sr),W=400,H=44,pt=t=>[Math.round(10+t*(W-20)),Math.round(H-6-Math.sin(Math.PI*t)*(H-18))];
  let g=`<rect x="0" y="${H-5}" width="${W}" height="2" fill="#2a2a5a"/>`;
  for(let k=0;k<=48;k++){const t=k/48,[x,y]=pt(t);g+=`<rect x="${x-1}" y="${y-1}" width="2" height="2" fill="${today&&t<=f?"#ffaa33":today?"#4a4a7a":"#aa7a33"}"/>`}
- if(f>=0&&f<=1){const[x,y]=pt(f);g+=`<g class="blink">`+[[x-1,y-7,2,2],[x-1,y+5,2,2],[x-7,y-1,2,2],[x+5,y-1,2,2]].map(([a,b,w,h])=>`<rect x="${a}" y="${b}" width="${w}" height="${h}" fill="#ffaa33"/>`).join("")+`</g><rect x="${x-4}" y="${y-3}" width="8" height="6" fill="#ffff55"/><rect x="${x-3}" y="${y-4}" width="6" height="8" fill="#ffff55"/>`+(N16?`<rect x="${x-3}" y="${y-3}" width="3" height="2" fill="#fff6b0"/><rect x="${x-4}" y="${y-1}" width="1" height="2" fill="#fff6b0"/><rect x="${x+1}" y="${y+2}" width="3" height="1" fill="#ffa23a"/><rect x="${x-2}" y="${y+3}" width="4" height="1" fill="#ffa23a"/><rect x="${x+3}" y="${y}" width="1" height="2" fill="#ffa23a"/>`:"")}
+ if(f>=0&&f<=1){const[x,y]=pt(f);g+=`<g transform="translate(${x} ${y}) scale(1.5) translate(${-x} ${-y})"><g class="blink">`+[[x-1,y-7,2,2],[x-1,y+5,2,2],[x-7,y-1,2,2],[x+5,y-1,2,2]].map(([a,b,w,h])=>`<rect x="${a}" y="${b}" width="${w}" height="${h}" fill="#ffaa33"/>`).join("")+`</g><rect x="${x-4}" y="${y-3}" width="8" height="6" fill="#ffff55"/><rect x="${x-3}" y="${y-4}" width="6" height="8" fill="#ffff55"/>`+(N16?`<rect x="${x-3}" y="${y-3}" width="3" height="2" fill="#fff6b0"/><rect x="${x-4}" y="${y-1}" width="1" height="2" fill="#fff6b0"/><rect x="${x+1}" y="${y+2}" width="3" height="1" fill="#ffa23a"/><rect x="${x-2}" y="${y+3}" width="4" height="1" fill="#ffa23a"/><rect x="${x+3}" y="${y}" width="1" height="2" fill="#ffa23a"/>`:"")+`</g>`}
  else{g+=`<rect x="${W/2-3}" y="8" width="6" height="8" fill="#d8d8ff"/><rect x="${W/2-1}" y="8" width="5" height="6" fill="#07071a"/>`}
  return `<svg class="chart" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" shape-rendering="crispEdges" aria-hidden="true">${g}</svg>`;
 }
