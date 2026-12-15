@@ -5173,7 +5173,8 @@ function tagLines(s,d,all){if(!d)return "";const o=[];
  }
  return o.map(t=>`<p class="tagl">${esc(t)}</p>`).join("")}
 // The note under the chips for the activity picked.
-function tagNote(k,d){
+function tagNote(k,d){const t=tagNote0(k,d),o=ORD_NOTE[k];return [t,o].filter(Boolean).join(" ")}
+function tagNote0(k,d){
  if(k==="whales")return (whaleSeason(d)?"Whale season: NOAA's sanctuary says humpbacks are generally here November through April, peaking January to March. ":"Out of whale season: humpbacks are generally here November through April (NOAA's sanctuary). ")+"These are good places to look from shore; no sighting here is live or guaranteed.";
  if(k==="sun")return "Sunrise spots face east and sunset spots west, each with its own time. When every listed spot has an hourly cloud figure for that time, clearer ones move up; one already past today, or that you can't reach before it, moves down. Scores don't change.";
  if(k==="stars")return "Maunakea's visitor station (9,200 ft) is the stargazing spot: open 9 AM to 9 PM, with an informal sky talk after twilight when staff are free (its own page). The summit closes 30 minutes after sunset.";
@@ -5182,10 +5183,49 @@ function tagNote(k,d){
  if(k==="food")return "Markets, coffee tastings and towns with places to eat. Markets keep set days, so check the card.";
  return ""}
 // With Sunrise/sunset picked, the list's order (never the scores) counts the hourly cloud at that time and whether it has passed today.
-function tagSort(L){if(cat!=="sun")return L;const d=C.days[day];if(!d)return L;
+/* Dec 15, lewis: every activity has its own order, never the scores, from data the app already reads (surf, tides, hourly rain, cloud and wind, rivers, USGS, air, opening hours).
+   An hourly part only counts when every spot in the list has hourly rows for that day, so a spot isn't moved for missing data. */
+const ORD_NOTE={beach:"In this list, beaches with calmer surf on their shore and sunnier hours move up; scores don't change.",
+ swim:"In this list, calmer water moves up, and a brown water advisory or heavy rain moves a spot down; scores don't change.",
+ snorkel:"In this list, calm surf and light wind move a spot up, and heavy rain or brown water moves it down; scores don't change.",
+ hike:"In this list, trails with more dry hours that day move up; scores don't change.",
+ waterfall:"In this list, falls move up when their river is running high or it rains, and when there's a dry window to see them; scores don't change.",
+ volcano:"In this list, viewing spots move up while USGS expects fountaining and on clear days, and poor air moves spots down; scores don't change.",
+ cave:"In this list, a cave you'd reach less than an hour before it closes today moves down; scores don't change.",
+ whales:"In this list, spots on the sanctuary's waters (Upolu Point to Keahole Point, in the federal rule) move up, and so do calm, clear days, when spouts are easier to see; scores don't change.",
+ pools:"In this list, a lower daytime low tide and calm surf move a spot up; scores don't change.",
+ birds:"In this list, spots with a dry, calm early morning move up; scores don't change.",
+ park:"In this list, parks with drier daytime hours move up; scores don't change.",
+ food:"In this list, a stop you'd reach less than an hour before it closes today moves down; scores don't change."};
+/* The humpback sanctuary off Hawaiʻi Island: 15 CFR 922.181(a)(5), "from Upolu Point southward to Keahole Point". */
+const inSanct=s=>s.shore==="w"&&s.lat>=19.728&&s.lat<=20.27;
+function hAvg(H,h0,h1,k){if(!H)return null;const v=H.out.filter(x=>x.h>=h0&&x.h<=h1&&typeof x[k]==="number").map(x=>x[k]);return v.length>=Math.ceil((h1-h0+1)/2)?v.reduce((a,b)=>a+b,0)/v.length:null}
+function hMax(H,h0,h1,k){if(!H)return null;const v=H.out.filter(x=>x.h>=h0&&x.h<=h1&&typeof x[k]==="number").map(x=>x[k]);return v.length>=Math.ceil((h1-h0+1)/2)?Math.max(...v):null}
+function surfOf(s,d){const D=sDay(s,d);if(!D||(D.surfNone&&!D.hsa))return null;return D.hsa?99:typeof D.surfMax==="number"?D.surfMax:null}
+function brownOf(s,d){const wo=C.water&&Array.isArray(C.water.open)?C.water.open:[];return !!(s.ocean&&wo.length&&!isW(s)&&soonDay(d))}
+function lateOpen(s,d){if(!isTodayDay(d))return 0;const oh=openHrs(s,d);if(!oh)return 0;const lc=oh[2]!=null?oh[2]:oh[1],ar=Math.max(nowMin()+dv(s),oh[0]);return lc-ar<60?-6:0}
+function actAdj(k,r,d,H){const s=r.s,sf=s.ocean?surfOf(s,d):null,rn=typeof r.rain==="number"?r.rain:null;let a=0;
+ if(k==="beach"){if(sf!=null)a+=sf<3?3:sf>=6?-4:0;const sk=hAvg(H,9,15,"sky");if(sk!=null)a+=sk<=40?3:sk>=75?-3:0}
+ else if(k==="swim"){if(sf!=null)a+=sf<3?4:sf>=4?(s.shelter?-3:-6):0;if(brownOf(s,d))a-=8;if(rn!=null&&rn>=70)a-=4}
+ else if(k==="snorkel"){if(sf!=null)a+=sf<3?5:sf>=4?(s.shelter?-3:-6):0;const w=hMax(H,8,16,"wind");if(w!=null)a+=w>=15?-4:w<=10?2:0;if(rn!=null&&rn>=60)a-=4;if(brownOf(s,d))a-=8}
+ else if(k==="hike"){if(H){const n=H.out.filter(x=>x.h>=7&&x.h<=17&&x.pop<=20).length;a+=n>=7?4:n<=2?-4:0}}
+ else if(k==="waterfall"){const rv=(C.rivers||[]).find(x=>(x.spots||[]).includes(s.id)||x.id===s.river);if(rv&&typeof rv.pct==="number"&&soonDay(d)){const rA=readAge(rv.at);if(rA!=null&&rA<=24&&rv.pct>=150)a+=4}if(rn!=null&&rn>=50)a+=2;if(H){const b=bestWin(H.out);if(b)a+=b.pop<=30?2:b.pop>=60?-2:0}}
+ else if(k==="volcano"){if(s.view){const v=volState(d);a+=v==="on"?6:v==="maybe"?2:0}const sk=hAvg(H,6,19,"sky");if(sk!=null)a+=sk<=40?2:sk>=80?-2:0;const aq=AIR()&&AIR().aqi;if(soonDay(d)&&aq)a+=aq>100?-6:aq>50?-2:0}
+ else if(k==="cave"||k==="food")a+=lateOpen(s,d);
+ else if(k==="whales"){if(inSanct(s))a+=6;const w=hMax(H,8,16,"wind");if(w!=null)a+=w>=20?-4:w<=12?2:0;const sk=hAvg(H,8,16,"sky");if(sk!=null)a+=sk<=40?2:sk>=80?-2:0}
+ else if(k==="pools"){const D=sDay(s,d),lo=D&&daytimeLow(D);if(lo){if(isTodayDay(d)&&tmin(lo[0])<nowMin()-30)a-=4;else if(typeof lo[2]==="number")a+=lo[2]<=0.3?4:lo[2]<=0.8?2:0}else if(D&&(D.tides||[]).length)a-=3;if(sf!=null)a+=sf<3?2:sf>=4?-6:0}
+ else if(k==="birds"){const p=hAvg(H,6,10,"pop");if(p!=null)a+=p<=20?4:p>=50?-4:0;const w=hMax(H,6,10,"wind");if(w!=null&&w>=20)a-=3}
+ else if(k==="park"){const p=hAvg(H,9,16,"pop");if(p!=null)a+=p<=20?3:p>=50?-3:0}
+ return a}
+function tagSort(L){const d=C.days[day];if(!d||cat==="all")return L;
+ if(cat==="sun"){
  const X=L.map(r=>({r,a:r.closed?null:sunAt(r.s,d)})),full=X.every(x=>!x.a||x.a.passed||x.a.late||x.a.cl!=null);
  X.forEach(x=>{const a=x.a;x.r.tadj=!a?0:a.passed||a.late?-10:full&&a.cl!=null?(a.cl<=30?6:a.cl>=70?-6:0):0});
  return X.map(x=>x.r).sort((p,q)=>(!!p.closed-!!q.closed)||(q.sc+q.tadj)-(p.sc+p.tadj)||dv(p.s)-dv(q.s))}
+ if(!ORD_NOTE[cat])return L;
+ const HS=new Map(L.map(r=>[r.s.id,r.closed?null:hoursFor(r.s,d,true)])),fullH=L.every(r=>r.closed||HS.get(r.s.id));
+ L.forEach(r=>{let a=0;try{a=r.closed?0:actAdj(cat,r,d,fullH?HS.get(r.s.id):null)}catch(e){a=0}r.tadj=isFinite(a)?a:0});
+ return L.slice().sort((p,q)=>(!!p.closed-!!q.closed)||(q.sc+q.tadj)-(p.sc+p.tadj)||dv(p.s)-dv(q.s))}
 
 const RATE=[[70,"Great pick","--great"],[55,"Good","--good"],[40,"Iffy","--iffy"],[0,"Skip it","--skip"]];
 
