@@ -9423,8 +9423,9 @@ function spotRows(shown){const GR=[];shown.forEach((r,i)=>{r.rk=0;r.grk=0;r.pos=
  let n=0;GR.forEach(g=>{if(!g.lead.closed)g.lead.rk=++n;g.sims.forEach(r=>{r.grk=g.lead.rk})});return GR}
 /* The rows Spots shows before Show all: 10, or all of them when there are 11 or 12. */
 function spotTopRows(shown){const GR=spotRows(shown);return GR.length>SPOT_LIMIT+2?GR.slice(0,SPOT_LIMIT):GR}
-/* After Show all (Dec 13), the rows past the top 10 go on the map too, as small squares in their score's colour with no
-   number or line: numbered pins for all 160-odd spots made the whole island a tangle. Zooming in ranks that part afresh. */
+/* The rows past the top 10 go on the map too, as small squares in their score's colour with no number or line: numbered pins
+   for all 160-odd spots made the whole island a tangle. Zooming in ranks that part afresh. Always on since Dec 14 (was after Show all);
+   where squares would overlap, only the best-ranked shows, and zooming in brings the rest out. */
 /* The plan on the map (Dec 14): while am, pm or full is picked above the map, the map shows just that plan's stops, lettered A, B, C in order,
    with the dashed route from home and back, framed on them whenever the stops change. Moving the map doesn't re-rank while it's on, so the plan stays the same.
    Tapping the picked part of the day again ends the plan and puts the map back where it was before, so Map view and the Spots list still agree. */
@@ -9434,7 +9435,7 @@ function tripSync(){if(planMode&&!TRIP_MAP)tripOn();else if(!planMode&&TRIP_MAP)
 function tripOn(){if(!TRIP_MAP)TRIP_PRE=MZ.key?{x:MZ.x,y:MZ.y,z:MZ.z,key:MZ.key}:null;TRIP_MAP=MZ_TRIP=true}
 function tripOff(){if(!TRIP_MAP)return;TRIP_MAP=false;if(TRIP_PRE)Object.assign(MZ,TRIP_PRE);else MZ.key=null;TRIP_PRE=null}
 function tripRows(){if(!TRIP_MAP||!planMode)return null;let P=null;try{P=planDay(planMode)}catch(e){}const st=P&&P.steps?P.steps.filter(x=>x.r).map(x=>x.r):[];return st.length?st:null}
-function mzDots(list){if(!showAll||tripRows())return [];const GR=spotRows(list);return GR.length>SPOT_LIMIT+2?GR.slice(SPOT_LIMIT).map(g=>g.lead).filter(r=>!r.closed):[]}
+function mzDots(list){if(tripRows())return [];const GR=spotRows(list);return GR.length>SPOT_LIMIT+2?GR.slice(SPOT_LIMIT).map(g=>g.lead).filter(r=>!r.closed):[]}
 /* The pins (Dec 14): exactly the rows Spots shows before Show all, with their rank numbers; folded look-alikes get no pin of their own. */
 function mzPins(list){const T=tripRows();if(T)return T.map((r,i)=>({r,i,L:"ABCDEFGH"[i]}));return spotTopRows(list).map(g=>g.lead).filter(r=>!r.closed).map(r=>({r,i:r.rk-1}))}
 /* Grey pins (Dec 14): spots closed that day stay on the map as small grey squares with an ×, no number, under the ranked pins.
@@ -9560,13 +9561,17 @@ function mapOver(list,bestId){
    `<rect class="hit" x="${x-HH}" y="${y-HH}" width="${2*HH}" height="${2*HH}" fill="transparent"/>`+
    `<rect x="${x-PH}" y="${y-PH}" width="${2*PH}" height="${2*PH}" fill="#000"/><rect x="${x-PH+2}" y="${y-PH+2}" width="${2*PH-4}" height="${2*PH-4}" fill="${sel?"#fff":col}"/>`+
    `<text class="pn" x="${x}" y="${y+(BIG?7:5)}" text-anchor="middle" fill="#000">${L||n}</text>${!L&&PLAN_ADD.includes(r.s.id)?`<rect x="${x+PH-6}" y="${y-PH-2}" width="8" height="8" fill="#ffff55" stroke="#000" stroke-width="2"/>`:""}</g>`}).join("");
- const DT=mzDots(list),dots=DT.map(r=>{let x,y;if(Z){const p=proj(r.s.lat,r.s.lon);x=Math.round(p[0]);y=Math.round(p[1])}else{const[c,rw]=cellAt(r.s.lat,r.s.lon);x=c*CELL+CELL/2;y=rw*CELL+CELL/2}
-  if(!inView(x,y))return "";const rt=rate(r.sc),col=`var(${r.nofc?"--closed":rt[2]})`,sel=r.s.id===selId;
+ const DT=mzDots(list),DK=[],SQ=mzShut(list).map(r=>{if(Z){const p=proj(r.s.lat,r.s.lon);return [Math.round(p[0]),Math.round(p[1])]}const[c,rw]=cellAt(r.s.lat,r.s.lon);return [c*CELL+CELL/2,rw*CELL+CELL/2]});let DH=0;
+ /* Thinning (Dec 14): rank order, the picked one first; a square is left off where it would sit under a pin, a closed square, HOME or a better-ranked square. */
+ const dots=DT.map((r,i)=>({r,i})).sort((a,b)=>(b.r.s.id===selId)-(a.r.s.id===selId)||a.i-b.i).map(({r})=>{let x,y;if(Z){const p=proj(r.s.lat,r.s.lon);x=Math.round(p[0]);y=Math.round(p[1])}else{const[c,rw]=cellAt(r.s.lat,r.s.lon);x=c*CELL+CELL/2;y=rw*CELL+CELL/2}
+  if(!inView(x,y))return "";
+  if(r.s.id!==selId&&(placed.some(q=>Math.abs(q.x-x)<PH+5&&Math.abs(q.y-y)<PH+5)||SQ.some(([a,b])=>Math.abs(a-x)<11&&Math.abs(b-y)<11)||DK.some(([a,b])=>Math.abs(a-x)<10&&Math.abs(b-y)<10)||(hin&&Math.abs(hc*CELL+4-x)<13&&Math.abs(hr*CELL+4-y)<13))){DH++;return ""}
+  DK.push([x,y]);const rt=rate(r.sc),col=`var(${r.nofc?"--closed":rt[2]})`,sel=r.s.id===selId;
   return `<g class="pin dot${sel?" sel":""}" data-id="${esc(r.s.id)}" role="button" tabindex="0" aria-label="${r.rk}. ${esc(r.s.name)}, ${r.nofc?"no forecast":esc(String(rt[1]).toLowerCase())}"><rect class="hit" x="${x-9}" y="${y-9}" width="18" height="18" fill="transparent"/><rect x="${x-5}" y="${y-5}" width="10" height="10" fill="#000"/><rect x="${x-3}" y="${y-3}" width="6" height="6" fill="${sel?"#fff":col}"/>${PLAN_ADD.includes(r.s.id)?`<rect x="${x+2}" y="${y-8}" width="6" height="6" fill="#ffff55" stroke="#000" stroke-width="1"/>`:""}</g>`}).join("");
  const shut=mzShut(list).map(r=>{let x,y;if(Z){const p=proj(r.s.lat,r.s.lon);x=Math.round(p[0]);y=Math.round(p[1])}else{const[c,rw]=cellAt(r.s.lat,r.s.lon);x=c*CELL+CELL/2;y=rw*CELL+CELL/2}
   if(!inView(x,y))return "";const sel=r.s.id===selId;
   return `<g class="pin shut${sel?" sel":""}" data-id="${esc(r.s.id)}" role="button" tabindex="0" aria-label="${esc(r.s.name)}, closed"><rect class="hit" x="${x-9}" y="${y-9}" width="18" height="18" fill="transparent"/><rect x="${x-6}" y="${y-6}" width="12" height="12" fill="#000"/><rect x="${x-4}" y="${y-4}" width="8" height="8" fill="${sel?"#fff":"var(--closed)"}"/><path d="M${x-3} ${y-3}L${x+3} ${y+3}M${x+3} ${y-3}L${x-3} ${y+3}" stroke="#000" stroke-width="1.5"/></g>`}).join("");
- MZ_N=[placed.length,top.length,DT.length];MZ_X=[];
+ MZ_N=[placed.length,top.length,DK.length,DH];MZ_X=[];
  const HR=mzHiRow(list,PT,DT);let hi="";if(HR){let x,y;if(Z){const p=proj(HR.s.lat,HR.s.lon);x=Math.round(p[0]);y=Math.round(p[1])}else{const[c,rw]=cellAt(HR.s.lat,HR.s.lon);x=c*CELL+CELL/2;y=rw*CELL+CELL/2}
   if(inView(x,y))hi=`<g class="pin hi sel" data-id="${esc(HR.s.id)}" role="button" tabindex="0" aria-label="${esc(HR.s.name)}, ${HR.closed?"closed":HR.nofc?"no forecast":esc(String(rate(HR.sc)[1]).toLowerCase())}"><rect class="ripple" x="${x-PH}" y="${y-PH}" width="${2*PH}" height="${2*PH}" fill="none" stroke="#fff" stroke-width="2"/><rect class="hit" x="${x-10}" y="${y-10}" width="20" height="20" fill="transparent"/><rect x="${x-7}" y="${y-7}" width="14" height="14" fill="#000"/><rect x="${x-5}" y="${y-5}" width="10" height="10" fill="#fff"/></g>`}
  return msk+sw+shut+dots+leaders+lbl+tripRoute()+(hin?home:homeEdge(placed,LB))+pins+hi;
@@ -9619,14 +9624,14 @@ function mapText(n,tot){if(tot==null)tot=n;
  if(TR){const L="ABCDEFGH",w=({am:"morning",pm:"afternoon",full:"day"})[planMode]||"day",from=BASE===HOMEB?"home":baseName();
   document.getElementById("mapcat").textContent="";if(tl)tl.textContent="Map · Hawaiʻi Island";
   document.getElementById("maphint").textContent=`Your ${w} plan for ${whenWord()}: ${TR.map((r,i)=>L[i]+" "+r.s.name).join(", ")}.${n<TR.length?" Zoom out to see every stop.":""} The dashed line is the drive from ${from} through the stops and back. Tap a letter to see that stop. Tap ${planMode} again to clear the plan.`;return}
- document.getElementById("mapcat").textContent=tot?` · top ${tot}${cat==="all"?"":" "+cn.toLowerCase()}${MZ_N[2]?" + "+MZ_N[2]:""}`:" · nothing to show";
+ document.getElementById("mapcat").textContent=tot?` · top ${tot}${cat==="all"?"":" "+cn.toLowerCase()}`:" · nothing to show";
  
  if(!tot){const pool=rgSpots().filter(s=>inCat(s,cat)),dr=F.drive,lab=rg==="view"?what+" in this part of the map":(rg==="all"?"":rn+" ")+what;let nd=0;if(dr){F.drive=0;try{nd=pool.filter(passF).length}finally{F.drive=dr}}
   const et=rg==="view"&&!rgSpots().length?"":emptyTxt(true),shut=pool.some(s=>{try{return score(s,C.days[day]).closed}catch(e){return false}});
   if(rg==="view"&&!rgSpots().length)T.push("No spots in this part of the map. Zoom all the way out, or pick Whole island, to see the whole island.");else if(et)T.push(et);else T.push(dr&&nd?`No ${lab} within ${dr>=120?"2 hours":dr+" min"} of ${bn}. Change the drive filter or base.`:F.star||F.kid||F.eff||F.nb||dr?`No ${lab} fit your filters. Change them on Spots.`:`No ${shut?"open ":""}${lab} for ${whenWord()}.`)}
  else if(!n)T.push(`None of the top ${tot} ${what} for ${whenWord()} are in this part of the map. Zoom out to see them.`);
  else{T.push(rg==="view"?`Showing the top ${tot} ${what} in this part of the map for ${whenWord()}${n<tot?`, ${n} of them in view now`:""}.`:`Showing the top ${tot} ${what} for ${whenWord()}${n<tot?`, ${n} of them in this part of the map`:""}.`);if(MZ_X.length)T.push(`Also pinned: ${MZ_X.length>1?"numbers "+MZ_X.slice(0,-1).join(", ")+" and "+MZ_X[MZ_X.length-1]:"number "+MZ_X[0]}, among the picks Today shows.`);if(TRIP_ON)T.push(/ to /.test(TRIP_ON)?`The dashed line is your planned trip, stops ${TRIP_ON}.`:`The dashed line is your planned trip to stop ${TRIP_ON}.`);T.push("Tap a number to see that spot. Drag to move the map and pinch to zoom; the picks follow what's in view. Change the activity on Spots.");if(MAP_CROWD)T.push(MAP_CROWD)}
- if(tot&&n&&MZ_N[2])T.push(`The small dots are the other ${MZ_N[2]}, ranked below them.`);
+ if(tot&&MZ_N[2])T.push(`The small squares are other spots, ranked below them, in their score's colour. Tap one to see it.${MZ_N[3]&&MZ.z<ZMAX-.01?" Zoom in to see more of them.":""}`);
  document.getElementById("maphint").textContent=T.join(" ");
 }
 let selId=null;
@@ -10983,7 +10988,7 @@ function keyHtml(){const S=[],sec=(id,t,rows)=>S.push(`<section class="ikg" id="
   keyRow("simbtn",`<span class="ikch" style="color:var(--cyan)">▸</span>`,"More like this nearby","Similar spots close by, folded under the best of them. Tap to open.")]);
  const arrow=`<path d="M30 12L18 6L18 18Z" fill="#ffff55" stroke="#000" stroke-width="2"/><text class="ml" x="4" y="32" fill="#ffff55">HOME</text>`;
  sec("map","On the map",[
-  keyRow("pin",ikSvg(36,36,ikPin(18,18,1,"var(--great)")),"Numbered square","A spot, numbered as on the list, in its score's colour. Tap it for the spot. The top of the Spots list is pinned, with the same numbers. After Show all, the rest show as small squares in their score's colour; zoom in to number that part."),
+  keyRow("pin",ikSvg(36,36,ikPin(18,18,1,"var(--great)")),"Numbered square","A spot, numbered as on the list, in its score's colour. Tap it for the spot. The top of the Spots list is pinned, with the same numbers. The rest show as small squares in their score's colour, the best-ranked where they crowd; zoom in to see more, or to number that part."),
   keyRow("rainsh",ikSvg(36,36,`<rect x="2" y="2" width="32" height="32" fill="#1d5a30"/><g fill="#55ffff"><rect x="5" y="5" width="2" height="2"/><rect x="13" y="5" width="2" height="2"/><rect x="21" y="5" width="2" height="2"/><rect x="29" y="5" width="2" height="2"/><rect x="9" y="9" width="2" height="2"/><rect x="17" y="9" width="2" height="2"/><rect x="25" y="9" width="2" height="2"/><rect x="5" y="13" width="2" height="2"/><rect x="13" y="13" width="2" height="2"/><rect x="21" y="13" width="2" height="2"/><rect x="29" y="13" width="2" height="2"/><rect x="5" y="21" width="2" height="2"/><rect x="13" y="21" width="2" height="2"/><rect x="21" y="21" width="2" height="2"/><rect x="29" y="21" width="2" height="2"/><rect x="5" y="29" width="2" height="2"/><rect x="13" y="29" width="2" height="2"/><rect x="21" y="29" width="2" height="2"/><rect x="29" y="29" width="2" height="2"/></g>`),"Blue dots on the land","Rain likely there that day: 40% or more in the nearest NWS area forecast, and denser dots at 70% or more. No dots means drier, or no forecast saved for that area."),
   keyRow("pinshut",ikSvg(36,36,`<rect x="12" y="12" width="12" height="12" fill="#000"/><rect x="14" y="14" width="8" height="8" fill="var(--closed)"/><path d="M15 15L21 21M21 15L15 21" stroke="#000" stroke-width="1.5"/>`),"Grey square with ×","Closed that day, so it has no number. Tap it to see why."),
   keyRow("pinplan",ikSvg(40,40,ikPin(18,22,5,"var(--good)")+`<rect x="25" y="7" width="8" height="8" fill="#ffff55" stroke="#000" stroke-width="2"/>`),"Yellow corner","In your plan: you added it with Add to plan. Every plan from Plan my day includes it when it fits."),
