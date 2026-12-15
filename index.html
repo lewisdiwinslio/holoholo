@@ -9918,7 +9918,7 @@ function hrNotesLi(){const D=hdocs();return hrSrcs().map(g=>{const o=hrOld(g.ks[
 function oldReadings(){const v=C.volcano||{},L=[];
  {const G={},H=C.hourly||{};for(const k in H.areas||{}){if(!Array.isArray(H.areas[k])||!H.areas[k].length)continue;const o=hrOld(k);if(o.kept)(G[o.h]=G[o.h]||[]).push(hrName(k))}for(const h in G)L.push([`Hourly forecast for ${hrList(G[h],3)}`,+h])}
  {const G={},K=Object.keys(C.areas||{});for(const k of K){const h=areaOldH(k);if(h)(G[h]=G[h]||[]).push(k)}for(const h in G)L.push([G[h].length===K.length?"Area forecasts":`Area forecast for ${hrList(G[h].map(hrName),3)}`,+h])}
- (C.rivers||[]).forEach(r=>{const h=oldH(r.at,"river");if(h)L.push([r.name.split(" at ")[0],h])});
+ (condSide()==="e"?C.rivers||[]:[]).forEach(r=>{const h=oldH(r.at,"river");if(h)L.push([r.name.split(" at ")[0],h])});
  if(AIR()){const h=oldH(AIR().at,"air");if(h)L.push(["Air quality",h])}
  {const h=oldH(C.weatherIssued,"forecast");if(h)L.push(["NWS forecast",h])}
  {const h=oldH(C.surfIssued,"forecast");if(h)L.push(["Surf forecast",h])}
