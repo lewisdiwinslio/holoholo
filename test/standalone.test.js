@@ -60,7 +60,7 @@ function route(url) {
   if (/api\.waterdata\.usgs\.gov\/ogcapi\/v0\/collections\/latest-continuous\/items\?monitoring_location_id=USGS-16704000&f=json$/.test(url)) return "usgs-ogc-16704000.json";
   if (/waterservices\.usgs\.gov\/nwis\/iv\/\?format=json&sites=16704000&parameterCd=00060,00065$/.test(url)) return "usgs-nwis-16704000.json";
   if (/hans-public\/api\/volcano\/getElevatedVolcanoes$/.test(url)) return "hans-elevated.json";
-  if (/air-quality-api\.open-meteo\.com\/v1\/air-quality\?latitude=19\.705&longitude=-155\.08&current=/.test(url)) return "openmeteo-air.json";
+  if (/air-quality-api\.open-meteo\.com\/v1\/air-quality\?latitude=19\.705[,\d.-]*&longitude=-155\.08[,\d.-]*&current=/.test(url)) return "openmeteo-air.json";
   return null;
 }
 const resp = (status, body) => ({ ok: status >= 200 && status < 300, status, json: async () => JSON.parse(body), text: async () => body });

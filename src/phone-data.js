@@ -57,6 +57,10 @@ const RIVERS = [{ id: "wailuku", site: "16704000", name: "Wailuku River at Piʻi
   decMedianCfs: 75, floodFt: 18, src: "https://waterdata.usgs.gov/monitoring-location/USGS-16704000/" }];
 
 const AIR_AT = { lat: 19.705, lon: -155.08, where: "Hilo (model estimate)" };
+/* Dec 15: the same model read at a point in each part of the island, so Conditions can show the air where you picked.
+   Hilo stays first: it is latest.air, the reading the app showed before. */
+const AIR_PTS = [[19.705, -155.08, "Hilo"], [19.64, -155.99, "Kona"], [19.48, -155.92, "South Kona"], [19.93, -155.8, "Waikoloa"],
+  [20.02, -155.67, "Waimea"], [20.24, -155.83, "Hāwī"], [19.08, -155.57, "Kaʻū"]];
 /* UV index (Dec 14): Open-Meteo's model forecast for four kinds of place, read with the rest on Refresh. */
 const UV_AT = [["east", 19.72, -155.07, "the Hilo coast"], ["west", 19.64, -155.99, "the Kona coast"], ["kau", 19.03, -155.6, "the Kaʻū coast"], ["summit", 19.82, -155.47, "Maunakea's summit"]];
 const UV_WORDS = [[2, "low"], [5, "moderate"], [7, "high"], [10, "very high"], [99, "extreme"]];
@@ -388,6 +392,7 @@ function parseVolcano(arr, fetchedMs) {
 const AQI_WORDS = [[50, "Good"], [100, "Moderate"], [150, "Unhealthy for Sensitive Groups"], [200, "Unhealthy"], [300, "Very Unhealthy"], [Infinity, "Hazardous"]];
 /** Open-Meteo air-quality "current" → latest.json's air shape. current.time is local to utc_offset_seconds (GMT by default). */
 function parseAir(json) {
+  if (Array.isArray(json)) json = json[0];
   const c = json && json.current, u = json && json.current_units || {};
   if (!c || typeof c.us_aqi !== "number") throw new Error("no US AQI in the answer");
   const t = Date.parse(c.time + "Z") - (json.utc_offset_seconds || 0) * 1e3;
@@ -400,6 +405,13 @@ function parseAir(json) {
   a.src = "https://open-meteo.com/en/docs/air-quality-api";
   a.note = "Open-Meteo model estimate (CAMS), not a monitor reading; it can miss vog from Kīlauea.";
   return a;
+}
+/** The multi-point answer (an array in AIR_PTS order) → one reading per point that answered, with where it is. */
+function parseAirs(json) {
+  if (!Array.isArray(json) || json.length !== AIR_PTS.length) return [];
+  const out = [];
+  json.forEach((j, i) => { try { const a = parseAir(j), p = AIR_PTS[i]; a.where = `${p[2]} (model estimate)`; a.lat = p[0]; a.lon = p[1]; a.model = true; out.push(a); } catch (e) { /* that point skipped */ } });
+  return out;
 }
 /** Open-Meteo forecast with hourly uv_index for the UV_AT points (an array of answers, or one for one point) →
     { at, src, note, pts: { east: { where, days: { "Mon Dec 14": { max, word, from, to } } } } }.
@@ -566,6 +578,7 @@ function buildAll(raw, errors = {}) {
     air = airs.find(a => a.idx === 5270) || airs.find(a => /hilo/i.test(a.where)) || airs[0] || null;
     if (!airs.length) { const k = Object.keys(errors).find(x => /^airWaqi/.test(x)); gaps.push(`Air: ${fail(k, "the island's air monitors")}, so the model estimate is shown.`); }
   }
+  if (!air && raw.air) { const L = safe("Air quality", () => parseAirs(raw.air)) || []; if (L.length > 1 && /^Hilo/.test(L[0].where)) { air = L[0]; air.where = AIR_AT.where; airs.push(...L); } }
   if (!air) air = raw.air ? safe("Air quality", () => parseAir(raw.air)) : null;
   if (!air && !raw.air) gaps.push(`Air: ${fail("air", "the Open-Meteo air estimate")}.`);
   const uv = raw.uv ? safe("UV index", () => parseUv(raw.uv, fa("uv"))) : null;
@@ -678,7 +691,7 @@ const URLS = {
   volcano: () => "https://volcanoes.usgs.gov/hans-public/api/volcano/getElevatedVolcanoes",
   waqiGeo: (lat, lon, tok) => `https://api.waqi.info/feed/geo:${lat};${lon}/?token=${encodeURIComponent(tok)}`,
   uv: () => `https://api.open-meteo.com/v1/forecast?latitude=${UV_AT.map(p => p[1]).join(",")}&longitude=${UV_AT.map(p => p[2]).join(",")}&hourly=uv_index&timezone=Pacific%2FHonolulu&forecast_days=8`,
-  air: () => `https://air-quality-api.open-meteo.com/v1/air-quality?latitude=${AIR_AT.lat}&longitude=${AIR_AT.lon}&current=pm2_5,sulphur_dioxide,us_aqi,us_aqi_pm2_5,us_aqi_sulphur_dioxide`
+  air: () => `https://air-quality-api.open-meteo.com/v1/air-quality?latitude=${AIR_PTS.map(p => p[0]).join(",")}&longitude=${AIR_PTS.map(p => p[1]).join(",")}&current=pm2_5,sulphur_dioxide,us_aqi,us_aqi_pm2_5,us_aqi_sulphur_dioxide`
 };
 const TIMEOUT = { points: 10e3, grid: 20e3, fc: 15e3, alerts: 10e3, srf: 10e3, tides: 10e3, river: 10e3, volcano: 10e3, air: 10e3, waqi: 10e3, uv: 10e3 };
 
@@ -765,7 +778,7 @@ async function fetchAll(opt = {}) {
 
 const HoloData = { AREAS, EAST, WEST, RIVERS, TIDE, URLS, SOURCES, NOTES_GAP, COLS,
   parseDur, expandLayer, buildHourlyRows, forecastDays, buildArea, parseSRF, parseAlerts, surfFlags, parseTides, parseRiver, buildRiver,
-  parseVolcano, parseAir, parseWaqi, parseUv, UV_AT, buildAll, mergeNotes, fetchAll, dateLabel, stamp, isoHST };
+  parseVolcano, parseAir, parseAirs, AIR_PTS, parseWaqi, parseUv, UV_AT, buildAll, mergeNotes, fetchAll, dateLabel, stamp, isoHST };
 root.HoloData = HoloData;
 if (typeof module === "object" && module.exports) module.exports = HoloData;
 })(typeof globalThis !== "undefined" ? globalThis : this);

@@ -29,7 +29,7 @@ function route(url) {
   if (/waterservices\.usgs\.gov\/nwis\/iv\/\?format=json&sites=16704000&parameterCd=00060,00065$/.test(url)) return "usgs-nwis-16704000.json";
   if (/hans-public\/api\/volcano\/getElevatedVolcanoes$/.test(url)) return "hans-elevated.json";
   if (/api\.open-meteo\.com\/v1\/forecast\?latitude=19\.72,19\.64,19\.03,19\.82&longitude=-155\.07,-155\.99,-155\.6,-155\.47&hourly=uv_index&/.test(url)) return "openmeteo-uv.json";
-  if (/air-quality-api\.open-meteo\.com\/v1\/air-quality\?latitude=19\.705&longitude=-155\.08&current=/.test(url)) return "openmeteo-air.json";
+  if (/air-quality-api\.open-meteo\.com\/v1\/air-quality\?latitude=19\.705[,\d.-]*&longitude=-155\.08[,\d.-]*&current=/.test(url)) return "openmeteo-air.json";
   return null;
 }
 function fakeFetch(opt = {}) {
@@ -205,6 +205,18 @@ async function main() {
     ok(R.latest.air.where === "Hilo (model estimate)" && !JSON.stringify(R).includes("abc123"), "offline monitor: model estimate, key hidden");
     F = wf("geo"); R = await H.fetchAll({ fetch: F.fetch, now: NOW, cache: memCache() });
     ok(!F.calls.some(u => /waqi/.test(u)) && !(R.latest.gaps || []).some(g => /monitor/.test(g)), "no key: monitor never asked, no gap");
+  }
+  /* Dec 15: the model is read at a point in each part of the island; Hilo stays latest.air. */
+  sec("air model by region");
+  {
+    const one = JSON.parse(fx("openmeteo-air.json")), arr = H.AIR_PTS.map((p, i) => ({ ...one, current: { ...one.current, us_aqi: 10 + i * 10 } }));
+    const F0 = fakeFetch(), F = { fetch: (u, i) => /air-quality-api/.test(u) ? (F0.calls.push(u), Promise.resolve({ ok: true, status: 200, json: async () => arr })) : F0.fetch(u, i) };
+    const R = await H.fetchAll({ fetch: F.fetch, now: NOW, cache: memCache() });
+    ok(F0.calls.some(u => new RegExp("latitude=" + H.AIR_PTS.map(p => p[0]).join(",").replace(/\./g, "\\.") + "&").test(u)), "one ask for every point");
+    eq([R.latest.air.where, R.latest.air.aqi], ["Hilo (model estimate)", 10], "Hilo is still the main reading");
+    eq((R.latest.airs || []).map(a => a.where.replace(/ \(model estimate\)$/, "") + " " + a.aqi + (a.model ? " m" : "")), H.AIR_PTS.map((p, i) => p[2] + " " + (10 + i * 10) + " m"), "each place, marked as model");
+    ok(R.latest.airs.every(a => typeof a.lat === "number" && typeof a.lon === "number"), "each has where it is");
+    eq(H.parseAirs([arr[0]]), [], "a short answer is not used as regions");
   }
   const R4 = await H.fetchAll({ fetch: F4.fetch, now: NOW, cache, timeouts: { alerts: 60, air: 60 } });
   ok(Date.now() - t0 < 3000, "hung sources give up at their timeout (" + (Date.now() - t0) + " ms)");
