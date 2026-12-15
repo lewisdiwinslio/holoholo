@@ -8032,12 +8032,58 @@ function artLife(s,d,ad,D){
   if(img){const n=TAGS.birds.includes(id)?2:1;for(let k=0;k<n;k++){const y=2+((R()*Math.max(1,skyB-6))|0),dur=Math.round(16+R()*10);o.push(`<g class="abird" style="animation-duration:${dur}s;animation-delay:-${(R()*dur).toFixed(1)}s"><g transform="translate(0 ${y})">${img}</g></g>`)}}}
  return o.join("");
 }
+/* Dec 15: the night look, both nodes. After sunset at home (back to normal at sunrise), today's pictures get stars where the sky is
+   (fewer when the hour's forecast has clouds), the moon in its real phase where it really is in the sky that hour, its light on the water,
+   and lava that stays bright in the dark. Node 1 draws it in hard 8-bit pixels, node 2 in softer 16-bit shades. */
+function moonUp(t){const m=moonAt(t),p=hstParts(t),sol=p.h+p.m/60-.37,tr=12+m.age/29.530588853*24,df=((sol-tr)%24+36)%24-12;return {m,df,up:Math.abs(df)<6}}
+function nightCloud(s){try{const H=C.hourly,k=areaKey(s),rows=H&&H.areas&&H.areas[k];if(!Array.isArray(rows))return null;const t0=new Date((H.starts&&H.starts[k])||H.start).getTime(),r=rows[Math.floor((Date.now()-t0)/36e5)];return r&&typeof r[2]==="number"?r[2]:null}catch(e){return null}}
+function artNight(s){
+ const g=artTags(s);if(!g)return null;const W=96,id=s.id,Q=N16&&g.Q?g.Q:g.P,o=[],rc=(x,y,c,a,cls)=>o.push(`<rect x="${x}" y="${y}" width="1" height="1" fill="${c}"${a!=null&&a<1?` opacity="${(+a).toFixed(2)}"`:""}${cls?` class="${cls}"`:""}/>`);
+ const nm=i=>{const t=g.TN[g.T[i]];return t?t.n:"bg"},SKY=new Set(["sky","bg"]),UP=new Set(["sky","bg","cloud","sun","moon","birds"]),isSky=i=>SKY.has(nm(i));
+ let skyB=0;for(let y=0;y<64;y++){let n=0;for(let x=0;x<W;x++)if(UP.has(nm(y*W+x)))n++;if(n<W*.5)break;skyB=y+1}
+ /* the night sky colour, as the darkened picture shows it */
+ const dk=c=>{const n=parseInt(String(c).slice(1),16);if(isNaN(n))return "#000018";const f=v=>Math.round(v*.45);return "#"+[f(n>>16&255),f(n>>8&255),f(n&255)+Math.round(24*.55)].map(v=>Math.min(255,v).toString(16).padStart(2,"0")).join("")};
+ /* the drawn sun is put out */
+ for(let i=0;i<W*64;i++){if(nm(i)!=="sun")continue;const x=i%W,y=(i/W)|0;let c=null;for(let k=1;k<W&&!c;k++){for(const X of [x-k,x+k])if(X>=0&&X<W&&isSky(y*W+X)){c=Q[y*W+X];break}}rc(x,y,c?dk(c):"#000018")}
+ const cc=nightCloud(s),R=rng(hash(id)+101),busy=new Set();
+ /* the moon: its phase tonight, and up only in the hours it's really above the horizon */
+ const mu=moonUp(Date.now()),m=mu.m;let mx=null,my=null;
+ if(mu.up&&m.ill>=.06&&skyB>=10&&(cc==null||cc<90)){
+  const r=N16?3.5:2.5,cx=Math.max(5,Math.min(90,Math.round(48+mu.df/6*38))),cy=Math.round(4+Math.abs(mu.df)/6*Math.max(0,skyB-14));
+  if(isSky(cy*W+cx)){mx=cx;my=cy;const dim=cc!=null&&cc>=60?.6:1,cut=1-2*m.ill,rr=r*r+.5;
+   for(let dy=-4;dy<=4;dy++)for(let dx=-4;dx<=4;dx++){const X=cx+dx,Y=cy+dy;if(X<0||X>=W||Y<0||Y>=64)continue;const d2=dx*dx+dy*dy;
+    if(d2<=rr){busy.add(Y*W+X);const half=Math.sqrt(Math.max(.01,rr-dy*dy)),xn=dx/half,lit=m.wax?xn>cut:xn<-cut;if(!lit)continue;
+     if(N16){const edge=m.wax?xn<cut+.35:xn>-cut-.35,crater=((X*7+Y*13+id.length)%9)===0;rc(X,Y,edge?"#d8cf9a":crater?"#e6dcae":"#fffbe6",dim)}else rc(X,Y,"#ffffcc",dim)}
+    else if(N16&&d2<=(r+1.6)*(r+1.6)&&isSky(Y*W+X)){busy.add(Y*W+X);rc(X,Y,"#ffffcc",.16*m.ill*dim)}}}}
+ /* stars only where the sky is, fewer when the forecast has clouds this hour */
+ if(skyB>=6){const ns=Math.round((N16?34:22)*(cc==null?.6:Math.max(0,1-cc/100))),cols=N16?["#ffffff","#cfe0ff","#fff2c0","#aab8ff"]:["#ffffff","#ffffff","#ffff55"];let tries=0,made=0;
+  while(made<ns&&tries<ns*20){tries++;const x=(R()*W)|0,y=(R()*Math.max(1,skyB-2))|0,i=y*W+x;if(!isSky(i)||busy.has(i))continue;busy.add(i);made++;
+   if(N16&&made<=3&&x>1&&x<W-2&&y>1&&y<skyB-2){rc(x,y,"#ffffff",1,"tw");for(const[ax,ay]of[[1,0],[-1,0],[0,1],[0,-1]])if(isSky((y+ay)*W+x+ax))rc(x+ax,y+ay,"#9ab0ff",.6)}
+   else rc(x,y,cols[(R()*cols.length)|0],N16?.55+R()*.45:1,"tw")}}
+ const words=[];
+ /* moonlight on the water, under the moon, wider further out; brighter the fuller the moon */
+ const M=artMeta(s);
+ if(mx!=null&&M.seaY!=null&&M.isSea){const R2=rng(hash(id)+211),dim=cc!=null&&cc>=60?.6:1;let any=0;
+  for(let y=M.seaY+1;y<64;y++){if(!N16&&(y-M.seaY)%2)continue;if(R2()>.25+m.ill*.75)continue;const sp=1+(y-M.seaY)*.35,n=N16?2:1;
+   for(let k=0;k<n;k++){const L=1+((R2()*3)|0),x0=Math.round(mx+(R2()*2-1)*sp)-(L>>1);for(let j=0;j<L;j++){const X=x0+j;if(X<0||X>=W||!M.isSea(X,y))continue;any++;
+    if(N16)rc(X,y,k?"#c8d8ff":"#fff6c8",(k?.5:.85)*dim*(.5+m.ill*.5));else rc(X,y,"#ffffcc")}}}
+  if(any)words.push("moonlight")}
+ /* lava keeps its glow in the dark */
+ const PIT=new Set(["#ff6a2a","#ff9a3a","#ff3a1a"]),volc=!!s.view||/volcano/i.test(String(s.cat||"")),hot=new Uint8Array(W*64);let nh=0;
+ for(let i=0;i<W*64;i++){const n=nm(i);if(n==="glow"||(volc&&n==="set"&&PIT.has(g.P[i]))){hot[i]=1;nh++}}
+ if(nh){const halo=new Map();
+  for(let i=0;i<W*64;i++){if(!hot[i])continue;const x=i%W,y=(i/W)|0;rc(x,y,Q[i]);
+   for(let dy=-2;dy<=2;dy++)for(let dx=-2;dx<=2;dx++){const dd=Math.abs(dx)+Math.abs(dy);if(!dd||dd>2)continue;const X=x+dx,Y=y+dy;if(X<0||X>=W||Y<0||Y>=64)continue;const j=Y*W+X;if(hot[j])continue;halo.set(j,Math.min(halo.get(j)||9,dd))}}
+  for(const[j,dd]of halo){const x=j%W,y=(j/W)|0;if(N16)rc(x,y,"#ff5a1a",dd===1?.38:.16);else if(dd===1&&(x+y)%2===0)rc(x,y,"#aa3300",.85)}
+}
+ return {svg:o.join(""),words}}
 function liveArt(s,d){
  const base0=spotArt(s),mot=artMotion(s),base=mot?base0.replace("</svg>",mot+"</svg>"):base0;if(!d)return {svg:base,words:[]};
  const ad=areaDay(s,d),D=sDay(s,d),rn=rainOf(s,d,ad),rain=rn??0,o=[],W=[],r=(x,y,w,h,f,c,op)=>o.push(`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}"${c?` class="${c}"`:""}${op!=null?` opacity="${op}"`:""}/>`);
  const today=isTodayDay(d),st=today?skyState():null,dark=!!st&&st.ph==="night",R=rng(hash(s.id)+7);
  if(N16)try{const lf=artLife(s,d,ad,D);if(lf)o.push(lf)}catch(e){}
- if(dark){r(0,0,96,64,"#000018","",.55);for(let i=0;i<16;i++)r((R()*95)|0,(R()*18)|0,1,1,"#fff","tw");W.push("night")}
+ if(dark){r(0,0,96,64,"#000018","",.55);let nt=null;try{nt=artNight(s)}catch(e){}
+   if(nt){o.push(nt.svg);W.push("night",...nt.words)}else{for(let i=0;i<16;i++)r((R()*95)|0,(R()*18)|0,1,1,"#fff","tw");W.push("night")}}
  if(rain>=40){const a=Math.min(.42,(rain-30)/140);r(0,0,96,64,dark?"#000010":"#2a3048","",a.toFixed(2));r(0,0,96,22,dark?"#000010":"#3a4058","",(a*.8).toFixed(2))}
  /* Dec 15: when the score takes points off for rain (from about a 24% chance at rain-sensitive spots), the picture shows light showers too, so the words and the picture agree. */
  const lite=rain<40&&rn!=null&&Math.round(rain*(s.rain||0)*.35)>=5;
@@ -8053,7 +8099,7 @@ function liveArt(s,d){
  if(s.ocean&&(D.hsa||D.surfMax>=6)&&M.seaY!=null){const g=[],g2=[];for(let row=M.seaY+4;row<64;row+=6){let x=((row*7)%11);while(x<92){const w=4+((x*3+row)%5);let ok=true;for(let k=0;k<w;k++)if(!M.isSea(x+k,row)){ok=false;break}if(ok){g.push(`<rect x="${x}" y="${row}" width="${w}" height="1" fill="#ffffff"/><rect x="${x+1}" y="${row-1}" width="${w-2}" height="1" fill="#e0f4ff"/>`);g2.push(`<rect x="${x+2}" y="${row+1}" width="${w-3}" height="1" fill="#aaddff"/>`)}x+=w+12}}
   o.push(`<g class="artsurf">${g.join("")}${g2.join("")}</g>`);W.push("big surf")}
  if(s.fall&&rain>=50&&M.fall){const f=M.fall,g=[],pts=[];for(let i=0;i<Math.round(60+rain);i++){const dx=(R()-.5)*(f.w+22),dy=-R()*10+R()*4;const x=Math.round(f.x+dx),y=Math.round(f.y+dy),op=(.4+R()*.5).toFixed(2);if(y>=0&&y<64){g.push(`<rect x="${x}" y="${y}" width="1" height="1" fill="#ffffff" opacity="${op}"/>`);pts.push([x,y,"#ffffff",+op])}}const img=pixLayer(pts,96,64,0,0);o.push(`<g class="artmist">${img||g.join("")}</g>`);W.push("falls running big")}
- if(s.view&&eruptOn()&&today){o.push(`<g class="artglow"><rect x="0" y="24" width="96" height="20" fill="#ff3a1a" opacity=".3"/><rect x="40" y="16" width="6" height="12" fill="#ffaa33"/><rect x="42" y="10" width="2" height="6" fill="#ffff55"/></g>`);W.push("eruption glow")}
+ if(s.view&&eruptOn()&&today){o.push(`<g class="artglow">${dark?`<rect x="0" y="0" width="96" height="24" fill="#ff5a1a" opacity=".16"/>`:""}<rect x="0" y="24" width="96" height="20" fill="#ff3a1a" opacity="${dark?".5":".3"}"/><rect x="40" y="16" width="6" height="12" fill="#ffaa33"/><rect x="42" y="10" width="2" height="6" fill="#ffff55"/></g>`);W.push("eruption glow")}
  if(!W.length&&rn!=null&&rain<30&&!dark)W.push("fair weather");
  return {svg:base.replace("</svg>",o.join("")+"</svg>"),words:W};
 }
