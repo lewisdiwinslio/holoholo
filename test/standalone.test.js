@@ -194,6 +194,17 @@ async function main() {
   ok(/Main pollutant: PM2\.5\. Sulfur dioxide: 2\.3/.test(bul) && /not a monitor reading/.test(bul), "air bulletin: pollutant, SO2 and the model note");
   ok(/USGS's typical flow for the date wasn't read/.test(bul), "river bulletin says the typical flow wasn't read");
   ok(!/undefined|NaN/.test(bul + tiles), "no undefined/NaN in bulletins and tiles");
+  sec("tide chart now line and NWS swell outlook");
+  ok(R.F('(()=>{const t=todayIdx();return t>=0&&isTodayDay(sideDay(C.days[t],"w"))})()'), "a West-side copy of today still counts as today");
+  ok(R.F('["e","w","n","s"].every(sd=>/ff55ff/.test(tideChart(todayIdx(),sd)))'), "tide chart has the now line on every side");
+  const SW = 'An extra-large northwest swell arrives Tuesday night and peaks Wednesday, with warning-level surf expected on exposed north and west shores; another large one arrives Thursday night and peaks Friday, possibly warning level again. Small east swell below advisory level Thursday.';
+  const sw = (d, side, note) => R.F(`(()=>{const a=C.surfIssued,b=C.asOf;C.surfIssued="NWS surf forecast, issued 8:53 AM HST Mon Dec 14, 2026";C.asOf="2026-12-14T09:00:00-10:00";const r=swellOn(${JSON.stringify(note || SW)},"${d}","${side}");C.surfIssued=a;C.asOf=b;return r})()`);
+  ok(sw("Wed Dec 16", "west") === "NWS expects warning-level surf on west-facing shores Wednesday", "Wednesday peak named: " + sw("Wed Dec 16", "west"));
+  ok(sw("Fri Dec 18", "north") === "NWS says surf on north-facing shores may reach warning level Friday", "possible warning said as possible");
+  ok(sw("Thu Dec 17", "west") === "" && sw("Tue Dec 15", "west") === "", "the arrival night and other days are not flagged");
+  ok(sw("Wed Dec 16", "east") === "", "a shore the sentence doesn't name is not flagged");
+  ok(sw("Thu Dec 17", "west", "Moderate surf below advisory level Thursday.") === "", "below advisory level is not flagged");
+  ok(sw("Wed Dec 23", "west") === "", "a Wednesday a week later is not flagged");
   const SAVED = { ...store };
 
   /* 2. Boot with saved docs while offline: the saved conditions with their real time. */

@@ -5415,8 +5415,27 @@ const rainTxt=r=>r==null?"no forecast saved":r<=10?"under 20%":`${r}%`;
    forecast and the Kawaihae tide table, or show that none is saved. sDay(s,d) gives a spot's own view of the day. */
 const isW=s=>!!s&&(s.shore==="w"||s.shore==="n"||s.shore==="s");
 function rainOf(s,d,ad){return ad?ad.rain:isW(s)||ownAK(s)?null:numR(d&&d.rain)}
-function sDay(s,d){if(!d||!isW(s))return d;const N=s.shore==="n",S=s.shore==="s",tw=d.west&&typeof d.west==="object"?d.west:null,k=N?"north":S?"south":"west",w=d[k]&&typeof d[k]==="object"?d[k]:null,m=!!w&&typeof w.surfMax==="number";
- return {...d,rain:null,sky:"",wind:"",hi:"",surf:m?String(w.surf||""):"",surfMax:m?w.surfMax:null,hsa:!!(w&&w.hsa),surfNone:!m,surfEst:!!(w&&w.surfEst),surfNote:String((w&&w.surfNote)||""),tides:S?(Array.isArray(d.tides)?d.tides:[]):tw&&Array.isArray(tw.tides)?tw.tides:[],west:true,noWest:!w,nShore:N,sShore:S}}
+/* Dec 15: when a west or north shore has no surf numbers for a day, but the NWS note for that shore says warning- or
+   advisory-level surf peaks that day, the spot is scored like a High Surf Advisory day and says what NWS expects. */
+const WKD=["sunday","monday","tuesday","wednesday","thursday","friday","saturday"],SWELL_C=new Map();
+function swellOn(note,date,side){const n=String(note||""),ds=String(date||"").replace(/,/g,"").trim(),key=n+"|"+ds+"|"+side+"|"+C.surfIssued+"|"+C.asOf;if(!n||!ds)return "";
+ if(SWELL_C.has(key))return SWELL_C.get(key);let out="";
+ try{const a=new Date(C.asOf),yr=isNaN(a)?new Date().getFullYear():a.getFullYear(),mk=x=>{let t=new Date(x+" "+yr);if(isNaN(t))return null;if(!isNaN(a)&&t-a>180*864e5)t=new Date(x+" "+(yr-1));else if(!isNaN(a)&&a-t>180*864e5)t=new Date(x+" "+(yr+1));return isNaN(t)?null:t};
+  const im=String(C.surfIssued||"").match(/\b(Sun|Mon|Tue|Wed|Thu|Fri|Sat)\w* (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\w* (\d{1,2})\b/);
+  const base=im?mk(`${im[1]} ${im[2]} ${im[3]}`):isNaN(a)?null:mk(a.toLocaleDateString("en-US",{timeZone:"Pacific/Honolulu",month:"short",day:"numeric"}).replace(/,/g,"")),t=mk(ds.replace(/^\w+\s+/,""));
+  const diff=base&&t?Math.round((t-base)/864e5):-1;
+  if(diff>=1&&diff<=6){const wd=WKD[t.getDay()];
+   for(const c0 of n.split(/(?<=[.;])\s+/)){const c=c0.replace(/\bbelow (?:high surf )?(?:warning|advisory)(?:[- ]level)?\b/gi,"");
+    if(!/\b(?:warning|advisory)[- ]level\b|\bhigh surf (?:warning|advisory)\b/i.test(c))continue;
+    const sides=(c.match(/\b(north|south|east|west)(?=[\w ,-]{0,30}\bshores?\b)/gi)||[]).map(x=>x.toLowerCase());if(sides.length&&!sides.includes(side))continue;
+    const pk=c.match(/\bpeak(?:s|ing)?\s+(?:on\s+)?(sunday|monday|tuesday|wednesday|thursday|friday|saturday)\b/i);
+    const days=pk?[pk[1].toLowerCase()]:(c.match(/\b(sunday|monday|tuesday|wednesday|thursday|friday|saturday)\b(?!\s+night)/gi)||[]).map(x=>x.toLowerCase());
+    if(!days.includes(wd))continue;
+    const lvl=/warning/i.test(c)?"warning":"advisory",W=wd[0].toUpperCase()+wd.slice(1);
+    out=/\b(possibl[ey]|may|could|might)\b/i.test(c)?`NWS says surf on ${side}-facing shores may reach ${lvl} level ${W}`:`NWS expects ${lvl}-level surf on ${side}-facing shores ${W}`;break}}}catch(e){out=""}
+ SWELL_C.set(key,out);return out}
+function sDay(s,d){if(!d||!isW(s))return d;const N=s.shore==="n",S=s.shore==="s",tw=d.west&&typeof d.west==="object"?d.west:null,k=N?"north":S?"south":"west",w=d[k]&&typeof d[k]==="object"?d[k]:null,m=!!w&&typeof w.surfMax==="number",sw=!m&&w&&!w.hsa&&k!=="south"?swellOn(w.surfNote,d.date,k):"";
+ return {...d,rain:null,sky:"",wind:"",hi:"",surf:m?String(w.surf||""):"",surfMax:m?w.surfMax:null,hsa:!!(w&&w.hsa)||!!sw,swell:sw,surfNone:!m,surfEst:!!(w&&w.surfEst),surfNote:String((w&&w.surfNote)||""),tides:S?(Array.isArray(d.tides)?d.tides:[]):tw&&Array.isArray(tw.tides)?tw.tides:[],west:true,noWest:!w,nShore:N,sShore:S}}
 const wName=s=>(REGIONS.find(r=>r[0]===regionOf(s))||[,"west side"])[1];
 function ageH(){const t=new Date(C.asOf);return isNaN(t)?0:(Date.now()-t)/36e5}
 function afterDark(i){const sn=C.days[i]&&sunTimes(C.days[i].date);return !!(sn&&sn[1]&&nowMin()>=tmin(sn[1]))}
@@ -9197,6 +9216,7 @@ function score(s,d){
  if(s.ocean){
   let p=0,h=D.surfMax;
   if(D.surfNone&&!D.hsa){p=Math.round(10*(s.ocean==="shore"?.4:1)*(s.shelter||1));sc-=p;if(p)pts.push(["Surf unknown",-p]);why.push(["n",D.noWest?`No surf forecast saved for ${D.nShore?"north":D.sShore?"south":"west"}-facing shores yet`:"No surf forecast this far out. Check again closer to the day"])}else{
+  if(D.swell)why.push(["m",D.swell]);
   if(D.hsa||h>=8)p=40;else if(h>=6)p=25;else if(h>=4)p=10;
   if(s.ocean==="shore")p*=.4;
   p=Math.round(p*(s.shelter||1));sc-=p;if(p)pts.push(["Surf",-p]);
@@ -9739,7 +9759,7 @@ document.getElementById("mapcard").addEventListener("click",e=>{const t=e.target
 });
 function daytimeLow(d){const L=(d.tides||[]).filter(t=>t[1]==="L"&&/AM|PM/.test(t[0])&&tmin(t[0])>=360&&tmin(t[0])<=1110);return L.length?L.sort((a,b)=>a[2]-b[2])[0]:null}
 function nowMin(){const p=new Date().toLocaleTimeString("en-US",{timeZone:"Pacific/Honolulu",hour12:false,hour:"2-digit",minute:"2-digit"}).split(":");return (+p[0]%24)*60+ +p[1]}
-function isTodayDay(d){const t=todayIdx();return t>=0&&C.days[t]===d}
+function isTodayDay(d){const t=todayIdx();return t>=0&&!!d&&(C.days[t]===d||String(d.date)===String(C.days[t].date))}
 function shortT(t){return String(t).replace(" AM","a").replace(" PM","p")}
 function tmin(s){const m=String(s).match(/(\d+):(\d+)\s*(AM|PM)/);if(!m)return -1;let h=+m[1]%12;if(m[3]==="PM")h+=12;return h*60+ +m[2]}
 /* Sunrise and sunset for Hilo, worked out from the date (NOAA's formula). */
