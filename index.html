@@ -9591,7 +9591,9 @@ function mapCloud(){const d=C.days[day];if(!d||!GRIDS[1])return "";const H=C.hou
    where that shore's forecast for the day you picked is higher (east from the main forecast, north, west and south from theirs). */
 let FOAM_K="",FOAM_S="",SEA2="";
 function mapFoam(){if(!N16)return "";const g=GRIDS[1];if(!g)return "";
- if(!SEA2){const o=[];for(let r=1;r<GH;r+=4)for(let c=(r*3)%7;c<GW+6;c+=7)o.push(`<rect x="${c*CELL+1}" y="${r*CELL+5}" width="4" height="1" fill="${r%3?"#3a5ad0":"#2a44b0"}"/>`);SEA2=`<g class="seaw2">${o.join("")}</g>`}
+ if(!SEA2){const o=[],sea=(r,c)=>!(g[r]&&g[r][c]),clear=(r,c)=>{for(let k=c-1;k<=c+8;k++)if(!sea(r,k)||!sea(r-1,k)||!sea(r+1,k))return false;return true};
+  /* Dec 15: a dash is drawn only where its whole drift (56 units to the right) stays on open sea, so none crosses the land. */
+  for(let r=1;r<GH;r+=4)for(let c=(r*3)%7;c<GW+6;c+=7)if(clear(r,c))o.push(`<rect x="${c*CELL+1}" y="${r*CELL+5}" width="4" height="1" fill="${r%3?"#3a5ad0":"#2a44b0"}"/>`);SEA2=`<g class="seaw2">${o.join("")}</g>`}
  const d=C.days[day]||{},hi=x=>Math.max(0,+(x&&x.surfMax)||0),S={east:hi(d),north:hi(d.north),west:hi(d.west),south:hi(d.south)},k=JSON.stringify(S);
  if(k===FOAM_K)return SEA2+FOAM_S;FOAM_K=k;
  /* Foam follows the real coastline, a little out to sea, so it lines up with the coast at every zoom; one path per flicker group keeps it light. */
