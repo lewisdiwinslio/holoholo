@@ -5250,9 +5250,11 @@ const hereOk=()=>typeof navigator!=="undefined"&&!!navigator&&!!navigator.geoloc
 const baseRow=()=>BASES.find(b=>b[0]===BASE)||BASES[0], baseName=()=>baseRow()[1];
 let HOME={lat:baseRow()[2],lon:baseRow()[3]};
 const DVC=new Map();
-function dv(s){if(!s)return 0;if(BASE==="keaau")return s.drive;let v=DVC.get(s.id);if(v!=null)return v;const row=DROW[BASE];let a=DATT[s.id];
+function dv(s){if(!s)return 0;if(BASE==="keaau")return s.drive;let v=DVC.get(s.id);if(v!=null)return v;v=dvAt(BASE,s);DVC.set(s.id,v);return v}
+/* Drive minutes to a spot from any base, without touching the current one (Dec 14: the map's base offer compares them). */
+function dvAt(b,s){if(b==="keaau")return s.drive;const row=DROW[b];let a=DATT[s.id];
  if(!a){let bi=0,bd=1e9;DNODE.forEach(([la,lo],i)=>{const d=Math.hypot((la-s.lat)*111,(lo-s.lon)*105);if(d<bd){bd=d;bi=i}});a=[[bi,Math.round(bd*1.6+3)]]}
- v=row?Math.min(...a.map(([n,L])=>row[n]+L)):s.drive;v=v>20?Math.round(v/5)*5:Math.max(3,Math.round(v));DVC.set(s.id,v);return v}
+ const v=row?Math.min(...a.map(([n,L])=>row[n]+L)):s.drive;return v>20?Math.round(v/5)*5:Math.max(3,Math.round(v))}
 const BASE_RG={keaau:"east",hilo:"east",pahoa:"east",volcano:"east",honokaa:"east",kona:"kona",captaincook:"skona",waikoloa:"kohala",hawi:"nkohala",waimea:"nkohala",pahala:"south",naalehu:"south",oceanview:"south"};
 if(HOME_PT)BASE_RG.home=BASE_RG[homeNear()]||"east";
 function setBase(id,quiet){if(!BASES.some(b=>b[0]===id)||id===BASE)return;BASE=id;if(id!=="here")LSset("eo-base",BASE);if(id!==HOMEB&&id!=="here"){TRIPB=id;LSset("eo-trip",TRIPB)}if(REG_MULTI){const r=BASE_RG[id]||"all";RG=regionsUsed().some(x=>x[0]===r)?r:"all";LSset("eo-region",RG)}const b=baseRow();HOME={lat:b[2],lon:b[3]};DVC.clear();if(!quiet)prefSave()}
@@ -5266,9 +5268,13 @@ const regionsUsed=()=>REGIONS.filter(r=>r[0]!=="all"&&SPOTS.some(s=>regionOf(s)=
 /* Spots in the region picked in Filters (all of them while only one region has spots). */
 const inRG=s=>RG==="view"?!!MV&&MV.ids.has(s.id):!REG_MULTI||RG==="all"||regionOf(s)===RG, rgSpots=()=>SPOTS.filter(inRG);
 const RG_BASE={east:"hilo",kona:"kona",skona:"captaincook",kohala:"waikoloa",nkohala:"waimea",south:"naalehu"};
-/* When the part of the island you're looking at is an hour or more from your base, offer a base there: your home or trip base if it's in that part, else the main town. */
-function farNote(){const vw=REG_MULTI&&RG==="view",rg=vw?rgOf():REG_MULTI?RG:"east";if(rg==="all")return null;const m=rgSpots().map(dv).sort((a,b)=>a-b);if(!m.length)return null;const md=m[m.length>>1];if(md<60)return null;
- const sb=BASE_RG[HOMEB]===rg?HOMEB:TRIPB&&BASE_RG[TRIPB]===rg?TRIPB:RG_BASE[rg];if(!sb||sb===BASE)return null;
+/* When the part of the island you're looking at is an hour or more from your base, offer the base with the shortest typical drive to its spots (Dec 14, lewis: "exactly what I wanted"):
+   home when it's within 15 minutes of the best, and only when the offer saves 20 minutes or more. */
+let FAR_K="",FAR_B=null;
+function farNote(){const vw=REG_MULTI&&RG==="view",rg=vw?rgOf():REG_MULTI?RG:"east";if(rg==="all")return null;const S=rgSpots(),med=b=>{const m=S.map(s=>b===BASE?dv(s):dvAt(b,s)).sort((a,c)=>a-c);return m[m.length>>1]};if(!S.length)return null;const md=med(BASE);if(md<60)return null;
+ const fk=[RG,vw&&MV?MV.k:"",BASE,HOMEB,BASES.length].join("|");if(fk!==FAR_K){FAR_K=fk;let best=null,bv=1e9;for(const b of BASES){if(b[0]==="here")continue;const v=med(b[0]);if(v<bv){bv=v;best=b[0]}}
+  const hv=HOMEB!=="here"&&BASES.some(b=>b[0]===HOMEB)?med(HOMEB):1e9;FAR_B=hv<=bv+15?HOMEB:best;if(FAR_B&&md-med(FAR_B)<20)FAR_B=null}
+ const sb=FAR_B;if(!sb||sb===BASE)return null;
  const rn=vw?"This part of the map":(REGIONS.find(r=>r[0]===rg)||[0,""])[1],t=md<75?Math.round(md/5)*5+" min":Math.round(md/30)/2+" h";
  return {text:`${rn} is about ${t} from ${baseName()}.`,base:sb,btn:sb===HOMEB?`Drive times from home`:`Drive times from ${bName(sb)}`}}
 /* Dec 14 audit: after the map is moved, Today and Spots show just that area. Say so, with one tap back. */
@@ -9461,14 +9467,14 @@ function drawMap(list,bestId){
  /* See on map (Dec 14): close in on the spot from its page, centred. */
  if(MZ_GO){const s=SPOTS.find(q=>q.id===MZ_GO);MZ_GO=null;if(s){const[x,y]=islXY(s.lat,s.lon);MZ.z=Math.min(ZMAX,Math.max(MZ.z,4));MZ.x=x-260/MZ.z;MZ.y=y-FH/2/MZ.z;mzClamp()}}
  /* Map view (Dec 16): a re-rank keeps the land as drawn and redraws what's on top, so the finer land isn't rebuilt after each pan. */
- if(key==="view"&&MAP_B0){const m=document.getElementById("map"),q=s=>m&&m.querySelector?m.querySelector(s):null,w=q("#mzw"),o=q("#mzo");if(w&&o&&w.setAttribute){const rr=q("#mzr");if(rr)rr.innerHTML=mapRain();const rf=q("#mzf");if(rf)rf.innerHTML=mapFoam();mzDraw(true);mapFit();return}}
+ if(key==="view"&&MAP_B0){const m=document.getElementById("map"),q=s=>m&&m.querySelector?m.querySelector(s):null,w=q("#mzw"),o=q("#mzo");if(w&&o&&w.setAttribute){const rr=q("#mzr");if(rr)rr.innerHTML=mapCloud()+mapRain();const rf=q("#mzf");if(rf)rf.innerHTML=mapFoam();mzDraw(true);mapFit();return}}
  if(!GRIDS[1])GRIDS[1]=buildGrid();
  if(!MAP_B0)MAP_B0=mapBase();
  const D=mzDetail();MZ_DK=D.k;
  const m=document.getElementById("map");
  try{m.setAttribute("aria-label",mzAria())}catch(e){}
  try{m.classList.toggle("mz1",MZW())}catch(e){}
- m.innerHTML=`<g id="mzw" transform="${mzTf()}">${MAP_B0}<g id="mzd">${D.s()}</g><g id="mzf" pointer-events="none" aria-hidden="true">${mapFoam()}</g><g id="mzr" pointer-events="none" aria-hidden="true">${mapRain()}</g></g><g id="mzo">${mapOver(list,bestId)}</g>`;
+ m.innerHTML=`<g id="mzw" transform="${mzTf()}">${MAP_B0}<g id="mzd">${D.s()}</g><g id="mzf" pointer-events="none" aria-hidden="true">${mapFoam()}</g><g id="mzr" pointer-events="none" aria-hidden="true">${mapCloud()}${mapRain()}</g></g><g id="mzo">${mapOver(list,bestId)}</g>`;
  try{mapText(MZ_N[0],MZ_N[1])}catch(e){}
  /* Dec 14: the frame height can settle only once the map shows; a view fitted in this draw is fitted again to the new height. */
  if(mapFit()&&!MAP_FH2){MAP_FH2=true;try{if(fitWhy===1)MZ_TRIP=true;else if(fitWhy===3)MZ_FIT=true;else if(fitWhy===2)MZ.key=null;if(goId)MZ_GO=goId;mzClamp();drawMap(list,bestId)}finally{MAP_FH2=false}}
@@ -9479,6 +9485,19 @@ let MAP_FH2=false;
 let RAIN_K="",RAIN_S="";
 function rainAt(d){const A=HD()&&HD().AREAS;if(!A||!d)return null;const pts=[];for(const k in A){const r=k==="hilo"?numR(d.rain):(()=>{const a=(C.areas||{})[k],x=a&&a.days&&a.days[String(d.date).replace(/,/g,"")];return x?numR(x.rain):null})();
   pts.push([A[k].lat,A[k].lon,r])}return pts}
+/* Cloud on the map (Dec 14, lewis asked): grey dots on the land where the daytime sky (7 AM to 5 PM) is 60% cloud or more
+   in the nearest area's NWS hourly forecast, denser at 85% or more. None where the hourly forecast doesn't reach that day or no area near has one. Drawn under the rain dots. */
+let CLD_K="",CLD_S="";
+function cloudPts(d){const A=HD()&&HD().AREAS,H=C.hourly;if(!A||!d||!H||!H.areas)return null;const ds=String(d.date).replace(/,/g,""),pts=[];let any=false;
+ for(const k in A){const rows=H.areas[k];let v=null;if(Array.isArray(rows)){const t0=new Date((H.starts&&H.starts[k])||H.start).getTime();if(!isNaN(t0)){const x=[];rows.forEach((r,i)=>{if(!r||r[2]==null)return;const p=hstParts(t0+i*36e5);if(p.date===ds&&p.h>=7&&p.h<=17)x.push(+r[2])});if(x.length>=6){v=x.reduce((a,b)=>a+b,0)/x.length;any=true}}}
+  pts.push([A[k].lat,A[k].lon,v])}return any?pts:null}
+function mapCloud(){const d=C.days[day];if(!d||!GRIDS[1])return "";const H=C.hourly||{},k=[d.date,C.asOf,H.issued,Object.keys(H.areas||{}).length].join("|");if(k===CLD_K)return CLD_S;
+ const P=cloudPts(d);CLD_K=k;if(!P){CLD_S="";return ""}const g=GRIDS[1],out=[];
+ for(let r=0;r<GH;r++){let run=null;const flush=c=>{if(run&&run.lv)out.push(`<rect x="${run.c*CELL}" y="${r*CELL}" width="${(c-run.c)*CELL}" height="${CELL}" fill="url(#cld${run.lv})"/>`);run=null};
+  for(let c=0;c<=GW;c++){let lv=0;if(c<GW&&g[r][c]){const[la,lo]=iunproj(c*CELL+CELL/2,r*CELL+CELL/2);let b=null,bd=1e9;for(const p of P){const dd=Math.hypot((la-p[0])*111,(lo-p[1])*105);if(dd<bd){bd=dd;b=p}}
+    const v=b&&b[2];lv=v==null?0:v>=85?2:v>=60?1:0}
+   if(!run||run.lv!==lv){flush(c);if(c<GW)run={c,lv}}}}
+ CLD_S=out.length?`<defs><pattern id="cld1" width="8" height="8" patternUnits="userSpaceOnUse"><rect x="6" y="1" width="2" height="2" fill="#e8e8f4"/><rect x="2" y="6" width="2" height="2" fill="#e8e8f4"/></pattern><pattern id="cld2" width="8" height="8" patternUnits="userSpaceOnUse"><rect x="6" y="1" width="2" height="2" fill="#e8e8f4"/><rect x="2" y="6" width="2" height="2" fill="#e8e8f4"/><rect x="0" y="2" width="2" height="2" fill="#e8e8f4"/><rect x="5" y="5" width="2" height="2" fill="#e8e8f4"/></pattern></defs><g opacity=".5">${out.join("")}</g>`:"";return CLD_S}
 /* Node 2 on the map: a second, brighter layer of water drifting the other way, and white surf along each shore, more of it
    where that shore's forecast for the day you picked is higher (east from the main forecast, north, west and south from theirs). */
 let FOAM_K="",FOAM_S="",SEA2="";
@@ -10731,7 +10750,7 @@ let HOME_ASK=false;
 function homeApply(p){homeNode(p);HOMEB=HOME_PT?"home":"keaau";
  if(HOME_PT){const nb=homeNear();BASE_RG.home=BASE_RG[nb]||"east";HR_BASE.home=HR_BASE[nb]||"hilo"}else{delete BASE_RG.home;delete HR_BASE.home}
  if(TRIPB==="home"||TRIPB===HOMEB){TRIPB="";LSset("eo-trip",TRIPB)}
- DVC.clear();
+ DVC.clear();FAR_K="";
  if(HOME_PT){BASE="";setBase("home")}else if(!BASES.some(b=>b[0]===BASE)){BASE="";setBase(HOMEB)}}
 function homeBoxSync(note){setTx(document.getElementById("homestate"),HOME_PT?"Home set on this phone":"No home set");
  const d=document.getElementById("homedel"),u=document.getElementById("homeuse");if(d)d.disabled=!HOME_PT;if(u)u.disabled=HOME_ASK;
@@ -10990,6 +11009,7 @@ function keyHtml(){const S=[],sec=(id,t,rows)=>S.push(`<section class="ikg" id="
  sec("map","On the map",[
   keyRow("pin",ikSvg(36,36,ikPin(18,18,1,"var(--great)")),"Numbered square","A spot, numbered as on the list, in its score's colour. Tap it for the spot. The top of the Spots list is pinned, with the same numbers. The rest show as small squares in their score's colour, the best-ranked where they crowd; zoom in to see more, or to number that part."),
   keyRow("rainsh",ikSvg(36,36,`<rect x="2" y="2" width="32" height="32" fill="#1d5a30"/><g fill="#55ffff"><rect x="5" y="5" width="2" height="2"/><rect x="13" y="5" width="2" height="2"/><rect x="21" y="5" width="2" height="2"/><rect x="29" y="5" width="2" height="2"/><rect x="9" y="9" width="2" height="2"/><rect x="17" y="9" width="2" height="2"/><rect x="25" y="9" width="2" height="2"/><rect x="5" y="13" width="2" height="2"/><rect x="13" y="13" width="2" height="2"/><rect x="21" y="13" width="2" height="2"/><rect x="29" y="13" width="2" height="2"/><rect x="5" y="21" width="2" height="2"/><rect x="13" y="21" width="2" height="2"/><rect x="21" y="21" width="2" height="2"/><rect x="29" y="21" width="2" height="2"/><rect x="5" y="29" width="2" height="2"/><rect x="13" y="29" width="2" height="2"/><rect x="21" y="29" width="2" height="2"/><rect x="29" y="29" width="2" height="2"/></g>`),"Blue dots on the land","Rain likely there that day: 40% or more in the nearest NWS area forecast, and denser dots at 70% or more. No dots means drier, or no forecast saved for that area."),
+  keyRow("cloudsh",ikSvg(36,36,`<rect x="2" y="2" width="32" height="32" fill="#1d5a30"/><g fill="#e8e8f4" opacity=".75"><rect x="8" y="3" width="2" height="2"/><rect x="28" y="3" width="2" height="2"/><rect x="4" y="8" width="2" height="2"/><rect x="18" y="8" width="2" height="2"/><rect x="10" y="14" width="2" height="2"/><rect x="24" y="13" width="2" height="2"/><rect x="4" y="20" width="2" height="2"/><rect x="16" y="22" width="2" height="2"/><rect x="30" y="20" width="2" height="2"/><rect x="10" y="28" width="2" height="2"/><rect x="24" y="29" width="2" height="2"/></g>`),"Grey dots on the land","Cloudy there in the daytime (7 AM to 5 PM) that day: 60% cloud or more in the nearest NWS hourly forecast, and denser dots at 85% or more. Shown only for days the hourly forecast reaches."),
   keyRow("pinshut",ikSvg(36,36,`<rect x="12" y="12" width="12" height="12" fill="#000"/><rect x="14" y="14" width="8" height="8" fill="var(--closed)"/><path d="M15 15L21 21M21 15L15 21" stroke="#000" stroke-width="1.5"/>`),"Grey square with ×","Closed that day, so it has no number. Tap it to see why."),
   keyRow("pinplan",ikSvg(40,40,ikPin(18,22,5,"var(--good)")+`<rect x="25" y="7" width="8" height="8" fill="#ffff55" stroke="#000" stroke-width="2"/>`),"Yellow corner","In your plan: you added it with Add to plan. Every plan from Plan my day includes it when it fits."),
   keyRow("bestpin",ikSvg(40,40,ikPin(20,20,2,"var(--good)")+`<rect class="bestpin" x="3" y="3" width="34" height="34" fill="none" stroke="#ffff55" stroke-width="3" stroke-dasharray="4 3"/>`),"Dashed yellow ring","The best bet for the day."),
