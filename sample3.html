@@ -1,0 +1,62 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#000000"><meta name="robots" content="noindex">
+<title>Holoholo · node 3 sample</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+<style>
+:root{--yel:#ffff55;--cyan:#55ffff}
+*{box-sizing:border-box}body{margin:0;background:#000;color:#ddd;font:20px/1.25 VT323,monospace;padding:14px 12px 40px;max-width:760px;margin:0 auto}
+h1{font:14px/1.5 "Press Start 2P",monospace;color:var(--yel);margin:4px 0 6px}
+h2{font:11px/1.5 "Press Start 2P",monospace;color:var(--cyan);margin:22px 0 8px}
+p{margin:4px 0 10px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:start}
+.lab{font:9px/1.4 "Press Start 2P",monospace;color:#aaa;margin-bottom:5px}.lab.n{color:var(--yel)}
+.box{border:2px solid #333;background:#0a0a1e;padding:8px;display:flex;justify-content:center}
+.box.n{border-color:#55557f}
+canvas{image-rendering:pixelated;image-rendering:crisp-edges;display:block;width:100%;height:auto}
+.row{margin-bottom:12px}.cap{color:#bbb;margin:2px 0 6px}
+a{color:var(--cyan)}
+#still{display:none;color:#ffaa55}
+</style></head><body>
+<h1>NODE 3 SAMPLE</h1>
+<p>Node 2 on the left, node 3 on the right. The picture is the same one. On node 3 the water moves: the falls pour down, light ripples across the pool and spray sparkles where the water lands.</p>
+<p id="still">Your phone is set to reduce motion, so node 3 is shown still here. Turn that setting off to see it move.</p>
+<h2>SPOT PICTURE</h2>
+<div class="cap">Rainbow Falls, whole picture</div>
+<div class="pair row"><div><div class="lab">NODE 2 · 14400</div><div class="box"><canvas id="a0" width="96" height="64"></canvas></div></div>
+<div><div class="lab n">NODE 3 · 28800</div><div class="box n"><canvas id="a1" width="96" height="64"></canvas></div></div></div>
+<div class="cap">Close up of the falls and pool</div>
+<div class="pair row"><div><div class="lab">NODE 2 · 14400</div><div class="box"><canvas id="c0" width="48" height="44"></canvas></div></div>
+<div><div class="lab n">NODE 3 · 28800</div><div class="box n"><canvas id="c1" width="48" height="44"></canvas></div></div></div>
+<p>This page is only a sample. The app itself hasn't changed.</p>
+<p><a href="./">Back to Holoholo</a></p>
+<script>
+const D={"pal":["#0c0a16","#0f3a2c","#14286e","#16111f","#174e30","#185a66","#1c3a94","#1f1829","#1f6634","#227484","#264eb8","#2a160e","#2a2136","#2c7e38","#2e8e9c","#3264d6","#372c46","#3a3a4a","#3e2414","#3f983c","#4482ec","#483a5a","#4a6a9a","#4aaab4","#56341c","#5ca0f6","#5cb444","#5e4e72","#6a6a6a","#6c90c0","#6e4626","#7a6a8e","#7ccad0","#80bcfa","#86cc52","#8a5c32","#8a8a8a","#94b6dc","#9a5aff","#9cb0dc","#9cbcd8","#a8784a","#b4c4e8","#b8eaee","#bcd8f0","#c4dcf0","#c89a68","#e02a3a","#e2f2fc","#e4ecfc","#ff3a3a","#ff5555","#ffa02a","#ffd040","#ffd0e0","#ffff55","#ffffff"],"px":"222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222262626262626262626262626262626262626262626262626262626262626262626262626262626262U26262626262626a6a6a6a6a6a6a6a6a6a6a6a6a6a6a6a6a6a6a6a6a6a6a6a6a6a6a6a6a6a6a6a6a6a6a6a6a6a6a6UUUNUUU6a6a6a6a6a66aaa6aaa6aaa6aaa6aaa6aaa6aaa6aaa6aaa6aaa6aaa6aaa6aaa6aaa6aaa6aaa6aaa6aaa6aaa6UNNNNNNNUaa6aaa6aaafffafffafffafffafffafffafffafffafffafffafffafffafffafffafffafffafffafffafffUUNNNNNNNNNfafffafffafffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffUUNNNNNNNNNNNUUUfffffffkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkdkkkkkkkkkkkkkkkkkkkkkkkkkkUGGGGGGGGGGGGGGGGUkkkkkkkkkpkkkpkkkpkkkpkkkpkkkpkkkpkkkpkkkpkkkpjjjjjjjjjjjpkkkpkkkpkkkpkkkpkkkpkDDDDDDDDkDDDDDDDkkpkkkpxpppxpppxpppxpppxpppxpppxpppxpppxpppxpjj48888884888jjpppxjppxpppxpppxpppxpppGpppxpppxNppxpjpxppppxpxpxpxpxpxpxpxpxpxpxpxpxpxpxpxpxpxpd8djd8d8d8q8d8d8dqjq48jqjpxpxpxpxpxpxpxpxpxpxpxpdjdjd8djd8d8d8d8d8d8d8d8d8d8d8d8d8d8d8d8d8d8d88d8d8d8d8d8d8d8d8d8ddjjddjdjd8d8d8d8d8d8d8d8d8d8jd8d8d8d8d1d8j8484848484848484848484848484848484jdd8d4djd848d8d8d4ddd8d1q8ddj4848484848184848488d8d8d8d8d4d8d88888844444414444444444444444844444ddd88j8881d888888jd8488d8888d1444444114d411488811888888811188888888881114d444114444144881888184ddd48dd888d884488dd88j88888888d444441ddjdjjj8888dd8888888ddd888188888djjjjdjjjjd1444j8888d881d888ddjd4ddddd8djjdddd48814888888444444d4ddddddd888418818488884881d8888dddddd4dddddj14888888888d8888ddddjddddddddd1dddj88dj8884188444448jddddddd888jd18d8j8881j88d8888dd4ddddjdd4dddj488888888888888888ddddddd18d8d88dd1888848jd8444444dddddddd488888jddddd8djdd88148dddjdddddd848dddj88184188888888444448d888d48888488d8888j888844444ddddd1dddj88884ddd1ddddddd44jj84ddddddddd84dddd848j8jd8811414844444844888j8848j184448djd84444884884ddd18d88888qd81j8848884jjdd8j84dddddddd1ddd4444488888ddjdq4444488qq888848j88d8jjj88j88j414444844dd8dddd4448j84j8qj444418888jd848dddddddjdd8411473877803cqjq441488jj4448j8848448d488884dl173c48jjddd88d84448d8444884448j8j444444848888884dl3cjjc0qy3c18rgqdc08j848djqj48d84444448j8488q87d884cr88gc714l4411844444484448d844144144j8844c8qd73gc780qq7cd83cq870ljMMIMUMMMMMMMUMMMMMMI77qj478l3q0r483ccj410vqq81818qq444444444441j484d4738dj877qqcq7qq7c803gcqcclIBBtBUBBBBBBBUBBBtBBt7cyqqMM73q0cq83gcj7c0gjj7j3jdjqqq444444448j848jrq87880yl7dq7q7qd7c877gr8707MUIMBUBBUMUBMUMMUMUIB7g7q7IUt7q0rqy3gc87r0djdl8cj7jdqqq84441414j73cj88y3880j70d77y0qy7cq7rgcyl37gIIMMUUIIMIBUUMUUBIIt7c0qtUUIjd7vyy3gcy7g08d8rq38gq7dqj8444j8jjj77gr7yq388787787jg07y7c80rcccc0jjBBBIUUBBMBUBUMUMtBUt7gqvIUUm348v7r3gjj7c0g8qr83q7y783j8444d848j77gcvcy7yy0y77y7c407g7cy77cccc07MIUMUUUUUBIUIUUIIBMUt7c0r7UUB8qd77v3gj77c7vy78q387cgq3j8884444487lgrv7c3700c7qy7cg07gccg7cgvc88lIBMIBUBUUtBIUUUUBtUB7gc7gMUUt3c0rrc3gr7cr7g77qq3y7jcddj884441474l8c88787lcccc7c7cg078clc0r7v7g0UUMUUUUUUUBBMIUIUUIUUtc414IUUt0gjj777gc7cc0vcqjq3g7c783jr4448j80y73ccrl83l0cgc7gcrc0787c841lvcg0jItMMIUIUUtBIUUUUBtUMUUjjvIUUt7lcr7c7gcccc417cr73vcccc3yr4448d80c77grvl73g03c37g8ccc7g7cg43c8770UUBUBUBBUUMBMMUMUUMUUUUd3rgMIt3c0v7cqqcccg4j7lv77v7rc87g74444440cc7gcv777gj3cc7447g07gjjr0jgc8837IBUMIUIIUBBUIUUUIIUUB74gvMBUB3v3v7cqclccc0d7cv77g7l7c0gc4444417l17grj747gj0gc7177g07gj7c0qcc8l0lItIIBUBBUtUBUUUMBBUIUMc0c7MB11l78lv7cc7cg7v7rv77vcclvqqr44444j0cd8grjjq3gjdc37vlcr07gc7g0rcvc77UIUUMUUUUIBUIIUIIIMUUUM77vlIUB3g0c773gcccg0v7c77717ccv3c74444jddddddd8dg3rd87c1137g07gjjr011vgccUBMItUUBUBBIUUUUBBMMUUMllqBUUB110vcg7grlcg0gjjcc717clc3gv444jdddddddd44444444c7c7cg07gj7c077v78clIUUMUUUUUUIBMUUIUMMUUB73cBBUUtg0r7c0gcc110grq7c7v4ccvgrc744d4dd4ddd8d441444417gccc07grlc0rgc780UBMMBUUIUBtIUUUMBBBMUUt7lgcIUUtc0v8djqcc370gl7rc7v77lc311l44djddjdd84444d4444d8dccc11gc7c1rcvcr0UUIUtUUBUUMUMMUUUUMIUB777cBUUtBlcv7rgr7c117g1lv37glcjr71v714dddd4dd44444444444447cc1gcrcc03lv7r0UIUMBUUUUIMUIUUUIIBUUM7c7vMUUBBdjr7c377c170gc7v77vc3dddj77q4ddddjddd4444444444417rc11cc7g41gv7g0UBIItUUBUBMBUMUMUBMUUUMcEvIUUtIUjjqq7gcrgc7gcjjc7v7cc7jcrcjq4848848844144444414d4cc1gcccg0jdc7l0UIUUUUUUUIBUIIUUUUIUUUUUdEIUUt3lMl773grc770vccl70g7cjjj8v7j84444444444d444444d447lg03c11c0cc7cEUUBIIBUBBUBMIUUUUUSMSUSUSUSBSUUtv11Mc7gc7cr0v7c887vcrc73cr7c814144444444414444441lc70cv1ccc77rdUUUUMUUUMUUIMUUUSUUOOOOOUOOOOOSUSg0U7l78cc8d0v7cc73v7c7c7gcqj8d4d444444444d444144j7713g77730rgU8JUUMIUIUMUUMIUMUOOUUQTTTTTQQMQOOOj08McU8714c0v7cvr7vlccvlgvcr4z444444444444444413c7rc011cccjjccJUUUUMUUMUMUUSBMQQTTJJJUxxJxJyJTQQO0r771c71770ddcc73v77ccgcv7r1Fjj4444444444114ujFgcgcclc7cgj3cEqUUUIUMBUUIUSOOQTTJJxCCCCCCCCCxUyTT0OOdjccc7g7dd7vc7v7clc7cvgr48co0F7oKo4uuFjj0F7ucqc707cccg03grq7UUUUMMUUUMOQQTMUxCCCUUUUMUUCCCMyTTQOO0gcccg0vl7v7787jcv7gv7r4zcu0F7zKzuuuzc00u7Fjc7l37gccg0ljEqEUUJJUMUUUUQQUJxxUUUMUUUJIUUUUUCCxyTTQOg3ccg0v77v3jqqj8c3gc7c4u8u0F7zKzouuFqF3F7lc7cc17gccc0nnnnnnnHHnHHUHOQTExHCnHHnHHHUHnUnnnnCCnyTQOljccg0g7887jr77777gvcccu3z0u7zKzouuo700F7zclccnnnHnneeeeeHHewwewwHHwQTyxCwewwewwHHUUeeeeeHCCxTHnnHnnn0vcc77grLc8v7gc3cjo3F0F7uKzouuFcz1o7onnneeeeeeHHeeeeeeHwwewHeHHHHHHHHHwHHwwewweeeHeeeeeeeeeHeeeeennnnc7LL7cl3gcccdoqo4u1oKzouuz4znonoeeeeeeHeeeeHeHeeeeHweweeeweweHeHeHeeeHeHeeeHeHeeeeeeeeeeeeeeeeeennn8L88888444Fjz4F1oKzouuznzeeeueeeeeeeeeeeeeeee555eHe5H5eHeH55e5e555e5e5555555eeeeeeeeeeHeReedeee88888888444o8o4F4zKzouuzeieueieeeeeeeeebb555bb555555555555555555H55555555555555555eeeeeeRReqe8ddyqd88888844F4F4o4oKzouuoeieueueeeeeeee5KKH55KK55555555555555555555555555555555H555555eeeeRRdqyedjddyy848888F4F4o4oKiouuzeieueieeeeeee55PP555xx55555555555555555555555555555555555555d5eeeqqdqqqydddjqyq4848o4o4o4zKzuuuFnieeeueeeeeeee5PP555xx55555555555FFFFK555555555555555555555q58ddeqqdqqe8e8dddddyyq8o4F4o4uKoouuFcceoco999999999PP555xx55555555555FFFFK555555555555555555559qqy98qqjqcqqy88888dddddyo4F4o4FKouuuo4o4ocFgeec99999hh999hh55555555555FKFFF5555555555555559999999qqqy9qejddqqy48888dd88d44444444444444444444sAAAAsAAAAsAAAAsAAAAsAAAAsAAoAsAAA9999999999999gggcceee7dcdgd88jq8y88884444444444444444444444444s4444s7c47sg7ecseeeesgelesecigseeeeeeccgeeeee73eg77g4gc888888448jyqy4884444444444444444444444444s4444s4444s4444s3cccsc3c7s74o4sccc7c7cg43c7774444444444488888448jqq8y884444444444444444444444444ssssssssssssssssssssssssssssssssss444444444444444444444444444448jqqyqy844444"};
+const CH="0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ",W=96,H=64;
+const ch=(x,y)=>D.px[y*W+x],col=(x,y)=>D.pal[CH.indexOf(ch(x,y))];
+/* falls: five tones in the picture, nine on node 3 (the in-between tones are new) */
+const RAMP=["#6c90c0","#80a3ce","#94b6dc","#a8c7e6","#bcd8f0","#cfe5f6","#e2f2fc","#f0f8fe","#ffffff"],LV={t:0,B:2,I:4,M:6,U:8};
+const isFall=(x,y)=>y>=22&&y<=48&&x>=33&&x<=67&&LV[ch(x,y)]!=null;
+const POOL="nHew59",isPool=(x,y)=>y>=49&&y<=59&&x>=19&&x<=74&&POOL.includes(ch(x,y));
+const hash=(a,b,c)=>{let h=(a*374761393+b*668265263+c*2147483647)|0;h=(h^(h>>>13))*1274126177|0;return (h^(h>>>16))>>>0};
+const SEED=[];for(let x=0;x<W;x++)SEED.push(hash(x>>1,7,3)%12);
+const STREAK=[2,2,1,0,0,-1,-1,0,0,1,0,-1];
+function frame(f){const o=new Array(W*H);
+ for(let y=0;y<H;y++)for(let x=0;x<W;x++){let c=col(x,y);
+  if(isFall(x,y)){const b=LV[ch(x,y)],k=((y-2*f+SEED[x])%12+12)%12;let l=b+STREAK[k];
+   if(y>=44&&hash(x,y,f)%9===0)l=8; /* spray where the water lands */
+   c=RAMP[Math.max(0,Math.min(8,l))]}
+  else if(isPool(x,y)){const dx=Math.round(1.4*Math.sin(y*1.3+f*.35+x*.05));const sx=x-dx;
+   if(sx>=0&&sx<W&&isPool(sx,y))c=col(sx,y);
+   if(ch(x,y)==="H"&&hash(x,y,Math.floor(f/2))%23===0)c="#ffffff"}
+  o[y*W+x]=c}
+ return o}
+function paint(cv,a,ox,oy,w,h){const x=cv.getContext("2d");for(let j=0;j<h;j++)for(let i=0;i<w;i++){x.fillStyle=a[(j+oy)*W+i+ox];x.fillRect(i,j,1,1)}}
+const base=[];for(let y=0;y<H;y++)for(let x=0;x<W;x++)base.push(col(x,y));
+paint(document.getElementById("a0"),base,0,0,W,H);paint(document.getElementById("c0"),base,26,18,48,44);
+const a1=document.getElementById("a1"),c1=document.getElementById("c1");
+const still=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+let f=0;function tick(){const a=frame(f);paint(a1,a,0,0,W,H);paint(c1,a,26,18,48,44);f++}
+tick();if(still)document.getElementById("still").style.display="block";else setInterval(tick,110);
+</script></body></html>
