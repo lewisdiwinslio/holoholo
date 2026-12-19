@@ -11162,17 +11162,21 @@ function homeBoxSync(note){setTx(document.getElementById("homestate"),HOME_PT?"H
  setTx(document.getElementById("homenote"),note!=null?note:HOME_PT?"Drive times start from home unless you pick another base. Kept only on this phone, rounded to about half a mile.":"Drive times start from Keaʻau town. Use my location to start them from your home; it's rounded to about half a mile and kept only on this phone.")}
 /* My location (GPS) in a From menu (Dec 14): read the phone's location once, each time it is picked, and start drive times
    there. Rounded to about 100 m, kept only while the page is open, never saved. */
+/* Dec 19 (lewis: GPS stopped working on their Android phone, "Finding your location took too long"): ask in two tries.
+   First the quick network fix, taking one up to 10 minutes old; if that times out or finds nothing, ask the phone's GPS itself for up to 30 seconds. */
+function geoTwice(G,ok,fail,retrying){let n=0;const go=()=>{n++;try{G.getCurrentPosition(ok,err=>{const k=err&&err.code;if(n===1&&k!==1){try{if(retrying)retrying()}catch(x){}go();return}fail(err)},
+  n===1?{enableHighAccuracy:false,timeout:15000,maximumAge:600000}:{enableHighAccuracy:true,timeout:30000,maximumAge:600000})}catch(x){fail(null)}};go()}
 function hereAsk(){if(HERE_ASK)return;const was=baseName(),G=hereOk()?navigator.geolocation:null;
  const done=note=>{HERE_ASK=false;HERE_MSG=note;try{render()}catch(x){}};
  if(!G){done(`This browser can't share its location, so drive times still start from ${was}.`);return}
  HERE_ASK=true;HERE_MSG="Finding where you are…";try{render()}catch(x){}
- try{G.getCurrentPosition(pos=>{const c=pos&&pos.coords,p=c?[Math.round(+c.latitude*1000)/1000,Math.round(+c.longitude*1000)/1000]:null;
+ try{geoTwice(G,pos=>{const c=pos&&pos.coords,p=c?[Math.round(+c.latitude*1000)/1000,Math.round(+c.longitude*1000)/1000]:null;
    if(!p||!homeOk(p)){done(`That location isn't on Hawaiʻi Island, so drive times still start from ${was}.`);return}
    HERE_PT=p;HERE_AT=Date.now();extraNodes();const nb=nearTown(p);BASE_RG.here=BASE_RG[nb]||"east";HR_BASE.here=HR_BASE[nb]||"hilo";
    DVC.clear();BASE="";setBase("here",true);showAll=false;selId=null;
    done(`Drive times start from where you were at ${mTxt(nowMin())}. Not saved; pick another base, then My location again, to update it.`)},
   err=>{const k=err&&err.code;done(k===1?`Location is turned off for this page, so drive times still start from ${was}.`:k===3?`Finding your location took too long, so drive times still start from ${was}. Try again.`:`This phone couldn't find its location, so drive times still start from ${was}.`)},
-  {enableHighAccuracy:false,timeout:20000,maximumAge:60000})}catch(x){done(`This phone couldn't find its location, so drive times still start from ${was}.`)}}
+  ()=>{HERE_MSG="Still looking: asking the phone's GPS…";try{render()}catch(x){}})}catch(x){done(`This phone couldn't find its location, so drive times still start from ${was}.`)}}
 /* Set home (Dec 14): beside the From menu while drive times start from My location (GPS). Saves where you are as home on this phone, rounded to about half a mile. */
 function setHomeBtn(){return BASE==="here"&&HERE_PT&&!HERE_ASK?`<button type="button" class="ikq sethome" data-sethome="1">Set home</button>`:""}
 function hereToHome(){if(!HERE_PT)return;const p=homeRound(HERE_PT),had=!!HOME_PT;if(!homeOk(p))return;
@@ -11184,12 +11188,12 @@ function homeAsk(){if(HOME_ASK)return;const G=typeof navigator!=="undefined"&&na
  if(!G||typeof G.getCurrentPosition!=="function"){homeBoxSync("This browser can't share its location, so no home was saved.");return}
  HOME_ASK=true;homeBoxSync("Asking this phone where it is…");
  const done=note=>{HOME_ASK=false;homeBoxSync(note)};
- try{G.getCurrentPosition(pos=>{const c=pos&&pos.coords,p=c?homeRound([+c.latitude,+c.longitude]):null;
+ try{geoTwice(G,pos=>{const c=pos&&pos.coords,p=c?homeRound([+c.latitude,+c.longitude]):null;
    if(!p||!homeOk(p)){done("That location isn't on Hawaiʻi Island, so no home was saved.");return}
    try{localStorage.setItem(HOME_KEY,JSON.stringify(p))}catch(x){done("This phone's storage didn't take the home.");return}
    homeApply(p);try{render()}catch(x){}done("Home saved. Drive times now start from home.")},
   err=>{const k=err&&err.code;done(k===1?"Location is turned off for this page, so no home was saved. Allow it in the browser's site settings, then try again.":k===3?"Finding the location took too long, so no home was saved. Try again.":"This phone couldn't find its location just now, so no home was saved. Try again in a moment.")},
-  {enableHighAccuracy:false,timeout:20000,maximumAge:600000})}
+  ()=>homeBoxSync("Still looking: asking the phone's GPS…"))}
  catch(x){done("This phone couldn't find its location just now, so no home was saved. Try again in a moment.")}}
 try{
  document.getElementById("homebox").addEventListener("click",e=>{const b=e.target.closest("button");if(!b||b.disabled)return;
